@@ -1,0 +1,27 @@
+{
+  "prompt_path": "prompts/agent/v1.md",
+  "limits": {"max_steps":8,"max_total_tokens":24000,"max_seconds":90.0,"max_output_tokens":700,"max_invalid_outputs":2,"max_repeated_calls":2},
+  "context_policy": {"keep_full_results":2,"max_result_chars":1500,"stub_chars":160},
+  "limit_messages": {
+    "tr": {
+      "max_steps":"Bu tur için adım sınırına ulaştım.",
+      "max_tokens":"Bu tur için metin işleme sınırına ulaştım.",
+      "max_seconds":"Bu tur için süre sınırına ulaştım.",
+      "repeated_calls":"Aynı araç çağrısı tekrarlandığı için durdum.",
+      "invalid_output":"Geçerli bir yanıt üretemediğim için durdum.",
+      "provider_error":"Yanıt hizmetine erişirken hata oluştu."
+    },
+    "en": {
+      "max_steps":"I reached the step limit for this turn.",
+      "max_tokens":"I reached the text processing limit for this turn.",
+      "max_seconds":"I reached the time limit for this turn.",
+      "repeated_calls":"I stopped because the same tool call was repeated.",
+      "invalid_output":"I stopped because I could not produce a valid response.",
+      "provider_error":"The response service encountered an error."
+    }
+  },
+  "state_messages": {
+    "tr":{"created":"Bu turda oluşturulan kayıtlar: {ids}.","none":"Bu turda kayıt oluşturulmadı.","pending":"Son araç sonucuna göre onay bekleyen taslaklar: {ids}.","no_draft":"Bekleyen bir taslak görünmüyor."},
+    "en":{"created":"Tickets created this turn: {ids}.","none":"No ticket was created this turn.","pending":"Drafts awaiting confirmation at last observation: {ids}.","no_draft":"There is no known pending draft."}
+  }
+}
