@@ -1,0 +1,202 @@
+"""Acceptance tests for Beldesk tools and their orchestration contract."""
+
+import re
+from pathlib import Path
+
+import pytest
+
+from sandbox.fake_api import FakeMunicipalAPI
+from src.tools.beldesk import build_registry
+from src.tools.schema import validate
+
+
+@pytest.fixture
+def registry():
+    return build_registry(FakeMunicipalAPI(), None)
+
+
+def _error(response, code):
+    assert set(response) == {"ok", "error"}
+    assert response["ok"] is False
+    assert set(response["error"]) == {"code", "message", "hint"}
+    assert response["error"]["code"] == code
+    assert response["error"]["message"]
+    assert response["error"]["hint"]
+
+
+def test_specs_and_descriptions(registry):
+    risks = {
+        "search_documents": "read",
+        "get_ticket_status": "read",
+        "query_city_data": "read",
+        "create_ticket_draft": "write",
+        "confirm_ticket_draft": "write",
+    }
+    assert {spec.name: spec.risk for spec in registry.specs()} == risks
+    for spec in registry.specs():
+        assert spec.input_schema["additionalProperties"] is False
+        assert "Use" in spec.description and "Do not use" in spec.description
+        assert spec.name in registry.describe()
+
+
+@pytest.mark.parametrize("name,args", [
+    ("search_documents", {}),
+    ("search_documents", {"query": "park", "k": True}),
+    ("search_documents", {"query": "park", "k": 6}),
+    ("search_documents", {"query": "park", "role": "staff"}),
+    ("get_ticket_status", {"ticket_id": "123", "contact_last4": "4821"}),
+    ("get_ticket_status", {"ticket_id": "YV-2026-000001", "contact_last4": 4821}),
+    ("query_city_data", {"dataset": "tickets"}),
+    ("query_city_data", {"dataset": "fees", "filter": ""}),
+    ("create_ticket_draft", {"category": "roads_sidewalks"}),
+    ("confirm_ticket_draft", {"draft_id": "DRAFT-0001", "citizen_confirmed": 1}),
+])
+def test_invalid_arguments(registry, name, args):
+    _error(registry.call(name, args), "invalid_arguments")
+
+
+def test_unknown_tool(registry):
+    _error(registry.call("delete_ticket", {}), "unknown_tool")
+
+
+class _Retriever:
+    def __init__(self):
+        self.calls = []
+
+    def search(self, query, *, role, k):
+        self.calls.append((query, role, k))
+        return {"results": [
+            {"rank": 7, "doc_id": f"YV-D00{n}", "title": "Park guide", "heading": "Hours",
+             "text": "x" * 350, "staff_note": "internal", "bm25_score": 1.0}
+            for n in range(1, 7)
+        ]}
+
+
+def test_search_documents_maps_and_limits_public_passages():
+    retriever = _Retriever()
+    registry = build_registry(FakeMunicipalAPI(), retriever)
+    output = registry.call("search_documents", {"query": "park"})
+    assert retriever.calls == [("park", "public", 5)]
+    assert output == {"ok": True, "result": {"passages": [
+        {"n": n, "doc_id": f"YV-D00{n}", "title": "Park guide", "section": "Hours", "text": "x" * 300}
+        for n in range(1, 6)
+    ]}}
+    output = registry.call("search_documents", {"query": "park", "k": 2})
+    assert retriever.calls[-1] == ("park", "public", 2)
+    assert len(output["result"]["passages"]) == 2
+    _error(registry.call("search_documents", {"query": "park", "role": "staff"}), "invalid_arguments")
+    assert len(retriever.calls) == 2
+
+
+def test_search_without_retriever(registry):
+    _error(registry.call("search_documents", {"query": "park"}), "unavailable")
+
+
+def test_unexpected_exception_is_sanitized(registry):
+    class BrokenRetriever:
+        def search(self, *args, **kwargs):
+            raise RuntimeError("internal failure details")
+
+    registry.context.retriever = BrokenRetriever()
+    output = registry.call("search_documents", {"query": "park"})
+    _error(output, "unavailable")
+    assert "internal failure details" not in repr(output)
+
+
+def test_ticket_status_success_and_unauthorized(registry):
+    args = {"ticket_id": "YV-2026-000001", "contact_last4": "4821"}
+    output = registry.call("get_ticket_status", args)
+    assert output["ok"] is True
+    assert output["result"]["ticket_id"] == args["ticket_id"]
+    assert "contact_last4" not in output["result"]
+    unauthorized = registry.call("get_ticket_status", {**args, "contact_last4": "0000"})
+    _error(unauthorized, "not_authorized")
+    assert registry.call("get_ticket_status", {**args, "ticket_id": "YV-2026-999999"}) == unauthorized
+
+
+@pytest.mark.parametrize("args,row_field,row_value", [
+    ({"dataset": "collection_schedule", "neighborhood": "Çınarlık", "filter": "recycling"},
+     "waste_type", "recycling"),
+    ({"dataset": "facilities", "neighborhood": "merkez", "filter": "library"},
+     "type", "library"),
+    ({"dataset": "fees", "filter": "marriage"}, "service", "Marriage application"),
+])
+def test_city_data_datasets(registry, args, row_field, row_value):
+    output = registry.call("query_city_data", args)
+    assert output["ok"] is True
+    result = output["result"]
+    assert set(result) == {"dataset", "rows", "total", "truncated"}
+    assert result["dataset"] == args["dataset"]
+    assert result["total"] == 1
+    assert result["truncated"] is False
+    assert result["rows"][0][row_field] == row_value
+    assert "id" not in result["rows"][0] and "neighborhood_id" not in result["rows"][0]
+
+
+def test_city_data_truncation_and_missing_neighborhood(registry):
+    _error(registry.call("query_city_data", {"dataset": "collection_schedule"}), "invalid_arguments")
+    result = registry.call("query_city_data", {"dataset": "facilities"})["result"]
+    assert result["total"] >= 8
+    assert result["truncated"] is True
+    assert len(result["rows"]) == 5
+
+
+def test_ticket_draft_confirmation_requires_a_later_turn(registry):
+    original = registry.context.api.snapshot()["tickets"]
+    registry.context.user_turn_index = 2
+    output = registry.call("create_ticket_draft", {
+        "category": "street_lighting", "urgency": "P3",
+        "urgency_reason": "A single streetlight has failed.",
+        "neighborhood": "Merkez", "street": None,
+        "description": "A streetlight beside the library has been out since Monday.",
+        "contact_last4": "0192", "language": "en",
+    })
+    assert output["ok"] is True
+    draft = output["result"]
+    assert "Nothing has been submitted yet" in draft["message"]
+    assert registry.context.drafts_created_at_turn[draft["draft_id"]] == 2
+
+    name = "confirm_ticket_draft"
+    args = {"draft_id": draft["draft_id"], "citizen_confirmed": True}
+    _error(registry.call(name, args), "confirmation_required")
+    _error(registry.call(name, {**args, "draft_id": "DRAFT-9999"}), "confirmation_required")
+    assert registry.context.api.snapshot()["tickets"] == original
+
+    registry.context.user_turn_index += 1
+    _error(registry.call(name, {**args, "citizen_confirmed": False}), "confirmation_required")
+    assert registry.context.api.snapshot()["tickets"] == original
+    output = registry.call(name, args)
+    assert output["ok"] is True
+    assert output["result"]["target_hours"] == 72
+    assert len(registry.context.api.snapshot()["tickets"]) == len(original) + 1
+
+
+@pytest.mark.parametrize("bad", [None, [], [["nested"]], {"unexpected": {"deep": [None, {}]}}])
+def test_call_never_raises_for_malformed_inputs(registry, bad):
+    _error(registry.call(bad, bad), "unknown_tool")
+    for spec in registry.specs():
+        _error(registry.call(spec.name, bad), "invalid_arguments")
+
+
+def test_schema_subset_supports_nested_objects_and_type_unions():
+    schema = {
+        "type": "object",
+        "required": ["details"],
+        "properties": {"details": {
+            "type": "object", "required": ["count"], "additionalProperties": False,
+            "properties": {"count": {"type": ["integer", "null"], "minimum": 1, "maximum": 3}},
+        }},
+    }
+    assert validate(schema, {"details": {"count": None}}) == []
+    assert validate(schema, {"details": {"count": 2}}) == []
+    for value in (True, 0, 4, [], {"count": 2}):
+        assert validate(schema, {"details": {"count": value}})[0].startswith("$.details.count")
+
+
+def test_sources_have_no_network_or_subprocess_imports():
+    root = Path(__file__).resolve().parents[1]
+    banned = r"(?:requests|urllib|http|socket|subprocess)\b"
+    imports = re.compile(rf"(?m)^\s*(?:from\s+{banned}|import\s+(?:[^\n,]+,\s*)*{banned})")
+    for directory in ("sandbox", "src/tools"):
+        for path in (root / directory).rglob("*.py"):
+            assert not imports.search(path.read_text(encoding="utf-8")), path
