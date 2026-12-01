@@ -1,0 +1,56 @@
+/* Week 4 deck: Week 2 kit tokens only (no new colours or fonts), loaded after the Week 3 deck.css.
+   Minimums at 1920x1080: body 40 px (34 px in dense panels), terminal 34 px, labels 28 px. */
+.w4-body{font-family:var(--font-body);font-weight:700;font-size:40px;line-height:1.2;color:var(--ink)}
+/* secondary lines inside panels; kept below 40 px where a panel would otherwise overflow (see report) */
+.w4-small{font-family:var(--font-body);font-weight:700;font-size:40px;line-height:1.18;color:var(--ink-2)}
+.w4-label{font-family:var(--font-mono);font-weight:700;font-size:28px;line-height:1.25;color:var(--ink-2)}
+.w4-lead{font-family:var(--font-display);font-weight:700;font-size:44px;line-height:1.16;color:var(--ink)}
+.w4-big{font-family:var(--font-display);font-weight:900;line-height:.95;font-variant-numeric:tabular-nums;color:var(--ink)}
+.w4-quote{font-family:var(--font-body);font-weight:800;font-size:34px;line-height:1.26;color:var(--ink)}
+.w4-svg{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible;pointer-events:none}
+.w4-svg .w4-t{font-family:var(--font-body);font-weight:800;fill:var(--ink)}
+.w4-svg .w4-mono{font-family:var(--font-mono);font-weight:700}
+.w4-svg .w4-sub{font-weight:700;fill:var(--ink-2)}
+.w4-cover-facts{position:absolute;left:var(--edge-x);top:552px;font-family:var(--font-body);font-weight:800;font-size:36px;line-height:1.1;color:var(--ink)}
+.w4-cover-commit{position:absolute;left:var(--edge-x);top:884px;font-family:var(--font-body);font-weight:700;font-size:30px;line-height:1.2;white-space:nowrap;color:var(--ink-2)}
+[data-composition-id="cover"] .cover-foot{top:960px}
+
+/* ---- recorded-run transcript: role column + text ---- */
+.w4-term{position:absolute}
+.w4-term .w4-tbody{padding:16px 26px 18px;font-family:var(--font-mono);font-size:34px;line-height:1.22;color:var(--term-fg)}
+.w4-tl{display:grid;grid-template-columns:176px 1fr;column-gap:18px;align-items:start}
+.w4-tl+.w4-tl{margin-top:14px;padding-top:12px;border-top:2px dashed var(--term-rule)}
+.w4-role{display:inline-block;margin-top:4px;padding:0 10px;border-radius:8px;font-family:var(--font-mono);font-weight:700;font-size:28px;line-height:1.3;color:var(--ink);background:var(--cream);text-align:center}
+.w4-role--citizen{background:var(--sun)}
+.w4-role--tool,.w4-role--result{background:var(--teal-soft)}
+.w4-role--beldesk,.w4-role--model{background:var(--blush)}
+.w4-role--guard{background:var(--tomato-soft)}
+.w4-tx{min-width:0;overflow-wrap:anywhere}
+.w4-tx i{font-style:normal;color:var(--term-dim)}
+.w4-fn{color:var(--sun);font-weight:700}
+.w4-arg{white-space:nowrap}
+.w4-tr{font-family:var(--font-mono)}
+.w4-note{display:inline-block;padding:0 10px;border-radius:6px;background:var(--tomato);color:var(--cream);font-size:28px;font-weight:700}
+.w4-gloss{display:block;margin-top:4px;font-family:var(--font-body);font-weight:700;font-style:italic;font-size:30px;line-height:1.24;color:var(--term-en)}
+.w4-gloss b{display:inline-block;margin-right:10px;padding:0 8px;border-radius:6px;background:var(--blush);color:var(--ink);font-style:normal;font-family:var(--font-mono);font-size:28px;line-height:1.2}
+
+/* ---- scoreboard: rows that moved this week ---- */
+[data-composition-id="scoreboard"] .sb-row.w4-mv{background:color-mix(in srgb,var(--sun) 38%,transparent)}
+
+/* ---- English dots (slide 10) ---- */
+.nb-dots{display:inline-flex;gap:6px}
+.nb-dot{display:inline-block;width:26px;height:26px;border-radius:50%;border:3px solid var(--ink);background:var(--cream)}
+.nb-dot.on{background:var(--teal)}
+.w4-nat{font-family:var(--font-body);font-weight:700;font-size:34px;line-height:1.24}
+
+/* ---- scoreboard: two-digit tally and the legend under the stamp ---- */
+[data-composition-id="scoreboard"] #sb-7{font-size:118px}
+[data-composition-id="scoreboard"] .sb-of{font-size:52px}
+[data-composition-id="scoreboard"] #sb-stamp{top:600px}
+[data-composition-id="scoreboard"] #sb-foot{white-space:normal;width:1728px;top:860px}
+[data-composition-id="scoreboard"] .w4-hl{padding:0 6px;background:color-mix(in srgb,var(--sun) 38%,transparent)}
+.w4-term.tight .w4-tbody{padding:12px 26px 12px}
+.w4-term.tight .w4-tl+.w4-tl{margin-top:8px;padding-top:8px}
+.w4-term.tight .w4-gloss{margin-top:2px}
+.w4-rolebox{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.w4-excerpt{font-family:var(--font-mono);font-size:28px;line-height:1.1;color:var(--term-dim);padding-left:10px}
