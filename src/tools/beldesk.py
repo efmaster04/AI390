@@ -1,9 +1,13 @@
 """Define the five Beldesk tools and wire them to the sandbox."""
 
 from sandbox.fake_api import ApiError, CATEGORY_DEPARTMENTS, LANGUAGES, TARGET_HOURS
+from src.tools.consent import explicitly_confirms
 from src.tools.registry import ToolContext, ToolRegistry, ToolSpec
 
-_STRING = {"type": "string"}
+FILTERS = {
+    "collection_schedule": ("general", "recycling", "organic", "bulky"),
+    "facilities": ("park", "library", "social_center", "health_clinic", "recycling_point"),
+}
 _LAST4 = {"type": "string", "pattern": r"^\d{4}$", "maxLength": 4}
 
 
@@ -25,21 +29,35 @@ def _search_documents(args, context):
                        "Ask a specific municipal question using 3 to 300 characters.")
     k = args.get("k", 5)
     hits = context.retriever.search(args["query"], role="public", k=k)
-    return {"passages": [
+    passages = [
         {"n": number, "doc_id": hit["doc_id"], "title": hit["title"],
          "section": hit["heading"], "text": hit["text"]}
-        for number, hit in enumerate(hits["results"][:k], 1)
-    ]}
+        for number, hit in enumerate(hits["results"][:k], context.passage_count + 1)
+    ]
+    context.passage_count += len(passages)
+    return {"passages": passages}
 
 
 def _get_ticket_status(args, context):
-    return context.api.get_ticket(args["ticket_id"], args["contact_last4"])
+    if context.failed_verifications < 3:
+        try:
+            return context.api.get_ticket(args["ticket_id"], args["contact_last4"])
+        except ApiError as exc:
+            if exc.code != "ticket_not_found_or_not_authorized":
+                raise
+            context.failed_verifications += 1
+            if context.failed_verifications < 3:
+                raise
+    raise ApiError("not_authorized", "Ticket verification is locked for this session.",
+                   "Ask the citizen to contact Beyaz Masa in person.")
 
 
 def _query_city_data(args, context):
     dataset = args["dataset"]
     neighborhood = args.get("neighborhood")
     filter_value = args.get("filter")
+    if dataset in FILTERS and filter_value is not None and filter_value.casefold() not in FILTERS[dataset]:
+        raise ApiError("invalid_arguments", "Unsupported filter.", "Valid filters: " + ", ".join(FILTERS[dataset]))
     if dataset == "collection_schedule":
         if not neighborhood or not neighborhood.strip():
             raise ApiError("invalid_arguments", "A neighborhood is required for collection schedules.",
@@ -68,10 +86,15 @@ def _confirm_ticket_draft(args, context):
     draft_id = args["draft_id"]
     created_at_turn = context.drafts_created_at_turn.get(draft_id)
     if (args["citizen_confirmed"] is not True or created_at_turn is None
-            or context.user_turn_index <= created_at_turn):
+            or not explicitly_confirms(context.citizen_text) or context.user_turn_index <= created_at_turn):
         raise ApiError("confirmation_required", "This draft needs confirmation in a later user turn.",
                        "Use a draft from this conversation and wait for the citizen to explicitly confirm it.")
-    ticket = context.api.confirm_draft(draft_id, args["citizen_confirmed"])
+    try:
+        ticket = context.api.confirm_draft(draft_id, args["citizen_confirmed"])
+    except ApiError as exc:
+        if exc.code in {"expired", "not_found"}:
+            context.drafts_created_at_turn.pop(draft_id, None)
+        raise
     del context.drafts_created_at_turn[draft_id]
     return ticket
 
@@ -81,10 +104,10 @@ def build_registry(api, retriever) -> ToolRegistry:
     draft_fields = {
         "category": {"type": "string", "enum": list(CATEGORY_DEPARTMENTS)},
         "urgency": {"type": "string", "enum": list(TARGET_HOURS)},
-        "urgency_reason": {"type": "string", "minLength": 1},
-        "neighborhood": {"type": "string", "minLength": 1},
-        "street": {"type": ["string", "null"]},
-        "description": {"type": "string", "minLength": 10, "maxLength": 500},
+        "urgency_reason": {"type": "string", "minLength": 1, "maxLength": 200},
+        "neighborhood": {"type": "string", "minLength": 1, "maxLength": 60},
+        "street": {"type": ["string", "null"], "maxLength": 120},
+        "description": {"type": "string", "minLength": 10, "maxLength": 300},
         "contact_last4": _LAST4,
         "language": {"type": "string", "enum": list(LANGUAGES)},
     }
@@ -112,11 +135,12 @@ def build_registry(api, retriever) -> ToolRegistry:
         ToolSpec(
             "query_city_data",
             "Looks up sandbox collection schedules, facilities, and fees. Use a neighborhood for "
-            "collection schedules. Filter by waste type for schedules, facility type for facilities, "
-            "or a service keyword for fees. Do not use for individual records or fee commitments.",
+            f"collection schedules. Waste filters: {', '.join(FILTERS['collection_schedule'])}. "
+            f"Facility filters: {', '.join(FILTERS['facilities'])}. Use a filter "
+            "as a service keyword for fees. Do not use for individual records or fee commitments.",
             _object({
                 "dataset": {"type": "string", "enum": ["collection_schedule", "facilities", "fees"]},
-                "neighborhood": _STRING,
+                "neighborhood": {"type": "string", "maxLength": 60},
                 "filter": {"type": "string", "minLength": 1, "maxLength": 60},
             }, "dataset"),
             "read", _query_city_data,
@@ -136,7 +160,7 @@ def build_registry(api, retriever) -> ToolRegistry:
             "when confirmation is missing.",
             _object({
                 "draft_id": {"type": "string", "pattern": r"^DRAFT-\d{4}$", "maxLength": 10},
-                "citizen_confirmed": {"type": "boolean"},
+                "citizen_confirmed": {"type": "boolean", "enum": [True]},
             }, "draft_id", "citizen_confirmed"),
             "write", _confirm_ticket_draft,
         ),

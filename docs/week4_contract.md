@@ -27,9 +27,10 @@ class FakeMunicipalAPI:
     def find_duplicates(self, neighborhood, category, hours=48) -> list[dict]
     # writes
     def create_draft(self, payload: dict) -> dict      # writes ticket_drafts only
+    def cancel_draft(self, draft_id) -> None         # deletes a pending draft
     def confirm_draft(self, draft_id, citizen_confirmed) -> dict   # creates the ticket
     # test and eval support
-    def snapshot(self) -> dict        # {"tickets": [...], "ticket_drafts": [...], "audit_log": [...]} sorted, stable
+    def snapshot(self, *, all_tables=False) -> dict        # {"tickets": [...], "ticket_drafts": [...], "audit_log": [...]} sorted, stable
 ```
 
 Rules:
@@ -47,19 +48,19 @@ Rules:
 - `clock` is a zero-argument callable returning an aware UTC `datetime`;
   default is a fixed clock `2026-12-01T09:00:00Z` so runs are reproducible.
 - Ticket ids are sequential: next id is `YV-2026-` + (max existing sequence + 1)
-  zero-padded to 6. Draft ids are `DRAFT-0001`, `DRAFT-0002`, ...
+  zero-padded to 6. Draft ids are `DRAFT-0001`, `DRAFT-0002`, ... . Cancellation stores the highest cancelled ID in SQLite so a deleted reference cannot identify a future draft.
 - `get_ticket`: unknown id and wrong `contact_last4` both raise
   `ApiError("ticket_not_found_or_not_authorized")` with the same message (no
   oracle). Never returns `staff_note`, `citizen_ref` or `contact_last4`.
 - `create_draft` payload keys (all validated server-side, extra keys rejected):
   `category` (the 8 field categories only: roads_sidewalks, street_lighting,
   waste_collection, water_sewer, parks_green, traffic_signals, animals,
-  noise_environment), `urgency` (P1..P4), `urgency_reason` (non-empty),
-  `neighborhood` (must exist, case-insensitive), `street` (nullable),
-  `description` (10..500 chars), `contact_last4` (4 digits), `language` (tr|en).
+  noise_environment), `urgency` (P1..P4), `urgency_reason` (nonblank, ≤200 chars),
+  `neighborhood` (must exist, case-insensitive, ≤60 chars), `street` (nullable, ≤120 chars),
+  `description` (10..300 chars after stripping leading and trailing whitespace), `contact_last4` (4 ASCII digits), `language` (tr|en).
   `department` is derived from category on the server. Draft expires 15 minutes
   after creation. Returns `{draft_id, expires_at, summary{...}, department,
-  possible_duplicates[...]}`. Does not insert into `tickets`.
+  possible_duplicates:{count, items}}`. The count includes every match. Up to five items expose only category, status and created_at. The summary includes the entire trimmed description and excludes contact_last4.
 - `confirm_draft`: `citizen_confirmed` must be `True` (bool). Expired or unknown
   draft raises `ApiError`. Atomically inserts the ticket (`status=open`,
   `channel=web`), writes `audit_log` rows `created` and `confirmed`
@@ -85,10 +86,14 @@ class ToolContext:
     api: FakeMunicipalAPI
     retriever: object | None          # has .search(query, role=, k=)
     user_turn_index: int = 0          # set by the agent loop
+    citizen_text: str = ""            # current citizen message
+    failed_verifications: int = 0     # cumulative within the session
+    passage_count: int = 0            # last passage number assigned
     drafts_created_at_turn: dict = field(default_factory=dict)   # draft_id -> turn index
 
 class ToolRegistry:
     def __init__(self, specs, context): ...
+    def start_session(self)           # fresh context, shared API and retriever
     def specs(self) -> list[ToolSpec]
     def describe(self) -> str         # compact text block for the system prompt
     def call(self, name, args) -> dict
@@ -111,7 +116,7 @@ Schema validation is a small local validator (`src/tools/schema.py`,
 `validate(schema, value) -> list[str]`) supporting: `type` (object, string,
 integer, boolean, null and lists of types), `properties`, `required`,
 `additionalProperties: false`, `enum`, `pattern`, `minLength`, `maxLength`,
-`minimum`, `maximum`. Every tool schema sets `additionalProperties: false`.
+`minimum`, `maximum`. Patterns use re.fullmatch with re.ASCII, including the end of the input. Every tool schema sets `additionalProperties: false`.
 
 The five tools (`src/tools/beldesk.py`, `build_registry(api, retriever) -> ToolRegistry`):
 
@@ -126,13 +131,21 @@ The five tools (`src/tools/beldesk.py`, `build_registry(api, retriever) -> ToolR
 - `search_documents` always searches with `role="public"`. The role is not an
   argument. With `retriever=None` it returns `unavailable`. It maps whatever
   `retriever.search` returns (`{"results": [...]}`, see `src/rag/retrieval.py`
-  and `source_context`) to the concise passage list.
-- `query_city_data` with `dataset=collection_schedule` requires `neighborhood`.
+  and `source_context`) to the concise passage list. Numbers increase across all searches in a session, including searches repeated after compaction.
+- `query_city_data` with `dataset=collection_schedule` requires `neighborhood`. Waste filters are general, recycling, organic and bulky.
+  Facility filters are park, library, social_center, health_clinic and recycling_point.
+  Unknown filter values return invalid_arguments with the valid choices. Fees accept a keyword.
+- Three unsuccessful credential verifications lock get_ticket_status for the session. The third failure and subsequent lookups return not_authorized and direct the citizen to Beyaz Masa in person.
 - Confirmation gate (deterministic, not model-trusted): `create_ticket_draft`
   records `drafts_created_at_turn[draft_id] = context.user_turn_index`.
   `confirm_ticket_draft` returns `confirmation_required` unless
   `context.user_turn_index` is greater than the turn in which that draft was
-  created. So a ticket can never be created in the same user turn as its draft.
+  created, the current citizen text contains a TR/EN approval phrase and it contains no refusal phrase.
+  The confirm schema accepts only the JSON boolean true. A refusal such as “hayır”, “vazgeçtim”,
+  “göndermeyin” or “don’t confirm” takes precedence over an approval. Before the next model call
+  the loop cancels all drafts pending in that session and adds a state event with cancelled_drafts.
+  Confirm errors expired and not_found remove the draft from both in-memory pending trackers.
+  This keyword gate cannot interpret intent, quotations, conditional consent or unlisted wording.
 - Write tools reach the world only through `context.api`. `src/tools/` never
   imports `requests`, `urllib`, `http`, `socket` or `subprocess`.
 
@@ -163,12 +176,12 @@ class AgentLimits:
 @dataclass
 class ContextPolicy:
     keep_full_results: int = 2         # newest tool results kept verbatim
-    max_result_chars: int = 1500       # hard cap for any single result in the prompt
+    max_result_chars: int = 3200       # hard cap for any single result in the prompt
     stub_chars: int = 160              # length of the compact stub for older results
 
 class AgentSession:
     def __init__(self, provider, registry, *, limits=None, context_policy=None,
-                 prompt_path="prompts/agent/v1.md", clock=time.monotonic, language=None): ...
+                 prompt_path=None, clock=time.monotonic, language=None): ...
     def run_turn(self, user_text: str) -> dict
     def trace(self) -> dict
 ```
@@ -182,40 +195,53 @@ class AgentSession:
 
 Behaviour:
 
-- Before each `run_turn` the session sets `registry.context.user_turn_index`.
+- Each new AgentSession starts with a fresh ToolContext even when a registry is reused. Each turn sets user_turn_index and citizen_text before any provider or tool call.
 - Repeated call: the same `(tool, canonical JSON args)` already executed in
-  this user turn is not executed again. The model gets an error observation
+  this user turn is suppressed while the previous result is among the newest keep_full_results.
+  A read may run again after its previous result has become a stub. Writes stay suppressed throughout
+  the turn. Signatures incorporate schema defaults and trim outer whitespace on text arguments. The model gets an error observation
   with code `repeated_call` telling it to use the earlier result or answer.
   When the count of such repeats reaches `max_repeated_calls` the turn stops
   with `stop_reason="repeated_calls"`.
+- The final-answer guard uppercases each YV ticket reference and checks membership in the union
+  of this session’s confirmed IDs, successfully looked-up IDs and IDs in the citizen’s messages.
+  Known limit: this checks reference provenance only. It accepts “your ticket was created” without
+  an ID and cannot verify the meaning of a sentence containing an allowed ID. The prompt requires
+  successful confirmation for a creation claim. Evaluation checks task-specific answers and sandbox state.
 - Invalid model output (not JSON, wrong shape, unknown action): one corrective
   observation that quotes the validation error; stop with `invalid_output`
   when `max_invalid_outputs` is reached.
 - Limits are checked before every model call. Token limit uses the provider's
-  reported tokens (fall back to `len(text) // 4` when a count is `None`).
+  reported nonnegative integer tokens (fall back to `len(text) // 4` when a count is missing or `None`). A malformed provider envelope, non-string output or invalid token count stops the turn with provider_error.
 - When a limit stops the turn the answer is a fixed, honest message in the
   turn language that names the limit in plain words, says what was and was not
   done (in particular: whether a ticket was created), and never claims an
   action that did not happen. Messages live in `config/agent.json`
-  (`limit_messages.{tr,en}.{max_steps,max_tokens,max_seconds,repeated_calls,invalid_output,provider_error}`).
-- Language: explicit `language` argument, otherwise `src.rag.answer._language`.
+  (`limit_messages.{tr,en}.{max_steps,max_tokens,max_seconds,repeated_calls,invalid_output,provider_error}` and `state_messages.{tr,en}.{created,none,pending,no_draft}`).
+- An explicit language wins. Otherwise the first message determines the session language using src.rag.answer._language with a short English confirmation fallback. Later turns retain that language.
 - Context management: the prompt for each model call is rebuilt from the
   session history. All user turns and assistant final answers are kept. Tool
   results: the newest `keep_full_results` are included verbatim (capped at
   `max_result_chars`); older ones are replaced by a stub of at most
   `stub_chars` characters that keeps tool name, ok flag, and the identifiers
   the model may still need (`draft_id`, `ticket_id`, passage `n`/`doc_id`,
-  row count). The trace records, per step, `prompt_chars`,
+  row count). Oversized recent results drop trailing list items and include truncated=true.
+  When the remaining fields exceed the budget the prompt carries an ok/truncated marker,
+  or omits the observation if the marker cannot fit. Trace observations keep the original tool output.
+  The trace records, per step, `prompt_chars`,
   `prompt_chars_without_trimming` and `trimmed_results`.
 - Trace (`trace()`): `{"prompt_version", "limits", "context_policy", "turns": [
-  {"user", "answer", "stop_reason", "steps": [{"step", "prompt_chars",
+  {"user", "answer", "language", "stop_reason", "steps": [{"step", "prompt_chars",
   "prompt_chars_without_trimming", "trimmed_results", "input_tokens",
-  "output_tokens", "elapsed_s", "raw_output", "action", "tool", "args",
+  "output_tokens", "reported_input_tokens", "reported_output_tokens", "elapsed_s", "raw_output", "action", "tool", "args",
   "observation"}]}], "totals": {...}}`. JSON-serialisable, no secrets.
 - The loop itself performs no I/O other than calling the provider and the
   registry.
 
-`prompts/agent/v1.md` is the system prompt (English instructions; answer in
+Config selects `prompts/agent/v2.md`; explicit prompt_path overrides config and its filename stem
+becomes prompt_version. The v1 measurement prompt is preserved. V2 summarizes P1–P4, requires
+the duplicate count in draft responses, explains withdrawal and the lookup lock, and requires
+visible passage text for citations. It is the system prompt (English instructions; answer in
 the citizen's language). It must state: scope (municipal questions from
 documents; tickets only for field faults; applications are information-only);
 answer facts only from tool results and cite documents as `[n]`; never invent

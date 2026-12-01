@@ -49,7 +49,7 @@ def _validate(schema, value, path, errors):
                 _validate(subschema, value[key], f"{path}.{key}", errors)
 
     if isinstance(value, str):
-        if "pattern" in schema and re.search(schema["pattern"], value) is None:
+        if "pattern" in schema and re.fullmatch(schema["pattern"], value, re.ASCII) is None:
             errors.append(f"{path} must match {schema['pattern']}.")
         if "minLength" in schema and len(value) < schema["minLength"]:
             errors.append(f"{path} must contain at least {schema['minLength']} characters.")

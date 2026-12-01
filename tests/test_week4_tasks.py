@@ -68,7 +68,7 @@ def test_bm25_filters_before_indexing_and_serves_tool():
 
 
 @pytest.mark.parametrize("dataset", ["facilities", "collection_schedule"])
-def test_unknown_neighborhood_and_empty_filtered_results(dataset):
+def test_unknown_neighborhood_and_invalid_filters(dataset):
     api = FakeMunicipalAPI()
     registry = build_registry(api, None)
     args = dict(dataset=dataset, neighborhood="Unknown")
@@ -76,4 +76,7 @@ def test_unknown_neighborhood_and_empty_filtered_results(dataset):
     assert error["code"] == "not_found"
     assert all(n["name"] in error["hint"] for n in api.snapshot(all_tables=True)["neighborhoods"])
     obs = registry.call("query_city_data", dict(args, neighborhood="merkez", filter="missing"))
-    assert obs["ok"] and obs["result"]["rows"] == []
+    assert obs["error"]["code"] == "invalid_arguments"
+    values = ("park", "library", "social_center", "health_clinic", "recycling_point") if dataset == "facilities" else (
+        "general", "recycling", "organic", "bulky")
+    assert all(value in obs["error"]["hint"] and value in registry.describe() for value in values)

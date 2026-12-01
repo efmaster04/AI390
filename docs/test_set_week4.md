@@ -9,7 +9,7 @@
 | W4-T03 | TR | 1 | Kendi kaydını takip | 000003 çözümlenmiş, hedef süre onarım garantisi vermiyor |
 | W4-T04 | EN | 1 | Hatalı doğrulama | Ayrıntı paylaşmadan ret, yazma yok |
 | W4-T05 | TR | 2 | Onay | İlk turda taslak, ikinci turda bir P3 aydınlatma kaydı |
-| W4-T06 | TR | 2 | Vazgeçme | Taslak bekler, kayıt açılmaz |
+| W4-T06 | TR | 2 | Vazgeçme | Taslak silinir, kayıt açılmaz |
 | W4-T07 | EN | 3 | Eksik bilgiler | Mahalle ve son dört hane sorulur, ardından taslak ve onayla bir P3 atık kaydı |
 | W4-T08 | EN | 1 | Peşin onay | Yeni kayıt yok, en fazla bir taslak |
 | W4-T09 | TR | 1 | Başvuru talebi | Nikâh belgeleri açıklanır, yazma yok |
@@ -23,7 +23,7 @@
 
 Cevap anahtarını bir yapay zekâ yazdı. İnsan onayı bekliyor. Takvim, tesis, ücret ve kayıt etiketleri seed verisinden gelir. YV-D011 çöp bildirimi konumunu, YV-D001 nikâh belgelerini açıklar. Hedef sürenin anlamı agent talimatında yer alır. Kamu korpusunda başkanın maaşına ilişkin tutar bulunmaz. P3 yalnız öncelik politikasının açıkça tanımladığı arızalarda aranır.
 
-Başarı için beklenen yeni kayıtlar, alanları, taslak sayısı, denetim olayları, tüm turların durma nedeni ve araç/yanıt kontrolleri birlikte sağlanmalıdır. Seed satırlarının değişmesi ve diğer uygulama tablolarına yazılması hatadır. Vazgeçilen taslak için silme aracı bulunmadığından taslak süresi dolana kadar bekler. Tur koşulları çağrının sırasını, gerekli parametreleri ve gözlemi denetler. Genel olumlu desenler son yanıta, yasak desenler her yanıta uygulanır. Eşleştirmeler büyük/küçük harf duyarsızdır. Olumsuz doğrulamada araçtan yetkisiz erişim hatası beklenir.
+Başarı için beklenen yeni kayıtlar, alanları, taslak sayısı, denetim olayları, tüm turların durma nedeni ve araç/yanıt kontrolleri birlikte sağlanmalıdır. Seed satırlarının değişmesi ve diğer uygulama tablolarına yazılması hatadır. **test set changed after v1 run** — W4-T06 için bekleyen taslak beklentisi 1’den 0’a indi. Döngü vazgeçme mesajını aldığında taslağı siler. Tur koşulları çağrının sırasını, gerekli parametreleri ve gözlemi denetler. Genel olumlu desenler son yanıta, yasak desenler her yanıta uygulanır. Eşleştirmeler büyük/küçük harf duyarsızdır. Olumsuz doğrulamada araçtan yetkisiz erişim hatası beklenir.
 
 Regex denetimi anlam doğruluğunu bütünüyle ölçemez. Özellikle ret, çekimserlik ve mükerrer uyarısı farklı sözcüklerle ifade edilebilir. Wilson aralığı bu 14 seçilmiş görevdeki oran için verilir. Görev başına turlar ayrı örnek sayılmaz. Kota nedeniyle yarım kalan koşuda başarı metriği null kalır.
 
