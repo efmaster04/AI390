@@ -179,6 +179,28 @@ The team's **20 adjudicated human labels** and **two interview records** are pre
 
 See [the technical guide](docs/retrieval_week3.md), [weekly report](reports/week-3.md), [speaking script](docs/week3_speaking_script.md), [Doruk's study guide](docs/week3_doruk_study.md) and [team interview notes](docs/product_interviews_week3.md). The self-contained deck is [docs/week3/index.html](docs/week3/index.html): download and open the HTML locally. Branch: [week3](https://github.com/efmaster04/AI390/tree/week3). This branch does not change the current Week 2 GitHub Pages home.
 
+## Week 4: reproduce
+
+Run the offline agent, tool, sandbox and evaluation tests from the repository root:
+
+```sh
+python3 -m pytest -q tests/test_week4_*.py
+```
+
+For a live Gemini run, set `GEMINI_API_KEY` in your environment and choose a new or empty output directory:
+
+```sh
+python3 -m eval.agent_tasks --provider gemini --model gemini-3.1-flash-lite --retrieval bm25 --out-dir eval/results/week4/run_local
+```
+
+The run directory contains `summary.json`, per-task checks in `results.jsonl` and one JSON trace per task under `traces/`. To reproduce the cost model from the recorded v2 traces:
+
+```sh
+python3 -m scripts.week4_cost_model --run eval/results/week4/run_v2
+```
+
+The script writes `cost_model.json` and `cost_model.md` alongside the traces directory. See the [recorded v2 results](eval/results/week4/run_v2/) and [feature design decisions](docs/design_note_week4.md).
+
 ## Weekly submission
 
 The full Week 1 report should use the commit that will be tagged `week-1` and the exact scripts, data, and commands from that commit (R8). No real personal data is allowed (R10); writes are sandbox only (R11), and API keys must never enter the repository (R13). Weekly reports go in `reports/week-N.md` and are due at least 24 hours before class with a `week-N` tag (R4).
