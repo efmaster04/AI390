@@ -1,0 +1,61 @@
+import json
+import re
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+REPORT = (ROOT / "reports/week-4.md").read_text(encoding="utf-8")
+TEMPLATE = (ROOT / "docs/weekly_report_template.md").read_text(encoding="utf-8")
+SUMMARY = json.loads(
+    (ROOT / "eval/results/week4/run_v2/summary.json").read_text(encoding="utf-8")
+)
+
+
+def scoreboard(markdown):
+    section = markdown.split("## 3. Scoreboard\n", 1)[1].split("\n## ", 1)[0]
+    blocks = re.findall(r"^```json\n(.*?)\n```$", section, re.MULTILINE | re.DOTALL)
+    assert len(blocks) == 1
+    return json.loads(blocks[0])
+
+
+def headings(markdown):
+    return re.findall(r"^#{1,6} .+$", markdown, re.MULTILINE)
+
+
+def word_count(markdown):
+    prose = re.sub(r"^```[^\n]*\n.*?^```[ \t]*$", "", markdown, flags=re.M | re.S)
+    prose = re.sub(r"^\s*\|.*$", "", prose, flags=re.M)
+    prose = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", prose)
+    return sum(any(char.isalnum() for char in token) for token in prose.split())
+
+
+def test_heading_order():
+    title = "### Experiment 1: "
+    actual = headings(REPORT)
+    assert any(line.startswith(title) and line[len(title):].strip() for line in actual)
+    assert [title + "(title)" if line.startswith(title) else line for line in actual] == headings(TEMPLATE)
+
+
+def test_scoreboard_matches_evidence():
+    scores = scoreboard(REPORT)
+    for key, shape in scoreboard(TEMPLATE).items():
+        assert key in scores
+        if isinstance(shape, dict):
+            assert shape.keys() <= scores[key].keys()
+    assert scores["week"] == 4
+    assert scores["test_set_size"] == SUMMARY["tasks_recorded"] == 14
+    for key in ("task_success", "cost_per_task_usd", "latency_p50_s"):
+        assert scores[key] == SUMMARY[key]
+    previous = scoreboard((ROOT / "reports/week-3.md").read_text(encoding="utf-8"))
+    for key in ("e2e_accuracy", "abstention_correct", "unsupported_claims", "hit_at_5", "mrr"):
+        assert scores[key] == previous[key]
+    for key in ("pass_k", "injection_success"):
+        assert all(value is None for value in scores[key].values())
+    assert scores["spend_week_usd"] == 0
+    assert scores["spend_total_usd"] == previous["spend_total_usd"]
+
+
+def test_word_limits():
+    summary = REPORT.split("## 1. Summary\n", 1)[1].split("\n## ", 1)[0]
+    assert 0 < word_count(summary) <= 100
+    assert word_count(REPORT) <= 1500
