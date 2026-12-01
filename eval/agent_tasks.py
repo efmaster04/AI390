@@ -207,11 +207,15 @@ def run(args):
     (out / "traces").mkdir()
     results_path = out / "results.jsonl"
     results_path.touch()
-    config = json.loads((ROOT / "config/agent.json").read_text())
-    prices = json.loads((ROOT / "config/prices.json").read_text())
+    def _rel(p):
+        resolved = Path(p).resolve()
+        return resolved.relative_to(ROOT).as_posix() if resolved.is_relative_to(ROOT) else str(p)
+
+    config = json.loads((ROOT / "config/agent.json").read_text(encoding="utf-8"))
+    prices = json.loads((ROOT / "config/prices.json").read_text(encoding="utf-8"))
     price = next((p for p in prices if p["provider"] == "gemini" and p["model"] == args.model), None)
     meta = dict(provider=args.provider, model=args.model, retrieval=args.retrieval,
-                prompt_version=Path(config["prompt_path"]).stem, tasks_file=str(args.tasks),
+                prompt_version=Path(config["prompt_path"]).stem, tasks_file=_rel(args.tasks),
                 testset_sha256=hashlib.sha256(raw).hexdigest(), git_commit=commit, git_dirty=dirty,
                 git_dirty_note="disabled by BELDESK_NO_GIT" if skip_git else "read before output creation",
                 started_at=started.isoformat(), tasks_selected=len(tasks),
@@ -255,7 +259,7 @@ def run(args):
                 else:
                     use_reranker = True
         stats = retriever.stats()
-        meta.update(mode_used=retriever.auto_mode, db_path=str(retriever.path),
+        meta.update(mode_used=retriever.auto_mode, db_path=_rel(retriever.path),
                     chunk_count=stats["chunks"], corpus_sha256=stats["corpus_sha256"])
         checkpoint()
     else:

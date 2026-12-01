@@ -202,7 +202,7 @@ def test_elided_quote_violations_are_rejected(quote):
 
 def test_contiguous_quote_is_unchanged_and_elided_segments_are_recorded():
     source = {"citation": 1, "text": ELIDED_SOURCE}
-    config = json.loads(Path(DEFAULT_CONFIG).read_text())
+    config = json.loads(Path(DEFAULT_CONFIG).read_text(encoding="utf-8"))
     assert config["evidence_validator"] == VALIDATOR_VERSION
     contiguous = {"answerable": True, "claims": [{"text": "A fact.", "citations": [1],
                   "evidence": [{"citation": 1, "quote": "Some text in between."}]}]}

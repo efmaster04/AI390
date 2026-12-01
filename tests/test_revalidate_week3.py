@@ -31,7 +31,7 @@ def test_saved_outputs_rescue_exactly_the_two_rejected_answers(rebuilt):
         assert (row["validator_version_before"], row["validator_version_after"]) == (PREVIOUS_VALIDATOR_VERSION, VALIDATOR_VERSION)
         assert row["judgement"]["error"] == NOT_JUDGED
         assert any("segments" in e for c in row["generation"]["claims"] for e in c["evidence"])
-    meta = json.loads((target/"run_meta.json").read_text())
+    meta = json.loads((target/"run_meta.json").read_text(encoding="utf-8"))
     assert meta["provider_calls_this_invocation"] == 0 and meta["revalidation"]["provider_called"] is False
     assert meta["components"][-1]["directory"] == SOURCE.name
 
@@ -76,6 +76,6 @@ def test_committed_revalidated_run_matches_a_fresh_rebuild(rebuilt):
     target, _ = rebuilt
     committed = BASE/"answers_citizen_v2_revalidated"
     assert (committed/"records.jsonl").read_bytes() == (target/"records.jsonl").read_bytes()
-    assert json.loads((committed/"summary.json").read_text()) == json.loads((target/"summary.json").read_text())
-    active = json.loads((BASE/"active_answer_run.json").read_text())
+    assert json.loads((committed/"summary.json").read_text(encoding="utf-8")) == json.loads((target/"summary.json").read_text(encoding="utf-8"))
+    active = json.loads((BASE/"active_answer_run.json").read_text(encoding="utf-8"))
     assert active["directory"] == committed.name
