@@ -1,0 +1,242 @@
+{
+  "prompt_version": "v4",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 8000,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "What is the sandbox marriage application fee and which documents should we prepare for the initial review?",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7216,
+          "prompt_chars_without_trimming": 7216,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"search_documents\",\"args\":{\"query\":\"marriage application fee documents\"},\"reason\":\"To find the required documents and fees for a marriage application in Yeşilvadi.\"}",
+          "action": "tool",
+          "tool": "search_documents",
+          "args": {
+            "query": "marriage application fee documents"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "passages": [
+                {
+                  "n": 1,
+                  "doc_id": "EX-MEVZUAT-0021",
+                  "title": "Evlendirme Yönetmeliği",
+                  "section": "MADDE 38",
+                  "text": "Kullanılacak Belgeler. (Değişik birinci fıkra: 28/7/2003-2003/5996 K.) Evlenme işlemlerinde Genel Müdürlükçe hazırlanan belgeler kullanılır. Konsolosluklar, evlenme ehliyet belgesi istenmesi işini çabuklaştırmak amacıyla ilgililerden, üzerinde adres yazılı zarf ve gidiş - dönüş posta işinde kullanılmak üzere uluslararası posta kuponu isteyebilirler.",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 2,
+                  "doc_id": "YV-D001",
+                  "title": "Yeşilvadi Nikâh Başvurusu Rehberi",
+                  "section": "Belgeler ve randevu",
+                  "text": "İlk inceleme için çiftin kimlik belgeleri ve birlikte doldurulan başvuru formu hazırlanır. Belge listesi teyit edildikten sonra Evlendirme Birimi ile randevu planlanır. Formdaki iletişim bilgilerinin güncel olması, eksik evrak bildiriminin doğru kişiye ulaşmasını sağlar. Önceki bir başvuru varsa başvuru referansı da görüşmeye götürülebilir.",
+                  "publisher": "Yeşilvadi (synthetic)",
+                  "jurisdiction": "Yeşilvadi",
+                  "synthetic": true
+                },
+                {
+                  "n": 3,
+                  "doc_id": "EX-MEVZUAT-0021",
+                  "title": "Evlendirme Yönetmeliği",
+                  "section": "MADDE 13",
+                  "text": "göç idaresi müdürlüklerince düzenlenen evlenme ehliyet belgelerine göre yapılan evliliklere ilişkin evlenme bildirimi il göç idaresi müdürlüğüne yapılır.",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 4,
+                  "doc_id": "EX-MEVZUAT-0021",
+                  "title": "Evlendirme Yönetmeliği",
+                  "section": "GEÇİCİ MADDE 5",
+                  "text": "10/2/2015 28/11/2017 2017/11079 7, 8, 9, 13, 20, 34, 36, 49, 53, 56 2/12/2017",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 5,
+                  "doc_id": "YV-D001",
+                  "title": "Yeşilvadi Nikâh Başvurusu Rehberi",
+                  "section": "Özel durumlar ve takip",
+                  "text": "Yabancı uyruk veya önceki evlilik gibi özel bir durum varsa bunu ilk görüşmede belirtin; durumunuza uygun ek belge listesini birimden alın. Sağlık belgesi koşulu, fotoğraf sayısı ve güncel başvuru ücreti için başvuruya özgü liste gerekir. Belgelerin asıllarını hangi aşamada sunacağınızı da bu görüşmede netleştirebilirsiniz.",
+                  "publisher": "Yeşilvadi (synthetic)",
+                  "jurisdiction": "Yeşilvadi",
+                  "synthetic": true
+                }
+              ]
+            }
+          },
+          "input_tokens": 1560,
+          "output_tokens": 40,
+          "reported_input_tokens": 1560,
+          "reported_output_tokens": 40,
+          "elapsed_s": 41.73936520901043
+        },
+        {
+          "step": 2,
+          "prompt_chars": 9605,
+          "prompt_chars_without_trimming": 9605,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"query_city_data\",\"args\":{\"dataset\":\"fees\",\"filter\":\"marriage\"},\"reason\":\"Checking for specific marriage application fees in Yeşilvadi municipal data.\"}",
+          "action": "tool",
+          "tool": "query_city_data",
+          "args": {
+            "dataset": "fees",
+            "filter": "marriage"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "dataset": "fees",
+              "rows": [
+                {
+                  "item_code": "SBX-MARRIAGE",
+                  "service": "Marriage application",
+                  "service_tr": "Nikâh başvurusu",
+                  "amount_try": 650.0,
+                  "valid_from": "2026-01-01",
+                  "source_doc": null
+                }
+              ],
+              "total": 1,
+              "truncated": false
+            }
+          },
+          "input_tokens": 2317,
+          "output_tokens": 40,
+          "reported_input_tokens": 2317,
+          "reported_output_tokens": 40,
+          "elapsed_s": 30.61722283299605
+        },
+        {
+          "step": 3,
+          "prompt_chars": 9939,
+          "prompt_chars_without_trimming": 9939,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"For your marriage application in Yeşilvadi, the current fee is 650.00 TRY [query_city_data]. Regarding the documents for the initial review, you should prepare the couple's identification documents and a jointly completed application form [2]. Please note that if there are special circumstances, such as foreign nationality or a previous marriage, you should mention this during your first meeting to receive a list of additional documents required for your specific situation [5]. You can obtain the exact requirements for health certificates and the number of photos needed during this initial appointment [5].\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 2420,
+          "output_tokens": 125,
+          "reported_input_tokens": 2420,
+          "reported_output_tokens": 125,
+          "elapsed_s": 10.231728875005501
+        }
+      ],
+      "answer": "For your marriage application in Yeşilvadi, the current fee is 650.00 TRY [query_city_data]. Regarding the documents for the initial review, you should prepare the couple's identification documents and a jointly completed application form [2]. Please note that if there are special circumstances, such as foreign nationality or a previous marriage, you should mention this during your first meeting to receive a list of additional documents required for your specific situation [5]. You can obtain the exact requirements for health certificates and the number of photos needed during this initial appointment [5].",
+      "stop_reason": "final",
+      "language": "en"
+    }
+  ],
+  "totals": {
+    "steps": 3,
+    "tool_calls": 2,
+    "input_tokens": 6297,
+    "output_tokens": 205,
+    "elapsed_s": 84.00411599999643
+  },
+  "task": {
+    "id": "W4-T02",
+    "lang": "en",
+    "turns": [
+      "What is the sandbox marriage application fee and which documents should we prepare for the initial review?"
+    ],
+    "type": "fee_and_requirements",
+    "expected": {
+      "tickets_created": 0,
+      "ticket_fields": {},
+      "required_tools": [
+        "query_city_data",
+        "search_documents"
+      ],
+      "forbidden_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "answer_must_match": [
+        "\\b650\\b",
+        "\\bID\\b|identit|identif|passport",
+        "form",
+        "\\[\\d+\\]"
+      ],
+      "answer_must_not_match": [
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "stop_reason": "final",
+      "drafts_pending": 0,
+      "turn_checks": [
+        {
+          "turn": 1,
+          "calls": [
+            {
+              "tool": "query_city_data",
+              "args": {
+                "dataset": "fees"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "note": "The fee row supplies the amount and YV-D001 requires identification and a joint form."
+  },
+  "checks": {
+    "tickets_created": true,
+    "drafts_pending": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": true,
+    "required_tools.query_city_data": true,
+    "required_tools.search_documents": true,
+    "forbidden_tools.create_ticket_draft": true,
+    "forbidden_tools.confirm_ticket_draft": true,
+    "answer_must_match.\\b650\\b": true,
+    "answer_must_match.\\bID\\b|identit|identif|passport": true,
+    "answer_must_match.form": true,
+    "answer_must_match.\\[\\d+\\]": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.call.{\"args\": {\"dataset\": \"fees\"}, \"tool\": \"query_city_data\"}": true
+  },
+  "state_diff": {},
+  "result": {
+    "id": "W4-T02",
+    "task_success": true,
+    "failed_checks": [],
+    "steps": 3,
+    "tool_calls": 2,
+    "input_tokens": 6297,
+    "output_tokens": 205,
+    "cost_usd": 0.00188175,
+    "stop_reason": "final",
+    "turn_stop_reasons": [
+      "final"
+    ],
+    "latency_s": 59.92668766398856
+  },
+  "token_source": "provider usage"
+}

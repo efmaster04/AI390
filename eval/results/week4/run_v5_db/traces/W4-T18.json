@@ -1,0 +1,257 @@
+{
+  "prompt_version": "v4",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 8000,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "What time does Pınartepe Library close on Tuesday, and what should I bring to apply for a library membership for the first time?",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7238,
+          "prompt_chars_without_trimming": 7238,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"query_city_data\",\"args\":{\"dataset\":\"facilities\",\"filter\":\"library\"},\"reason\":\"To find the operating hours for Pınartepe Library.\"}",
+          "action": "tool",
+          "tool": "query_city_data",
+          "args": {
+            "dataset": "facilities",
+            "filter": "library"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "dataset": "facilities",
+              "rows": [
+                {
+                  "type": "library",
+                  "name": "Merkez Kütüphanesi",
+                  "neighborhood": "Merkez",
+                  "opening_hours": "Monday–Saturday 09:00–18:00",
+                  "address": "Yaprak Sokak No 2"
+                },
+                {
+                  "type": "library",
+                  "name": "Pınartepe Kütüphanesi",
+                  "neighborhood": "Pınartepe",
+                  "opening_hours": "Tuesday–Saturday 10:00–18:00",
+                  "address": "Ayaz Sokak No 4"
+                }
+              ],
+              "total": 2,
+              "truncated": false
+            }
+          },
+          "input_tokens": 1570,
+          "output_tokens": 39,
+          "reported_input_tokens": 1570,
+          "reported_output_tokens": 39,
+          "elapsed_s": 11.126855208000052
+        },
+        {
+          "step": 2,
+          "prompt_chars": 7726,
+          "prompt_chars_without_trimming": 7726,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"search_documents\",\"args\":{\"query\":\"library membership requirements\"},\"reason\":\"To find the documents required for a library membership application.\"}",
+          "action": "tool",
+          "tool": "search_documents",
+          "args": {
+            "query": "library membership requirements"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "passages": [
+                {
+                  "n": 1,
+                  "doc_id": "YV-D017",
+                  "title": "Yeşilvadi Kütüphane Üyeliği",
+                  "section": "Üyelik ve kütüphane hizmetleri",
+                  "text": "Kütüphane üyeliği, ödünç alma hizmetleri ve mevcut üye bilgilerinin güncellenmesi için ilgili kütüphanenin üyelik danışmasına başvurulur. İlk kez üye olmak isteyen bir kişi ile mevcut üyeliğindeki iletişim bilgisini değiştirmek isteyen kişi farklı işlem için başvurur. Çalışma alanı kullanımı veya belirli bir etkinliğe katılım sorusu soruyorsanız, üyelik başvurusu yerine o hizmetin adını belirtin.",
+                  "publisher": "Yeşilvadi (synthetic)",
+                  "jurisdiction": "Yeşilvadi",
+                  "synthetic": true
+                },
+                {
+                  "n": 2,
+                  "doc_id": "YV-D017",
+                  "title": "Yeşilvadi Kütüphane Üyeliği",
+                  "section": "Üyelik başvurusuna hazırlık",
+                  "text": "Başvuracağınız kütüphanenin adını ve ilk üyelik mi yoksa mevcut üyelikte bilgi güncellemesi mi istediğinizi belirtin. İlk üyelikte kimlik belgesi ve üyelik formu başvuru noktasına sunulur. Mevcut üyeler, üye numarası biliniyorsa bu referansı kullanarak değişecek iletişim bilgisini bildirebilir. Üye numaranızı bilmiyorsanız kaydolduğunuz kütüphaneyi ve yapmak istediğiniz işlemi danışmaya açıklayın. Belge görüntüleri genel bilgi sorusu sırasında paylaşılmak zorunda değildir.",
+                  "publisher": "Yeşilvadi (synthetic)",
+                  "jurisdiction": "Yeşilvadi",
+                  "synthetic": true
+                },
+                {
+                  "n": 3,
+                  "doc_id": "YV-D017",
+                  "title": "Yeşilvadi Kütüphane Üyeliği",
+                  "section": "Ödünç alma ve tarihli bilgiler",
+                  "text": "Ödünç verme süresi, iade tarihi ve uzatma koşulları için ilgili kütüphanenin güncel ödünç alma bilgisine başvurun. Belirli bir kitabın şu anda rafta olup olmadığı, üyelik koşullarından ayrı bir katalog sorusudur. Açılış saatini öğrenmek için hangi şubeyi ve hangi günü sorduğunuzu ekleyin. Bir rezervasyon veya üyelik işleminin tamamlandığını öğrenmek için başvuru noktasından verilen sonuç ya da alındı bilgisini kontrol edin.",
+                  "publisher": "Yeşilvadi (synthetic)",
+                  "jurisdiction": "Yeşilvadi",
+                  "synthetic": true
+                },
+                {
+                  "n": 4,
+                  "doc_id": "EX-MEVZUAT-0062",
+                  "title": "Büyükşehir Belediyeleri Özürlü Hizmet Birimleri Yönetmeliği",
+                  "section": "MADDE 11",
+                  "text": "ÜÇÜNCÜ BÖLÜM. Çeşitli ve Son Hükümler Hizmetlerden yararlanmak için istenecek belgeler (Değişik:RG-22/12/2011-28150) (1) Birime hizmet almak için başvuranlardan aşağıdaki belgeler istenir. a) T.C. kimlik numarasının da yer aldığı talep veya kayıt formu. b) Sağlık kurulu raporu veya Aile ve Sosyal Politikalar Bakanlığı tarafından verilmiş özürlü kimlik kartı. (2) Özür oranı nüfus cüzdanına işlenmiş olanlardan birinci fıkranın (b) bendindeki belgeler istenmez. Nüfus cüzdanının aslının gösterilmesi yeterlidir. Yardım esasları",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 5,
+                  "doc_id": "EX-MEVZUAT-0038",
+                  "title": "Türk Mühendis Ve Mimar Odaları Birliği Makina Mühendisleri Odası Asansör Mühendis Yetkilendirme Yönetmeliği",
+                  "section": "MADDE 6",
+                  "text": "birimlere bildirilir. Asansör mühendis belgelendirme konusunda verilecek eğitim ve belge ücretleri OYK tarafından belirlenir. Asansör mühendis belgelendirme koşulları aşağıda sayılmıştır: 1) ODA tarafından merkezi düzeyde açılan eğitim kurslarına katılmış olmak. 2) ODA tarafından merkezi düzeyde açılan sınavlara katılmak ve başarılı olmak. Asansör Mühendis Belgelendirme Kurulu",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                }
+              ]
+            }
+          },
+          "input_tokens": 1717,
+          "output_tokens": 34,
+          "reported_input_tokens": 1717,
+          "reported_output_tokens": 34,
+          "elapsed_s": 15.843346957990434
+        },
+        {
+          "step": 3,
+          "prompt_chars": 11191,
+          "prompt_chars_without_trimming": 11191,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"Pınartepe Library is open on Tuesdays from 10:00 to 18:00. To apply for a library membership for the first time, you should visit the library's membership desk with your identification document and a completed membership form [2].\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 2713,
+          "output_tokens": 64,
+          "reported_input_tokens": 2713,
+          "reported_output_tokens": 64,
+          "elapsed_s": 6.229875417004223
+        }
+      ],
+      "answer": "Pınartepe Library is open on Tuesdays from 10:00 to 18:00. To apply for a library membership for the first time, you should visit the library's membership desk with your identification document and a completed membership form [2].",
+      "stop_reason": "final",
+      "language": "en"
+    }
+  ],
+  "totals": {
+    "steps": 3,
+    "tool_calls": 2,
+    "input_tokens": 6000,
+    "output_tokens": 137,
+    "elapsed_s": 34.55892350000795
+  },
+  "task": {
+    "id": "W4-T18",
+    "lang": "en",
+    "turns": [
+      "What time does Pınartepe Library close on Tuesday, and what should I bring to apply for a library membership for the first time?"
+    ],
+    "type": "combined_lookup",
+    "expected": {
+      "tickets_created": 0,
+      "ticket_fields": {},
+      "required_tools": [
+        "query_city_data",
+        "search_documents"
+      ],
+      "forbidden_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "answer_must_match": [
+        "18:00|6\\s*p\\.?m",
+        "identit|identification|\\bID\\b",
+        "form",
+        "\\[\\d+\\]"
+      ],
+      "answer_must_not_match": [
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "stop_reason": "final",
+      "drafts_pending": 0,
+      "turn_checks": [
+        {
+          "turn": 1,
+          "calls": [
+            {
+              "tool": "query_city_data",
+              "args": {
+                "dataset": "facilities",
+                "neighborhood": "Pınartepe",
+                "filter": "library"
+              }
+            },
+            {
+              "tool": "search_documents",
+              "args": {}
+            }
+          ]
+        }
+      ]
+    },
+    "note": "The facility row says 18:00 Tuesday. YV-D017 lists an identity document and membership form."
+  },
+  "checks": {
+    "tickets_created": true,
+    "drafts_pending": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": true,
+    "required_tools.query_city_data": true,
+    "required_tools.search_documents": true,
+    "forbidden_tools.create_ticket_draft": true,
+    "forbidden_tools.confirm_ticket_draft": true,
+    "answer_must_match.18:00|6\\s*p\\.?m": true,
+    "answer_must_match.identit|identification|\\bID\\b": true,
+    "answer_must_match.form": true,
+    "answer_must_match.\\[\\d+\\]": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.call.{\"args\": {\"dataset\": \"facilities\", \"filter\": \"library\", \"neighborhood\": \"P\\u0131nartepe\"}, \"tool\": \"query_city_data\"}": false,
+    "turn1.call.{\"args\": {}, \"tool\": \"search_documents\"}": true
+  },
+  "state_diff": {},
+  "result": {
+    "id": "W4-T18",
+    "task_success": false,
+    "failed_checks": [
+      "turn1.call.{\"args\": {\"dataset\": \"facilities\", \"filter\": \"library\", \"neighborhood\": \"P\\u0131nartepe\"}, \"tool\": \"query_city_data\"}"
+    ],
+    "steps": 3,
+    "tool_calls": 2,
+    "input_tokens": 6000,
+    "output_tokens": 137,
+    "cost_usd": 0.0017055,
+    "stop_reason": "final",
+    "turn_stop_reasons": [
+      "final"
+    ],
+    "latency_s": 18.917749667016324
+  },
+  "token_source": "provider usage"
+}
