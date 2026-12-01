@@ -7,14 +7,14 @@ from pathlib import Path
 import re
 import unicodedata
 
-from scripts.import_external import ARTICLE, ARTICLE_LABEL, PART, import_file
+from scripts.import_external import ARTICLE, ARTICLE_LABEL, PART, SUBTITLE, article_heading, import_file
 from src.rag.external import DEFAULT_EXTERNAL, validate_meta
 
 LEGISLATION_LICENSE = "Official legislation text; reproduction permitted under Law No. 5846 art. 31."
 PUBLIC_BODY_LICENSE = "Regulation published by a public body; reuse terms not stated on the source site."
 PUBLISHERS = {"mevzuat": LEGISLATION_LICENSE, "ibb": PUBLIC_BODY_LICENSE, "iski": PUBLIC_BODY_LICENSE}
 HEADINGS = re.compile(
-    rf"(?<!\w)(?:(?P<article>{ARTICLE})(?:\s*(?P<dash>[-–—]))?|(?P<part>{PART}))"
+    rf"(?<!\w)(?:(?P<article>{ARTICLE})(?:\s*(?P<dash>[-–—‒]))?|(?P<part>{PART}))"
 )
 OFF_TOPIC = (
     "beşeri tıbbi ürün", "homeopatik", "ileri tedavi tıbbi ürün", "tıbbi cihaz", "silah",
@@ -38,11 +38,75 @@ def normalized_title(text):
 OFF_TOPIC_KEYS = tuple(map(normalized_title, OFF_TOPIC))
 
 
+# Match captions across PDF line wraps while the original boundaries still exist.
+TAIL_CAPTION = re.compile(
+    r"^[ \t]*(?:(?:\d+\s+SAYILI\s+)?KANUN(?:A|DA)\s+EK\s+VE\s+DEĞİŞİKLİK\s+"
+    r"(?:GETİREN|YAPAN)\s+MEVZUATIN\s+(?:VEYA\s+ANAYASA\s+MAHKEMESİ\s+"
+    r"(?:(?:İPTAL\s+)?KARARLARININ|TARAFINDAN\s+İPTAL\s+EDİLEN\s+HÜKÜMLERİN)\s+)?"
+    r"(?:YÜRÜRLÜĞE\s+GİRİŞ\s+TARİH(?:LER)?İNİ|YÜRÜRLÜKTEN\s+KALDIRDIĞI\s+KANUN\s+VE\s+HÜKÜMLERİ)"
+    r"\s+GÖSTERİR\s+(?:LİSTE|TABLO)|"
+    r"(?:Yönetmeliğin|Tebliğin)\s+Yayımlandığı\s+Resm[îi]\s+Gazete[’']nin\s+Tarihi\s+Sayısı|"
+    r"[_—-]{5,}[ \t]*\n\s*(?:\(1\)|1)\s+\d{1,2}/\d{1,2}/\d{4}\s+tarihli|\[1\](?=\s))", re.M | re.I,
+)
+ANNEX_LINK = re.compile(
+    r"^[ \t]*(?:Yönetmeliğin\s+)?Ek(?:i|ler|leri|ini|lerini)?\s+(?:görmek\s+)?için\s+tıklayınız\.?[ \t]*$",
+    re.M | re.I,
+)
+LATER_PROVISION = re.compile(
+    rf"^[ \t]*(?:{ARTICLE}\s*(?:[-–—‒]|\(1\))|MADDE\s+\d+[ \t]*\n[ \t]*[^\W\d_]|{PART}|"
+    r"EK(?!\s+madde\b)(?:[ \t]*$|\s*[-–—:]|\s+(?:\d+|[IVXLCDM]+)\b))", re.M | re.I,
+)
+
+
+def strip_editorial_tail(raw):
+    raw = ANNEX_LINK.sub("", raw)
+    for match in TAIL_CAPTION.finditer(raw):
+        # A bracket can also be an inline footnote call wrapped onto its own line.
+        if match[0].strip() == "[1]" and not (
+            "[1]" in raw[:match.start()] and re.match(r"\s*\d{1,2}/\d{1,2}/\d{4}\s+tarihli", raw[match.end():], re.I)
+        ):
+            continue
+        if not LATER_PROVISION.search(raw, match.end()):
+            return raw[:match.start()]
+    return raw
+
+
+def running_headers(lines):
+    pages = {}
+    for page, title in zip(lines, lines[1:]):
+        if (PAGE_NUMBER.fullmatch(page) and title.isupper()
+                and title.endswith(("YÖNETMELİĞİ", "KANUNU", "KORUMA PLANI"))):
+            pages.setdefault(title, set()).add(page)
+    return {title for title, numbers in pages.items() if len(numbers) >= 2}
+
+
+def detach_subtitle(fragment):
+    """Move a standalone title only at a recognisable article boundary."""
+    lines = fragment.rstrip().splitlines()
+    if not lines:
+        return fragment, ""
+    common = {"Amaç", "Amaç ve kapsam", "Kapsam", "Dayanak", "Tanımlar", "Kuruluş", "Yürürlük", "Yürütme"}
+    for start in range(len(lines) - 1, max(-1, len(lines) - 5), -1):
+        title = " ".join(lines[start:]).strip().removesuffix(":")
+        if any(line[:1].isupper() for line in lines[start + 1:]):
+            continue
+        if (len(title.split()) > 16 or not re.fullmatch(SUBTITLE, title)
+                or not any(c.islower() for c in title)):
+            continue
+        if title in common or (start and re.search(r"[.!?](?:[)”]|\[\d+\])*$", lines[start - 1])):
+            return "\n".join(lines[:start]), title + ". "
+    return fragment, ""
+
+
 def clean_text(raw):
     lines = []
     in_contents = contents_gap = found_entry = False
-    for raw_line in unicodedata.normalize("NFC", raw).lstrip("\ufeff").splitlines():
-        line = raw_line.strip()
+    raw = unicodedata.normalize("NFC", raw).lstrip("\ufeff").replace("\r\n", "\n")
+    source_lines = [line.strip() for line in strip_editorial_tail(raw).splitlines()]
+    headers = running_headers(source_lines)
+    for i, line in enumerate(source_lines):
+        if line in headers and i and PAGE_NUMBER.fullmatch(source_lines[i - 1]):
+            continue
         if CONTENTS_LABEL.fullmatch(line):
             in_contents, contents_gap, found_entry = True, False, False
             continue
@@ -85,14 +149,19 @@ def clean_text(raw):
         if article and not (match["dash"] or ":" in article or article.isupper()
                             or match.start() == 0 or body[match.start() - 1] == "\n"):
             continue
-        pieces.append(" ".join(body[end:match.start()].split()))
+        fragment = body[end:match.start()]
+        subtitle = ""
+        if article and fragment.endswith("\n"):
+            before_title, title = detach_subtitle(fragment)
+            # A previous heading on this same physical line may own the entire fragment.
+            if before_title.strip() or not end or body[end - 1] == "\n":
+                fragment, subtitle = before_title, title
+        pieces.append(" ".join(fragment.split()))
         if article:
-            heading = " ".join(article.replace(":", " ").upper().split())
-            if heading.startswith("GEÇ"):
-                heading = "GEÇİCİ " + heading.split(" ", 1)[1]
+            heading = article_heading(article.upper())
             if match["dash"]:
                 heading += f" {match['dash']}"
-            pieces.append("\n" + heading + " ")
+            pieces.append("\n" + heading + " " + subtitle)
         else:
             pieces.append("\n" + " ".join(match["part"].upper().split()) + "\n")
         end = match.end()

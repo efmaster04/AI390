@@ -10,17 +10,20 @@ import unicodedata
 from src.rag.corpus import clean
 from src.rag.external import DEFAULT_EXTERNAL, SLUG, parse_document, screen_personal, validate_meta
 
-ARTICLE_LABEL = r"(?i:(?:(?:GEÇ[İI]C[İI]|EK)\s+)?MADDE)"
-ARTICLE = rf"{ARTICLE_LABEL}(?:\s*:\s*|\s+)\d+(?i:/?[A-Z])?(?![\w/])"
+ARTICLE_LABEL = r"(?i:(?:(?:GE[CÇ][İI][CÇ][İI]|EK)\s+)?MADDE)"
+ARTICLE_NUMBER = r"\d+(?i:/?[A-Z])?"
+ARTICLE = rf"{ARTICLE_LABEL}(?:\s*:\s*|\s+)(?:{ARTICLE_NUMBER}(?![\w/])|\({ARTICLE_NUMBER}\))"
 ORDINAL = (r"(?-i:(?:ON\s*)?(?:B[İI]R[İI]NC[İI]|[İI]K[İI]NC[İI]|ÜÇÜNCÜ|"
            r"DÖRDÜNCÜ|BEŞ[İI]NC[İI]|ALTINCI|YED[İI]NC[İI]|SEK[İI]Z[İI]NC[İI]|"
            r"DOKUZUNCU)|ONUNCU)")
 PART = rf"{ORDINAL}\s+(?i:BÖLÜM|KISIM)\b"
 HEADING = re.compile(
-    rf"^(?:#{{1,6}}\s+(.+)|({ARTICLE})\s*[-–—.:)]?\s*(.*)|"
+    rf"^(?:#{{1,6}}\s+(.+)|({ARTICLE})\s*[-–—‒.:)]?\s*(.*)|"
     rf"({PART}.*)|((?:\d+\.)+\d*\s+.+|\d+\)\s+.+|\d+(?:\.\d+)+\s+.+))$")
 
 
+SUBTITLE = r"[A-ZÇĞİÖŞÜ][^\W\d_]*(?:[ ,’'-]+[^\W\d_]+)*(?:\[\d+\])*"
+TITLED_BODY = re.compile(rf"^{SUBTITLE}\.\s+")
 MIN_SECTION_WORDS = 15
 MERGE_FROM_WORDS = 300  # short notes and test fixtures keep their sections
 
@@ -29,6 +32,11 @@ def slug(text):
     text = text.casefold().replace("ı", "i")
     ascii_text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
     return re.sub(r"[^a-z0-9]+", "-", ascii_text).strip("-")
+
+
+def article_heading(label):
+    label = " ".join(re.sub(r"[:()]", " ", label).split())
+    return re.sub(r"^GE[CÇ]İ[CÇ]İ\b", "GEÇİCİ", label, flags=re.I)
 
 
 def split_sections(raw):
@@ -41,7 +49,7 @@ def split_sections(raw):
             sections.append((heading, "\n".join(lines).strip()))
             heading = next(s for s in (match[1], match[2], match[4], match[5]) if s)
             if match[2]:
-                heading = " ".join(heading.replace(":", " ").split())
+                heading = article_heading(heading)
             lines = [match[3]] if match[3] else []
         else:
             lines.append(line)
@@ -53,11 +61,19 @@ def split_sections(raw):
     # following section instead of emitting a tiny passage.
     merged, carry = [], ""
     if len(raw.split()) >= MERGE_FROM_WORDS:
-        for heading, body in sections:
+        for index, (heading, body) in enumerate(sections):
             # A numbered article keeps its own heading however short it is; merging it into the
             # next article would file its text under the wrong article number.
-            is_article = bool(re.search(r"MADDE\s+\d", heading, re.I))
+            is_article = bool(re.match(ARTICLE, heading))
             if not is_article and len((carry + " " + body).split()) < MIN_SECTION_WORDS:
+                # Keep chapter context before an article whose text starts with a caption.
+                # Folding it into that article would displace the caption from its start.
+                if body and index + 1 < len(sections):
+                    next_heading, next_body = sections[index + 1]
+                    if re.fullmatch(ARTICLE, next_heading) and TITLED_BODY.match(next_body):
+                        merged.append((heading, (carry + " " + body).strip()))
+                        carry = ""
+                        continue
                 piece = body if heading == "Introduction" or not found else f"{heading}. {body}".strip()
                 carry = (carry + " " + piece).strip()
                 continue
@@ -72,8 +88,8 @@ def split_sections(raw):
     sections = merged
     seen, slugs, output = set(), set(), []
     for heading, body in sections:
-        identity = " ".join(body.split())
-        if not identity or identity in seen:
+        identity = (heading, body)
+        if not body or (not re.match(ARTICLE, heading) and identity in seen):
             continue
         base = slug(heading) or "section"
         anchor, suffix = base, 1
