@@ -10,6 +10,9 @@ from src.rag.corpus import load_corpus
 from src.rag.retrieval import source_context
 from src.rag.store import SqliteRetriever
 
+import tempfile
+NO_EXTERNAL = tempfile.mkdtemp(prefix="beldesk-noext-")  # tests must not depend on the real external corpus
+
 
 class Models:
     def __init__(self):
@@ -30,7 +33,7 @@ class Models:
 @pytest.fixture
 def database(tmp_path):
     path = tmp_path / "index.sqlite"
-    stats = build_index(path, no_embed=True)
+    stats = build_index(path, no_embed=True, external_dir=NO_EXTERNAL)
     assert stats["documents"] == 31
     assert stats["chunks"] == len(chunk_documents(load_corpus()))
     assert stats["embeddings"] == 0
@@ -79,13 +82,13 @@ def test_resume_atomic_and_dense(database):
     models = Models()
     models.stop_after = 1
     with pytest.raises(RuntimeError, match="interrupted"):
-        build_index(database, models=models, embed_batch=11)
+        build_index(database, models=models, embed_batch=11, external_dir=NO_EXTERNAL)
     assert database.read_bytes() == original
     models.stop_after = None
-    stats = build_index(database, models=models, embed_batch=11)
+    stats = build_index(database, models=models, embed_batch=11, external_dir=NO_EXTERNAL)
     assert stats["chunks"] == stats["embeddings"] == sum(map(len, models.batches)) == 92
     count = len(models.batches)
-    build_index(database, models=models)
+    build_index(database, models=models, external_dir=NO_EXTERNAL)
     assert len(models.batches) == count
     assert len(store.recent_searches()) == 1
     assert store.auto_mode == "bm25"

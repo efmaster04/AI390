@@ -86,6 +86,42 @@ def embed_missing(db, config, models, batch_size):
                            [(cid, *key, len(v), v.tobytes()) for (cid, _), v in zip(batch, vectors)])
 
 
+EXTERNAL_MAX_WORDS = 90
+EXTERNAL_OVERLAP_WORDS = 15
+HEURISTIC_MAX_CHARS = 1200
+
+
+def too_long_rule(models, config):
+    """Token count when the embedding tokenizer is loaded, a character cap otherwise."""
+    tokenizer = getattr(getattr(models, "encoder", None), "tokenizer", None)
+    if tokenizer is None:
+        return lambda text: len(text) > HEURISTIC_MAX_CHARS
+    limit = config["max_model_tokens"] - 4
+    return lambda text: len(tokenizer.encode("passage: " + text, add_special_tokens=True, truncation=False)) > limit
+
+
+def fit_chunks(chunks, too_long):
+    """Halve over-long chunks at a word boundary until each fits. No text is dropped."""
+    from dataclasses import replace
+    from src.rag.corpus import digest
+    output, queue = [], list(reversed(chunks))
+    while queue:
+        chunk = queue.pop()
+        words = chunk.text.split()
+        if len(words) < 2 or not too_long(chunk.search_text):
+            output.append(chunk)
+            continue
+        prefix = chunk.search_text[:len(chunk.search_text) - len(chunk.text)]
+        middle = len(words) // 2
+        parts = []
+        for index, piece in enumerate((" ".join(words[:middle]), " ".join(words[middle:]))):
+            cid = f"{chunk.passage_id}:{chunk.start}-{chunk.end}.{index}:{digest(piece)[:10]}"
+            parts.append(replace(chunk, chunk_id=cid, text=piece, search_text=prefix + piece))
+        queue.extend(reversed(parts))
+    return output
+
+
+
 def build_index(db_path=DEFAULT_DB, *, no_embed=False, embed_batch=None, models=None, config_path=None,
                 corpus_dir=DEFAULT_CORPUS, external_dir=DEFAULT_EXTERNAL):
     config = config_for(config_path)
@@ -93,8 +129,17 @@ def build_index(db_path=DEFAULT_DB, *, no_embed=False, embed_batch=None, models=
     if type(batch_size) is not int or batch_size < 1:
         raise ValueError("embed_batch must be positive")
     path = Path(db_path).resolve()
-    documents = load_corpus(corpus_dir) + load_external(external_dir)
-    chunks = chunk_documents(documents, config["max_words"], config["overlap_words"])
+    synthetic = load_corpus(corpus_dir)
+    external = load_external(external_dir)
+    documents = synthetic + external
+    # The 31 synthetic guides keep the Week 3 window. Legislation is denser (numbers, citations),
+    # so it gets a smaller window, and any chunk still over the model limit is halved, never truncated.
+    if models is None and not no_embed:
+        from src.rag.models import LocalModels
+        models = LocalModels(config)
+    chunks = chunk_documents(synthetic, config["max_words"], config["overlap_words"])
+    chunks += fit_chunks(chunk_documents(external, EXTERNAL_MAX_WORDS, EXTERNAL_OVERLAP_WORDS),
+                         too_long_rule(models, config))
     path.parent.mkdir(parents=True, exist_ok=True)
     pending = path.with_name(path.name + ".building")
     with index_lock(path, exclusive=True):

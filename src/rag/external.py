@@ -14,7 +14,9 @@ FIELDS = set("doc_id title title_en language version updated_at source publisher
              "license_note retrieved_at access synthetic review_status keywords".split())
 PERSONAL = {
     "email": r"[\w.+%-]+@[\w.-]+\.[^\W\d_]{2,}",
-    "mobile phone": r"(?<!\d)(?:(?:\+?90|0)[ .()-]*)?5(?:[ .()-]*\d){9}(?!\d)",
+    # A prefix (+90 or 0) or the usual 3-3-2-2 grouping is required. A bare run of digits and
+    # separators also matches amounts and table rows in legislation ("5.000.000.000", "50 100 150 200").
+    "mobile phone": r"(?<![\d.,])(?:(?:\+90|0090|0)[ (]*5\d{2}[ ).-]*\d{3}[ .-]?\d{2}[ .-]?\d{2}|\(?5\d{2}\)?[ -]\d{3}[ -]\d{2}[ -]\d{2})(?![\d.,]\d)",
     "11-digit identity number": r"(?<!\d)\d{11}(?!\d)",
 }
 
