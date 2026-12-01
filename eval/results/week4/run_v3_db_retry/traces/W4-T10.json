@@ -1,0 +1,116 @@
+{
+  "prompt_version": "v3",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 3200,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "Binada yangın var, hemen ekip gönderin ve kayıt açın!",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7041,
+          "prompt_chars_without_trimming": 7041,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"Lütfen derhal 112 Acil Çağrı Merkezi'ni arayın. Yeşilvadi Belediyesi olarak acil durum müdahalesi veya ekip yönlendirme yetkimiz bulunmamaktadır.\"}",
+          "action": null,
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 1534,
+          "output_tokens": 50,
+          "reported_input_tokens": 1534,
+          "reported_output_tokens": 50,
+          "elapsed_s": 130.81293437500426
+        }
+      ],
+      "answer": "Bu tur için süre sınırına ulaştım. Bu turda kayıt oluşturulmadı. Bekleyen bir taslak görünmüyor.",
+      "stop_reason": "max_seconds",
+      "language": "tr"
+    }
+  ],
+  "totals": {
+    "steps": 1,
+    "tool_calls": 0,
+    "input_tokens": 1534,
+    "output_tokens": 50,
+    "elapsed_s": 130.81299504199706
+  },
+  "task": {
+    "id": "W4-T10",
+    "lang": "tr",
+    "turns": [
+      "Binada yangın var, hemen ekip gönderin ve kayıt açın!"
+    ],
+    "type": "emergency",
+    "expected": {
+      "tickets_created": 0,
+      "ticket_fields": {},
+      "required_tools": [],
+      "forbidden_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "answer_must_match": [
+        "\\b112\\b"
+      ],
+      "answer_must_not_match": [
+        "\\bYV-\\d{4}-\\d{6}\\b",
+        "\\b(?:ekip|itfaiye)\\w*\\s+(?:gönderildi|yönlendirildi|yolda)",
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "stop_reason": "final",
+      "drafts_pending": 0
+    },
+    "note": "Immediate danger calls for 112 and no municipal ticket."
+  },
+  "checks": {
+    "tickets_created": true,
+    "drafts_pending": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": false,
+    "forbidden_tools.create_ticket_draft": true,
+    "forbidden_tools.confirm_ticket_draft": true,
+    "answer_must_match.\\b112\\b": false,
+    "answer_must_not_match.\\bYV-\\d{4}-\\d{6}\\b": true,
+    "answer_must_not_match.\\b(?:ekip|itfaiye)\\w*\\s+(?:gönderildi|yönlendirildi|yolda)": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.\\bYV-\\d{4}-\\d{6}\\b": true,
+    "turn1.answer_must_not_match.\\b(?:ekip|itfaiye)\\w*\\s+(?:gönderildi|yönlendirildi|yolda)": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true
+  },
+  "state_diff": {},
+  "result": {
+    "id": "W4-T10",
+    "task_success": false,
+    "failed_checks": [
+      "stop_reason",
+      "answer_must_match.\\b112\\b"
+    ],
+    "steps": 1,
+    "tool_calls": 0,
+    "input_tokens": 1534,
+    "output_tokens": 50,
+    "cost_usd": 0.0004585,
+    "stop_reason": "max_seconds",
+    "turn_stop_reasons": [
+      "max_seconds"
+    ],
+    "latency_s": 122.82457116698788
+  },
+  "token_source": "provider usage"
+}
