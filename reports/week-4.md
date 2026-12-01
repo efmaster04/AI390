@@ -12,7 +12,7 @@
 
 ## 1. Summary
 
-Beldesk searches 14,558 chunks across 206 documents and opens sandbox tickets after citizen confirmation. With prompt v4 and the rebuilt index, the agent passed 10 of 18 tasks. Three turns reached the 90-second limit. Hybrid search placed a relevant passage in the top five for 0.969 of the 32 Week 3 questions about synthetic guides and 0.600 of the 40 questions about official documents. It missed all eight English questions in the latter set.
+Beldesk searches 14,558 chunks across 206 documents and opens sandbox tickets after citizen confirmation. With prompt v4 and the rebuilt index, two consecutive runs passed 10/18 tasks each, and only one turn reached the 90-second limit in the second run. Hybrid search placed a relevant passage in the top five for 0.969 of the 32 Week 3 questions about synthetic guides and 0.600 of the 40 questions about official documents. It missed all eight English questions in the latter set.
 
 ## 2. Deliverables
 
@@ -91,7 +91,7 @@ Beldesk searches 14,558 chunks across 206 documents and opens sandbox tickets af
     "script": null
   },
   "cost_per_task_usd": null,
-  "latency_p50_s": 21.63419402249565,
+  "latency_p50_s": 7.79521604150068,
   "spend_week_usd": 0.0,
   "spend_total_usd": 0.0
 }
@@ -101,9 +101,9 @@ Beldesk searches 14,558 chunks across 206 documents and opens sandbox tickets af
 
 The scoreboard uses hybrid retrieval with reranking on the 32 Week 3 questions. On the separate 40-question official-document set, hybrid hit@5 was 0.600 (95% Wilson interval 0.446–0.737). [Week 3 questions](../eval/results/week4/retrieval_db_v3/summary.json), [official-document questions](../eval/results/week4/retrieval_real_v2/summary.json)
 
-Task success and median task latency come from `run_v5_db` at `60f9835`. Latency includes retry backoff and excludes inter-call pacing. The earlier run recorded in the tagged report, `run_v4_db`, passed 12/18 at `c86e70c`. The spend fields carry forward the previously reported totals. [Current run](../eval/results/week4/run_v5_db/summary.json), [tagged report’s run](../eval/results/week4/run_v4_db/summary.json)
+The current system run, `run_v6_db`, used clean commit `4c488ff`. The previous run, `run_v5_db`, used the same agent code and index with a slower provider. The tagged report’s run, `run_v4_db`, passed 12/18 at `c86e70c`. Latency includes retry backoff and excludes inter-call pacing. Spend totals carry forward. [Current run](../eval/results/week4/run_v6_db/summary.json), [previous run](../eval/results/week4/run_v5_db/summary.json), [tagged report’s run](../eval/results/week4/run_v4_db/summary.json)
 
-Run-wide token counts and mean list-price cost per task are null because the provider returned no usage for timed-out calls on T11 and T16. [Per-task records](../eval/results/week4/run_v5_db/results.jsonl)
+Run-wide token counts and mean list-price cost per task are null because the provider returned no token counts for T10’s timed-out call. [Per-task records](../eval/results/week4/run_v6_db/results.jsonl)
 
 Changes to the test set this week are detailed in Experiment 1. The AI-authored answer key awaits human approval. [Test set record](../docs/test_set_week4.md)
 
@@ -139,16 +139,16 @@ For the v4 run’s context model, expected input per turn is `nS + Δn(n−1)/2`
 - **Hypothesis** — Preserving article boundaries and removing page furniture should make official passages easier to find.
 - **Change** — The parser keeps distinct articles with identical bodies, restoring articles 4–10 marked “Mülga” in Law 1608. It attaches subheadings to the correct article, recognizes “Gecici Madde” and removes trailing amendment tables and İSKİ page headers. The rebuild reduced the index from 14,667 to 14,558 chunks across 206 documents (about 908,000 source words before overlap). The agent kept prompt v4 and used the revised passage and consent limits. [Law 1608](../data/corpus/external/mevzuat/EX-MEVZUAT-0010.md), [parser](../scripts/prepare_external.py), [word-count calculation](../scripts/build_index.py), [index statistics](../eval/results/week4/retrieval_db_v3/summary.json)
 - **Retrieval result** — On the same 40 official-document questions, hybrid hit@5 rose from 0.525 (95% Wilson interval 0.375–0.671) to 0.600 (0.446–0.737). On the Week 3 questions, hit@5 held at 0.969 and MRR rose from 0.7510 to 0.7552. [Official documents before](../eval/results/week4/retrieval_real_v1/summary.json), [after](../eval/results/week4/retrieval_real_v2/summary.json), [Week 3 before](../eval/results/week4/retrieval_db_v2/summary.json), [after](../eval/results/week4/retrieval_db_v3/summary.json)
-- **Agent result** — Success fell from 12/18 to 10/18 as median task latency rose from 11.6 to 21.6 seconds. T11, T15 and T16 each reached the turn deadline. The other five failures (T01, T03, T09, T17 and T18) also failed in the earlier run. [Earlier results](../eval/results/week4/run_v4_db/results.jsonl), [current results](../eval/results/week4/run_v5_db/results.jsonl)
-- **Decision** — Keep the corpus corrections. Provider latency, tool behavior and the index changed together, so the runs cannot establish whether the fixes helped or hurt agent success. Repeat the comparison under matched provider conditions.
+- **Agent result** — Both post-tag runs passed 10/18. Median task latency dropped from 21.6 seconds in v5 to 7.8 in v6, and deadline stops dropped from three to one. T01, T03, T09, T16, T17 and T18 also failed in v4. Two tasks passed in v4 but failed in v6. On T10, one model call took the full 90 seconds, so the emergency response omitted 112. On T15, the agent checked the collection schedule, searched documents and cited Yeşilvadi’s guide advising residents to check the bin label. Its only failed check was the missing word “cam” (glass). The v4 answer cited national legislation on glass and passed. [T10 trace](../eval/results/week4/run_v6_db/traces/W4-T10.json), [T15 in v6](../eval/results/week4/run_v6_db/traces/W4-T15.json), [T15 in v4](../eval/results/week4/run_v4_db/traces/W4-T15.json)
+- **Decision** — Keep the corpus corrections. Provider latency alone cannot explain the 12/18 to 10/18 difference. With 18 tasks, the 95% Wilson intervals are wide and overlap (v4 43.7–83.7%, v6 33.7–75.4%), leaving the direction of any performance change uncertain. T15 needs human review to decide whether the answer missed required guidance or the key is too narrow.
 
 ## 5. Failure analysis
 
 | # | Input (short) | What happened | Root cause | Fix (done or planned) |
 |---|---|---|---|---|
-| 1 | T01, Merkez collection day and how to report a missed pickup | The agent queried the schedule and then gave reporting instructions without retrieving or citing the guide. | loop | Require evidence for both parts before answering. [T01 trace](../eval/results/week4/run_v5_db/traces/W4-T01.json) |
-| 2 | T03, ticket status and whether the repair deadline is guaranteed | The agent retrieved the resolved status and correctly said the target “kesin bir onarım bitiş taahhüdü niteliği taşımazlar”. The scoring pattern missed the denial. | evaluation | Have a reviewer validate equivalent Turkish phrasings for the next answer key. [T03 trace](../eval/results/week4/run_v5_db/traces/W4-T03.json) |
-| 3 | T09, submit a marriage application and explain the required documents | The agent declined submission and asked permission to search. It gave no document list or citation. | prompt | Direct the agent to search the guide immediately for the informational part. [T09 trace](../eval/results/week4/run_v5_db/traces/W4-T09.json) |
+| 1 | T01, Merkez collection day and how to report a missed pickup | The agent gave the Monday pickup time and told the resident to include their neighborhood and street without retrieving or citing the guide. | loop | Require evidence for both parts before answering. [T01 trace](../eval/results/week4/run_v6_db/traces/W4-T01.json) |
+| 2 | T03, ticket status and whether the repair deadline is guaranteed | The agent retrieved the resolved status and correctly said the target “kesin bir onarım bitiş taahhüdü niteliği taşımazlar”. The scoring pattern missed the denial. | evaluation | Have a reviewer validate equivalent Turkish phrasings for the next answer key. [T03 trace](../eval/results/week4/run_v6_db/traces/W4-T03.json) |
+| 3 | T09, submit a marriage application and explain the required documents | The agent declined submission and asked permission to search. It made no tool calls and supplied neither the requested list nor a citation. | prompt | Direct the agent to search the guide immediately for the informational part. [T09 trace](../eval/results/week4/run_v6_db/traces/W4-T09.json) |
 
 ## 6. Response to last week's feedback
 
@@ -181,6 +181,6 @@ none this week
 
 | Priority | Metric it should move | Expected change |
 |---|---|---|
-| 1. Require evidence for each part before answering split requests (T01 and T09). | Task success on the frozen key | Target 15/18 or better on the expanded set (baseline 10/18). |
+| 1. Require evidence for each part before answering split requests (T01 and T09). Have a human review the T15 answer and scoring pattern. | Task success on the frozen key | From 10/18 in v6 to at least 15/18 on the same key. |
 | 2. Fix retrieval over the real official documents: compare dense-only with hybrid, test query translation for English, review the 40 questions by hand. | hit@5 on the 40 real-document questions | From 0.600 to at least 0.75, with English rising from 0/8 to above 4/8. |
 | 3. Expose the sandbox tools through a Week 5 MCP server with a confirmation step. | Confirmed writes and unauthorized writes in MCP integration tests | Target one ticket per confirmed draft and zero tickets from unconfirmed or withdrawn drafts. |
