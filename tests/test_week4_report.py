@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORT = (ROOT / "reports/week-4.md").read_text(encoding="utf-8")
 TEMPLATE = (ROOT / "docs/weekly_report_template.md").read_text(encoding="utf-8")
 SUMMARY = json.loads(
-    (ROOT / "eval/results/week4/run_v3_db_final/summary.json").read_text(encoding="utf-8")
+    (ROOT / "eval/results/week4/run_v4_db/summary.json").read_text(encoding="utf-8")
 )
 
 
@@ -45,13 +45,13 @@ def test_scoreboard_matches_evidence():
         if isinstance(shape, dict):
             assert shape.keys() <= scores[key].keys()
     assert scores["week"] == 4
-    assert scores["test_set_size"] == SUMMARY["tasks_recorded"] == 14
+    assert scores["test_set_size"] == SUMMARY["tasks_recorded"] == SUMMARY["tasks_selected"] == 18
     for key in ("task_success", "cost_per_task_usd", "latency_p50_s"):
         assert scores[key] == SUMMARY[key]
     previous = scoreboard((ROOT / "reports/week-3.md").read_text(encoding="utf-8"))
     for key in ("e2e_accuracy", "abstention_correct", "unsupported_claims"):
         assert scores[key] == previous[key]
-    # Retrieval was re-measured this week on the 14,387-chunk database index.
+    # Retrieval was re-measured this week on the 14,667-chunk database index.
     hybrid = json.loads((ROOT / "eval/results/week4/retrieval_db_v2/summary.json").read_text(encoding="utf-8"))["modes"]["hybrid"]
     assert scores["hit_at_5"]["value"] == round(hybrid["hit_at_k"]["5"]["value"], 4)
     assert scores["hit_at_5"]["n"] == hybrid["hit_at_k"]["5"]["n"]
