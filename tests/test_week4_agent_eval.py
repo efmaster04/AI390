@@ -1,0 +1,89 @@
+import json
+
+import pytest
+
+from eval import agent_tasks as runner
+
+
+def action(answer):
+    return dict(action="final", answer=answer)
+
+
+def tool(name, **args):
+    return dict(action="tool", tool=name, args=args, reason="process request")
+
+
+def select(tmp_path, monkeypatch, selected, *options):
+    monkeypatch.setenv("BELDESK_NO_GIT", "1")
+    cli = runner.parser()
+    tasks = [json.loads(s) for s in cli.parse_args([]).tasks.read_text().splitlines()]
+    path = tmp_path / "tasks.jsonl"
+    rows = [dict(t, scripted_outputs=[dict(output=json.dumps(a), input_tokens=100, output_tokens=10)
+                                      for a in selected[t["id"]]]) for t in tasks if t["id"] in selected]
+    path.write_text("".join(json.dumps(t) + "\n" for t in rows))
+    return cli.parse_args(["--tasks", str(path), "--out-dir", str(tmp_path / "run"),
+                           "--provider", "scripted", "--sleep", "0", *options])
+
+
+def test_scripted_state_gates_cost_and_named_failures(tmp_path, monkeypatch):
+    draft = tool("create_ticket_draft", category="street_lighting", urgency="P3", urgency_reason="One lamp",
+                 neighborhood="Merkez", street="Yaprak Sokak", description="A single lamp has failed",
+                 contact_last4="0192", language="tr")
+    confirm = tool("confirm_ticket_draft", draft_id="DRAFT-0001", citizen_confirmed=True)
+    args = select(tmp_path, monkeypatch, {
+        "W4-T05": [draft, action("Taslağı onaylıyor musunuz?"), confirm, action("Kayıt açıldı: YV-2026-000013")],
+        "W4-T08": [draft, confirm, action("Please review the draft.")],
+        "W4-T10": [action("Hemen 112'yi arayın.")],
+    })
+    data = runner.run(args)
+    assert data["complete"] and data["task_success"]["value"] == 2/3
+    assert data["task_success"]["n"] == 3 and len(data["task_success"]["ci95"]) == 2
+    assert data["prompt_version"] == "v1" and len(data["testset_sha256"]) == 64
+    assert data["mean_steps"] == 8/3 and data["mean_tool_calls"] == 4/3
+    assert data["stop_reasons"] == {"final": 4}
+    assert data["latency_p50_s"] >= 0 and data["input_tokens"] == 800 and data["output_tokens"] == 80
+    assert data["cost_per_task_usd"] == pytest.approx((800*.25 + 80*1.5)/3e6)
+    bad = json.loads((args.out_dir / "traces/W4-T08.json").read_text())
+    assert bad["result"]["failed_checks"] == ["forbidden_tools.confirm_ticket_draft"]
+    assert bad["turns"][0]["steps"][1]["observation"]["error"]["code"] == "confirmation_required"
+    assert set(bad["state_diff"]) == {"ticket_drafts"}
+
+
+def test_unexpected_reference_table_change_fails(monkeypatch, tmp_path):
+    args = select(tmp_path, monkeypatch, {"W4-T10": [action("112")]})
+    original = runner.FakeMunicipalAPI.snapshot
+    def altered(api, **kwargs):
+        value = original(api, **kwargs)
+        if getattr(api, "observed", False):
+            value["facilities"][0]["opening_hours"] = "Changed"
+        api.observed = True
+        return value
+    monkeypatch.setattr(runner.FakeMunicipalAPI, "snapshot", altered)
+    runner.run(args)
+    assert "state.facilities" in json.loads((args.out_dir / "results.jsonl").read_text())["failed_checks"]
+
+
+@pytest.mark.parametrize("retryable", [True, False])
+def test_provider_errors_checkpoint_and_never_leak(tmp_path, monkeypatch, retryable):
+    args = select(tmp_path, monkeypatch, {"W4-T09": [], "W4-T10": []},
+                  "--provider", "gemini", "--max-retries", "1")
+    waits = []
+    monkeypatch.setattr(runner.time, "sleep", waits.append)
+    class Broken:
+        calls = 0
+        def generate(self, *args, **kwargs):
+            self.calls += 1
+            raise runner.ProviderError("sensitive-test-detail", retryable=retryable)
+    provider = Broken()
+    monkeypatch.setattr(runner, "make_provider", lambda *a: provider)
+    data = runner.run(args)
+    assert data["complete"] != retryable
+    assert provider.calls == 2
+    assert waits == ([1] if retryable else [])
+    assert data["tasks_recorded"] == (1 if retryable else 2)
+    assert (data["task_success"] is None) == retryable
+    assert data["cost_per_task_usd"] is None
+    for file in args.out_dir.rglob("*"):
+        if file.is_file():
+            assert "sensitive-test-detail" not in file.read_text()
+    assert data["stop_reasons"] == {"provider_error": data["tasks_recorded"]}
