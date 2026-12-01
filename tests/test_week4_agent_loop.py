@@ -154,6 +154,34 @@ def test_newest_result_cap_and_token_fallback():
     assert 0 < len(json.dumps(clipped)) <= 120 and steps[-1]["trimmed_results"] == 1
 
 
+def test_five_full_passages_fit_in_prompt(monkeypatch):
+    from sandbox.fake_api import FakeMunicipalAPI
+    from src.agent.context import encode
+    from src.tools.beldesk import build_registry
+
+    hits = [dict(doc_id=f"EX-TEST-{n:04}", title="Regulations for municipal service fees " * 3,
+                 heading="Household waste collection rates and payment methods",
+                 text="Collection rates and payment methods. ".ljust(450, "x"),
+                 publisher="Municipal Department of Environmental Services", jurisdiction="Example Metropolitan Municipality",
+                 synthetic=False) for n in range(5)]
+    retriever = SimpleNamespace(search=lambda *args, **kwargs: {"results": hits})
+    registry = build_registry(FakeMunicipalAPI(), retriever)
+    monkeypatch.setattr(registry, "describe", lambda: "TEST TOOL LIST")
+    script = Script(tool("search_documents", query="collection rates"), final())
+    session = AgentSession(script, registry)
+
+    assert session.run_turn("What are the collection rates?")["stop_reason"] == "final"
+    steps = session.trace()["turns"][0]["steps"]
+    observation = script.users[-1]["events"][-1]["observation"]
+    assert 3200 < len(encode(observation)) <= session.context_policy.max_result_chars
+    assert observation == steps[0]["observation"]
+    assert observation["result"]["passages"] == [
+        dict(n=n, section=hit["heading"], **{key: value for key, value in hit.items() if key != "heading"})
+        for n, hit in enumerate(hits, 1)
+    ]
+    assert steps[-1]["trimmed_results"] == 0
+
+
 @pytest.mark.parametrize("claim", [f"Ticket {TICKET.lower()} was created on Monday.", f"{TICKET} için yeni kayıt oluşturulmadı."])
 def test_lookup_can_cite_creation_date_or_negation(claim):
     script = Script(tool("get_ticket_status"), final(claim), final(claim))
@@ -191,7 +219,7 @@ def test_v3_prompt_language_and_explicit_override():
     session.run_turn("Where is my ticket?")
     assert session.run_turn("Yes, confirm")["language"] == "en"
     assert [t["language"] for t in session.trace()["turns"]] == ["en", "en"]
-    assert session.prompt_version == "v3" and session.context_policy.max_result_chars == 3200
+    assert session.prompt_version == "v3" and session.context_policy.max_result_chars == 4200
     for term in ("P1", "P2", "P3", "P4", "Duration", "count of possible duplicates",
                  "explicit confirmation", "cancelled", "Beyaz Masa", "no longer visible"):
         assert term in session.system

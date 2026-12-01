@@ -67,7 +67,7 @@ class _Retriever:
         self.calls.append((query, role, k))
         return {"results": [
             {"rank": 7, "doc_id": f"YV-D00{n}", "title": "Park guide", "heading": "Hours",
-             "text": "x" * 350, "staff_note": "internal", "bm25_score": 1.0}
+             "text": "x" * 430 + " " + "longword" * 5, "staff_note": "internal", "bm25_score": 1.0}
             for n in range(1, 7)
         ]}
 
@@ -78,7 +78,7 @@ def test_search_documents_maps_and_limits_public_passages():
     output = registry.call("search_documents", {"query": "park"})
     assert retriever.calls == [("park", "public", 5)]
     assert output == {"ok": True, "result": {"passages": [
-        {"n": n, "doc_id": f"YV-D00{n}", "title": "Park guide", "section": "Hours", "text": "x" * 300,
+        {"n": n, "doc_id": f"YV-D00{n}", "title": "Park guide", "section": "Hours", "text": "x" * 430 + "…",
          "publisher": "Yeşilvadi Belediyesi (fictional)", "jurisdiction": "Yeşilvadi", "synthetic": True}
         for n in range(1, 6)
     ]}}
@@ -92,6 +92,18 @@ def test_search_documents_maps_and_limits_public_passages():
     assert [p["n"] for p in output["result"]["passages"]] == [6, 7]
     _error(registry.call("search_documents", {"query": "park", "role": "staff"}), "invalid_arguments")
     assert len(retriever.calls) == 2
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Open today", "Open today"),
+    ("x" * 450, "x" * 450),
+    ("x" * 451, "x" * 450 + "…"),
+    ("x" * 449 + " two", "x" * 449 + "…"),
+])
+def test_concise_string_limit(text, expected):
+    from src.tools.registry import _concise
+
+    assert _concise(text) == expected
 
 
 def test_search_without_retriever(registry):

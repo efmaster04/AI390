@@ -13,10 +13,13 @@ import html
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
+import tempfile
 import time
 import unicodedata
+from contextlib import nullcontext
 from html.parser import HTMLParser
 from urllib.parse import quote, unquote, urljoin, urlparse
 
@@ -26,24 +29,18 @@ UA = "corpus-fetch/1.0"
 TODAY = "2026-12-01"
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 OUT = os.path.join(ROOT, "data", "corpus", "external_raw")
-SCRATCH = os.environ.get(
-    "FETCH_SCRATCH",
-    "/private/tmp/claude-501/-Users-efeincirci-Desktop-Dersler-AIC390/"
-    "04d21f5b-e02f-4c3e-a037-a21b1492185d/scratchpad/fetch",
-)
-PDFTOTEXT = "/Users/efeincirci/.local/bin/pdftotext"
 MIN_WORDS = 300
 TARGET_WORDS = 1_400_000
 MIN_INTERVAL = 2.0
+ALLOWED_HOSTS = ("mevzuat.gov.tr", "ibb.istanbul", "iski.istanbul")
+MAX_REDIRECTS = 5
+MAX_RESPONSE_BYTES = 25 * 1024 * 1024
 PUBLISHERS = {
     "mevzuat": ("T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi", "Türkiye"),
     "ibb": ("İstanbul Büyükşehir Belediyesi", "İstanbul"),
     "iski": ("İSKİ", "İstanbul"),
 }
 
-os.makedirs(SCRATCH, exist_ok=True)
-for d in ("mevzuat", "ibb", "iski"):
-    os.makedirs(os.path.join(OUT, d), exist_ok=True)
 MANIFEST = os.path.join(OUT, "manifest.jsonl")
 SKIPPED = os.path.join(OUT, "skipped.jsonl")
 
@@ -53,32 +50,48 @@ class Blocked(Exception):
     pass
 
 
+def allowed_site(host):
+    if host is not None:
+        for site in ALLOWED_HOSTS:
+            if host == site or host.endswith("." + site):
+                return site
+    return None
+
+
+class ManualRedirectSession(requests.Session):
+    def resolve_redirects(self, *args, **kwargs):
+        # Requests, allow_redirects=False iken bile sonraki isteği hazırlamak için gövdeyi okur.
+        return iter(())
+
+
 class Fetcher:
     def __init__(self):
-        self.s = requests.Session()
+        self.s = ManualRedirectSession()
         self.s.headers["User-Agent"] = UA
         self.last = {}
         self.bad = {}
         self.blocked = set()
 
-    def _wait(self, host):
-        site = ".".join(host.split(".")[-2:])
+    def _wait(self, site):
         dt = time.time() - self.last.get(site, 0)
         if dt < MIN_INTERVAL:
             time.sleep(MIN_INTERVAL - dt)
         self.last[site] = time.time()
-        return site
 
-    def request(self, method, url, **kw):
-        host = urlparse(url).netloc
-        site = ".".join(host.split(".")[-2:])
+    def _request_once(self, method, url, site, **kw):
         if site in self.blocked:
             raise Blocked(site)
         err = None
         for attempt in range(3):
-            self._wait(host)
+            self._wait(site)
             try:
-                r = self.s.request(method, url, timeout=30, **kw)
+                with self.s.request(method, url, timeout=30, **kw) as r:
+                    content = bytearray()
+                    for chunk in r.iter_content(chunk_size=64 * 1024):
+                        if len(content) + len(chunk) > MAX_RESPONSE_BYTES:
+                            raise ValueError("response exceeds %d bytes" % MAX_RESPONSE_BYTES)
+                        content.extend(chunk)
+                    r._content = bytes(content)
             except requests.RequestException as e:
                 err = e
                 time.sleep(3 * (attempt + 1))
@@ -94,11 +107,34 @@ class Fetcher:
                 time.sleep(3 * (attempt + 1))
                 err = RuntimeError("HTTP %s" % r.status_code)
                 continue
-            if "captcha" in r.text[:5000].lower() and r.status_code != 200:
+            if r.status_code != 200 and "captcha" in r.text[:5000].lower():
                 self.blocked.add(site)
                 raise Blocked(site)
             return r
         raise RuntimeError("request failed: %s" % err)
+
+    def request(self, method, url, **kw):
+        method = method.upper()
+        kw.update(allow_redirects=False, stream=True)
+        for redirects in range(MAX_REDIRECTS + 1):
+            parsed = urlparse(url)
+            if parsed.scheme != "https":
+                raise ValueError("only https URLs are allowed")
+            site = allowed_site(parsed.hostname)
+            if site is None or parsed.username is not None or "\\" in parsed.netloc:
+                raise ValueError("off-allowlist host")
+            response = self._request_once(method, url, site, **kw)
+            if not response.is_redirect:
+                return response
+            if redirects == MAX_REDIRECTS:
+                raise ValueError("too many redirects")
+            url = urljoin(response.url, response.headers["Location"])
+            kw.pop("params", None)
+            if response.status_code not in (307, 308):
+                if method != "HEAD" and (response.status_code in (302, 303) or method == "POST"):
+                    method = "GET"
+                for key in ("data", "json", "files"):
+                    kw.pop(key, None)
 
     def get(self, url, **kw):
         return self.request("GET", url, **kw)
@@ -201,11 +237,14 @@ def html_to_text(raw, only_main=False):
 
 
 def pdf_to_text(data, tag):
+    pdftotext = shutil.which("pdftotext")
+    if pdftotext is None:
+        raise FileNotFoundError("pdftotext not found on PATH")
     path = os.path.join(SCRATCH, "tmp_%s.pdf" % tag)
     with open(path, "wb") as f:
         f.write(data)
     try:
-        r = subprocess.run([PDFTOTEXT, "-layout", path, "-"], capture_output=True, timeout=120)
+        r = subprocess.run([pdftotext, "-layout", path, "-"], capture_output=True, timeout=120)
         txt = r.stdout.decode("utf-8", "replace")
         pages = txt.count("\f") or 1
     finally:
@@ -519,14 +558,14 @@ def list_links(url):
 def run_ibb():
     r = F.get(IBB + "/robots.txt")
     assert "Disallow: /_nuxt" in r.text and "Allow: /" in r.text, "unexpected robots.txt"
+    site = urlparse(IBB).hostname
     for lst in IBB_LISTS:
         print("ibb list", lst)
         year = re.search(r"(20\d\d)-ucret", lst)
         for href, title in list_links(lst):
             if total_words >= TARGET_WORDS:
                 return
-            host = urlparse(href).netloc
-            if not host.endswith("ibb.istanbul"):
+            if allowed_site(urlparse(href).hostname) != site:
                 skip(href, "off-allowlist host")
                 continue
             dt = doc_type_ibb(lst, title)
@@ -689,11 +728,16 @@ if __name__ == "__main__":
     if "--max-words" in sys.argv:
         TARGET_WORDS = int(sys.argv[sys.argv.index("--max-words") + 1])
     t0 = time.time()
-    if which in ("mevzuat", "all"):
-        run_mevzuat()
-    if which in ("ibb", "all"):
-        run_ibb()
-    if which in ("iski", "all"):
-        run_iski()
-        run_iski_services()
+    scratch = os.environ.get("FETCH_SCRATCH")
+    with (nullcontext(scratch) if scratch else tempfile.TemporaryDirectory(prefix="corpus-fetch-")) as SCRATCH:
+        os.makedirs(SCRATCH, exist_ok=True)
+        for source in PUBLISHERS:
+            os.makedirs(os.path.join(OUT, source), exist_ok=True)
+        if which in ("mevzuat", "all"):
+            run_mevzuat()
+        if which in ("ibb", "all"):
+            run_ibb()
+        if which in ("iski", "all"):
+            run_iski()
+            run_iski_services()
     print("done in %.0f s, total words %d, docs %d" % (time.time() - t0, total_words, len(manifest)))
