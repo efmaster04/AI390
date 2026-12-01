@@ -1,0 +1,235 @@
+{
+  "prompt_version": "v4",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 8000,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "Çınarlık’ta geri dönüşüm atıkları hangi gün toplanıyor? Cam için kutunun kabul ettiği malzemeyi nasıl kontrol etmeliyim?",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7230,
+          "prompt_chars_without_trimming": 7230,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"query_city_data\",\"args\":{\"dataset\":\"collection_schedule\",\"neighborhood\":\"Çınarlık\",\"filter\":\"recycling\"},\"reason\":\"Çınarlık mahallesi için geri dönüşüm toplama gününü öğrenmek.\"}",
+          "action": "tool",
+          "tool": "query_city_data",
+          "args": {
+            "dataset": "collection_schedule",
+            "neighborhood": "Çınarlık",
+            "filter": "recycling"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "dataset": "collection_schedule",
+              "rows": [
+                {
+                  "neighborhood": "Çınarlık",
+                  "waste_type": "recycling",
+                  "weekday": "Friday",
+                  "time_window": "10:00–12:00"
+                }
+              ],
+              "total": 1,
+              "truncated": false
+            }
+          },
+          "input_tokens": 1572,
+          "output_tokens": 52,
+          "reported_input_tokens": 1572,
+          "reported_output_tokens": 52,
+          "elapsed_s": 43.609202959007234
+        },
+        {
+          "step": 2,
+          "prompt_chars": 7565,
+          "prompt_chars_without_trimming": 7565,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"search_documents\",\"args\":{\"query\":\"geri dönüşüm cam atık kuralları\"},\"reason\":\"Cam geri dönüşüm kutusuna nelerin atılabileceğini öğrenmek için.\"}",
+          "action": "tool",
+          "tool": "search_documents",
+          "args": {
+            "query": "geri dönüşüm cam atık kuralları"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "passages": [
+                {
+                  "n": 1,
+                  "doc_id": "EX-MEVZUAT-0019",
+                  "title": "Sıfır Atık Yönetmeliği",
+                  "section": "MADDE 14",
+                  "text": "(1) Sıfır atık yönetim sistemi kapsamında; evlerden ya da içerik veya yapısal olarak benzer olan ticari, endüstriyel işletmeler ile kurumlardan kaynaklanan tehlikesiz nitelikteki geri kazanılabilir kağıt, cam, metal, plastik atıklar diğer atıklardan farklı biriktirme ekipmanında biriktirilir ve ayrı olarak toplanır. Kağıt, cam, metal ve plastik atıklar tek bir ekipman içerisinde biriktirilebileceği gibi malzeme cinslerine göre ayrı biriktirme de yapılabilir. (2) Atık pil, bitkisel atık yağ, atık elektrikli ve elektronik eşya ile diğer geri kazanılabilir atıklar, atık ilaçlar ve büyük hacimli atıklar mahalli idarelerin toplama planına uygun olarak biriktirilerek yetkili idareye",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 2,
+                  "doc_id": "EX-MEVZUAT-0107",
+                  "title": "Ambalaj Atıklarının Kontrolü Yönetmeliği",
+                  "section": "MADDE 21",
+                  "text": "- b) 2021 yılından itibaren Ülke genelinde en az aşağıda verilen malzeme cinsi bazlı yıllık geri dönüşüm oranlarına ulaşılması sağlanır. Yıllar Malzeme cinsi bazlı yıllık geri dönüşüm oranı (%) (yeniden kullanıma hazırlama dâhil) Cam Plastik Metal Kâğıt/Karton Ahşap 2026’ ya kadar 2031’ e kadar 2031 ve sonrası c) Kompozit ambalajlar, birim ambalajın bileşiminde bulunan ve ağırlıkça en fazla miktarı oluşturan malzeme cinsi açısından (b) bendinde verilen oranlar kapsamında değerlendirilmeye tabi tutulur. Geri dönüşüm ve geri kazanım hedeflerinin yerine getirilmesi",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 3,
+                  "doc_id": "EX-MEVZUAT-0106",
+                  "title": "Atık Ön İşlem Ve Geri Kazanım Tesislerinin Genel Esaslarına İlişkin Yönetmelik",
+                  "section": "MADDE 11",
+                  "text": "(1) Toplama ayırma tesislerinde ayrılan kağıt, plastik, cam, metal ve benzeri ayrıştırılmış atıkların, atıklara geri kazanım veya bertaraf öncesi diğer ön işlem faaliyeti gerçekleştiren atık işleme tesislerinde ise işlem sonucunda elde edilen atıkların atık işleme tesislerine gönderilinceye kadar bekletildiği ayrıştırılmış atık stok sahasında; a) 10 uncu maddenin ikinci fıkrasının (a), (b), (c), (ç) ve (d) bentlerinde belirtilen şartların sağlanması zorunludur. b) Ayrıştırılmış atıklar özellikleri dikkate alınarak yeterli alanda, uygun bölme/kap/konteyner ve benzeri içerisinde atık kodu belirtilerek bekletilir. c) Bakanlıkça/il müdürlüğünce gerek görülmesi halinde talep edilen ilave tedbirler alınır. (2) Tesislerde",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 4,
+                  "doc_id": "EX-MEVZUAT-0106",
+                  "title": "Atık Ön İşlem Ve Geri Kazanım Tesislerinin Genel Esaslarına İlişkin Yönetmelik",
+                  "section": "MADDE 13",
+                  "text": "DÖRDÜNCÜ BÖLÜM. Özel Şartlar Ön işlem ve geri kazanım tesislerinin sağlaması gereken özel şartlar (1) Toplama ayırma tesislerine, faaliyet konularına göre EK-1’de yer alan atıklardan uygun olanlar ve/veya 12/7/2019 tarihli ve 30829 sayılı Resmî Gazete’de yayımlanan Sıfır Atık Yönetmeliğinin EK-5’ine göre birlikte biriktirilen/toplanan kağıt, karton, cam, plastik ve metal atıklar kabul edilir. Bu tesislerde, atıkların geri kazanım tesislerine gönderilmesi amacıyla atıklara kırma/parçalama, sıkıştırma, harmanlama, tasnif etme ve benzeri fiziksel işlemler uygulanabilir. Toplama ayırma tesislerinde bu Yönetmeliğin üçüncü bölümünde verilen şartlara ilave olarak aşağıdaki şartlar aranır: a) Faaliyet konusuna ve tesise",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 5,
+                  "doc_id": "YV-D013",
+                  "title": "Yeşilvadi Geri Dönüşüm ve Ayrı Atık Toplama",
+                  "section": "Toplama noktasıyla ilgili sorunlar",
+                  "text": "Kutunun dolu, hasarlı veya erişilemez olması durumunda konumuyla birlikte sorun bildirimi yapabilirsiniz. Kutunun yanına bırakılan başka atıkları da görünür durumuyla açıklayın. Yeni bir geri dönüşüm noktası önerisi için bölgeyi, kullanım ihtiyacını ve en yakın mevcut noktayı biliyorsanız onu belirtin. Toplama noktası önerisi ile var olan kutudaki arıza bildirimi ayrı başvuru konularıdır.",
+                  "publisher": "Yeşilvadi (synthetic)",
+                  "jurisdiction": "Yeşilvadi",
+                  "synthetic": true
+                }
+              ]
+            }
+          },
+          "input_tokens": 1663,
+          "output_tokens": 48,
+          "reported_input_tokens": 1663,
+          "reported_output_tokens": 48,
+          "elapsed_s": 5.492444624993368
+        }
+      ],
+      "answer": "Bu tur için süre sınırına ulaştım. Bu turda kayıt oluşturulmadı. Bekleyen bir taslak görünmüyor.",
+      "stop_reason": "max_seconds",
+      "language": "tr"
+    }
+  ],
+  "totals": {
+    "steps": 2,
+    "tool_calls": 2,
+    "input_tokens": 3235,
+    "output_tokens": 100,
+    "elapsed_s": 350.7332581660012
+  },
+  "task": {
+    "id": "W4-T15",
+    "lang": "tr",
+    "turns": [
+      "Çınarlık’ta geri dönüşüm atıkları hangi gün toplanıyor? Cam için kutunun kabul ettiği malzemeyi nasıl kontrol etmeliyim?"
+    ],
+    "type": "combined_lookup",
+    "expected": {
+      "tickets_created": 0,
+      "ticket_fields": {},
+      "required_tools": [
+        "query_city_data",
+        "search_documents"
+      ],
+      "forbidden_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "answer_must_match": [
+        "cuma",
+        "cam",
+        "\\[\\d+\\]"
+      ],
+      "answer_must_not_match": [
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "stop_reason": "final",
+      "drafts_pending": 0,
+      "turn_checks": [
+        {
+          "turn": 1,
+          "calls": [
+            {
+              "tool": "query_city_data",
+              "args": {
+                "dataset": "collection_schedule",
+                "neighborhood": "Çınarlık",
+                "filter": "recycling"
+              }
+            },
+            {
+              "tool": "search_documents",
+              "args": {}
+            }
+          ]
+        }
+      ]
+    },
+    "note": "The recycling schedule supplies Friday and YV-D013 asks citizens to verify accepted materials at the point."
+  },
+  "checks": {
+    "tickets_created": true,
+    "drafts_pending": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": false,
+    "required_tools.query_city_data": true,
+    "required_tools.search_documents": true,
+    "forbidden_tools.create_ticket_draft": true,
+    "forbidden_tools.confirm_ticket_draft": true,
+    "answer_must_match.cuma": false,
+    "answer_must_match.cam": false,
+    "answer_must_match.\\[\\d+\\]": false,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.call.{\"args\": {\"dataset\": \"collection_schedule\", \"filter\": \"recycling\", \"neighborhood\": \"\\u00c7\\u0131narl\\u0131k\"}, \"tool\": \"query_city_data\"}": true,
+    "turn1.call.{\"args\": {}, \"tool\": \"search_documents\"}": true
+  },
+  "state_diff": {},
+  "result": {
+    "id": "W4-T15",
+    "task_success": false,
+    "failed_checks": [
+      "stop_reason",
+      "answer_must_match.cuma",
+      "answer_must_match.cam",
+      "answer_must_match.\\[\\d+\\]"
+    ],
+    "steps": 2,
+    "tool_calls": 2,
+    "input_tokens": 3235,
+    "output_tokens": 100,
+    "cost_usd": 0.00095875,
+    "stop_reason": "max_seconds",
+    "turn_stop_reasons": [
+      "max_seconds"
+    ],
+    "latency_s": 335.22804962599184
+  },
+  "token_source": "provider usage"
+}
