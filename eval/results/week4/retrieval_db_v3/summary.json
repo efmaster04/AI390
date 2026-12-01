@@ -3,7 +3,7 @@
   "timestamp_utc": "2026-12-01T18:43:05.497270+00:00",
   "git_commit": "8fd32b153321cc2978aec29348b0dffce2ee05d5",
   "git_dirty": false,
-  "cases_path": "/Users/efeincirci/Projects/AI390-w4-trial/eval/testsets/week3_retrieval.jsonl",
+  "cases_path": "eval/testsets/week3_retrieval.jsonl",
   "cases_sha256": "7b4834aec2a8db1f06523416218f6c47a70826070ab6d428670875111f1335c4",
   "label": "week3_retrieval",
   "db_stats": {
