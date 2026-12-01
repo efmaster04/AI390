@@ -1,11 +1,12 @@
 import json
 from pathlib import Path
+import re
 import shutil
 
 import pytest
 
 from scripts.import_external import import_file, main, split_sections
-from src.rag.external import DEFAULT_EXTERNAL, FIELDS, load_external
+from src.rag.external import DEFAULT_EXTERNAL, FIELDS, PERSONAL, load_external
 
 EXAMPLE = DEFAULT_EXTERNAL / "_sample/sample/EX-SA-0001.md"
 RAW = EXAMPLE.read_text()
@@ -89,3 +90,36 @@ def test_import_sections_and_manifest(tmp_path):
     assert len(split_sections("# Çay\none\n# Cay\ntwo")) == 2
     with pytest.raises(ValueError):
         split_sections(" ")
+
+
+def test_article_and_uppercase_ordinal_headings():
+    sections = split_sections(
+        "DÖRDÜNCÜ BÖLÜM\nGenel hükümler.\nEK MADDE 1 – Ek hüküm.\n"
+        "GEÇİCİ MADDE 2 – Geçici hüküm.\nMadde: 22 – Uygulama.\n"
+        "MADDE 2/A – Mevzuatın\naltıncı kısmının dördüncü bölümü uygulanır."
+    )
+    assert [section.splitlines()[0] for section in sections] == [
+        "## DÖRDÜNCÜ BÖLÜM {#dorduncu-bolum}",
+        "## EK MADDE 1 {#ek-madde-1}",
+        "## GEÇİCİ MADDE 2 {#gecici-madde-2}",
+        "## Madde 22 {#madde-22}",
+        "## MADDE 2/A {#madde-2-a}",
+    ]
+    assert sections[-1].endswith("Mevzuatın\naltıncı kısmının dördüncü bölümü uygulanır.")
+
+
+@pytest.mark.parametrize("text", [
+    "0532 123 45 67", "+90 532 123 45 67", "+90-532-123-45-67", "0-532-1234567",
+    "(0532) 123 45 67", "05321234567", "532 123 45 67", "532 123 4567",
+    "532.123.45.67", "90 532 123 45 67",
+])
+def test_mobile_phone_formats(text):
+    assert re.search(PERSONAL["mobile phone"], f"Telefon: {text}.").group() == text
+
+
+@pytest.mark.parametrize("text", [
+    "5.000.000.000", "50 100 150 200 250", "5393 5216 12", "0212 321 00 00",
+    "053212345678", "5 1 2 3 4 5 6 7 8 9", "1.532.123.45", "0562 123 45 67",
+])
+def test_mobile_phone_nonmatches(text):
+    assert not re.search(PERSONAL["mobile phone"], text)

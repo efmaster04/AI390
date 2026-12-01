@@ -29,12 +29,17 @@ def _search_documents(args, context):
                        "Ask a specific municipal question using 3 to 300 characters.")
     k = args.get("k", 5)
     hits = context.retriever.search(args["query"], role="public", k=k)
-    passages = [
-        {"n": number, "doc_id": hit["doc_id"], "title": hit["title"],
-         "section": hit["heading"], "text": hit["text"],
-         **({"publisher": hit["publisher"]} if hit.get("publisher") else {})}
-        for number, hit in enumerate(hits["results"][:k], context.passage_count + 1)
-    ]
+    passages = []
+    for number, hit in enumerate(hits["results"][:k], context.passage_count + 1):
+        municipal = hit["doc_id"].startswith("YV-")
+        synthetic = hit.get("synthetic")
+        passages.append({
+            "n": number, "doc_id": hit["doc_id"], "title": hit["title"],
+            "section": hit["heading"], "text": hit["text"],
+            "publisher": hit.get("publisher") or ("Yeşilvadi Belediyesi (fictional)" if municipal else None),
+            "jurisdiction": hit.get("jurisdiction") or ("Yeşilvadi" if municipal else None),
+            "synthetic": municipal if synthetic is None else bool(synthetic),
+        })
     context.passage_count += len(passages)
     return {"passages": passages}
 

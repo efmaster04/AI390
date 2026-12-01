@@ -211,16 +211,25 @@ def run(args):
 
         class EvalRetriever(SqliteRetriever):
             def search(self, query, *, role="public", k=5):
-                result = super().search(query, role=role, k=k, mode="auto")
+                result = super().search(query, role=role, k=k, mode="auto", rerank=use_reranker)
                 meta["mode_used"] = result["mode_used"]
                 return result
 
         retriever = EvalRetriever(args.db, caller="eval.agent_tasks")
+        meta["model_fallback_reason"] = None
+        use_reranker = False
         if retriever.has_embeddings:
             try:
                 retriever.models = LocalModels(retriever.config)
-            except (ImportError, OSError, RuntimeError):
-                pass
+            except (ImportError, OSError, RuntimeError) as exc:
+                meta["model_fallback_reason"] = f"Local embedding model unavailable ({type(exc).__name__})"
+            else:
+                try:
+                    retriever.models.rerank("su", ["su aboneliği"])
+                except (ImportError, OSError, RuntimeError) as exc:
+                    meta["model_fallback_reason"] = f"Local reranker unavailable ({type(exc).__name__})"
+                else:
+                    use_reranker = True
         stats = retriever.stats()
         meta.update(mode_used=retriever.auto_mode, db_path=str(retriever.path),
                     chunk_count=stats["chunks"], corpus_sha256=stats["corpus_sha256"])

@@ -10,12 +10,14 @@ import sqlite3
 from time import perf_counter
 
 from .corpus import ROOT, permitted
+from .external import PERSONAL_PATTERN
 from .lexical import reciprocal_rank_fusion, tokenize
 
 DEFAULT_DB = ROOT / "data/index/beldesk.sqlite"
 ACCESS = "EXISTS (SELECT 1 FROM json_each(d.access_json) WHERE value IN ('public', :role))"
 JOIN = " FROM chunks c JOIN documents d ON d.doc_id=c.doc_id "
 SCORES = ("bm25_score", "dense_score", "rrf_score", "reranker_score")
+MAX_QUERY_CHARS = 2000
 
 
 def config_for(path=None):
@@ -57,8 +59,17 @@ class SqliteRetriever:
     @contextmanager
     def _connection(self):
         with index_lock(self.path):
-            with closing(sqlite3.connect(self.path.as_uri() + "?mode=rw", uri=True)) as db:
+            mode = "rw" if self.log else "ro"
+            with closing(sqlite3.connect(f"{self.path.as_uri()}?mode={mode}", uri=True)) as db:
                 db.row_factory = sqlite3.Row
+                db.execute("PRAGMA busy_timeout=5000")
+                if self.log:
+                    db.execute("PRAGMA journal_mode=WAL").fetchone()
+                    try:
+                        db.execute("CREATE INDEX IF NOT EXISTS chunks_doc_id ON chunks(doc_id)")
+                    except sqlite3.OperationalError as exc:
+                        if (getattr(exc, "sqlite_errorcode", 0) & 255) != sqlite3.SQLITE_READONLY:
+                            raise
                 yield db
 
     def stats(self):
@@ -109,7 +120,7 @@ class SqliteRetriever:
         return {cid: float(score) for cid, score in ranked}
 
     @contextmanager
-    def _audit(self, db, query, role, mode, k, rerank):
+    def _audit(self, db, query, role, mode, k, rerank, *, query_truncated):
         if not self.log:
             yield {}
             return
@@ -123,11 +134,14 @@ class SqliteRetriever:
         finally:
             if "timings" in entry or "error_type" in entry:
                 timings = entry.get("timings", {"total": perf_counter()-start})
+                if query_truncated:
+                    timings = dict(timings, query_truncated=True)
                 audit = [{key: row[key] for key in ("chunk_id", "doc_id", "rank", *SCORES)}
                          for row in entry.get("results", [])]
+                redacted = PERSONAL_PATTERN.sub("[redacted]", query)
                 db.execute("INSERT INTO retrieval_log(ts_utc,query,role,mode,k,rerank,results_json,timings_json,"
                            "caller,error_type) VALUES(?,?,?,?,?,?,?,?,?,?)",
-                           (utc_now(), query, role, entry.get("mode", mode), k, rerank, json.dumps(audit),
+                           (utc_now(), redacted, role, entry.get("mode", mode), k, rerank, json.dumps(audit),
                             json.dumps(timings), self.caller, entry.get("error_type")))
                 db.commit()
 
@@ -139,8 +153,12 @@ class SqliteRetriever:
             raise ValueError("expected a text query and k between 1 and candidate_k")
         if mode not in {"auto", "hybrid", "dense", "bm25"}:
             raise ValueError("unknown retrieval mode")
+        query_truncated = len(query) > MAX_QUERY_CHARS
+        query = query[:MAX_QUERY_CHARS]
         apply_rerank = rerank and self.models is not None
-        with self._connection() as db, self._audit(db, query, role, mode, k, apply_rerank) as entry:
+        with self._connection() as db, self._audit(
+            db, query, role, mode, k, apply_rerank, query_truncated=query_truncated
+        ) as entry:
             meta = dict(db.execute("SELECT key,value FROM meta"))
             available = self.models is not None and self._has_embeddings(db)
             used = ("hybrid" if available else "bm25") if mode == "auto" else mode
@@ -148,7 +166,7 @@ class SqliteRetriever:
             if used != "bm25" and not available:
                 raise ValueError(f"{used} requires models and indexed embeddings; use bm25 or auto")
             lexical, dense, fusion, reranked = {}, {}, {}, {}
-            terms = list(dict.fromkeys(tokenize(query[:16384])))[:64]
+            terms = list(dict.fromkeys(tokenize(query)))[:64]
             if terms and used in ("bm25", "hybrid"):
                 expression = " OR ".join(f'"{term}"' for term in terms)
                 lexical = dict(db.execute(
@@ -166,9 +184,12 @@ class SqliteRetriever:
             rows = {}
             if order:
                 placeholders = ",".join("?" for _ in order)
+                document_columns = {column["name"] for column in db.execute("PRAGMA table_info(documents)")}
+                provenance = "".join(f",d.{key}" for key in ("jurisdiction", "synthetic")
+                                     if key in document_columns)
                 rows = {r["chunk_id"]: dict(r) for r in db.execute(
-                    "SELECT c.*,d.title,d.title_en,d.source,d.version,d.access_json,d.publisher,"
-                    "d.jurisdiction,d.synthetic" + JOIN + f"WHERE c.chunk_id IN ({placeholders})", order)}
+                    "SELECT c.*,d.title,d.title_en,d.source,d.version,d.access_json,d.publisher"
+                    + provenance + JOIN + f"WHERE c.chunk_id IN ({placeholders})", order)}
             passages = [rows[cid]["passage_id"] for cid in order]
             retrieved = perf_counter()
             if apply_rerank and order:
@@ -180,8 +201,13 @@ class SqliteRetriever:
             results = []
             for rank, cid in enumerate(order[:k], 1):
                 row = rows[cid]
+                synthetic = row.get("synthetic")
+                if synthetic is None:
+                    synthetic = row["doc_id"].startswith("YV-")
+                if row.get("jurisdiction") is None:
+                    row["jurisdiction"] = "Yeşilvadi" if synthetic else None
                 row.update(rank=rank, access=tuple(json.loads(row.pop("access_json"))),
-                           synthetic=bool(row["synthetic"]), bm25_score=lexical.get(cid),
+                           synthetic=bool(synthetic), bm25_score=lexical.get(cid),
                            dense_score=dense.get(cid), rrf_score=fusion.get(cid), reranker_score=reranked.get(cid))
                 results.append(row)
             end = perf_counter()
