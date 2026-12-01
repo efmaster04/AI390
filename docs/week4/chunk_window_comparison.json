@@ -1,0 +1,29 @@
+{
+  "script": "scripts/week4_deck/chunk_window_comparison.py",
+  "too_long_rule": "tokenizer",
+  "guide_window": {
+    "max_words": 140,
+    "overlap_words": 20
+  },
+  "documents": {
+    "synthetic": 31,
+    "external": 175
+  },
+  "corpus_sha256": "209c06483fa5cc29cf382e9d1714f5bdd1f9c7c907076e448c7a383c2da9b55c",
+  "counts": {
+    "week4": {
+      "legislation_max_words": 90,
+      "legislation_overlap_words": 15,
+      "guide_chunks": 92,
+      "legislation_chunks": 14466,
+      "total_chunks": 14558
+    },
+    "week3": {
+      "legislation_max_words": 140,
+      "legislation_overlap_words": 20,
+      "guide_chunks": 92,
+      "legislation_chunks": 10479,
+      "total_chunks": 10571
+    }
+  }
+}
