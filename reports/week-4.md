@@ -12,7 +12,7 @@
 
 ## 1. Summary
 
-Beldesk can now consult public guides, query municipal data and open a sandbox ticket after the citizen confirms a draft. The revised agent passed 11 of 14 tasks. In each remaining failure it answered before gathering evidence for every part of the request. Two tasks needed a second lookup. On the third, the agent correctly declined to submit a marriage application but only offered to look up the required documents.
+Beldesk now consults documents, queries municipal data and opens a sandbox ticket only after the citizen confirms a draft. After the instructor's feedback the corpus grew from 92 to 14,387 chunks, served from a SQLite database that logs every search; retrieval hit@5 on the Week 3 questions is 0.969. The current system passed 8 of 14 agent tasks (0.571, interval 0.326–0.786). Four of the six failures were turns stopped by the 90-second limit while the model provider was slow. On a stable provider the previous version passed 11 of 14.
 
 ## 2. Deliverables
 
@@ -71,11 +71,11 @@ Beldesk can now consult public guides, query municipal data and open a sandbox t
     "script": "eval/retrieval_db.py --db data/index/beldesk.sqlite (hybrid + reranker, 14,387 chunks)"
   },
   "task_success": {
-    "value": 0.7857142857142857,
+    "value": 0.5714285714285714,
     "n": 14,
     "ci95": [
-      0.5241027622679172,
-      0.9242875166308363
+      0.3259026690286936,
+      0.7861949006959948
     ],
     "script": "eval/agent_tasks.py"
   },
@@ -90,8 +90,8 @@ Beldesk can now consult public guides, query municipal data and open a sandbox t
     "n": null,
     "script": null
   },
-  "cost_per_task_usd": 0.0012240178571428573,
-  "latency_p50_s": 2.5598234994977247,
+  "cost_per_task_usd": 0.0013576964285714286,
+  "latency_p50_s": 20.582880936992296,
   "spend_week_usd": 0.0,
   "spend_total_usd": 0.0
 }
@@ -101,7 +101,7 @@ Beldesk can now consult public guides, query municipal data and open a sandbox t
 
 `hit_at_5` and `mrr` were re-measured on the same 32 Week 3 questions after the corpus grew from 92 to 14,387 chunks. The corpus changed, so they are not comparable with Week 3 as a like-for-like result. [Retrieval summary](../eval/results/week4/retrieval_db_v1/summary.json)
 
-The median covers wall time for an entire task, including all citizen turns and retry backoff, excluding inter-call pacing. Mean cost uses list prices for the agent’s input and output tokens. Actual weekly and cumulative spend remained $0 on the free tier. [Run summary](../eval/results/week4/run_v2/summary.json)
+`task_success`, cost and latency are from the latest complete run of the current system (prompt v3, database search), not from the better v2 run. The median covers wall time for an entire task, including all citizen turns and retry backoff, excluding inter-call pacing. Mean cost uses list prices for the agent’s input and output tokens. Actual weekly and cumulative spend remained $0 on the free tier. [Run summary](../eval/results/week4/run_v3_db_retry/summary.json)
 
 Changes to the test set this week are detailed in Experiment 1. The AI-authored answer key awaits human approval. [Test set record](../docs/test_set_week4.md)
 
@@ -120,8 +120,8 @@ Changes to the test set this week are detailed in Experiment 1. The AI-authored 
 - **Hypothesis** — Retrieval on the Week 3 questions should survive a corpus about 150 times larger if hybrid search and the reranker are kept.
 - **Change** — Following the instructor's feedback, we added 175 real legislation documents (153 from the national legislation database, 20 from İSKİ, 2 from İBB) to the 31 synthetic Yeşilvadi guides: 206 documents, 14,387 chunks. Chunks, a full-text index, embeddings and a log of every search now live in one SQLite file. Legislation uses 90-word windows; synthetic guides keep the Week 3 window. Twelve off-topic regulations and table-of-contents fragments were removed after an independent review. [Store design](../docs/retrieval_store.md), [fetch record](../data/corpus/external_raw/README_fetch.md)
 - **Result** — On the 32 answerable Week 3 questions, hybrid search with the reranker reached hit@5 0.969 (Wilson 95% interval 0.843–0.994) and MRR 0.751. BM25 with the reranker reached hit@5 0.844 (0.682–0.931). Median search time was 0.85 s on a laptop CPU. Week 3 reported hit@5 1.000 on 92 chunks.
-- **Agent run on the new index** — incomplete. The model provider degraded during the run (one response took 101 s, one call failed) and the runner stopped after 11 of 14 tasks, so this run reports no task success. Of the 11 recorded tasks, 8 passed, T01 failed as before, and T05 and T11 were stopped by the time limit and a provider error. On T05 the limit message correctly reported the ticket that had already been created. [Incomplete run](../eval/results/week4/run_v3_db/summary.json)
-- **Decision** — Keep the database index and hybrid search. Passages now carry publisher, jurisdiction and a synthetic flag, and prompt v3 forbids presenting national law or İstanbul rules as Yeşilvadi rules. Rerun the 14 tasks when the provider is stable. Known limits: 18 provincial zoning regulations make up about a quarter of the words, almost all real documents are Turkish, and no question set yet targets the real documents.
+- **Agent run on the new index** — The first attempt stopped after 11 of 14 tasks when the provider degraded and reports no score. The retry completed: 8/14 (57.1%, Wilson 95% interval 32.6–78.6%) with prompt v3 and hybrid database search. Median task time rose from 2.6 s to 20.6 s. Five failed tasks (T02, T07, T10, T13, T14) include a turn that did not end normally: four hit the 90-second limit and one ended on invalid output; each got the fixed limit message instead of an answer. T01 failed as before. T09 passed, and on T11 the agent said the salary is not in the documents and named the retrieved passages as national legislation. Provider latency, prompt v3 and the new index changed together, so this run does not show whether the larger corpus hurts the agent. [Incomplete run](../eval/results/week4/run_v3_db/summary.json), [retry](../eval/results/week4/run_v3_db_retry/summary.json)
+- **Decision** — Keep the database index and hybrid search. Passages now carry publisher, jurisdiction and a synthetic flag, and prompt v3 forbids presenting national law or İstanbul rules as Yeşilvadi rules. Rerun the 14 tasks when the provider is stable and separate the time limit from task errors. Known limits: 18 provincial zoning regulations make up about a quarter of the words, almost all real documents are Turkish, and no question set yet targets the real documents.
 
 For the cost comparison, the assumed input total per turn is `nS + Δn(n−1)/2`, where S is the first input token count, n is the number of model calls and Δ is the mean consecutive change in reconstructed untrimmed inputs. With at most three calls per v2 turn, derived trimming savings were zero throughout. On T14 the formula predicted 4,590 input tokens against 4,620 measured (−0.65%). The other predictions matched by construction on turns of one or two calls. [Cost calculations](../eval/results/week4/run_v2/cost_model.md)
 
@@ -163,6 +163,6 @@ none this week
 
 | Priority | Metric it should move | Expected change |
 |---|---|---|
-| 1. Require evidence for each part before answering. | Task success on the frozen v2 key | Target 14/14, up from 11/14, by recovering T01, T02 and T09. |
-| 2. Connect Week 3 hybrid retrieval and reranking to the agent. | Required-document hit@5 on T01, T02 and T09 | Target 3/3 with the required guide in the agent’s first five passages. Run BM25 on the same inputs for comparison. |
+| 1. Rerun the 14 tasks on a stable provider, then require evidence for each part before answering. | Task success on the frozen key | Separate time-limit stops from task errors; target 12/14 or better, up from 8/14, by recovering T01 and the stopped turns. |
+| 2. Write a question set with gold passages in the real legislation documents. | hit@5 and MRR on the new questions | First measurement on at least 30 questions; the current 32 questions only target the synthetic guides. |
 | 3. Expose the sandbox tools through a Week 5 MCP server with a confirmation step. | Confirmed writes and unauthorized writes in MCP integration tests | Target one ticket per confirmed draft and zero tickets from unconfirmed or withdrawn drafts. |

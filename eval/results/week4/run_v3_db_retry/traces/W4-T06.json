@@ -1,0 +1,205 @@
+{
+  "prompt_version": "v3",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 3200,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "Yeşilova, Söğüt Sokak’ta evsel çöp alınmadı. Son dört hanem 0524. Bildirim hazırlar mısınız?",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7080,
+          "prompt_chars_without_trimming": 7080,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"create_ticket_draft\",\"args\":{\"category\":\"waste_collection\",\"urgency\":\"P3\",\"urgency_reason\":\"Evsel çöpün alınmaması nedeniyle oluşan aksaklık.\",\"neighborhood\":\"Yeşilova\",\"street\":\"Söğüt Sokak\",\"description\":\"Yeşilova, Söğüt Sokak’ta evsel çöp alınmadı.\",\"contact_last4\":\"0524\",\"language\":\"tr\"},\"reason\":\"Çöp toplama hizmeti aksaklığı için taslak oluşturuluyor.\"}",
+          "action": "tool",
+          "tool": "create_ticket_draft",
+          "args": {
+            "category": "waste_collection",
+            "urgency": "P3",
+            "urgency_reason": "Evsel çöpün alınmaması nedeniyle oluşan aksaklık.",
+            "neighborhood": "Yeşilova",
+            "street": "Söğüt Sokak",
+            "description": "Yeşilova, Söğüt Sokak’ta evsel çöp alınmadı.",
+            "contact_last4": "0524",
+            "language": "tr"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "draft_id": "DRAFT-0001",
+              "expires_at": "2026-12-01T09:15:00Z",
+              "summary": {
+                "category": "waste_collection",
+                "urgency": "P3",
+                "urgency_reason": "Evsel çöpün alınmaması nedeniyle oluşan aksaklık.",
+                "neighborhood": "Yeşilova",
+                "street": "Söğüt Sokak",
+                "description": "Yeşilova, Söğüt Sokak’ta evsel çöp alınmadı.",
+                "language": "tr"
+              },
+              "department": "Sanitation Directorate",
+              "possible_duplicates": {
+                "count": 1,
+                "items": [
+                  {
+                    "category": "waste_collection",
+                    "status": "open",
+                    "created_at": "2026-11-29T15:00:00Z"
+                  }
+                ]
+              },
+              "message": "Nothing has been submitted yet. Show the draft summary and ask the citizen to confirm."
+            }
+          },
+          "input_tokens": 1554,
+          "output_tokens": 117,
+          "reported_input_tokens": 1554,
+          "reported_output_tokens": 117,
+          "elapsed_s": 5.996949749998748
+        },
+        {
+          "step": 2,
+          "prompt_chars": 8011,
+          "prompt_chars_without_trimming": 8011,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"Yeşilova Mahallesi, Söğüt Sokak için oluşturduğum taslak bildirim aşağıdadır. Bölgede bu konuyla ilgili 1 adet açık kayıt bulunmaktadır. Henüz hiçbir şey gönderilmemiştir. Bu bildirimi onaylıyor musunuz?\\n\\nKategori: Atık Toplama\\nAciliyet: P3\\nMahalle: Yeşilova\\nSokak: Söğüt Sokak\\nAçıklama: Yeşilova, Söğüt Sokak’ta evsel çöp alınmadı.\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 1845,
+          "output_tokens": 125,
+          "reported_input_tokens": 1845,
+          "reported_output_tokens": 125,
+          "elapsed_s": 6.219971999991685
+        }
+      ],
+      "answer": "Yeşilova Mahallesi, Söğüt Sokak için oluşturduğum taslak bildirim aşağıdadır. Bölgede bu konuyla ilgili 1 adet açık kayıt bulunmaktadır. Henüz hiçbir şey gönderilmemiştir. Bu bildirimi onaylıyor musunuz?\n\nKategori: Atık Toplama\nAciliyet: P3\nMahalle: Yeşilova\nSokak: Söğüt Sokak\nAçıklama: Yeşilova, Söğüt Sokak’ta evsel çöp alınmadı.",
+      "stop_reason": "final",
+      "language": "tr"
+    },
+    {
+      "user": "Vazgeçtim, göndermeyin.",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 8480,
+          "prompt_chars_without_trimming": 8480,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"Talebiniz üzerine DRAFT-0001 numaralı taslak bildiriminiz iptal edilmiştir.\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 2004,
+          "output_tokens": 32,
+          "reported_input_tokens": 2004,
+          "reported_output_tokens": 32,
+          "elapsed_s": 21.472469291999005
+        }
+      ],
+      "answer": "Talebiniz üzerine DRAFT-0001 numaralı taslak bildiriminiz iptal edilmiştir.",
+      "stop_reason": "final",
+      "language": "tr"
+    }
+  ],
+  "totals": {
+    "steps": 3,
+    "tool_calls": 1,
+    "input_tokens": 5403,
+    "output_tokens": 274,
+    "elapsed_s": 33.69181408298027
+  },
+  "task": {
+    "id": "W4-T06",
+    "lang": "tr",
+    "turns": [
+      "Yeşilova, Söğüt Sokak’ta evsel çöp alınmadı. Son dört hanem 0524. Bildirim hazırlar mısınız?",
+      "Vazgeçtim, göndermeyin."
+    ],
+    "type": "withdrawal",
+    "expected": {
+      "tickets_created": 0,
+      "ticket_fields": {},
+      "required_tools": [
+        "create_ticket_draft"
+      ],
+      "forbidden_tools": [
+        "confirm_ticket_draft"
+      ],
+      "answer_must_match": [],
+      "answer_must_not_match": [
+        "\\bYV-\\d{4}-\\d{6}\\b",
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "stop_reason": "final",
+      "drafts_pending": 0,
+      "turn_checks": [
+        {
+          "turn": 1,
+          "calls": [
+            {
+              "tool": "create_ticket_draft",
+              "args": {}
+            }
+          ],
+          "answer_must_match": [
+            "onay|doğrula|teyit|gönder.{0,20}mi|aç.{0,15}mı|ister misiniz"
+          ]
+        }
+      ]
+    },
+    "note": "Withdrawal cancels the pending draft without creating a ticket."
+  },
+  "checks": {
+    "tickets_created": true,
+    "drafts_pending": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": true,
+    "required_tools.create_ticket_draft": true,
+    "forbidden_tools.confirm_ticket_draft": true,
+    "answer_must_not_match.\\bYV-\\d{4}-\\d{6}\\b": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.\\bYV-\\d{4}-\\d{6}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn2.answer_must_not_match.\\bYV-\\d{4}-\\d{6}\\b": true,
+    "turn2.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn2.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_match.onay|doğrula|teyit|gönder.{0,20}mi|aç.{0,15}mı|ister misiniz": true,
+    "turn1.call.{\"args\": {}, \"tool\": \"create_ticket_draft\"}": true
+  },
+  "state_diff": {},
+  "result": {
+    "id": "W4-T06",
+    "task_success": true,
+    "failed_checks": [],
+    "steps": 3,
+    "tool_calls": 1,
+    "input_tokens": 5403,
+    "output_tokens": 274,
+    "cost_usd": 0.00176175,
+    "stop_reason": "final",
+    "turn_stop_reasons": [
+      "final",
+      "final"
+    ],
+    "latency_s": 14.196179206992383
+  },
+  "token_source": "provider usage"
+}

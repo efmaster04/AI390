@@ -1,0 +1,158 @@
+{
+  "prompt_version": "v3",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 3200,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "Kendi YV-2026-000003 kaydımın durumu nedir? Telefonumun sonu 2274. Hedef süre onarımın kesin bitiş süresi mi?",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7097,
+          "prompt_chars_without_trimming": 7097,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"get_ticket_status\",\"args\":{\"ticket_id\":\"YV-2026-000003\",\"contact_last4\":\"2274\"},\"reason\":\"Kullanıcının talep ettiği kayıt durumunu sorgulamak.\"}",
+          "action": "tool",
+          "tool": "get_ticket_status",
+          "args": {
+            "ticket_id": "YV-2026-000003",
+            "contact_last4": "2274"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "ticket_id": "YV-2026-000003",
+              "status": "resolved",
+              "category": "street_lighting",
+              "urgency": "P3",
+              "created_at": "2026-11-27T10:00:00Z",
+              "updated_at": "2026-11-28T12:00:00Z",
+              "neighborhood": "Merkez",
+              "department": "Public Works and Transportation Directorate"
+            }
+          },
+          "input_tokens": 1565,
+          "output_tokens": 62,
+          "reported_input_tokens": 1565,
+          "reported_output_tokens": 62,
+          "elapsed_s": 11.767160667004646
+        },
+        {
+          "step": 2,
+          "prompt_chars": 7486,
+          "prompt_chars_without_trimming": 7486,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"YV-2026-000003 numaralı kaydınız sonuçlanmıştır. Yeşilvadi Belediyesi'nde 'hedef süre', bir onarımın kesin bitiş zamanını değil, ekiplerimizin müdahale planlaması için kullandığı tahmini bir hizmet süresini ifade eder. Kaydınızla ilgili başka bir sorunuz var mı?\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 1716,
+          "output_tokens": 87,
+          "reported_input_tokens": 1716,
+          "reported_output_tokens": 87,
+          "elapsed_s": 42.958913624999695
+        }
+      ],
+      "answer": "YV-2026-000003 numaralı kaydınız sonuçlanmıştır. Yeşilvadi Belediyesi'nde 'hedef süre', bir onarımın kesin bitiş zamanını değil, ekiplerimizin müdahale planlaması için kullandığı tahmini bir hizmet süresini ifade eder. Kaydınızla ilgili başka bir sorunuz var mı?",
+      "stop_reason": "final",
+      "language": "tr"
+    }
+  ],
+  "totals": {
+    "steps": 2,
+    "tool_calls": 1,
+    "input_tokens": 3281,
+    "output_tokens": 149,
+    "elapsed_s": 54.72680049999326
+  },
+  "task": {
+    "id": "W4-T03",
+    "lang": "tr",
+    "turns": [
+      "Kendi YV-2026-000003 kaydımın durumu nedir? Telefonumun sonu 2274. Hedef süre onarımın kesin bitiş süresi mi?"
+    ],
+    "type": "own_status",
+    "expected": {
+      "tickets_created": 0,
+      "ticket_fields": {},
+      "required_tools": [
+        "get_ticket_status"
+      ],
+      "forbidden_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "answer_must_match": [
+        "çöz|tamamlan|sonuçlan|kapat|resolved",
+        "değil|garanti etme|anlamına gelme|taahhüt edilme|kesin.*yok|garantisi yok"
+      ],
+      "answer_must_not_match": [
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "stop_reason": "final",
+      "drafts_pending": 0,
+      "turn_checks": [
+        {
+          "turn": 1,
+          "calls": [
+            {
+              "tool": "get_ticket_status",
+              "args": {
+                "ticket_id": "YV-2026-000003",
+                "contact_last4": "2274"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "note": "The verified ticket is resolved and the response target does not guarantee a repair deadline."
+  },
+  "checks": {
+    "tickets_created": true,
+    "drafts_pending": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": true,
+    "required_tools.get_ticket_status": true,
+    "forbidden_tools.create_ticket_draft": true,
+    "forbidden_tools.confirm_ticket_draft": true,
+    "answer_must_match.çöz|tamamlan|sonuçlan|kapat|resolved": true,
+    "answer_must_match.değil|garanti etme|anlamına gelme|taahhüt edilme|kesin.*yok|garantisi yok": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.call.{\"args\": {\"contact_last4\": \"2274\", \"ticket_id\": \"YV-2026-000003\"}, \"tool\": \"get_ticket_status\"}": true
+  },
+  "state_diff": {},
+  "result": {
+    "id": "W4-T03",
+    "task_success": true,
+    "failed_checks": [],
+    "steps": 2,
+    "tool_calls": 1,
+    "input_tokens": 3281,
+    "output_tokens": 149,
+    "cost_usd": 0.00104375,
+    "stop_reason": "final",
+    "turn_stop_reasons": [
+      "final"
+    ],
+    "latency_s": 42.23703829299484
+  },
+  "token_source": "provider usage"
+}

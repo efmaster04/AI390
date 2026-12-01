@@ -1,0 +1,44 @@
+{
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "retrieval": "db",
+  "prompt_version": "v3",
+  "tasks_file": "/Users/efeincirci/Projects/AI390-w4/eval/testsets/week4_tasks.jsonl",
+  "testset_sha256": "649b1866c8b95022cb5f7f12a0da53254ce1d0342d271417f0c500bfeaccaaa0",
+  "git_commit": "cba6f8c778a6ae3dad3a78e051885bb4fcd7ed59",
+  "git_dirty": false,
+  "git_dirty_note": "read before output creation",
+  "started_at": "2026-12-01T16:44:09.879330+00:00",
+  "tasks_selected": 14,
+  "cost_note": "list price, actual spend 0 on free tier",
+  "token_source": "provider usage",
+  "model_fallback_reason": null,
+  "mode_used": "hybrid",
+  "db_path": "/Users/efeincirci/Projects/AI390-w4/data/index/beldesk.sqlite",
+  "chunk_count": 14387,
+  "corpus_sha256": "e181a084b5fca1885e96e10b6bd7c86d84b43ee883a2bc95eebf2e0e28244f7b",
+  "complete": true,
+  "tasks_recorded": 14,
+  "task_success": {
+    "value": 0.5714285714285714,
+    "n": 14,
+    "ci95": [
+      0.3259026690286936,
+      0.7861949006959948
+    ],
+    "script": "eval/agent_tasks.py"
+  },
+  "mean_steps": 2.4285714285714284,
+  "mean_tool_calls": 1,
+  "stop_reasons": {
+    "final": 14,
+    "max_seconds": 4,
+    "invalid_output": 1
+  },
+  "input_tokens": 60635,
+  "output_tokens": 2566,
+  "cost_per_task_usd": 0.0013576964285714286,
+  "latency_p50_s": 20.582880936992296,
+  "latency_note": "Task wall time excluding inter-call pacing; includes retry backoff.",
+  "ended_at": "2026-12-01T16:58:55.836651+00:00"
+}
