@@ -36,11 +36,11 @@ Tahakkuk eden borcunu ödemeden bulunduğu yerden ayrılmış veya ayrılacak ol
 
 ## MADDE 9 {#madde-9}
 
-Mükellefler tahsiladarın bulunmadığı zamanlarad borçlarını tahsildar hesabına doğrudan doğruya vezneye veya belediye hesabına carisinin bulunduğu bankaya yatırabilirler. Bu şekilde para teslim etmek isteyen mükellefler tahsilat dairesine müracaat ederler. Tahsilat katipleri müfredat defterinden hesabını bulur ve teslim edeceği para için usulü dairesinde tahsilat müzekkeresi tanzim ederek mükellef vasıtasıyla muhasebeye gönderir. ve muhasiplikçe 12 inci maddedeki esaslar dairesinde tanzim olunacak teslimat müzekkeresi ile birlikte mükellef bankaya veya vezneye gönderilerek para teslim alınır. Mukabilinde verilecek mekbuz ve teslimat müzekkeresi mükellef tarafından tahsilat dairesine ibraz olunarak müfredat defterindeki kaydı kapatılır ve teslimat müzekkeresi alıkonularak makbuz mükellefe verilir. ve keyfiyet tahsildara bildirilir. Teslimat Müddeti:
+Mükellefler tahsiladarın bulunmadığı zamanlarad borçlarını tahsildar hesabına doğrudan doğruya vezneye veya belediye hesabına carisinin bulunduğu bankaya yatırabilirler. Bu şekilde para teslim etmek isteyen mükellefler tahsilat dairesine müracaat ederler. Tahsilat katipleri müfredat defterinden hesabını bulur ve teslim edeceği para için usulü dairesinde tahsilat müzekkeresi tanzim ederek mükellef vasıtasıyla muhasebeye gönderir. ve muhasiplikçe 12 inci maddedeki esaslar dairesinde tanzim olunacak teslimat müzekkeresi ile birlikte mükellef bankaya veya vezneye gönderilerek para teslim alınır. Mukabilinde verilecek mekbuz ve teslimat müzekkeresi mükellef tarafından tahsilat dairesine ibraz olunarak müfredat defterindeki kaydı kapatılır ve teslimat müzekkeresi alıkonularak makbuz mükellefe verilir. ve keyfiyet tahsildara bildirilir.
 
 ## MADDE 10 {#madde-10}
 
-(Değişik R.G.13.1.1993-21464) Belediye tahsildarları tahsil ettikleri paraları 15 günde bir vezneye veya Belediye hesabının bulunduğu bankaya yatırırlar. Ancak tahsilat tutarının son genel nüfus sayımına göre nüfusu 10.000'e kadar olan yerlerde, 1050 sayılı Muhasebe-i Umumiye Kanunu’nun 83 üncü maddesinin (A) bendinin (a) alt bendi uyarınca, her yıl Bütçe Kanunu ile illerde ita amiri mutemetleri için belirlenen avans limitinin 2 katını, nüfusu 10.000’den fazla olan yerlerde ise, bu limitin 4 katını geçmesi halinde 15 günlük süre beklenmeden vezneye veya bankaya yatırılması zorunludur.
+Teslimat Müddeti. (Değişik R.G.13.1.1993-21464) Belediye tahsildarları tahsil ettikleri paraları 15 günde bir vezneye veya Belediye hesabının bulunduğu bankaya yatırırlar. Ancak tahsilat tutarının son genel nüfus sayımına göre nüfusu 10.000'e kadar olan yerlerde, 1050 sayılı Muhasebe-i Umumiye Kanunu’nun 83 üncü maddesinin (A) bendinin (a) alt bendi uyarınca, her yıl Bütçe Kanunu ile illerde ita amiri mutemetleri için belirlenen avans limitinin 2 katını, nüfusu 10.000’den fazla olan yerlerde ise, bu limitin 4 katını geçmesi halinde 15 günlük süre beklenmeden vezneye veya bankaya yatırılması zorunludur.
 
 ## MADDE 11 {#madde-11}
 
@@ -56,11 +56,11 @@ Müstakil tahsilat servisi bulunmayan belediyelerde tahsil müzekkeresi tanzimin
 
 ## MADDE 14 {#madde-14}
 
-Veznesi bulunan belediyelerde para yatırma şekil ve usulü 9 ve 12 inci maddelerdeki esaslar dairesinde ceryan eder. Devir Muameleleri:
+Veznesi bulunan belediyelerde para yatırma şekil ve usulü 9 ve 12 inci maddelerdeki esaslar dairesinde ceryan eder.
 
 ## MADDE 15 {#madde-15}
 
-Tahsilat katipleri, her mali senenin sonunda ertesi seneye devrolunan bakayanın seneleri itibariyle müfredatını tesbit ve cetvellerinii nihayet 15 gün zarfında ikmal etmeğe mecburdurlar. Devir cetvellerinin tanziminde tahsilat müfredat defterleri esastır. Bakaya cetvelleri nevi varidat üzerine düzenlenir. Devir Bakaya Cetveli:
+Devir Muameleleri. Tahsilat katipleri, her mali senenin sonunda ertesi seneye devrolunan bakayanın seneleri itibariyle müfredatını tesbit ve cetvellerinii nihayet 15 gün zarfında ikmal etmeğe mecburdurlar. Devir cetvellerinin tanziminde tahsilat müfredat defterleri esastır. Bakaya cetvelleri nevi varidat üzerine düzenlenir. Devir Bakaya Cetveli:
 
 ## MADDE 16 {#madde-16}
 
@@ -88,11 +88,11 @@ Kasa sayımı tutanakları aşağıdaki formüle göre iki nüsha tanzim edilere
 
 ## MADDE 23 {#madde-23}
 
-sayım neticesinde kasa mevcudu fazla veya noksan zuhur ettiği takdirde teslimat müzekkeresi dip koçanları ile vezne defterleri toplamları karşılaştırılıp kontrol edilir. Bunlarda bir hata bulunduğu ve doğru olduğu anlaşıldığı takdirde heyetçe diğer hususların tetkik ve kontrolü yapılır. Fazla zuhur eden irat kaydolunur. Hadisede herhangi bir suistimal bulunmadığı anlaşıldığından noksan para veznedara ikmal etirilir. İcra Takibat
+sayım neticesinde kasa mevcudu fazla veya noksan zuhur ettiği takdirde teslimat müzekkeresi dip koçanları ile vezne defterleri toplamları karşılaştırılıp kontrol edilir. Bunlarda bir hata bulunduğu ve doğru olduğu anlaşıldığı takdirde heyetçe diğer hususların tetkik ve kontrolü yapılır. Fazla zuhur eden irat kaydolunur. Hadisede herhangi bir suistimal bulunmadığı anlaşıldığından noksan para veznedara ikmal etirilir.
 
 ## MADDE 24 {#madde-24}
 
-Belediye alacaklarını vaktinde ödemeyen mükelleflerin borçları 6183 sayılı Kanun ahkamına tevfikan tahsilat servislerince düzenlenecek dosyalar üzerinde cebri tahsil usulü ile tahsil olunur. Bu hususta kullanılacak evrakı mabua Maliye Vekaletince tertiplenmiş örneklere uygun olarak belediyelerce tab ettirilir. MAKBUZLARA MÜTEALLİK MUAMELELER Makbuzların Şekli
+İcra Takibat. Belediye alacaklarını vaktinde ödemeyen mükelleflerin borçları 6183 sayılı Kanun ahkamına tevfikan tahsilat servislerince düzenlenecek dosyalar üzerinde cebri tahsil usulü ile tahsil olunur. Bu hususta kullanılacak evrakı mabua Maliye Vekaletince tertiplenmiş örneklere uygun olarak belediyelerce tab ettirilir. MAKBUZLARA MÜTEALLİK MUAMELELER Makbuzların Şekli
 
 ## MADDE 25 {#madde-25}
 
@@ -100,11 +100,11 @@ Tahsil edilen para mukabilinde mükellefe verilecek makbuzlar (Numune 1) de gös
 
 ## MADDE 26 {#madde-26}
 
-Makbuzlar asıl makbuz yaprağı ile koçan kısmını teşkil eden renkli yaprak arasına karbon kağıdı konulmak suretiyle sabit boyalı, sert ve sivri uçlu kurşun kalemi ile okunaklı bir şekilde silintiden ari olarak doldurulur ve bu suretle yazılır. Koçan kısmına da karbon kağıdı vasıtasıyla nakledilmiş olunur. Aslının ve koçan kısmının ayrı ayrı doldurulması veya renkli olan koçan kısmının mükellefe verilecek aslının koçan olarak çiltte bırakılması aslı caiz değildir. İcmal Sütunu
+Makbuzlar asıl makbuz yaprağı ile koçan kısmını teşkil eden renkli yaprak arasına karbon kağıdı konulmak suretiyle sabit boyalı, sert ve sivri uçlu kurşun kalemi ile okunaklı bir şekilde silintiden ari olarak doldurulur ve bu suretle yazılır. Koçan kısmına da karbon kağıdı vasıtasıyla nakledilmiş olunur. Aslının ve koçan kısmının ayrı ayrı doldurulması veya renkli olan koçan kısmının mükellefe verilecek aslının koçan olarak çiltte bırakılması aslı caiz değildir.
 
 ## MADDE 27 {#madde-27}
 
-Makbuzlar asıl makbuz yaprağı ile koçan kısmında bir de icmal hanesi açılmıştır. Her bir makbuzla tahsil edilen paraların yekünu bu tabloya bir kalem olarak ve koçan kısmının bu sütununda yazılı paralar sahife bitince yükün edilerek onu takip eden koçan sahifesindeki icmal sütununun yukarısına nakli yekün olarak nakledilir. Mali sene iptidasından sonuna kadar olan tahsilat yekunları koçan kısmında telsül ettirileceğinden kullanılarak her cildin sonundaki yekün da aynı suretle yeni cilde naklolunur. Hatalı Makbuzlar
+İcmal Sütunu. Makbuzlar asıl makbuz yaprağı ile koçan kısmında bir de icmal hanesi açılmıştır. Her bir makbuzla tahsil edilen paraların yekünu bu tabloya bir kalem olarak ve koçan kısmının bu sütununda yazılı paralar sahife bitince yükün edilerek onu takip eden koçan sahifesindeki icmal sütununun yukarısına nakli yekün olarak nakledilir. Mali sene iptidasından sonuna kadar olan tahsilat yekunları koçan kısmında telsül ettirileceğinden kullanılarak her cildin sonundaki yekün da aynı suretle yeni cilde naklolunur. Hatalı Makbuzlar
 
 ## MADDE 28 {#madde-28}
 

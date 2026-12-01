@@ -4,19 +4,19 @@
 
 ## BİRİNCİ BÖLÜM {#birinci-bolum}
 
-SAYILI BELEDİYE GELİRLERİ KANUNUNUN HARCAMALARA KATILMA PAYLARI İLE İLGİLİ HÜKÜMLERİNİN UYGULANMASINA İLİŞKİN YÖNETMELİK Genel Hükümler Amaç
+SAYILI BELEDİYE GELİRLERİ KANUNUNUN HARCAMALARA KATILMA PAYLARI İLE İLGİLİ HÜKÜMLERİNİN UYGULANMASINA İLİŞKİN YÖNETMELİK Genel Hükümler
 
 ## MADDE 1 {#madde-1}
 
-Bu Yönetmeliğin amacı 26/5/1981 gün ve 2464 sayılı Belediye Gelirleri Kanununun üçüncü kısmında yer alan yol, kanalizasyon ve su tesisleri harcamalarına katılma paylarının uygulanmasına ilişkin esasları düzenlemektir. Kapsam
+Amaç. Bu Yönetmeliğin amacı 26/5/1981 gün ve 2464 sayılı Belediye Gelirleri Kanununun üçüncü kısmında yer alan yol, kanalizasyon ve su tesisleri harcamalarına katılma paylarının uygulanmasına ilişkin esasları düzenlemektir.
 
 ## MADDE 2 {#madde-2}
 
-Bu yönetmelik 2464 sayılı Belediye Gelirleri Kanununun a) Yol harcamalarına katılma payı ile ilgili 86 ncı, b) Kanalizasyon Harcamalarına Katılma Payı ile ilgili 87 nci, c) Su Tesisleri Harcamalarına Katılma Payı ile ilgili 88 nci, d) Payların hesaplanması ile ilgili 89 ncı, e) Payların Tahakkuk Şekli ile ilgili 90 ncı, f) Tahakkuk zamanı ile ilgili 91 nci, g) Payların ilanı ile ilgili 92 nci, h) Tahsil şekli ile ilgili 93 ncü, Maddelerinde yer alan hükümlerin uygulanma esaslarını kapsar. Yasal dayanak
+Kapsam. Bu yönetmelik 2464 sayılı Belediye Gelirleri Kanununun a) Yol harcamalarına katılma payı ile ilgili 86 ncı, b) Kanalizasyon Harcamalarına Katılma Payı ile ilgili 87 nci, c) Su Tesisleri Harcamalarına Katılma Payı ile ilgili 88 nci, d) Payların hesaplanması ile ilgili 89 ncı, e) Payların Tahakkuk Şekli ile ilgili 90 ncı, f) Tahakkuk zamanı ile ilgili 91 nci, g) Payların ilanı ile ilgili 92 nci, h) Tahsil şekli ile ilgili 93 ncü, Maddelerinde yer alan hükümlerin uygulanma esaslarını kapsar.
 
 ## MADDE 3 {#madde-3}
 
-Bu yönetmelik 2464 sayılı Belediye Gelirleri Kanununun 94 ncü maddesine göre (Değişik ibare:RG-23/5/2019-30782) Hazine ve Maliye Bakanlığının görüşü alınarak Çevre ve Şehircilik Bakanlığınca hazırlanmıştır.
+Yasal dayanak. Bu yönetmelik 2464 sayılı Belediye Gelirleri Kanununun 94 ncü maddesine göre (Değişik ibare:RG-23/5/2019-30782) Hazine ve Maliye Bakanlığının görüşü alınarak Çevre ve Şehircilik Bakanlığınca hazırlanmıştır.
 
 ## MADDE 4 {#madde-4}
 
@@ -68,11 +68,11 @@ Su tesisleri Harcamalarına Katılma Payı bu yönetmeliğin 7 nci maddesinde be
 
 ## MADDE 16 {#madde-16}
 
-ÜÇÜNCÜ BÖLÜM. Ortak Hükümler Payın Üst Sınırı Harcamalara Katılma Payı bina ve arsalarda vergi değerinin (Değişik ibare:RG-14/4/2021-31454) % 2’sini geçemez. Muaflıklar
+ÜÇÜNCÜ BÖLÜM. Ortak Hükümler Payın Üst Sınırı Harcamalara Katılma Payı bina ve arsalarda vergi değerinin (Değişik ibare:RG-14/4/2021-31454) % 2’sini geçemez.
 
 ## MADDE 17 {#madde-17}
 
-İbadet yerleri Harcamalara Katılma Paylarından muaftır. Sahip Deyimi
+Muaflıklar. İbadet yerleri Harcamalara Katılma Paylarından muaftır. Sahip Deyimi
 
 ## MADDE 18 {#madde-18}
 
@@ -88,11 +88,11 @@ Yukarıdaki maddelerde yazılı esaslara göre hesaplanan Harcamalara Katılma P
 
 ## MADDE 21 {#madde-21}
 
-Harcamalara Katılma Payının hesaplanmasında, gayrimenkulün vergi değerinde tahakkuktan sonra meydana gelen değişiklikler nazara alınmaz. Tahsil şekli
+Harcamalara Katılma Payının hesaplanmasında, gayrimenkulün vergi değerinde tahakkuktan sonra meydana gelen değişiklikler nazara alınmaz.
 
 ## MADDE 22 {#madde-22}
 
-(Değişik:RG-14/4/2021-31454) Harcamalara katılma payları belediyelerce veya bunlara bağlı kuruluşlarca, bu Yönetmelikte yer alan esaslara göre hesaplanarak ilan ve tebliğ edildiği yılı izleyen yıldan itibaren her yıl Nisan ve Ekim aylarında olmak üzere iki yılda ve dört eşit taksitte tahsil olunur. Bu paylar peşin ödemelerde tahakkuk tarihinden itibaren bir ay içinde tahsil olunur. Peşin Tahsil
+Tahsil şekli. (Değişik:RG-14/4/2021-31454) Harcamalara katılma payları belediyelerce veya bunlara bağlı kuruluşlarca, bu Yönetmelikte yer alan esaslara göre hesaplanarak ilan ve tebliğ edildiği yılı izleyen yıldan itibaren her yıl Nisan ve Ekim aylarında olmak üzere iki yılda ve dört eşit taksitte tahsil olunur. Bu paylar peşin ödemelerde tahakkuk tarihinden itibaren bir ay içinde tahsil olunur. Peşin Tahsil
 
 ## MADDE 23 {#madde-23}
 
@@ -100,16 +100,16 @@ Gayrimenkulün satış, hibe ve trampa gibi yollarla devri halinde o tarihe tahs
 
 ## MADDE 24 {#madde-24}
 
-Harcamalara Katılma Payına tabi gayrimenkullerin bir listesi belediyelerce ilgili tapu dairelerine bildirilir. Bu gayrimenkullerin satış, hibe ve trampaları halinde tapu dairesi payın tahsilini sağlamak üzere ilgili Belediyeyi haberdar eder. Pay ödenmedikçe intikal işlemi yapılmaz. İtiraz
+Harcamalara Katılma Payına tabi gayrimenkullerin bir listesi belediyelerce ilgili tapu dairelerine bildirilir. Bu gayrimenkullerin satış, hibe ve trampaları halinde tapu dairesi payın tahsilini sağlamak üzere ilgili Belediyeyi haberdar eder. Pay ödenmedikçe intikal işlemi yapılmaz.
 
 ## MADDE 25 {#madde-25}
 
-Harcamalara Katılma Payları ile ilgili itirazlar 213 sayılı Vergi Usulü Kanunu hükümlerine göre çözümlenir. DÖNDÜNCÜ BÖLÜM Son Hükümler Yürürlük
+İtiraz. Harcamalara Katılma Payları ile ilgili itirazlar 213 sayılı Vergi Usulü Kanunu hükümlerine göre çözümlenir. DÖNDÜNCÜ BÖLÜM Son Hükümler
 
 ## MADDE 26 {#madde-26}
 
-Bu yönetmelik hükümleri 1 Temmuz 1981 tarihinden geçerli olmak üzere yayımı tarihinde yürürlüğe girer. Yürütme
+Yürürlük. Bu yönetmelik hükümleri 1 Temmuz 1981 tarihinden geçerli olmak üzere yayımı tarihinde yürürlüğe girer.
 
 ## MADDE 27 {#madde-27}
 
-Bu yönetmelik hükümleri (Değişik ibare:RG-23/5/2019-30782) Çevre ve Şehircilik Bakanlığınca yürütülür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 21/8/1981 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 23/5/2019 2. 14/4/2021
+Yürütme. Bu yönetmelik hükümleri (Değişik ibare:RG-23/5/2019-30782) Çevre ve Şehircilik Bakanlığınca yürütülür.

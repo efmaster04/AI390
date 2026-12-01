@@ -2,13 +2,17 @@
 {"doc_id": "EX-MEVZUAT-0082", "title": "Belediye Gelirleri Kanunu Genel Tebliği (seri No: 48)", "title_en": "", "language": "tr", "version": "retrieved-2026-12-01", "updated_at": "2026-12-01", "source": "https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?MevzuatTur=9&MevzuatNo=22884&MevzuatTertip=5", "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi", "jurisdiction": "Türkiye", "license_note": "Official legislation text; reproduction permitted under Law No. 5846 art. 31.", "retrieved_at": "2026-12-01", "access": ["public"], "synthetic": false, "review_status": "draft", "keywords": ["teblig"]}
 ---
 
+## Introduction {#introduction}
+
+BELEDİYE GELİRLERİ KANUNU GENEL TEBLİĞİ (SERİ NO: 48)
+
 ## MADDE 1 {#madde-1}
 
-BELEDİYE GELİRLERİ KANUNU GENEL TEBLİĞİ (SERİ NO: 48) Amaç ve kapsam (1) Bu Tebliğin amacı, 15/7/2016 tarihli ve 6728 sayılı Yatırım Ortamının İyileştirilmesi Amacıyla Bazı Kanunlarda Değişiklik Yapılmasına Dair Kanun ile 26/5/1981 tarihli ve 2464 sayılı Belediye Gelirleri Kanununun “İstisnalar” başlıklı Ek 2 nci maddesinin (d) fıkrası ile “İmar ile İlgili Harçlar” başlıklı 80 inci maddesinin ikinci fıkrasında yapılan değişikliklere yönelik hususları açıklamaktır. Yasal düzenlemeler
+Amaç ve kapsam. (1) Bu Tebliğin amacı, 15/7/2016 tarihli ve 6728 sayılı Yatırım Ortamının İyileştirilmesi Amacıyla Bazı Kanunlarda Değişiklik Yapılmasına Dair Kanun ile 26/5/1981 tarihli ve 2464 sayılı Belediye Gelirleri Kanununun “İstisnalar” başlıklı Ek 2 nci maddesinin (d) fıkrası ile “İmar ile İlgili Harçlar” başlıklı 80 inci maddesinin ikinci fıkrasında yapılan değişikliklere yönelik hususları açıklamaktır.
 
 ## MADDE 2 {#madde-2}
 
-(1) 6728 sayılı Kanunun 41 inci maddesi ile 2464 sayılı Kanunun “İstisnalar” başlıklı Ek 2 nci maddesinin (d) fıkrasında yer alan "Kültür ve Turizm Bakanlığı" ibaresi "Yatırım Teşvik Belgesi kapsamında inşa edilen binalar, Kültür ve Turizm Bakanlığı" şeklinde değiştirilmiştir. (2) 6728 sayılı Kanunun 42 nci maddesi ile 2464 sayılı Kanunun “İmar ile İlgili Harçlar” başlıklı 80 inci maddesinin ikinci fıkrasında yer alan "7269 sayılı" ibaresi "Yatırım Teşvik Belgesi kapsamında inşa edilen yapı ve tesisler, 7269 sayılı" şeklinde değiştirilmiştir. (3) Söz konusu değişikliklerin yürürlük tarihi 6728 sayılı Kanunun yayım tarihi (9/8/2016) olarak belirlenmiştir. Yatırım Teşvik Belgesi kapsamında inşa edilen binalar için bina inşaat harcı istisnası uygulaması
+Yasal düzenlemeler. (1) 6728 sayılı Kanunun 41 inci maddesi ile 2464 sayılı Kanunun “İstisnalar” başlıklı Ek 2 nci maddesinin (d) fıkrasında yer alan "Kültür ve Turizm Bakanlığı" ibaresi "Yatırım Teşvik Belgesi kapsamında inşa edilen binalar, Kültür ve Turizm Bakanlığı" şeklinde değiştirilmiştir. (2) 6728 sayılı Kanunun 42 nci maddesi ile 2464 sayılı Kanunun “İmar ile İlgili Harçlar” başlıklı 80 inci maddesinin ikinci fıkrasında yer alan "7269 sayılı" ibaresi "Yatırım Teşvik Belgesi kapsamında inşa edilen yapı ve tesisler, 7269 sayılı" şeklinde değiştirilmiştir. (3) Söz konusu değişikliklerin yürürlük tarihi 6728 sayılı Kanunun yayım tarihi (9/8/2016) olarak belirlenmiştir. Yatırım Teşvik Belgesi kapsamında inşa edilen binalar için bina inşaat harcı istisnası uygulaması
 
 ## MADDE 3 {#madde-3}
 
@@ -20,12 +24,12 @@ BELEDİYE GELİRLERİ KANUNU GENEL TEBLİĞİ (SERİ NO: 48) Amaç ve kapsam (1)
 
 ## MADDE 5 {#madde-5}
 
-(1) Yatırım Teşvik Belgesinin iptali durumunda, bu belge kapsamında inşa edilen binalar (ilave ve tadiller dahil) ile yapı ve tesislere ilişkin olarak istisnadan faydalanıldığı için tahsil edilmeyen bina inşaat harcı ve imar ile ilgili harçlar, 4/1/1961 tarihli ve 213 sayılı Vergi Usul Kanunu ve 21/7/1953 tarihli ve 6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun hükümleri çerçevesinde ilgili belediyelerce tahsil edilecektir. Yürürlük
+(1) Yatırım Teşvik Belgesinin iptali durumunda, bu belge kapsamında inşa edilen binalar (ilave ve tadiller dahil) ile yapı ve tesislere ilişkin olarak istisnadan faydalanıldığı için tahsil edilmeyen bina inşaat harcı ve imar ile ilgili harçlar, 4/1/1961 tarihli ve 213 sayılı Vergi Usul Kanunu ve 21/7/1953 tarihli ve 6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun hükümleri çerçevesinde ilgili belediyelerce tahsil edilecektir.
 
 ## MADDE 6 {#madde-6}
 
-(1) Bu Tebliğ 9/8/2016 tarihinden geçerli olmak üzere yayımı tarihinde yürürlüğe girer. Yürütme
+Yürürlük. (1) Bu Tebliğ 9/8/2016 tarihinden geçerli olmak üzere yayımı tarihinde yürürlüğe girer.
 
 ## MADDE 7 {#madde-7}
 
-(1) Bu Tebliğ hükümlerini Maliye Bakanı yürütür.
+Yürütme. (1) Bu Tebliğ hükümlerini Maliye Bakanı yürütür.

@@ -4,11 +4,11 @@
 
 ## MADDE 1 {#madde-1}
 
-BELEDİYELER İMAR UYGULAMALARI YARDIM YÖNETMELİĞİ AMAÇ: Belediyelerin imar uygulamalarına yardım yapmak, imar planlarının uygulanması konusunda Belediyeleri teşvik etmek ve desteklemektir. Kapsam:
+BELEDİYELER İMAR UYGULAMALARI YARDIM YÖNETMELİĞİ AMAÇ: Belediyelerin imar uygulamalarına yardım yapmak, imar planlarının uygulanması konusunda Belediyeleri teşvik etmek ve desteklemektir.
 
 ## MADDE 2 {#madde-2}
 
-(Değişik: RG 19/7/1985-18816) Belediyelerin imar uygulamalarına yardım amacıyla Bayındırlık ve İskân Bakanlığı Bütçesinde yer alan ödeneklerin tahsisi, harcama mahsup ve denetimi bu yönetmelik esaslarına göre yapılır. Genel Bütçe Gelirlerinden verilen fon'un tahsisi, harcama, mahsup ve denetimi bu yönetmelik esaslarına göre yapılır. Yardıma Konu Olan Hizmetler:
+Kapsam. ) (Değişik: RG 19/7/1985-18816) Belediyelerin imar uygulamalarına yardım amacıyla Bayındırlık ve İskân Bakanlığı Bütçesinde yer alan ödeneklerin tahsisi, harcama mahsup ve denetimi bu yönetmelik esaslarına göre yapılır. Genel Bütçe Gelirlerinden verilen fon'un tahsisi, harcama, mahsup ve denetimi bu yönetmelik esaslarına göre yapılır. Yardıma Konu Olan Hizmetler:
 
 ## MADDE 3 {#madde-3}
 
@@ -44,11 +44,11 @@ BELEDİYELER İMAR UYGULAMALARI YARDIM YÖNETMELİĞİ AMAÇ: Belediyelerin imar
 
 ## MADDE 11 {#madde-11}
 
-Birden fazla proje için yardım isteğinde bulunan Belediyeler hangi projenin öncelikle uygulamasının gerekli olduğunu istek yazılarında ayrıca belirtirler. Bildirilmediği takdirde önceliği Bakanlıkça tespit edilir. Tahsis:
+Birden fazla proje için yardım isteğinde bulunan Belediyeler hangi projenin öncelikle uygulamasının gerekli olduğunu istek yazılarında ayrıca belirtirler. Bildirilmediği takdirde önceliği Bakanlıkça tespit edilir.
 
 ## MADDE 12 {#madde-12}
 
-Tahsis edilen ve belirli bir proje adına belediyelere gönderilen kamulaştırma ve düzenleme ödenekleri, ödeneğin tahsisinden önce Belediyelerin kendi imkanları ile veya borçlanma suretiyle yaptıkları kamulaştırma ve düzenleme işlerinde kullanılamaz. Bunlar karşılık gösterilerek Belediye Bütçesine aktarılamaz.
+Tahsis. Tahsis edilen ve belirli bir proje adına belediyelere gönderilen kamulaştırma ve düzenleme ödenekleri, ödeneğin tahsisinden önce Belediyelerin kendi imkanları ile veya borçlanma suretiyle yaptıkları kamulaştırma ve düzenleme işlerinde kullanılamaz. Bunlar karşılık gösterilerek Belediye Bütçesine aktarılamaz.
 
 ## MADDE 13 {#madde-13}
 
@@ -68,11 +68,11 @@ Bakanlıkça onaylı ve belirli bir proje adına gönderilen kamulaştırma ve d
 
 ## MADDE 17 {#madde-17}
 
-(Değişik: RG 15/9/1984-18516) Mahsup İşlemleri: a) Emanet usulü ile yapılan düzenleme işlerinde, projesine ve keşfine göre imalat için gerekli malzeme alımlarına ait fatura asıllarının mahsup işlemlerinin yapılmak üzere Bakanlığa gönderilecek sarf belgelerine eklenmesi gereklidir. b) Malzeme Belediyeden olmak üzere gönderilen ödenek sadece işçilik için kullanılmak istendiği takdirde işçilik analizleri ile işçi bordroları ve puantaj cetvellerinin sarf belgelerine eklenerek Bakanlığa gönderilmesi gereklidir. c) Kamulaştırma ve düzenleme işlerine ilişkin sarf belgelerinin bir örneği Bayındırlık ve İskan Bakanlığına gönderilir. Sarfların amacına ve usulüne uygun olarak yapılıp yapılmadığı Bakanlıkça Valiliğe ve Belediyesine bildirilir. Denetim:
+(Değişik: RG 15/9/1984-18516) Mahsup İşlemleri: a) Emanet usulü ile yapılan düzenleme işlerinde, projesine ve keşfine göre imalat için gerekli malzeme alımlarına ait fatura asıllarının mahsup işlemlerinin yapılmak üzere Bakanlığa gönderilecek sarf belgelerine eklenmesi gereklidir. b) Malzeme Belediyeden olmak üzere gönderilen ödenek sadece işçilik için kullanılmak istendiği takdirde işçilik analizleri ile işçi bordroları ve puantaj cetvellerinin sarf belgelerine eklenerek Bakanlığa gönderilmesi gereklidir. c) Kamulaştırma ve düzenleme işlerine ilişkin sarf belgelerinin bir örneği Bayındırlık ve İskan Bakanlığına gönderilir. Sarfların amacına ve usulüne uygun olarak yapılıp yapılmadığı Bakanlıkça Valiliğe ve Belediyesine bildirilir.
 
 ## MADDE 18 {#madde-18}
 
-(Değişik: RG 15/9/1984-18516) Tahsis edilen ödeneklerin yerinde projesine ve talimatlara uygun olarak kullanılıp kullanılmadığı Bayındırlık ve İskan Müdürlükleri ve gerektiğinde Teknik Araştırma ve Uygulama Genel Müdürlüğü elemanları tarafından denetlenir.
+Denetim. ) (Değişik: RG 15/9/1984-18516) Tahsis edilen ödeneklerin yerinde projesine ve talimatlara uygun olarak kullanılıp kullanılmadığı Bayındırlık ve İskan Müdürlükleri ve gerektiğinde Teknik Araştırma ve Uygulama Genel Müdürlüğü elemanları tarafından denetlenir.
 
 ## MADDE 19 {#madde-19}
 
