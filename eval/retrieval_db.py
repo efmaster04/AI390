@@ -1,8 +1,9 @@
 """Measure the Week 3 retrieval benchmark against a local SQLite index."""
 import argparse
+from collections import defaultdict
 import json
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 
 from eval.retrieval_week3 import git_state, score_retrieval
 from eval.stats import wilson_ci
@@ -43,6 +44,8 @@ def configure_models(retriever, modes, rerank):
 
 def measure(retriever, cases, mode, k, rerank):
     rows, scores, latencies = [], [], []
+    language_hits = defaultdict(list)
+    response = retriever.search("su aboneliği", role="public", k=k, mode=mode, rerank=rerank)
     for case in cases:
         response = retriever.search(case["text"], role="public", k=k, mode=mode, rerank=rerank)
         results = response["results"]
@@ -51,6 +54,9 @@ def measure(retriever, cases, mode, k, rerank):
             score = score_retrieval(results, case["gold"], gold_groups=case.get("gold_groups"))
             scores.append(score)
             first_rank = score["first_relevant_rank"]
+            language = case.get("lang") or case.get("language")
+            if language and k >= 5:
+                language_hits[language].append(score["hit"]["5"])
         latencies.append(response["timings_s"]["total"])
         rows.append({
             "case_id": case["id"],
@@ -62,9 +68,10 @@ def measure(retriever, cases, mode, k, rerank):
 
     n = len(scores)
     hits = {}
-    for cutoff in ("1", "3", "5", "10"):
-        value, lower, upper = wilson_ci(sum(score["hit"][cutoff] for score in scores), n)
-        hits[cutoff] = {"value": value, "n": n, "ci95": [lower, upper]}
+    for cutoff in (1, 3, 5, 10):
+        if cutoff <= k:
+            value, lower, upper = wilson_ci(sum(score["hit"][str(cutoff)] for score in scores), n)
+            hits[str(cutoff)] = {"value": value, "n": n, "ci95": [lower, upper]}
     return rows, {
         "status": "ok",
         "mode_used": response["mode_used"],
@@ -72,6 +79,9 @@ def measure(retriever, cases, mode, k, rerank):
         "hit_at_k": hits,
         "mrr": {"value": mean(score["reciprocal_rank"] for score in scores), "n": n},
         "mean_latency_s": mean(latencies),
+        "latency_p50_s": median(latencies),
+        **({"by_language": {lang: {"hit_at_5": mean(values), "n": len(values)}
+                            for lang, values in sorted(language_hits.items())}} if language_hits else {}),
     }
 
 
@@ -86,7 +96,7 @@ def run(db_path, out_dir, *, modes=DEFAULT_MODES, rerank=True, k=10):
     if not n_answerable:
         raise ValueError("Need answerable questions to measure retrieval")
 
-    retriever = SqliteRetriever(db_path, caller="eval.retrieval_db")
+    retriever = SqliteRetriever(db_path, log=False, caller="eval.retrieval_db")
     if not 1 <= k <= retriever.config["candidate_k"]:
         raise ValueError("k must be between 1 and candidate_k")
     stats = retriever.stats()

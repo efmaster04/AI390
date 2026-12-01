@@ -10,9 +10,15 @@ import unicodedata
 from src.rag.corpus import clean
 from src.rag.external import DEFAULT_EXTERNAL, SLUG, parse_document, screen_personal, validate_meta
 
+ARTICLE_LABEL = r"(?i:(?:(?:GEÇ[İI]C[İI]|EK)\s+)?MADDE)"
+ARTICLE = rf"{ARTICLE_LABEL}(?:\s*:\s*|\s+)\d+(?i:/?[A-Z])?(?![\w/])"
+ORDINAL = (r"(?-i:(?:ON\s*)?(?:B[İI]R[İI]NC[İI]|[İI]K[İI]NC[İI]|ÜÇÜNCÜ|"
+           r"DÖRDÜNCÜ|BEŞ[İI]NC[İI]|ALTINCI|YED[İI]NC[İI]|SEK[İI]Z[İI]NC[İI]|"
+           r"DOKUZUNCU)|ONUNCU)")
+PART = rf"{ORDINAL}\s+(?i:BÖLÜM|KISIM)\b"
 HEADING = re.compile(
-    r"^(?:#{1,6}\s+(.+)|((?:GEÇİCİ\s+)?MADDE\s+\d+[A-Z]?)\s*[-–—.:)]?\s*(.*)|"
-    r"([^\W\d_]+\s+(?:BÖLÜM|KISIM)\b.*)|((?:\d+\.)+\d*\s+.+|\d+\)\s+.+|\d+(?:\.\d+)+\s+.+))$", re.I)
+    rf"^(?:#{{1,6}}\s+(.+)|({ARTICLE})\s*[-–—.:)]?\s*(.*)|"
+    rf"({PART}.*)|((?:\d+\.)+\d*\s+.+|\d+\)\s+.+|\d+(?:\.\d+)+\s+.+))$")
 
 
 MIN_SECTION_WORDS = 15
@@ -34,6 +40,8 @@ def split_sections(raw):
             found = True
             sections.append((heading, "\n".join(lines).strip()))
             heading = next(s for s in (match[1], match[2], match[4], match[5]) if s)
+            if match[2]:
+                heading = " ".join(heading.replace(":", " ").split())
             lines = [match[3]] if match[3] else []
         else:
             lines.append(line)

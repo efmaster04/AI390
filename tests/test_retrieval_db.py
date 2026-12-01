@@ -2,6 +2,8 @@ from datetime import datetime
 import json
 from shutil import copyfile
 
+import pytest
+
 from eval import retrieval_db
 from eval.stats import wilson_ci
 from eval.week3_provenance import CASES, read_cases
@@ -21,11 +23,13 @@ def test_retrieval_db_cli_without_embeddings(tmp_path, monkeypatch):
 
     def git_state():
         assert not out.exists()
-        assert SqliteRetriever(db).recent_searches() == []
+        assert SqliteRetriever(db, log=False).recent_searches() == []
         return {"commit": "a" * 40, "dirty": True}
 
     monkeypatch.setattr(retrieval_db, "git_state", git_state)
+    original = db.read_bytes()
     retrieval_db.main(["--db", str(db), "--out-dir", str(out), "--no-rerank"])
+    assert db.read_bytes() == original
 
     summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
     assert summary["script"] == "eval/retrieval_db.py"
@@ -35,7 +39,7 @@ def test_retrieval_db_cli_without_embeddings(tmp_path, monkeypatch):
     assert summary["k"] == 10 and summary["rerank_requested"] is False
 
     stats = summary["db_stats"]
-    assert stats == SqliteRetriever(db).stats()
+    assert stats == SqliteRetriever(db, log=False).stats()
     assert stats["documents"] == sum(stats["publishers"].values()) == 1
     assert stats["chunks"] > 0 and stats["embeddings"] == 0
     assert len(stats["corpus_sha256"]) == 64
@@ -69,7 +73,33 @@ def test_retrieval_db_cli_without_embeddings(tmp_path, monkeypatch):
         assert bm25["hit_at_k"][str(k)] == {"value": value, "n": n, "ci95": [lower, upper]}
     assert bm25["mrr"] == {"value": sum(1 / rank for rank in ranks if rank) / n, "n": n}
 
-    logs = SqliteRetriever(db).recent_searches(len(cases) + 1)
-    assert len(logs) == len(cases)
-    assert all((log["caller"], log["role"], log["mode"], log["k"]) ==
-               ("eval.retrieval_db", "public", "bm25", 10) for log in logs)
+    assert SqliteRetriever(db, log=False).recent_searches() == []
+
+
+@pytest.mark.parametrize("k,cutoffs", [(3, {"1", "3"}), (5, {"1", "3", "5"})])
+def test_warmup_latency_and_language_metrics(k, cutoffs):
+    class FakeRetriever:
+        def __init__(self):
+            self.calls = []
+
+        def search(self, query, *, role, k, mode, rerank):
+            self.calls.append((query, mode, rerank))
+            results = [{"rank": 1, "passage_id": "d#p", "doc_id": "d", "chunk_id": "c", "text": "gold"}]
+            return {"results": results if query == "case tr" else [], "mode_used": mode,
+                    "rerank": rerank, "timings_s": {"total": {"case tr": 1, "case en": 3}.get(query, 99)}}
+
+    cases = [dict(id=lang, text=f"case {lang}", lang=lang, answerable=True,
+                  gold=[{"passage_id": "d#p", "quote": "gold"}]) for lang in ("tr", "en")]
+    retriever = FakeRetriever()
+    for mode in ("bm25", "dense", "hybrid"):
+        rows, summary = retrieval_db.measure(retriever, cases, mode, k, rerank=True)
+        assert retriever.calls[-3:] == [("su aboneliği", mode, True), ("case tr", mode, True),
+                                       ("case en", mode, True)]
+        assert len(rows) == 2
+        assert summary["mean_latency_s"] == summary["latency_p50_s"] == 2
+        assert set(summary["hit_at_k"]) == cutoffs
+        if k >= 5:
+            assert summary["by_language"] == {"tr": {"hit_at_5": 1, "n": 1},
+                                              "en": {"hit_at_5": 0, "n": 1}}
+        else:
+            assert "by_language" not in summary

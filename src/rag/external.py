@@ -12,13 +12,19 @@ DEFAULT_EXTERNAL = ROOT / "data/corpus/external"
 SLUG = r"[a-z0-9]+(?:-[a-z0-9]+)*"
 FIELDS = set("doc_id title title_en language version updated_at source publisher jurisdiction "
              "license_note retrieved_at access synthetic review_status keywords".split())
+MOBILE_OPERATOR = r"5[0-5]\d"
+MOBILE_NUMBER = rf"(?:{MOBILE_OPERATOR}|\({MOBILE_OPERATOR}\))"
 PERSONAL = {
     "email": r"[\w.+%-]+@[\w.-]+\.[^\W\d_]{2,}",
-    # A prefix (+90 or 0) or the usual 3-3-2-2 grouping is required. A bare run of digits and
-    # separators also matches amounts and table rows in legislation ("5.000.000.000", "50 100 150 200").
-    "mobile phone": r"(?<![\d.,])(?:(?:\+90|0090|0)[ (]*5\d{2}[ ).-]*\d{3}[ .-]?\d{2}[ .-]?\d{2}|\(?5\d{2}\)?[ -]\d{3}[ -]\d{2}[ -]\d{2})(?![\d.,]\d)",
+    # Öneksiz numarada operatör ile sonraki üç hane arasında ayraç gerekir.
+    "mobile phone": (
+        rf"(?<!\d)(?<!\d[.,-])(?:(?:\+90|0090|90|0)[ .-]?{MOBILE_NUMBER}[ .-]?|"
+        rf"\(0{MOBILE_OPERATOR}\)[ .-]?|{MOBILE_NUMBER}[ .-])"
+        r"\d{3}[ .-]?\d{2}[ .-]?\d{2}(?!(?:[.,-])?\d)"
+    ),
     "11-digit identity number": r"(?<!\d)\d{11}(?!\d)",
 }
+PERSONAL_PATTERN = re.compile("|".join(f"(?:{pattern})" for pattern in PERSONAL.values()))
 
 
 @dataclass(frozen=True)

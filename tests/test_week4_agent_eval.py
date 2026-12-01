@@ -38,7 +38,7 @@ def test_scripted_state_gates_cost_and_named_failures(tmp_path, monkeypatch):
     data = runner.run(args)
     assert data["complete"] and data["task_success"]["value"] == 2/3
     assert data["task_success"]["n"] == 3 and len(data["task_success"]["ci95"]) == 2
-    assert data["prompt_version"] == "v2" and len(data["testset_sha256"]) == 64
+    assert data["prompt_version"] == "v3" and len(data["testset_sha256"]) == 64
     assert data["mean_steps"] == 8/3 and data["mean_tool_calls"] == 4/3
     assert data["stop_reasons"] == {"final": 4}
     assert data["latency_p50_s"] >= 0 and data["input_tokens"] == 800 and data["output_tokens"] == 80
@@ -113,4 +113,27 @@ def test_db_eval_records_retrieval_provenance(tmp_path, monkeypatch):
     summary = json.loads((args.out_dir / "summary.json").read_text())
     assert (summary["retrieval"], summary["mode_used"], summary["db_path"]) == ("db", "bm25", str(path))
     assert summary["chunk_count"] == stats["chunks"] and summary["corpus_sha256"] == stats["corpus_sha256"]
+    assert summary["model_fallback_reason"] is None
     assert SqliteRetriever(path).recent_searches(1)[0]["caller"] == "eval.agent_tasks"
+
+
+def test_db_eval_reports_model_loading_failure(tmp_path, monkeypatch):
+    from scripts.build_index import build_index
+    from src.rag import models
+    from src.rag.store import SqliteRetriever
+
+    path = tmp_path / "test.sqlite"
+    build_index(path, no_embed=True, external_dir=tmp_path / "no-external")
+    monkeypatch.setattr(SqliteRetriever, "has_embeddings", property(lambda self: True))
+
+    def unavailable(config):
+        raise OSError("model weights unavailable")
+
+    monkeypatch.setattr(models, "LocalModels", unavailable)
+    args = select(tmp_path, monkeypatch, {"W4-T10": [
+        tool("search_documents", query="nikâh"), action("112")
+    ]}, "--retrieval", "db", "--db", str(path))
+    runner.run(args)
+    summary = json.loads((args.out_dir / "summary.json").read_text())
+    assert summary["mode_used"] == "bm25"
+    assert summary["model_fallback_reason"] == "Local embedding model unavailable (OSError)"

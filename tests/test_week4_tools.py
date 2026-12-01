@@ -78,7 +78,8 @@ def test_search_documents_maps_and_limits_public_passages():
     output = registry.call("search_documents", {"query": "park"})
     assert retriever.calls == [("park", "public", 5)]
     assert output == {"ok": True, "result": {"passages": [
-        {"n": n, "doc_id": f"YV-D00{n}", "title": "Park guide", "section": "Hours", "text": "x" * 300}
+        {"n": n, "doc_id": f"YV-D00{n}", "title": "Park guide", "section": "Hours", "text": "x" * 300,
+         "publisher": "Yeşilvadi Belediyesi (fictional)", "jurisdiction": "Yeşilvadi", "synthetic": True}
         for n in range(1, 6)
     ]}}
     from src.agent.context import ContextPolicy, render
@@ -231,12 +232,15 @@ def test_schema_matches_entire_ascii_pattern(value):
     assert validate({"type": "string", "pattern": r"\d{4}"}, value)
 
 
-def test_search_includes_publisher_when_available(registry):
+def test_search_includes_metadata_when_available(registry):
     class Published:
         def search(self, query, *, role, k):
             return {"results": [dict(doc_id="EX-SA-0001", title="Guide", heading="Hours",
-                                     text="Open today", publisher="Sample")]}
+                                     text="Open today", publisher="Sample", jurisdiction="Istanbul", synthetic=0)]}
 
     registry.context.retriever = Published()
     output = registry.call("search_documents", {"query": "hours"})
-    assert output["result"]["passages"][0]["publisher"] == "Sample"
+    passage = output["result"]["passages"][0]
+    assert passage["publisher"] == "Sample"
+    assert passage["jurisdiction"] == "Istanbul"
+    assert passage["synthetic"] is False

@@ -1,3 +1,4 @@
+from contextlib import closing
 import json
 import sqlite3
 
@@ -129,3 +130,54 @@ def test_external_provenance_and_changed_search_text(tmp_path):
     assert len(models.batches) == len(models.batches[0]) == 1
     row, = SqliteRetriever(path).search("kitaplık", mode="auto")["results"]
     assert (row["publisher"], row["jurisdiction"], row["synthetic"]) == ("Sample", "Example Town", False)
+
+
+def test_connection_settings_and_read_only_access(database):
+    original = database.read_bytes()
+    read_only = SqliteRetriever(database, log=False)
+    with read_only._connection() as db:
+        assert db.execute("PRAGMA busy_timeout").fetchone()[0] == 5000
+        with pytest.raises(sqlite3.OperationalError, match="readonly"):
+            db.execute("CREATE INDEX chunks_doc_id ON chunks(doc_id)")
+    assert read_only.search("nikâh", mode="bm25")["results"]
+    assert read_only.recent_searches() == []
+    assert database.read_bytes() == original
+    with SqliteRetriever(database)._connection() as db:
+        assert db.execute("PRAGMA journal_mode").fetchone()[0] == "wal"
+        assert db.execute("PRAGMA busy_timeout").fetchone()[0] == 5000
+        assert [row["name"] for row in db.execute("PRAGMA index_info(chunks_doc_id)")] == ["doc_id"]
+
+
+def test_query_cap_is_shared_by_lexical_dense_reranking_and_audit(tmp_path):
+    class RecordingModels(Models):
+        def encode(self, texts, kind):
+            if kind == "query":
+                self.encoded_queries = texts
+            return super().encode(texts, kind)
+
+        def rerank(self, query, texts):
+            self.reranked_query = query
+            return super().rerank(query, texts)
+
+    models = RecordingModels()
+    path = tmp_path / "index.sqlite"
+    build_index(path, models=models, external_dir=NO_EXTERNAL)
+    store = SqliteRetriever(path, models=models)
+    prefix = "nikâh 12345678901 test@example.org +90-532-123-45-67"
+    query = prefix.ljust(2000) + " çöp"
+    lexical = store.search(query, mode="bm25", rerank=False)
+    assert lexical["candidate_passage_ids"] == store.search(prefix, mode="bm25", rerank=False)["candidate_passage_ids"]
+    response = store.search(query, mode="hybrid")
+    assert response["query"] == models.encoded_queries[0] == models.reranked_query == query[:2000]
+    log = store.recent_searches(1)[0]
+    assert log["query"].rstrip() == "nikâh [redacted] [redacted] [redacted]"
+    assert json.loads(log["timings_json"])["query_truncated"] is True
+
+
+def test_missing_document_provenance_columns(database):
+    with closing(sqlite3.connect(database)) as db:
+        db.execute("ALTER TABLE documents DROP COLUMN synthetic")
+        db.execute("ALTER TABLE documents DROP COLUMN jurisdiction")
+    rows = SqliteRetriever(database, log=False).search("nikâh", mode="bm25")["results"]
+    assert rows
+    assert all(row["synthetic"] is True and row["jurisdiction"] == "Yeşilvadi" for row in rows)

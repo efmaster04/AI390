@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
 
+import pytest
+
 from scripts import prepare_external
 from src.rag.external import FIELDS, load_external, validate_meta
 
@@ -35,7 +37,7 @@ def read_rows(path):
 
 def test_clean_text():
     text = (
-        "Kanun\nNumarası : 1608\nBirinci\nBölüm\nGenel hükümler\n"
+        "Kanun\nNumarası : 1608\nBİRİNCİ\nBölüm\nGenel hükümler\n"
         "Madde\n1 – (Değişik: örnek) 5393 sayılı Kanunun 15 inci maddesi ve Madde 3 uyarınca. "
         "geçici\nmadde 2/a—Geçiş. EK MADDE 3 Ek hüküm. "
         "ONBİRİNCİ KISIM Son hükümler. MADDE 4 Son madde."
@@ -62,7 +64,7 @@ def test_manifest_and_ids(tmp_path):
     rows = read_rows(output / "import_manifest.jsonl")
     assert rows == read_rows(repeat / "import_manifest.jsonl")
     assert [row["meta"]["doc_id"] for row in rows] == [
-        "EX-MEVZUAT-0001", "EX-ISKI-0001", "EX-IBB-0002",
+        "EX-MEVZUAT-0001", "EX-ISKI-0001", "EX-IBB-0001",
     ]
     for row in rows:
         meta = row["meta"]
@@ -88,9 +90,89 @@ def test_import_continues_after_rejection(tmp_path, monkeypatch, capsys):
     prepare_external.main(["--raw", str(raw), "--out", str(staged), "--import"])
     docs = load_external(external)
     assert [(doc.doc_id, doc.passages[0].text) for doc in docs] == [
-        ("EX-IBB-0002", "Son hüküm."), ("EX-MEVZUAT-0001", "İlk hüküm."),
+        ("EX-IBB-0001", "Son hüküm."), ("EX-MEVZUAT-0001", "İlk hüküm."),
     ]
     rejected = read_rows(staged / "rejected.jsonl")
     assert [row["line"] for row in rejected] == [2, 3]
     assert rejected[1]["reason"] == "personal data pattern: 11-digit identity number"
     assert "Alınan belge: 2, atlanan belge: 2, toplam kelime: 10" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("title", [
+    "BEŞERİ TIBBİ ÜRÜNLER", "Homeopatik Tıbbi Ürünler", "İleri Tedavi Tıbbi Ürünleri",
+    "TIBBİ CİHAZ", "Silah Yönetmeliği", "KORUCULAR", "Olağanüstü Hal", "KÖMÜR",
+    "Rödövans", "Hayvan Deneyleri", "Deneysel ve Diğer Bilimsel Amaçlar İçin",
+    "ISLAH", "Etik Kurullar",
+])
+def test_off_topic_title(tmp_path, title):
+    make_raw(tmp_path)
+    manifest = tmp_path / "manifest.jsonl"
+    first = read_rows(manifest)[0]
+    manifest.write_text(json.dumps({**first, "title": title}) + "\n")
+    out = tmp_path / "staged"
+    assert prepare_external.prepare(tmp_path, out) == (0, 1, 0)
+    assert [row["reason"] for row in read_rows(out / "rejected.jsonl")] == ["off-topic title"]
+
+
+def test_duplicate_keys_and_numbering(tmp_path):
+    make_raw(tmp_path)
+    manifest = tmp_path / "manifest.jsonl"
+    sample = read_rows(manifest)[0]
+    ordinances = {"mevzuat_no": "42", "tur": 7, "tertip": "5"}
+    rows = [
+        dict(sample, title="Kömür Yönetmeliği"),
+        dict(sample, title="Tıbbi Atıkların Kontrolü", **ordinances),
+        dict(sample, title="Başka başlık", **{**ordinances, "tur": "7"}),
+        dict(sample, title=" TIBBİ   ATIKLARIN KONTROLÜ! "),
+        dict(sample, title="Asansör Yönetmeliği"),
+        dict(sample, title="Asansör Yönetmeliği", publisher="Başka yayıncı"),
+    ]
+    manifest.write_text("".join(json.dumps(row) + "\n" for row in rows))
+    out = tmp_path / "staged"
+    assert prepare_external.prepare(tmp_path, out)[:2] == (3, 3)
+    assert [row["reason"] for row in read_rows(out / "rejected.jsonl")] == [
+        "off-topic title", "duplicate", "duplicate",
+    ]
+    assert [(row["meta"]["doc_id"], row["meta"]["title"])
+            for row in read_rows(out / "import_manifest.jsonl")] == [
+        ("EX-MEVZUAT-0001", "Tıbbi Atıkların Kontrolü"),
+        ("EX-MEVZUAT-0002", "Asansör Yönetmeliği"),
+        ("EX-MEVZUAT-0003", "Asansör Yönetmeliği"),
+    ]
+
+
+def test_contents_and_page_fragments_are_removed_before_joining():
+    raw = """Yönetmelik
+İÇİNDEKİLER
+MADDE 1 ..... 12
+MADDE 2 13
+Sarı başlık 3
+1. Noktasız içindekiler girdisi
+Dağınık girdi . . . . 3
+Başka bir içindekiler satırı
+
+DÖRDÜNCÜ BÖLÜM
+Madde: 22 – Kanunun altıncı kısmının dördüncü bölümü uygulanır.
+7
+..... 12
+. . . . 3
+Ek hüküm burada devam eder.
+MADDE 2/A – Yeni hüküm.
+"""
+    assert prepare_external.clean_text(raw).splitlines() == [
+        "Yönetmelik",
+        "DÖRDÜNCÜ BÖLÜM",
+        "MADDE 22 – Kanunun altıncı kısmının dördüncü bölümü uygulanır. Ek hüküm burada devam eder.",
+        "MADDE 2/A – Yeni hüküm.",
+    ]
+
+
+def test_article_number_on_its_own_raw_line_is_kept():
+    assert prepare_external.clean_text("Madde\n22\n- Hüküm.") == "MADDE 22 - Hüküm.\n"
+
+
+@pytest.mark.parametrize("separator", ["", "I\n", "1\n"])
+def test_contents_followed_by_plan_without_article_headings(separator):
+    raw = ("İÇİNDEKİLER\nMADDE NO SAYFA NO\nA. Amaç 2\nB. Kapsam 3-5\n"
+           + separator + "HAVZA KORUMA PLANI\nA. AMAÇ\nPlan koruma bölgesini tanımlar.\n")
+    assert prepare_external.clean_text(raw) == "HAVZA KORUMA PLANI A. AMAÇ Plan koruma bölgesini tanımlar.\n"
