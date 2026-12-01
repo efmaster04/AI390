@@ -205,6 +205,26 @@ def run(args):
     if args.retrieval == "hybrid":
         from src.rag.retrieval import Retriever
         retriever = Retriever(cache_dir=out / "retrieval_cache")
+    elif args.retrieval == "db":
+        from src.rag.models import LocalModels
+        from src.rag.store import SqliteRetriever
+
+        class EvalRetriever(SqliteRetriever):
+            def search(self, query, *, role="public", k=5):
+                result = super().search(query, role=role, k=k, mode="auto")
+                meta["mode_used"] = result["mode_used"]
+                return result
+
+        retriever = EvalRetriever(args.db, caller="eval.agent_tasks")
+        if retriever.has_embeddings:
+            try:
+                retriever.models = LocalModels(retriever.config)
+            except (ImportError, OSError, RuntimeError):
+                pass
+        stats = retriever.stats()
+        meta.update(mode_used=retriever.auto_mode, db_path=str(retriever.path),
+                    chunk_count=stats["chunks"], corpus_sha256=stats["corpus_sha256"])
+        checkpoint()
     else:
         retriever = LexicalRetriever()
     api = FakeMunicipalAPI()
@@ -250,7 +270,8 @@ def parser():
     cli.add_argument("--model", default="gemini-3.1-flash-lite")
     cli.add_argument("--tasks", type=Path, default=ROOT / "eval/testsets/week4_tasks.jsonl")
     cli.add_argument("--out-dir", type=Path)
-    cli.add_argument("--retrieval", choices=("bm25", "hybrid"), default="bm25")
+    cli.add_argument("--retrieval", choices=("bm25", "hybrid", "db"), default="bm25")
+    cli.add_argument("--db", type=Path, default=ROOT / "data/index/beldesk.sqlite")
     cli.add_argument("--limit", type=int)
     cli.add_argument("--task-id")
     cli.add_argument("--sleep", type=float, default=4.5)

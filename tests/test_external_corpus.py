@@ -1,0 +1,90 @@
+import json
+from pathlib import Path
+import shutil
+
+import pytest
+
+from scripts.import_external import import_file, main, split_sections
+from src.rag.external import DEFAULT_EXTERNAL, FIELDS, load_external
+
+EXAMPLE = DEFAULT_EXTERNAL / "_sample/sample/EX-SA-0001.md"
+RAW = EXAMPLE.read_text()
+META = json.loads(RAW.split("---")[1])
+BODY = RAW.split("---")[2]
+
+
+def document(tmp_path, meta, body=BODY):
+    path = tmp_path / "sample" / EXAMPLE.name
+    path.parent.mkdir(exist_ok=True)
+    path.write_text("---\n" + json.dumps(meta) + "\n---\n" + body)
+    return path
+
+
+def test_valid_and_underscore(tmp_path):
+    shutil.copytree(DEFAULT_EXTERNAL / "_sample", tmp_path / "_sample")
+    assert load_external(tmp_path) == []
+    document(tmp_path, META)
+    doc, = load_external(tmp_path)
+    assert (doc.publisher, doc.jurisdiction, doc.synthetic) == ("Sample", "Example Town", False)
+    assert doc.passages[0].passage_id == "EX-SA-0001#notice"
+
+
+@pytest.mark.parametrize("key", sorted(FIELDS))
+def test_missing_field(tmp_path, key):
+    document(tmp_path, {k: v for k, v in META.items() if k != key})
+    with pytest.raises(ValueError):
+        load_external(tmp_path)
+
+
+@pytest.mark.parametrize("key,value", [
+    ("doc_id", "EX-X-001"), ("doc_id", "EX-SA-9999"), ("title", " "), ("title_en", None),
+    ("language", "de"), ("version", 1), ("updated_at", "2026-02-29"), ("source", "http://example.org"),
+    ("source", "https:///guide"), ("publisher", ""), ("jurisdiction", None), ("license_note", ""),
+    ("retrieved_at", "20261201"), ("access", ["public", "staff"]), ("synthetic", 0),
+    ("review_status", "active"), ("keywords", "library"), ("keywords", [1]), ("extra", "no"),
+])
+def test_invalid_field(tmp_path, key, value):
+    document(tmp_path, {**META, key: value})
+    with pytest.raises(ValueError):
+        load_external(tmp_path)
+
+
+@pytest.mark.parametrize("text,label", [("12345678901", "identity"), ("example@example.org", "email"),
+                                        ("+90 (555) 123 45 67", "mobile phone")])
+def test_personal_data(tmp_path, text, label):
+    document(tmp_path, META, BODY + text)
+    with pytest.raises(ValueError, match=label) as err:
+        load_external(tmp_path)
+    assert text not in str(err.value)
+    document(tmp_path, {**META, "title": text})
+    with pytest.raises(ValueError, match=label):
+        load_external(tmp_path)
+
+
+@pytest.mark.parametrize("body", ["## No anchor\nText", "## Empty {#empty}\n",
+                                  BODY + "\n## Again {#notice}\nOther", "ignored intro\n" + BODY])
+def test_invalid_sections(tmp_path, body):
+    document(tmp_path, META, body)
+    with pytest.raises(ValueError):
+        load_external(tmp_path)
+
+
+def test_import_sections_and_manifest(tmp_path):
+    source = tmp_path / "source.txt"
+    source.write_text("BİRİNCİ BÖLÜM\nGiriş.\nMADDE 5 – İlk kural.\n"
+                      "MADDE 6 – İlk kural.\n2. Hizmetler\nSon kural.\n# Boş")
+    manifest = tmp_path / "batch.jsonl"
+    row = dict(input=source.name, meta=META)
+    manifest.write_text(json.dumps(row) + "\n" + json.dumps({**row, "meta": {**META, "doc_id": "EX-SA-0002"}}))
+    root = tmp_path / "external"
+    main(["--manifest", str(manifest), "--output-dir", str(root)])
+    docs = load_external(root)
+    assert len(docs) == 2
+    assert [p.text for p in docs[0].passages] == ["Giriş.", "İlk kural.", "Son kural."]
+    assert [p.passage_id.split("#")[1] for p in docs[1].passages] == ["birinci-bolum", "madde-5", "2-hizmetler"]
+    with pytest.raises(FileExistsError):
+        import_file(source, META, root)
+    assert len(split_sections(" ".join(f"word{i}" for i in range(811)))) == 3
+    assert len(split_sections("# Çay\none\n# Cay\ntwo")) == 2
+    with pytest.raises(ValueError):
+        split_sections(" ")

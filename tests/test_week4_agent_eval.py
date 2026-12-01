@@ -99,3 +99,18 @@ def test_withdrawal_deletes_draft_before_model_response(tmp_path, monkeypatch):
     assert runner.run(args)["task_success"]["value"] == 1
     trace = json.loads((args.out_dir / "traces/W4-T06.json").read_text())
     assert trace["task"]["expected"]["drafts_pending"] == 0 and trace["state_diff"] == {}
+
+
+def test_db_eval_records_retrieval_provenance(tmp_path, monkeypatch):
+    from scripts.build_index import build_index
+    from src.rag.store import SqliteRetriever
+    path = tmp_path / "test.sqlite"
+    stats = build_index(path, no_embed=True)
+    args = select(tmp_path, monkeypatch, {"W4-T10": [
+        tool("search_documents", query="nikâh"), action("112")
+    ]}, "--retrieval", "db", "--db", str(path))
+    runner.run(args)
+    summary = json.loads((args.out_dir / "summary.json").read_text())
+    assert (summary["retrieval"], summary["mode_used"], summary["db_path"]) == ("db", "bm25", str(path))
+    assert summary["chunk_count"] == stats["chunks"] and summary["corpus_sha256"] == stats["corpus_sha256"]
+    assert SqliteRetriever(path).recent_searches(1)[0]["caller"] == "eval.agent_tasks"
