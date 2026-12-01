@@ -3,7 +3,7 @@
   "model": "gemini-3.1-flash-lite",
   "retrieval": "bm25",
   "prompt_version": "v1",
-  "tasks_file": "/Users/efeincirci/Projects/AI390-w4/eval/testsets/week4_tasks.jsonl",
+  "tasks_file": "eval/testsets/week4_tasks.jsonl",
   "testset_sha256": "0f77e706aaa1ac81427105de3fab235a5f9458f3f1f8aad3ac58c24c67565ee9",
   "git_commit": "412df22a76bd36adf487cce47d7e79636cfba757",
   "git_dirty": false,
