@@ -103,3 +103,34 @@ def test_warmup_latency_and_language_metrics(k, cutoffs):
                                               "en": {"hit_at_5": 0, "n": 1}}
         else:
             assert "by_language" not in summary
+
+
+def test_custom_cases_cli(tmp_path, monkeypatch):
+    from src.rag.external import DEFAULT_EXTERNAL
+
+    cases_path = CASES.with_name("week4_retrieval_real.jsonl")
+    db = tmp_path / "index.sqlite"
+    build_index(db, no_embed=True, corpus_dir=DEFAULT_CORPUS,
+                external_dir=DEFAULT_EXTERNAL / "ibb" / "EX-IBB-0002.md")
+    monkeypatch.setattr(retrieval_db, "git_state", lambda: {"commit": None, "dirty": None})
+    out = tmp_path / "results"
+    retrieval_db.main(["--db", str(db), "--out-dir", str(out), "--modes", "bm25", "--no-rerank",
+                       "--cases", str(cases_path), "--label", "real-corpus"])
+    summary = json.loads((out / "summary.json").read_text(encoding="utf-8"))
+    assert summary["cases_path"] == str(cases_path)
+    assert summary["cases_sha256"] == digest(cases_path.read_bytes())
+    assert summary["label"] == "real-corpus"
+    assert (summary["n_answerable"], summary["n_unanswerable_controls"]) == (40, 6)
+    cases = {c["id"]: c for c in read_cases(cases_path)}
+    rankings = read_cases(out / "rankings_bm25.jsonl")
+    assert [r["case_id"] for r in rankings] == list(cases)
+    breakdown = summary["modes"]["bm25"]["by_case_type"]
+    expected_hits = {}
+    for row in rankings:
+        case = cases[row["case_id"]]
+        if case["answerable"]:
+            rank = row["first_relevant_rank"]
+            expected_hits.setdefault(case["case_type"], []).append(rank is not None and rank <= 5)
+    assert any(any(values) for values in expected_hits.values())
+    assert breakdown == {kind: {"n": len(values), "hit_at_5": sum(values) / len(values)}
+                         for kind, values in expected_hits.items()}
