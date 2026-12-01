@@ -1,0 +1,225 @@
+{
+  "script": "eval/retrieval_db.py",
+  "timestamp_utc": "2026-12-01T18:43:05.497270+00:00",
+  "git_commit": "8fd32b153321cc2978aec29348b0dffce2ee05d5",
+  "git_dirty": false,
+  "cases_path": "/Users/efeincirci/Projects/AI390-w4-trial/eval/testsets/week3_retrieval.jsonl",
+  "cases_sha256": "7b4834aec2a8db1f06523416218f6c47a70826070ab6d428670875111f1335c4",
+  "label": "week3_retrieval",
+  "db_stats": {
+    "documents": 206,
+    "chunks": 14558,
+    "embeddings": 14558,
+    "publishers": {
+      "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi": 153,
+      "Yeşilvadi (synthetic)": 31,
+      "İSKİ": 20,
+      "İstanbul Büyükşehir Belediyesi": 2
+    },
+    "corpus_sha256": "209c06483fa5cc29cf382e9d1714f5bdd1f9c7c907076e448c7a383c2da9b55c",
+    "index_sha256": "e3ebcd857f35322f16479513156c2a146e8be204839011165faf3221d7652144"
+  },
+  "k": 10,
+  "rerank_requested": true,
+  "rerank_unavailable_reason": null,
+  "n_answerable": 32,
+  "n_unanswerable_controls": 6,
+  "metric_note": "Hit rates and MRR are computed on the saved top-k rankings.",
+  "modes": {
+    "bm25": {
+      "status": "ok",
+      "mode_used": "bm25",
+      "rerank": true,
+      "hit_at_k": {
+        "1": {
+          "value": 0.5625,
+          "n": 32,
+          "ci95": [
+            0.3932530203122613,
+            0.7183491403055682
+          ]
+        },
+        "3": {
+          "value": 0.8125,
+          "n": 32,
+          "ci95": [
+            0.6469050424507756,
+            0.9111057606383721
+          ]
+        },
+        "5": {
+          "value": 0.84375,
+          "n": 32,
+          "ci95": [
+            0.6824550744643347,
+            0.9313568089337279
+          ]
+        },
+        "10": {
+          "value": 0.875,
+          "n": 32,
+          "ci95": [
+            0.7193135021517204,
+            0.950299461555257
+          ]
+        }
+      },
+      "mrr": {
+        "value": 0.6831597222222222,
+        "n": 32
+      },
+      "mean_latency_s": 0.992057100947453,
+      "latency_p50_s": 0.9111090625010547,
+      "by_case_type": {
+        "citizen_service": {
+          "hit_at_5": 0.8333333333333334,
+          "n": 30
+        },
+        "cross_service": {
+          "hit_at_5": 1,
+          "n": 2
+        }
+      },
+      "by_language": {
+        "en": {
+          "hit_at_5": 0.8125,
+          "n": 16
+        },
+        "tr": {
+          "hit_at_5": 0.875,
+          "n": 16
+        }
+      }
+    },
+    "dense": {
+      "status": "ok",
+      "mode_used": "dense",
+      "rerank": true,
+      "hit_at_k": {
+        "1": {
+          "value": 0.59375,
+          "n": 32,
+          "ci95": [
+            0.4225972657298823,
+            0.744805975196862
+          ]
+        },
+        "3": {
+          "value": 0.96875,
+          "n": 32,
+          "ci95": [
+            0.8425539219962727,
+            0.9944622826374491
+          ]
+        },
+        "5": {
+          "value": 0.96875,
+          "n": 32,
+          "ci95": [
+            0.8425539219962727,
+            0.9944622826374491
+          ]
+        },
+        "10": {
+          "value": 0.96875,
+          "n": 32,
+          "ci95": [
+            0.8425539219962727,
+            0.9944622826374491
+          ]
+        }
+      },
+      "mrr": {
+        "value": 0.7604166666666666,
+        "n": 32
+      },
+      "mean_latency_s": 0.8825655744999255,
+      "latency_p50_s": 0.8422452709928621,
+      "by_case_type": {
+        "citizen_service": {
+          "hit_at_5": 0.9666666666666667,
+          "n": 30
+        },
+        "cross_service": {
+          "hit_at_5": 1,
+          "n": 2
+        }
+      },
+      "by_language": {
+        "en": {
+          "hit_at_5": 1,
+          "n": 16
+        },
+        "tr": {
+          "hit_at_5": 0.9375,
+          "n": 16
+        }
+      }
+    },
+    "hybrid": {
+      "status": "ok",
+      "mode_used": "hybrid",
+      "rerank": true,
+      "hit_at_k": {
+        "1": {
+          "value": 0.59375,
+          "n": 32,
+          "ci95": [
+            0.4225972657298823,
+            0.744805975196862
+          ]
+        },
+        "3": {
+          "value": 0.96875,
+          "n": 32,
+          "ci95": [
+            0.8425539219962727,
+            0.9944622826374491
+          ]
+        },
+        "5": {
+          "value": 0.96875,
+          "n": 32,
+          "ci95": [
+            0.8425539219962727,
+            0.9944622826374491
+          ]
+        },
+        "10": {
+          "value": 0.96875,
+          "n": 32,
+          "ci95": [
+            0.8425539219962727,
+            0.9944622826374491
+          ]
+        }
+      },
+      "mrr": {
+        "value": 0.7552083333333334,
+        "n": 32
+      },
+      "mean_latency_s": 1.1061515022868804,
+      "latency_p50_s": 1.0646490414947039,
+      "by_case_type": {
+        "citizen_service": {
+          "hit_at_5": 0.9666666666666667,
+          "n": 30
+        },
+        "cross_service": {
+          "hit_at_5": 1,
+          "n": 2
+        }
+      },
+      "by_language": {
+        "en": {
+          "hit_at_5": 1,
+          "n": 16
+        },
+        "tr": {
+          "hit_at_5": 0.9375,
+          "n": 16
+        }
+      }
+    }
+  }
+}
