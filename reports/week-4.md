@@ -156,7 +156,7 @@ none this week
 | Member | Role | What they did this week | Commits or files | Hours |
 |---|---|---|---|---|
 | Efe İncirci | Agent and tools lead | Wrote the build contract, directed the AI-written tools, sandbox, agent loop and evaluation, ran the live runs and revised the answer key and prompt after trace review. | `f541791`..`a6d7c3f` on `week4`: [contract](../docs/week4_contract.md), [tools](../src/tools/), [loop](../src/agent/), [sandbox](../sandbox/), [evaluation](../eval/agent_tasks.py) | To be confirmed |
-| Doruk Kal | Data and retrieval lead | Coordinated the Week 4 audit. Codex added four bilingual workflows, rebuilt the local database and recorded the verification run. | [Task set](../eval/testsets/week4_tasks.jsonl), [v4 traces](../eval/results/week4/run_v4_db/) | To be confirmed |
+| Doruk Kal | Data and retrieval lead | Led the data and retrieval review for Week 4. Used Codex to rebuild the SQLite search index and validate four new Turkish and English workflows against municipal data and source passages. Reviewed the recorded tool calls to identify where the agent answered before gathering all the required evidence. | [Task set](../eval/testsets/week4_tasks.jsonl), [v4 traces](../eval/results/week4/run_v4_db/) | To be confirmed |
 | Tarık Edip Yenikomşu | Evaluation and safety lead | Reviewed the Week 4 evaluation traces, scoreboard, and cross-platform test compatibility; created and pushed the `week-3` submission tag; completed Week 4 report review and contribution records. | `reports/week-4.md`, tag `week-3` (`56e7828`), and `week4` branch audit commit | 6 |
 
 ## 9. AI tools used
