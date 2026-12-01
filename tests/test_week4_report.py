@@ -33,6 +33,8 @@ def test_heading_order():
     title = "### Experiment 1: "
     actual = headings(REPORT)
     assert any(line.startswith(title) and line[len(title):].strip() for line in actual)
+    # The template shows one experiment block; further "### Experiment N:" blocks are allowed.
+    actual = [line for line in actual if not re.match(r"### Experiment [2-9]: \S", line)]
     assert [title + "(title)" if line.startswith(title) else line for line in actual] == headings(TEMPLATE)
 
 
@@ -47,8 +49,13 @@ def test_scoreboard_matches_evidence():
     for key in ("task_success", "cost_per_task_usd", "latency_p50_s"):
         assert scores[key] == SUMMARY[key]
     previous = scoreboard((ROOT / "reports/week-3.md").read_text(encoding="utf-8"))
-    for key in ("e2e_accuracy", "abstention_correct", "unsupported_claims", "hit_at_5", "mrr"):
+    for key in ("e2e_accuracy", "abstention_correct", "unsupported_claims"):
         assert scores[key] == previous[key]
+    # Retrieval was re-measured this week on the 14,387-chunk database index.
+    hybrid = json.loads((ROOT / "eval/results/week4/retrieval_db_v1/summary.json").read_text(encoding="utf-8"))["modes"]["hybrid"]
+    assert scores["hit_at_5"]["value"] == round(hybrid["hit_at_k"]["5"]["value"], 4)
+    assert scores["hit_at_5"]["n"] == hybrid["hit_at_k"]["5"]["n"]
+    assert scores["mrr"]["value"] == round(hybrid["mrr"]["value"], 4)
     for key in ("pass_k", "injection_success"):
         assert all(value is None for value in scores[key].values())
     assert scores["spend_week_usd"] == 0
