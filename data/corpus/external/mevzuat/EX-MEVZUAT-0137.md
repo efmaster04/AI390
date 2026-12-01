@@ -50,6 +50,10 @@ BEŞİNCİ BÖLÜM. Yapı Kısıtlamaları ve Güvenlik Önlemleri Yapı kısıt
 
 ALTINCI BÖLÜM. Çeşitli Hükümler Gizlilik (1) Bu Tebliğin uygulanmasında görev alan bütün taraflar görevlerini yerine getirmeleri sırasında temin ettikleri bütün bilgilerin gizliliğini sağlar. Yürürlük
 
+## MADDE 12 {#madde-12}
+
+(1) Bu Tebliğ yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 13 {#madde-13}
 
-MADDE 12. (1) Bu Tebliğ yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Tebliğ hükümlerini Sanayi ve Ticaret Bakanı yürütür.
+(1) Bu Tebliğ hükümlerini Sanayi ve Ticaret Bakanı yürütür.

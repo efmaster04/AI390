@@ -50,10 +50,18 @@ Bu kanunla ilgili hususlarda, 1580 sayılı Belediye Kanununun 71 ve 72 nci madd
 
 (Ek:13/2/2011-6111/125 md.) Barajlarda ve/veya tesislerde bu Kanunun 4 üncü maddesine göre veya diğer kanunlara istinaden belirlenen maksat oranı veya oranları Cumhurbaşkanının onayı ile değiştirilebilir.[3]
 
+## MADDE 11 {#madde-11}
+
+Bu kanun yayımı tarihinde yürürlüğe girer.
+
 ## MADDE 12 {#madde-12}
 
-MADDE 11. Bu kanun yayımı tarihinde yürürlüğe girer. Bu kanunu İçişleri, Maliye ve Enerji ve Tabii Kaynaklar Bakanları yürütür. SAYILI KANUNA EK VE DEĞİŞİKLİK GETİREN MEVZUATIN VEYA ANAYASA MAHKEMESİ İPTAL KARARLARININ YÜRÜRLÜĞE GİRİŞ TARİHLERİNİ GÖSTERİR TABLO Değiştiren Kanunun/KHK’nin veya İptal Eden Anayasa Mahkemesi Kararının Numarası 1053 sayılı Kanunun değişen veya iptal edilen maddeleri Yürürlüğe Giriş Tarihi Kanunun Adı, 10 26/4/2007
+Bu kanunu İçişleri, Maliye ve Enerji ve Tabii Kaynaklar Bakanları yürütür. SAYILI KANUNA EK VE DEĞİŞİKLİK GETİREN MEVZUATIN VEYA ANAYASA MAHKEMESİ İPTAL KARARLARININ YÜRÜRLÜĞE GİRİŞ TARİHLERİNİ GÖSTERİR TABLO Değiştiren Kanunun/KHK’nin veya İptal Eden Anayasa Mahkemesi Kararının Numarası 1053 sayılı Kanunun değişen veya iptal edilen maddeleri Yürürlüğe Giriş Tarihi Kanunun Adı, 10 26/4/2007
 
 ## EK MADDE 1 {#ek-madde-1-2}
 
-EK MADDE 1. 25/2/2011 28/4/2018 KHK/698 24/6/2018 tarihinde birlikte yapılan Türkiye Büyük Millet Meclisi ve Cumhurbaşkanlığı seçimleri sonucunda Cumhurbaşkanının andiçerek göreve başladığı tarihte 10/12/2018 [1] 18/4/2007 tarihli ve 5625 sayılı Kanunun 4 üncü maddesiyle bu Kanunun adı “ Ankara, İstanbul ve Nüfusu Yüzbinden Yukarı Olan Şehirlerde İçme, Kullanma ve Endüstri Suyu Temini Hakkında Kanun” iken, metne işlendiği şekilde değiştirilmiştir. [2] 29/11/2018 tarihli ve 7153 sayılı Kanunun 28 nci maddesiyle bu fıkrada yer alan “İçişleri” ibaresi “Çevre ve Şehircilik” şeklinde değiştirilmiştir. [3] 2/7/2018 tarihli ve 698 sayılı Kanun Hükmünde Kararnamenin 29 uncu maddesi ile bu fıkrada yer alan “Devlet Su İşleri Genel Müdürlüğünün bağlı olduğu Bakanlığın teklifi ve Başbakanın” ibaresi “Cumhurbaşkanının” şeklinde değiştirilmiştir.
+25/2/2011 28/4/2018 KHK/698
+
+## EK MADDE 1 {#ek-madde-1-3}
+
+24/6/2018 tarihinde birlikte yapılan Türkiye Büyük Millet Meclisi ve Cumhurbaşkanlığı seçimleri sonucunda Cumhurbaşkanının andiçerek göreve başladığı tarihte 10/12/2018 [1] 18/4/2007 tarihli ve 5625 sayılı Kanunun 4 üncü maddesiyle bu Kanunun adı “ Ankara, İstanbul ve Nüfusu Yüzbinden Yukarı Olan Şehirlerde İçme, Kullanma ve Endüstri Suyu Temini Hakkında Kanun” iken, metne işlendiği şekilde değiştirilmiştir. [2] 29/11/2018 tarihli ve 7153 sayılı Kanunun 28 nci maddesiyle bu fıkrada yer alan “İçişleri” ibaresi “Çevre ve Şehircilik” şeklinde değiştirilmiştir. [3] 2/7/2018 tarihli ve 698 sayılı Kanun Hükmünde Kararnamenin 29 uncu maddesi ile bu fıkrada yer alan “Devlet Su İşleri Genel Müdürlüğünün bağlı olduğu Bakanlığın teklifi ve Başbakanın” ibaresi “Cumhurbaşkanının” şeklinde değiştirilmiştir.

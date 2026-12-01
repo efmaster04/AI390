@@ -14,9 +14,13 @@ BİRİNCİ KISIM. Genel Hükümler Amaç ve Kapsam, Tanım, Kanunîlik İlkesi v
 
 (1) Bu Kanunda; toplum düzenini, genel ahlâkı, genel sağlığı, çevreyi ve ekonomik düzeni korumak amacıyla; a) Kabahatlere ilişkin genel ilkeler, b) Kabahatler karşılığında uygulanabilecek olan idarî yaptırımların türleri ve sonuçları, c) Kabahatler dolayısıyla karar alma süreci, d) İdarî yaptırıma ilişkin kararlara karşı kanun yolu, e) İdarî yaptırım kararlarının yerine getirilmesine ilişkin esaslar, Belirlenmiş ve çeşitli kabahatler tanımlanmıştır. Tanım
 
+## MADDE 2 {#madde-2}
+
+(1) Kabahat deyiminden; kanunun, karşılığında idarî yaptırım uygulanmasını öngördüğü haksızlık anlaşılır. Genel kanun niteliği
+
 ## MADDE 3 {#madde-3}
 
-MADDE 2. (1) Kabahat deyiminden; kanunun, karşılığında idarî yaptırım uygulanmasını öngördüğü haksızlık anlaşılır. Genel kanun niteliği (Değişik: 6/12/2006-5560/31 md.) (1) Bu Kanunun; a) İdarî yaptırım kararlarına karşı kanun yoluna ilişkin hükümleri, diğer kanunlarda aksine hüküm bulunmaması halinde, b) Diğer genel hükümleri, idarî para cezası veya mülkiyetin kamuya geçirilmesi yaptırımını gerektiren bütün fiiller hakkında, uygulanır. Kanunîlik ilkesi
+(Değişik: 6/12/2006-5560/31 md.) (1) Bu Kanunun; a) İdarî yaptırım kararlarına karşı kanun yoluna ilişkin hükümleri, diğer kanunlarda aksine hüküm bulunmaması halinde, b) Diğer genel hükümleri, idarî para cezası veya mülkiyetin kamuya geçirilmesi yaptırımını gerektiren bütün fiiller hakkında, uygulanır. Kanunîlik ilkesi
 
 ## MADDE 4 {#madde-4}
 
@@ -38,9 +42,13 @@ MADDE 2. (1) Kabahat deyiminden; kanunun, karşılığında idarî yaptırım uy
 
 (1) Organ veya temsilcilik görevi yapan ya da organ veya temsilci olmamakla birlikte, tüzel kişinin faaliyeti çerçevesinde görev üstlenen kişinin bu görevi kapsamında işlemiş bulunduğu kabahatten dolayı tüzel kişi hakkında da idarî yaptırım uygulanabilir. (2) Temsilci sıfatıyla hareket eden kişinin bu sıfatla bağlantılı olarak işlemiş bulunduğu kabahatten dolayı temsil edilen gerçek kişi hakkında da idarî yaptırım uygulanabilir. Gerçek kişiye ait bir işte çalışan kişinin bu faaliyeti çerçevesinde işlemiş bulunduğu kabahatten dolayı, iş sahibi kişi hakkında da idarî yaptırım uygulanabilir. (3) Kanunun, organ veya temsilcide ya da temsil edilen kişide özel nitelikler aradığı hallerde de yukarıdaki fıkralar hükümleri uygulanır. (4) Birinci ve ikinci fıkra hükümleri, organ veya temsilcilik ya da hizmet ilişkisinin dayanağını oluşturan işlemin hukuken geçerli olmaması halinde de uygulanır. Kast veya taksir
 
+## MADDE 9 {#madde-9}
+
+(1) Kabahatler, kanunda açıkça hüküm bulunmayan hallerde, hem kasten hem de taksirle işlenebilir. Hata
+
 ## MADDE 10 {#madde-10}
 
-MADDE 9. (1) Kabahatler, kanunda açıkça hüküm bulunmayan hallerde, hem kasten hem de taksirle işlenebilir. Hata (1) Türk Ceza Kanununun hata hallerine ilişkin hükümleri, ancak kasten işlenen kabahatler bakımından uygulanır. Sorumluluk
+(1) Türk Ceza Kanununun hata hallerine ilişkin hükümleri, ancak kasten işlenen kabahatler bakımından uygulanır. Sorumluluk
 
 ## MADDE 11 {#madde-11}
 
@@ -206,9 +214,13 @@ DÖRDÜNCÜ BÖLÜM. Karar Verme Yetkisi ve Kanun Yolları İdarî yaptırım ka
 
 (1) Daha önce verilmiş olan idarî para cezasına ilişkin kararlara karşı henüz iptal davası açılmamış olmakla birlikte dava açma süresinin geçmemiş olması halinde, bu Kanunun yürürlüğe girdiği tarihten itibaren onbeş gün içinde 27 nci madde hükümlerine göre sulh ceza mahkemesine başvuruda bulunulabilir. Yürürlük
 
+## MADDE 44 {#madde-44}
+
+(1) Bu Kanun 1 Haziran 2005 tarihinde yürürlüğe girer.[12] Yürütme
+
 ## MADDE 45 {#madde-45}
 
-MADDE 44. (1) Bu Kanun 1 Haziran 2005 tarihinde yürürlüğe girer.[12] Yürütme (1) Bu Kanun hükümlerini Bakanlar Kurulu yürütür. 5326 SAYILI KANUNA EK VE DEĞİŞİKLİK GETİREN MEVZUATIN VEYA ANAYASA MAHKEMESİ TARAFINDAN İPTAL EDİLEN HÜKÜMLERİN YÜRÜRLÜĞE GİRİŞ TARİHİNİ GÖSTERİR LİSTE Değiştiren Kanunun/ KHK’nin İptal Eden Anayasa Mahkemesinin Kararının Numarası 5326 Sayılı Kanunun Değişen veya İptal Edilen Maddeleri Yürürlüğe Giriş Tarihi 31/3/2005
+(1) Bu Kanun hükümlerini Bakanlar Kurulu yürütür. 5326 SAYILI KANUNA EK VE DEĞİŞİKLİK GETİREN MEVZUATIN VEYA ANAYASA MAHKEMESİ TARAFINDAN İPTAL EDİLEN HÜKÜMLERİN YÜRÜRLÜĞE GİRİŞ TARİHİNİ GÖSTERİR LİSTE Değiştiren Kanunun/ KHK’nin İptal Eden Anayasa Mahkemesinin Kararının Numarası 5326 Sayılı Kanunun Değişen veya İptal Edilen Maddeleri Yürürlüğe Giriş Tarihi 31/3/2005
 
 ## EK MADDE 1 {#ek-madde-1-2}
 

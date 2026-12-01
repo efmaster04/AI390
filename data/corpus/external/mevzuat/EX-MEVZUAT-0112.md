@@ -78,6 +78,10 @@ ALTINCI BÖLÜM. Çeşitli ve Son Hükümler Yaptırımlar (1) Bu Yönetmeliğe 
 
 (1) Bu Yönetmeliğin yayımı tarihinde işletilmekte olan mevcut yakma ve beraber yakma tesisleri, geçerli olan mevcut lisans şartlarına göre faaliyetlerini sürdürürler. Ancak; söz konusu tesisler bu Yönetmeliğin eklerinde parametre bazlı verilen muafiyetler hariç olmak üzere en geç 31/12/2012 tarihine kadar Yönetmelikte belirtilen diğer şartları sağlayacak şekilde gerekli tedbirleri alır. Yürürlük
 
+## MADDE 19 {#madde-19}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 20 {#madde-20}
 
-MADDE 19. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Çevre ve Orman Bakanı yürütür. Yönetmeliğin eklerini görmek için tıklayınız
+(1) Bu Yönetmelik hükümlerini Çevre ve Orman Bakanı yürütür. Yönetmeliğin eklerini görmek için tıklayınız

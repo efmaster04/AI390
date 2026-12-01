@@ -62,9 +62,17 @@ Geri kazanım tesislerini işletenler; a) Bakanlıktan (Değişik ibareR.G-30/3/
 
 ÜÇÜNCÜ BÖLÜM. Taşıma ile İlgili Hükümler Atık Pil ve Akümülatörlerin Taşınması (Değişik:RG-5/11/2013-28812) Tehlikesiz olan 160604,160605 ve 200134 kodlarında yer alan atık piller haricindeki atık pil ve akümülatörlerin taşınmasına ilişkin hususlar Bakanlıkça diğer düzenleyici işlemler ile belirlenir. Araçlarda Taşıma Formu Bulundurma Zorunluluğu
 
+## MADDE 16 {#madde-16}
+
+(Mülga:RG-5/11/2013-28812) Atık Akümülatör Taşıyıcılarının Lisans Alma Zorunluluğu
+
+## MADDE 17 {#madde-17}
+
+(Mülga:RG-5/11/2013-28812)
+
 ## DÖRDÜNCÜ BÖLÜM {#dorduncu-bolum}
 
-MADDE 16. (Mülga:RG-5/11/2013-28812) Atık Akümülatör Taşıyıcılarının Lisans Alma Zorunluluğu MADDE 17. (Mülga:RG-5/11/2013-28812) Geri Kazanım ve Geçici Depolama Tesisleri İçin Özel Şartlar Atık Akümülatör Geçici Depolama Alanlarının Kurulması
+Geri Kazanım ve Geçici Depolama Tesisleri İçin Özel Şartlar Atık Akümülatör Geçici Depolama Alanlarının Kurulması
 
 ## MADDE 18 {#madde-18}
 
@@ -86,13 +94,17 @@ Atık pillerin geçici depolanmasında iç ve dış yüzeyleri korozyona dayanı
 
 (Başlığıyla birlikte değişik:R.G-30/3/2010-27537)(1) Atık pil ve atık akü geri kazanımı yapan tesislerin çevre lisansı alması zorunludur. Çevre lisansı alınması işlemlerinde, Çevre Kanununca Alınması Gereken İzin ve Lisanslar Hakkında Yönetmelik hükümleri uygulanır. Söz konusu Yönetmeliğin EK-3 C sinde yer alan Teknik Uygunluk Raporunun içeriği Bakanlıkça belirlenir. Geri Kazanım Tesislerine Geçici İzin ve Lisans Verilmesi
 
-## ALTINCI BÖLÜM {#altinci-bolum}
+## MADDE 22 {#madde-22}
 
-MADDE 22. (Mülga:R.G-30/3/2010-27537)(1) Lisansın İptali MADDE 23. (Mülga:R.G-30/3/2010-27537) (1) Pil İthalatı ve Atık Pillere Kota Uygulaması Pil İthalatında Uygulanacak Esaslar
+(Mülga:R.G-30/3/2010-27537)(1) Lisansın İptali
+
+## MADDE 23 {#madde-23}
+
+(Mülga:R.G-30/3/2010-27537) (1)
 
 ## MADDE 24 {#madde-24}
 
-Zararlı madde içeren pillerin kullanılmalarının engellenmesi, uzun ömürlü ve zararsız madde içeren şarj edilebilir pillerin yaygınlaştırılması ve atık pil toplama sistemlerinin üreticiler tarafından oluşturulması ve kesintisiz işletilmesinin sağlanması amacıyla pil ithalatı ilgili mevzuat doğrultusunda kontrol altında tutulur. Atık Pillere Kota Uygulanması ve Sorumluluklar
+ALTINCI BÖLÜM. Pil İthalatı ve Atık Pillere Kota Uygulaması Pil İthalatında Uygulanacak Esaslar Zararlı madde içeren pillerin kullanılmalarının engellenmesi, uzun ömürlü ve zararsız madde içeren şarj edilebilir pillerin yaygınlaştırılması ve atık pil toplama sistemlerinin üreticiler tarafından oluşturulması ve kesintisiz işletilmesinin sağlanması amacıyla pil ithalatı ilgili mevzuat doğrultusunda kontrol altında tutulur. Atık Pillere Kota Uygulanması ve Sorumluluklar
 
 ## MADDE 25 {#madde-25}
 

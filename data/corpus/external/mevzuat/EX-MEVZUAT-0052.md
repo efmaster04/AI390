@@ -6,9 +6,13 @@
 
 SAKARYA BÜYÜKŞEHİR BELEDİYESİ İMAR YÖNETMELİĞİ BİRİNCİ BÖLÜM. Amaç, Kapsam, Dayanak ve Tanımlar Amaç (1) Bu Yönetmeliğin amacı; Sakarya Büyükşehir Belediyesi sınırları içerisinde plan, fen, sağlık ve sürdürülebilir çevre şartlarına uygun yapı ve yapılaşma ile projelendirmeye ve denetime ilişkin usul ve esasları belirlemektir. Kapsam
 
+## MADDE 2 {#madde-2}
+
+(1) Bu Yönetmelik, uygulama imar planı bulunan alanları kapsar. Dayanak
+
 ## MADDE 3 {#madde-3}
 
-MADDE 2. (1) Bu Yönetmelik, uygulama imar planı bulunan alanları kapsar. Dayanak (1) Bu Yönetmelik, 3/5/1985 tarihli ve 3194 sayılı İmar Kanunu, 10/7/2018 tarihli ve 30474 sayılı Resmî Gazete’de yayımlanan 1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesinin altıncı kısmının dördüncü bölüm hükümleri ile 3/7/2017 tarihli ve 30113 sayılı Resmî Gazete’de yayımlanan Planlı Alanlar İmar Yönetmeliğinin 69 uncu maddesi hükümlerine dayanılarak hazırlanmıştır. Tanımlar
+(1) Bu Yönetmelik, 3/5/1985 tarihli ve 3194 sayılı İmar Kanunu, 10/7/2018 tarihli ve 30474 sayılı Resmî Gazete’de yayımlanan 1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesinin altıncı kısmının dördüncü bölüm hükümleri ile 3/7/2017 tarihli ve 30113 sayılı Resmî Gazete’de yayımlanan Planlı Alanlar İmar Yönetmeliğinin 69 uncu maddesi hükümlerine dayanılarak hazırlanmıştır. Tanımlar
 
 ## MADDE 4 {#madde-4}
 
@@ -218,17 +222,17 @@ ALTINCI BÖLÜM. Projeler ve Yapı İzin Belgeleri Proje ve yapı izin belgeleri
 
 YEDİNCİ BÖLÜM. Denetime Dair Hükümler Bakanlığın denetim yetkisi (1) Bakanlığın denetim yetkisine ilişkin hususlarda Planlı Alanlar İmar Yönetmeliğinin 67 nci maddesine uyulur. Fenni mesuliyet
 
-## SEKİZİNCİ BÖLÜM {#sekizinci-bolum}
+## MADDE 56 {#madde-56}
 
-MADDE 56. (1) Fenni mesuliyet hizmetlerine ilişkin hususlarda Planlı Alanlar İmar Yönetmeliğinin 68 inci maddesine uyulur. Yönetmeliğin uygulanmasına ilişkin esaslar Yönetmeliğin uygulanmasına ilişkin esaslar
+(1) Fenni mesuliyet hizmetlerine ilişkin hususlarda Planlı Alanlar İmar Yönetmeliğinin 68 inci maddesine uyulur.
 
-## DOKUZUNCU BÖLÜM {#dokuzuncu-bolum}
+## MADDE 57 {#madde-57}
 
-MADDE 57. (1) Yönetmeliğin uygulanmasına ilişkin esaslar hakkında Planlı Alanlar İmar Yönetmeliğinin 69 uncu maddesine uyulur. Çeşitli ve Son Hükümler Bakanlık denetçilerinin yetkilendirilmesi ve özellikleri
+SEKİZİNCİ BÖLÜM. Yönetmeliğin uygulanmasına ilişkin esaslar Yönetmeliğin uygulanmasına ilişkin esaslar (1) Yönetmeliğin uygulanmasına ilişkin esaslar hakkında Planlı Alanlar İmar Yönetmeliğinin 69 uncu maddesine uyulur.
 
 ## GEÇİCİ MADDE 1 {#gecici-madde-1}
 
-(1) Bakanlık denetçilerinin yetkilendirilmesi ve özellikleri hakkında Planlı Alanlar İmar Yönetmeliğinin geçici 1 inci maddesine uyulur. Mevcut teşekkül
+DOKUZUNCU BÖLÜM. Çeşitli ve Son Hükümler Bakanlık denetçilerinin yetkilendirilmesi ve özellikleri (1) Bakanlık denetçilerinin yetkilendirilmesi ve özellikleri hakkında Planlı Alanlar İmar Yönetmeliğinin geçici 1 inci maddesine uyulur. Mevcut teşekkül
 
 ## GEÇİCİ MADDE 2 {#gecici-madde-2}
 
@@ -242,6 +246,10 @@ MADDE 57. (1) Yönetmeliğin uygulanmasına ilişkin esaslar hakkında Planlı A
 
 (1) Mevcut haberleşme istasyonları hakkında Planlı Alanlar İmar Yönetmeliğinin geçici 4 üncü maddesine uyulur. Yürürlük
 
+## MADDE 58 {#madde-58}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 59 {#madde-59}
 
-MADDE 58. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Sakarya Büyükşehir Belediye Başkanı yürütür. Ekleri için tıklayınız.
+(1) Bu Yönetmelik hükümlerini Sakarya Büyükşehir Belediye Başkanı yürütür. Ekleri için tıklayınız.

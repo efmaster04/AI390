@@ -6,21 +6,25 @@
 
 ADANA BÜYÜKŞEHİR BELEDİYESİ İMAR YÖNETMELİĞİ BİRİNCİ BÖLÜM. Başlangıç Hükümleri Amaç (1) Bu Yönetmeliğin amacı; Adana Büyükşehir Belediyesi sınırları içerisinde plan, fen, sağlık ve sürdürülebilir çevre şartlarına uygun yapı ve yapılaşma ile projelendirmeye ve denetime ilişkin usul ve esasları belirlemektir. Kapsam
 
+## MADDE 2 {#madde-2}
+
+(1) Bu Yönetmelik, uygulama imar planı bulunan alanları kapsar. Dayanak
+
 ## MADDE 3 {#madde-3}
 
-MADDE 2. (1) Bu Yönetmelik, uygulama imar planı bulunan alanları kapsar. Dayanak (1) Bu Yönetmelik, 3/5/1985 tarihli ve 3194 sayılı İmar Kanunu, 1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesinin altıncı kısmının dördüncü bölüm hükümleri ile 3/7/2017 tarihli ve 30113 sayılı Resmî Gazete’de yayımlanan Planlı Alanlar İmar Yönetmeliğinin 69 uncu maddesi hükümlerine dayanılarak hazırlanmıştır. Tanımlar
+(1) Bu Yönetmelik, 3/5/1985 tarihli ve 3194 sayılı İmar Kanunu, 1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesinin altıncı kısmının dördüncü bölüm hükümleri ile 3/7/2017 tarihli ve 30113 sayılı Resmî Gazete’de yayımlanan Planlı Alanlar İmar Yönetmeliğinin 69 uncu maddesi hükümlerine dayanılarak hazırlanmıştır. Tanımlar
 
-## İKİNCİ BÖLÜM {#ikinci-bolum}
+## MADDE 4 {#madde-4}
 
-MADDE 4. (1) Tanımlara ilişkin hususlarda Planlı Alanlar İmar Yönetmeliğinin 4 üncü maddesine uyulur. Genel İlkeler Genel ilkeler
+(1) Tanımlara ilişkin hususlarda Planlı Alanlar İmar Yönetmeliğinin 4 üncü maddesine uyulur.
 
-## ÜÇÜNCÜ BÖLÜM {#ucuncu-bolum}
+## MADDE 5 {#madde-5}
 
-MADDE 5. (1) Genel ilkelere yönelik olarak Planlı Alanlar İmar Yönetmeliğinin 5 inci maddesine uyulur. Arsalara İlişkin Hükümler Parsel büyüklükleri
+İKİNCİ BÖLÜM. Genel İlkeler Genel ilkeler (1) Genel ilkelere yönelik olarak Planlı Alanlar İmar Yönetmeliğinin 5 inci maddesine uyulur.
 
 ## MADDE 6 {#madde-6}
 
-(1) İmar planında gösterilen çeşitli bölgelerde imar planı ile getirilmiş farklı hükümler yoksa yapılacak ifrazlarda, elde edilecek yeni parsellerin asgari ölçüleri; arazi meyili, yol durumu, mevcut yapılar ve benzeri mevkii özellikleri ile bu parsellerde yapılması mümkün olan yapıların ölçüleri ve yöresel ihtiyaçları da göz önünde tutularak tespit olunur. Bu tespit sırasında ikinci, üçüncü ve dördüncü fıkralarda belirtilen şartlar ihlâl edilemez. (2) Parsel genişlikleri; a) Konut ve ticaret bölgelerinde: 1) 4 kata kadar (4 kat dâhil) inşaata müsait yerlerde: Bitişik nizamda: 6.00 metreden, Blok başlarında: Yan bahçe mesafesi 6.00 metreden, Ayrık nizamda: Yan bahçe mesafeleri toplamı + (6.00) metreden, az olamaz. 2) (Değişik:RG-18/12/2024-32756) 5 kattan 9 kata kadar (9 kat dahil) inşaata müsait yerlerde: (1) numaralı alt bende göre belirlenen parsel genişliğine ilave her kat için 60 santimetre eklenmek suretiyle bulunan genişlikten az olamaz. 3) 10 veya daha fazla katlı inşaata müsait yerlerde: Bitişik nizamda: (12.00) metreden, Blok başlarında: Yan bahçe mesafesi + (12.00) metreden, Ayrık nizamda: Yan bahçe mesafeleri toplamı + (12.00) metreden, az olamaz. b) Yalnız 1 katlı dükkân yapılacak ticaret ve küçük sanayi bölgelerinde: 1) Bitişik nizamda: (5.00) metreden, 2) Blok başlarında: Yan bahçe mesafesi + (5.00) metreden, 3) Ayrık nizamda: Yan bahçe mesafeleri toplamı + (5.00) metreden, az olamaz. c) Sanayi bölgelerinde, 30.00 metreden az olamaz. ç) Akaryakıt istasyonlarında 40.00 metreden az olamaz. d) Konut dışı kentsel çalışma alanlarında, 40.00 metreden az olamaz. e) Bu fıkradaki ölçülerin tespitinde, köşe başına rastlayan parsellerde yol tarafındaki yan bahçe yerine, o yol için tayin edilmiş ön bahçe mesafesi alınır. (3) Parsel derinlikleri: a) Konut ve ticaret bölgelerinde: 1) Ön bahçesiz nizamda: (13.00) metreden, 2) Ön bahçeli nizamda: Ön bahçe mesafesi + (13.00) metreden, az olamaz. b) Ticaret bölgelerinde (Yalnız 1 katlı dükkân yapılması halinde): 1) Ön bahçesiz nizamda: (5.00) metreden, 2) Ön bahçeli nizamda: Ön bahçe mesafesi + (5.00) metreden, az olamaz. c) Küçük sanayi bölgelerinde: 1) Ön bahçesiz nizamda: (6.00) metreden, 2) Ön bahçeli nizamda: Ön bahçe mesafesi + (6.00) metreden, az olamaz. ç) Sanayi bölgelerinde, 30.00 metreden az olamaz. d) Akaryakıt istasyonlarında 40.00 metreden az olamaz. e) Konut dışı kentsel çalışma alanlarında, 40.00 metreden az olamaz. (4) Parsel alanları, konut dışı kentsel çalışmaları alanlarında 2000 m2’den az olamaz. (5) Parsel büyüklükleri hakkındaki hükümlere uymayan arsalarda, yeni veya ilave yapı ruhsatı düzenlenemez. İfraz ve tevhit
+ÜÇÜNCÜ BÖLÜM. Arsalara İlişkin Hükümler Parsel büyüklükleri (1) İmar planında gösterilen çeşitli bölgelerde imar planı ile getirilmiş farklı hükümler yoksa yapılacak ifrazlarda, elde edilecek yeni parsellerin asgari ölçüleri; arazi meyili, yol durumu, mevcut yapılar ve benzeri mevkii özellikleri ile bu parsellerde yapılması mümkün olan yapıların ölçüleri ve yöresel ihtiyaçları da göz önünde tutularak tespit olunur. Bu tespit sırasında ikinci, üçüncü ve dördüncü fıkralarda belirtilen şartlar ihlâl edilemez. (2) Parsel genişlikleri; a) Konut ve ticaret bölgelerinde: 1) 4 kata kadar (4 kat dâhil) inşaata müsait yerlerde: Bitişik nizamda: 6.00 metreden, Blok başlarında: Yan bahçe mesafesi 6.00 metreden, Ayrık nizamda: Yan bahçe mesafeleri toplamı + (6.00) metreden, az olamaz. 2) (Değişik:RG-18/12/2024-32756) 5 kattan 9 kata kadar (9 kat dahil) inşaata müsait yerlerde: (1) numaralı alt bende göre belirlenen parsel genişliğine ilave her kat için 60 santimetre eklenmek suretiyle bulunan genişlikten az olamaz. 3) 10 veya daha fazla katlı inşaata müsait yerlerde: Bitişik nizamda: (12.00) metreden, Blok başlarında: Yan bahçe mesafesi + (12.00) metreden, Ayrık nizamda: Yan bahçe mesafeleri toplamı + (12.00) metreden, az olamaz. b) Yalnız 1 katlı dükkân yapılacak ticaret ve küçük sanayi bölgelerinde: 1) Bitişik nizamda: (5.00) metreden, 2) Blok başlarında: Yan bahçe mesafesi + (5.00) metreden, 3) Ayrık nizamda: Yan bahçe mesafeleri toplamı + (5.00) metreden, az olamaz. c) Sanayi bölgelerinde, 30.00 metreden az olamaz. ç) Akaryakıt istasyonlarında 40.00 metreden az olamaz. d) Konut dışı kentsel çalışma alanlarında, 40.00 metreden az olamaz. e) Bu fıkradaki ölçülerin tespitinde, köşe başına rastlayan parsellerde yol tarafındaki yan bahçe yerine, o yol için tayin edilmiş ön bahçe mesafesi alınır. (3) Parsel derinlikleri: a) Konut ve ticaret bölgelerinde: 1) Ön bahçesiz nizamda: (13.00) metreden, 2) Ön bahçeli nizamda: Ön bahçe mesafesi + (13.00) metreden, az olamaz. b) Ticaret bölgelerinde (Yalnız 1 katlı dükkân yapılması halinde): 1) Ön bahçesiz nizamda: (5.00) metreden, 2) Ön bahçeli nizamda: Ön bahçe mesafesi + (5.00) metreden, az olamaz. c) Küçük sanayi bölgelerinde: 1) Ön bahçesiz nizamda: (6.00) metreden, 2) Ön bahçeli nizamda: Ön bahçe mesafesi + (6.00) metreden, az olamaz. ç) Sanayi bölgelerinde, 30.00 metreden az olamaz. d) Akaryakıt istasyonlarında 40.00 metreden az olamaz. e) Konut dışı kentsel çalışma alanlarında, 40.00 metreden az olamaz. (4) Parsel alanları, konut dışı kentsel çalışmaları alanlarında 2000 m2’den az olamaz. (5) Parsel büyüklükleri hakkındaki hükümlere uymayan arsalarda, yeni veya ilave yapı ruhsatı düzenlenemez. İfraz ve tevhit
 
 ## MADDE 7 {#madde-7}
 
@@ -218,13 +222,13 @@ ALTINCI BÖLÜM. Projeler ve Yapı İzin Belgeleri Proje ve yapı izin belgeleri
 
 YEDİNCİ BÖLÜM. Denetime Dair Hükümler Bakanlığın denetim yetkisi (1) Bakanlığın denetim yetkisine ilişkin hususlarda Planlı Alanlar İmar Yönetmeliğinin 67 nci maddesine uyulur. Fenni mesuliyet
 
-## SEKİZİNCİ BÖLÜM {#sekizinci-bolum}
+## MADDE 56 {#madde-56}
 
-MADDE 56. (1) Fenni mesuliyet hizmetlerine ilişkin hususlarda Planlı Alanlar İmar Yönetmeliğinin 68 inci maddesine uyulur. Yönetmeliğin Uygulanmasına İlişkin Esaslar Yönetmeliğin uygulanmasına ilişkin esaslar
+(1) Fenni mesuliyet hizmetlerine ilişkin hususlarda Planlı Alanlar İmar Yönetmeliğinin 68 inci maddesine uyulur.
 
 ## MADDE 57 {#madde-57}
 
-(1) Yönetmeliğin uygulanmasına ilişkin esaslar hakkında Planlı Alanlar İmar Yönetmeliğinin 69 uncu maddesine uyulur. (2) Bu Yönetmelik kapsamında düzenlenmesi gereken taahhütnameler, tutanaklar, yapı denetim defteri, yapı tatil zaptı, yapı kullanma izin belgesi formu ve yapı ruhsatı formu hakkında Planlı Alanlar İmar Yönetmeliğinin eklerinde yer alan örnekler ve formlar kullanılır.
+SEKİZİNCİ BÖLÜM. Yönetmeliğin Uygulanmasına İlişkin Esaslar Yönetmeliğin uygulanmasına ilişkin esaslar (1) Yönetmeliğin uygulanmasına ilişkin esaslar hakkında Planlı Alanlar İmar Yönetmeliğinin 69 uncu maddesine uyulur. (2) Bu Yönetmelik kapsamında düzenlenmesi gereken taahhütnameler, tutanaklar, yapı denetim defteri, yapı tatil zaptı, yapı kullanma izin belgesi formu ve yapı ruhsatı formu hakkında Planlı Alanlar İmar Yönetmeliğinin eklerinde yer alan örnekler ve formlar kullanılır.
 
 ## GEÇİCİ MADDE 1 {#gecici-madde-1}
 
@@ -242,6 +246,10 @@ DOKUZUNCU BÖLÜM. Çeşitli ve Son Hükümler Bakanlık denetçilerinin yetkile
 
 (1) Mevcut haberleşme istasyonları hakkında Planlı Alanlar İmar Yönetmeliğinin geçici 4 üncü maddesine uyulur. Yürürlük
 
+## MADDE 58 {#madde-58}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 59 {#madde-59}
 
-MADDE 58. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Adana Büyükşehir Belediye Başkanı yürütür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 6/9/2022 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 18/12/2024 2.
+(1) Bu Yönetmelik hükümlerini Adana Büyükşehir Belediye Başkanı yürütür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 6/9/2022 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 18/12/2024 2.

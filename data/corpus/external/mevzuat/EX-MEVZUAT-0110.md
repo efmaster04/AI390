@@ -94,6 +94,10 @@ YEDİNCİ BÖLÜM. Çeşitli ve Son Hükümler Performans testleri (1) Kanal sis
 
 (1) Her düzeydeki personele, işlerini güvenle ve yetkin bir biçimde gerçekleştirebilmeleri için ilgili mevzuatı ve teknikleri tanıtıcı ve açıklayıcı uygun bir eğitim verilir. Eğitimler ihtiyaç duyulduğunda periyodik olarak tekrarlanır. İnşaat çalışmalarını yürüten kurumlar belirli bir iş için özel nitelikler talep edebilir. Yürürlük
 
+## MADDE 23 {#madde-23}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 24 {#madde-24}
 
-MADDE 23. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Çevre ve Şehircilik Bakanı yürütür. Ekleri için tıklayınız.
+(1) Bu Yönetmelik hükümlerini Çevre ve Şehircilik Bakanı yürütür. Ekleri için tıklayınız.

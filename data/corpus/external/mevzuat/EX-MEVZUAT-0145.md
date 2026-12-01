@@ -214,6 +214,10 @@ ON BİRİNCİ BÖLÜM. Çeşitli ve Son Hükümler Milli güvenlik kapsamındaki
 
 (1) Herhangi bir nedenle bu Yönetmelik hükümlerine uygun olarak tanımlanmayan her yaştaki tek tırnaklı hayvanlar, 14 üncü maddenin birinci fıkrasında belirtilen 12 aylık tanımlama süresine bakılmaksızın bu Yönetmeliğin yürürlük tarihinden itibaren (Değişik ibare:RG-10/4/2021-31450) 24 ay içerisinde tanımlama ve kayıt işlemleri yapılır. (2) 31/12/2019 tarihine kadar Yüksek Komiserler Kurulu tarafından kimliklendirilen Safkan Arap ve İngiliz atları bu Yönetmelik uyarınca kimliklendirilmiş kabul edilir. (3) Bakanlıkça, 31/12/2019 tarihine kadar merkezi bir veri tabanı kurulur. Yürürlük
 
+## MADDE 46 {#madde-46}
+
+(1) Bu Yönetmelik 31/12/2019 tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 47 {#madde-47}
 
-MADDE 46. (1) Bu Yönetmelik 31/12/2019 tarihinde yürürlüğe girer. Yürütme (Değişik:RG-10/4/2021-31450) (1) Bu Yönetmelik hükümlerini Tarım ve Orman Bakanı yürütür. Ekleri için tıklayınız Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 20/2/2018 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 10/4/2021 2.
+(Değişik:RG-10/4/2021-31450) (1) Bu Yönetmelik hükümlerini Tarım ve Orman Bakanı yürütür. Ekleri için tıklayınız Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 20/2/2018 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 10/4/2021 2.

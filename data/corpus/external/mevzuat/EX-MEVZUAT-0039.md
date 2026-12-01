@@ -38,6 +38,10 @@ ASANSÖR SANAYİ TEKNİK KOMİTESİNİN OLUŞUMU VE GÖREVLERİ HAKKINDA TEBLİ�
 
 ÜÇÜNCÜ BÖLÜM. Çeşitli ve Son Hükümler Yürürlükten kaldırılan tebliğ (1) 5/11/2013 tarihli ve 28812 sayılı Resmî Gazete’de yayımlanan Asansör Teknik Komitesinin Oluşumu, Görevleri ve Çalışma Usul ve Esaslarına Dair Tebliğ (SGM: 2013/17) yürürlükten kaldırılmıştır. Yürürlük
 
+## MADDE 10 {#madde-10}
+
+(1) Bu Tebliğ yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 11 {#madde-11}
 
-MADDE 10. (1) Bu Tebliğ yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Tebliğ hükümlerini Sanayi ve Teknoloji Bakanı yürütür.
+(1) Bu Tebliğ hükümlerini Sanayi ve Teknoloji Bakanı yürütür.

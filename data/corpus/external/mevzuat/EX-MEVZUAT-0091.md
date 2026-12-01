@@ -26,6 +26,10 @@ Tabii Afet Nedeniyle Gelir Kaybı ve Alt Yapı Hasarına Uğrayan Belediyelerin 
 
 (1) 29/03/2006 tarihli ve 26123 Sayılı Resmî Gazete’de yayımlanan “Tabii Afet Nedeniyle Gelir Kaybı ve Alt Yapı Hasarına Uğrayan Belediyelerin Yapmaları Gereken İşlemler Hakkında Tebliğ” yürürlükten kaldırılmıştır.
 
+## MADDE 6 {#madde-6}
+
+(1) Bu Tebliğ yayımı tarihinde yürürlüğe girer.
+
 ## MADDE 7 {#madde-7}
 
-MADDE 6. (1) Bu Tebliğ yayımı tarihinde yürürlüğe girer. (1) Bu Tebliğ hükümlerini Afet ve Acil Durum Yönetimi Başkanı yürütür. EKLER Ek-1 Ek-2
+(1) Bu Tebliğ hükümlerini Afet ve Acil Durum Yönetimi Başkanı yürütür. EKLER Ek-1 Ek-2

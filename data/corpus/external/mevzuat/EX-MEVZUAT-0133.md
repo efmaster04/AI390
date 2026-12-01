@@ -38,6 +38,10 @@ AFET YENİDEN İMAR FONUNUN KURULMASI HAKKINDA KANUN Kanun Numarası : 7441 Kabu
 
 (28/3/2002 tarihli ve 4749 sayılı Kamu Finansmanı ve Borç Yönetiminin Düzenlenmesi Hakkında Kanunu ile ilgili olup, yerine işlenmiştir.) Yürürlük
 
+## MADDE 9 {#madde-9}
+
+(1) Bu Kanun yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 10 {#madde-10}
 
-MADDE 9. (1) Bu Kanun yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Kanun hükümlerini Cumhurbaşkanı yürütür.
+(1) Bu Kanun hükümlerini Cumhurbaşkanı yürütür.

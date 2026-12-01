@@ -30,6 +30,10 @@
 
 (1) Harcırah ödemeleri, 10/2/1954 tarihli ve 6245 sayılı Harcırah Kanunu hükümlerine göre yapılır. (2) Bu Yönetmelik kapsamındaki çalışmalarla ilgili personel, araç gereç ve donanım ile her türlü cari giderler, ilgili kurumların kendi bütçesinden karşılanır.
 
+## MADDE 8 {#madde-8}
+
+ÜÇÜNCÜ BÖLÜM. Son Hükümler Yürürlük (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 9 {#madde-9}
 
-ÜÇÜNCÜ BÖLÜM. Son Hükümler Yürürlük MADDE 8. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Çevre, Şehircilik ve İklim Değişikliği Bakanı yürütür. Ekleri için tıklayınız.
+(1) Bu Yönetmelik hükümlerini Çevre, Şehircilik ve İklim Değişikliği Bakanı yürütür. Ekleri için tıklayınız.

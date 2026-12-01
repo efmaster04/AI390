@@ -90,6 +90,10 @@ DÖRDÜNCÜ BÖLÜM. Çeşitli ve Son Hükümler Talimatlar (1) Bakanlık; a) T�
 
 (1) 6/12/2001 tarihli ve 24605 sayılı Resmî Gazete’de yayımlanan Hayvanlarda Soykütüğü ve Önsoykütüğü Esasları ile Çalışma Usulleri Hakkında Yönetmelik yürürlükten kaldırılmıştır. Yürürlük
 
+## MADDE 22 {#madde-22}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 23 {#madde-23}
 
-MADDE 22. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Gıda, Tarım ve Hayvancılık Bakanı yürütür.
+(1) Bu Yönetmelik hükümlerini Gıda, Tarım ve Hayvancılık Bakanı yürütür.

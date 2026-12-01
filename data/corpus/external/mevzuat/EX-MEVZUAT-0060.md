@@ -38,6 +38,10 @@ BELEDİYE SU VE KANALİZASYON HİZMETLERİNDE UYULACAK USUL VE ESASLARA İLİŞK
 
 (Ek:RG-24/12/2020-31344) (1) Bu Yönetmelikte mesafeli sözleşme için öngörülen hususlara ilişkin gerekli her türlü idarî, teknik ve hukukî düzenlemeler 31/12/2021 tarihine kadar gerçekleştirilir. Yürürlük
 
+## MADDE 8 {#madde-8}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 9 {#madde-9}
 
-MADDE 8. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini (Değişik ibare:RG-9/8/2022-31918) Çevre, Şehircilik ve İklim Değişikliği Bakanı yürütür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 3/4/2012 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 23/5/2019 2. 24/12/2020 3. 26/10/2021 4. 9/8/2022
+(1) Bu Yönetmelik hükümlerini (Değişik ibare:RG-9/8/2022-31918) Çevre, Şehircilik ve İklim Değişikliği Bakanı yürütür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 3/4/2012 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 23/5/2019 2. 24/12/2020 3. 26/10/2021 4. 9/8/2022

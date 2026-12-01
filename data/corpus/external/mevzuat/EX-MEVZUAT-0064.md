@@ -110,6 +110,10 @@ Meclis, görev süresi bir yılı geçmemek üzere, nisbî çoğunlukla en az ü
 
 Denetim komisyonu çalışmalarında görevlendirilecek kişilerde aşağıdaki şartlar aranır: a) Kamu kurum ve kuruluşlarından görevlendirilecek kişilerde; kamu kurum ve kuruluşlarında denetim elemanı veya en az beş yıl kurumlarının gelir, gider veya bunlara ilişkin hesap kayıt ve işlemlerinin yürütüldüğü birimde çalışıyor olması gerekir. b) Kamu personeli dışındaki kişilerde; kamu kurum ve kuruluşlarının gelir, gider veya bunlara ilişkin hesap kayıt ve işlemlerinin yürütülmesinde en az beş yıl çalışmış olmak ya da maliye, muhasebe, işletme, iktisat, kamu yönetimi veya benzer alanlarda en az lisans düzeyinde eğitim almış ve denetim yapabilecek bilgi ve tecrübeye sahip olması gerekir. Siyasi partilerin genel merkez, il, ilçe ve belde teşkilatlarında halen görevli olan kişiler, denetim komisyonlarında uzman olarak görevlendirilemez.
 
+## MADDE 24 {#madde-24}
+
+ALTINCI BÖLÜM. Son Hükümler Yürürlük Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 25 {#madde-25}
 
-ALTINCI BÖLÜM. Son Hükümler Yürürlük MADDE 24. Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme Bu Yönetmelik hükümlerini (Değişik ibare:RG-23/5/2019-30782) Çevre ve Şehircilik Bakanı yürütür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 19/10/2005 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 27/11/2014 2. 23/5/2019 3. 29/4/2021 4. 20/11/2026 EK-1 (Ek:RG-20/11/2026-33436) TUR: TARİH: …. BELEDİYESİ / BÜYÜKŞEHİR BELEDİYESİ BELEDİYE BAŞKANI / BELEDİYE BAŞKAN VEKİLİ SEÇİMİ BİRLEŞİK OY PUSULASI ADAY ADI SOYADI ADAY ADI SOYADI ADAY ADI SOYADI TERCİH MÜHRÜ BASILACAK ALAN TERCİH MÜHRÜ BASILACAK ALAN TERCİH MÜHRÜ BASILACAK ALAN
+Bu Yönetmelik hükümlerini (Değişik ibare:RG-23/5/2019-30782) Çevre ve Şehircilik Bakanı yürütür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 19/10/2005 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 27/11/2014 2. 23/5/2019 3. 29/4/2021 4. 20/11/2026 EK-1 (Ek:RG-20/11/2026-33436) TUR: TARİH: …. BELEDİYESİ / BÜYÜKŞEHİR BELEDİYESİ BELEDİYE BAŞKANI / BELEDİYE BAŞKAN VEKİLİ SEÇİMİ BİRLEŞİK OY PUSULASI ADAY ADI SOYADI ADAY ADI SOYADI ADAY ADI SOYADI TERCİH MÜHRÜ BASILACAK ALAN TERCİH MÜHRÜ BASILACAK ALAN TERCİH MÜHRÜ BASILACAK ALAN

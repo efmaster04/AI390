@@ -6,9 +6,13 @@
 
 BELEDİYE ZABITA YÖNETMELİĞİ(2) BİRİNCİ BÖLÜM. Amaç, Kapsam, Dayanak ve Tanımlar Amaç (1) Bu Yönetmeliğin amacı, belediye zabıta teşkilâtının kuruluş, görev, yetki ve sorumluluklarını, zabıta memurlarının niteliklerini, görevde yükselme ve mesleki eğitimlerini, kıyafetleri ile çalışma usul ve esaslarını düzenlemektir. Kapsam
 
+## MADDE 2 {#madde-2}
+
+(1) Bu Yönetmelik belediyelerin zabıta teşkilatını kapsar. Dayanak
+
 ## MADDE 3 {#madde-3}
 
-MADDE 2. (1) Bu Yönetmelik belediyelerin zabıta teşkilatını kapsar. Dayanak (1) Bu Yönetmelik, 3/7/2005 tarihli ve 5393 sayılı Belediye Kanununun 51 inci maddesine dayanılarak hazırlanmıştır. Tanımlar
+(1) Bu Yönetmelik, 3/7/2005 tarihli ve 5393 sayılı Belediye Kanununun 51 inci maddesine dayanılarak hazırlanmıştır. Tanımlar
 
 ## MADDE 4 {#madde-4}
 
@@ -138,9 +142,13 @@ BEŞİNCİ BÖLÜM. Görevde Yükselme Esasları Görevde yükselme şartları (
 
 (Başlığı ile Birlikte Değişik:RG-18/12/2021-31693) (1) Görevde yükselme sınavının sonucuna göre yapılan atamalar, atamanın yapıldığı tarihten itibaren bir ay içerisinde, bir liste halinde Bakanlığa gönderilir. Sınavı kazananların atanması
 
+## MADDE 26 {#madde-26}
+
+(Mülga:RG-18/12/2021-31693) Sınav belgelerinin saklanması
+
 ## MADDE 27 {#madde-27}
 
-MADDE 26. (Mülga:RG-18/12/2021-31693) Sınav belgelerinin saklanması (1) Görevde yükselme sınavında başarılı olarak ataması yapılanların, sınavla ilgili belgeleri özlük dosyalarında, diğer belgeler ise bir sonraki sınav tarihine kadar insan kaynakları birimince saklanır.
+(1) Görevde yükselme sınavında başarılı olarak ataması yapılanların, sınavla ilgili belgeleri özlük dosyalarında, diğer belgeler ise bir sonraki sınav tarihine kadar insan kaynakları birimince saklanır.
 
 ## MADDE 28 {#madde-28}
 
@@ -258,6 +266,10 @@ DOKUZUNCU BÖLÜM. Çeşitli ve Son Hükümler Belediye zabıtasının motorlu a
 
 (Ek:RG-18/12/2021-31693) (1) Bu maddenin yayımı tarihinden önce başlamış olan görevde yükselme sınavına ilişkin işlemler, işlemlerin başlatıldığı tarihte yürürlükte bulunan mevzuat hükümlerine göre sonuçlandırılır. Yürürlük
 
+## MADDE 54 {#madde-54}
+
+(1) Bu Yönetmelik, yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 55 {#madde-55}
 
-MADDE 54. (1) Bu Yönetmelik, yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini (Değişik ibare:RG-18/12/2021-31693) Çevre, Şehircilik ve İklim Değişikliği Bakanı yürütür. _______________ (1) 27/4/2007 tarihli 26505 sayılı Resmi Gazete’de yayımlanan düzeltme uyarınca, 11/4/2007 tarihli ve 26490 sayılı Resmî Gazete’de aslına uygun olarak yayımlanan bu Yönetmeliğin 34 üncü maddesinin birinci fıkrasının (c) bendinin 4 numaralı alt bendinin birinci satırında “tek yıldız” şeklinde yer alan ibare, “üç yıldız”, ikinci ve üçüncü satırlarında “yarım hilal şeklinde çift kanat, çerçeve kenarları gümüş sim işlemeli,” şeklinde yer alan ibare, “yarım hilal şeklinde çift kanat,” olarak, İçişleri Bakanlığı’nın 25/4/2007 tarihli ve 10529 sayılı yazısı üzerine, düzeltilmiştir. (2) Danıştay Onikinci Dairesinin 6/4/2011 tarihli ve 2008/5911 Esas – 2011/1567 Karar sayılı kararı ile bu Yönetmeliğin 13 üncü maddesinin birinci fıkrasının (b) ve (c) bentleri iptal edilmiştir. (3) 14/11/2017 tarihli ve 30240 sayılı Resmi Gazete’de yayımlanan değişiklik ile Bu yönetmeliğin ‘Atama Şartları’ olan dördüncü bölüm başlığı “Sınav ve Atamaya İlişkin Esaslar” olarak değiştirilmiştir. (4) 18/12/2021 tarihli ve 31693 sayılı Resmî Gazete’de yayımlanan değişiklikle bu bölüm başlığı “Belediye Zabıtası Kılık ve Kıyafeti” iken metne işlendiği şekilde değiştirilmiştir. Yönetmeliğin eklerini görmek için tıklayınız. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 11/4/2007 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 21/12/2011 2. 14/11/2017 3. 23/5/2019 4. 2/4/2020 5. 18/12/2021
+(1) Bu Yönetmelik hükümlerini (Değişik ibare:RG-18/12/2021-31693) Çevre, Şehircilik ve İklim Değişikliği Bakanı yürütür. _______________ (1) 27/4/2007 tarihli 26505 sayılı Resmi Gazete’de yayımlanan düzeltme uyarınca, 11/4/2007 tarihli ve 26490 sayılı Resmî Gazete’de aslına uygun olarak yayımlanan bu Yönetmeliğin 34 üncü maddesinin birinci fıkrasının (c) bendinin 4 numaralı alt bendinin birinci satırında “tek yıldız” şeklinde yer alan ibare, “üç yıldız”, ikinci ve üçüncü satırlarında “yarım hilal şeklinde çift kanat, çerçeve kenarları gümüş sim işlemeli,” şeklinde yer alan ibare, “yarım hilal şeklinde çift kanat,” olarak, İçişleri Bakanlığı’nın 25/4/2007 tarihli ve 10529 sayılı yazısı üzerine, düzeltilmiştir. (2) Danıştay Onikinci Dairesinin 6/4/2011 tarihli ve 2008/5911 Esas – 2011/1567 Karar sayılı kararı ile bu Yönetmeliğin 13 üncü maddesinin birinci fıkrasının (b) ve (c) bentleri iptal edilmiştir. (3) 14/11/2017 tarihli ve 30240 sayılı Resmi Gazete’de yayımlanan değişiklik ile Bu yönetmeliğin ‘Atama Şartları’ olan dördüncü bölüm başlığı “Sınav ve Atamaya İlişkin Esaslar” olarak değiştirilmiştir. (4) 18/12/2021 tarihli ve 31693 sayılı Resmî Gazete’de yayımlanan değişiklikle bu bölüm başlığı “Belediye Zabıtası Kılık ve Kıyafeti” iken metne işlendiği şekilde değiştirilmiştir. Yönetmeliğin eklerini görmek için tıklayınız. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 11/4/2007 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 21/12/2011 2. 14/11/2017 3. 23/5/2019 4. 2/4/2020 5. 18/12/2021

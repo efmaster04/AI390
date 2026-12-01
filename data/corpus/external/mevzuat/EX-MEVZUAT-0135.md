@@ -46,6 +46,10 @@
 
 (1) 19/1/1994 tarihli ve 21823 sayılı Resmî Gazete’de yayımlanan Çay Bahçesi Ruhsatlarının Yeniden Düzenlenmesinde Uygulanacak Esaslar Hakkında Yönetmelik yürürlükten kaldırılmıştır. Yürürlük
 
+## MADDE 12 {#madde-12}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 13 {#madde-13}
 
-MADDE 12. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Çay İşletmeleri Genel Müdürü yürütür. Yönetmeliğin eklerini görmek için tıklayınız
+(1) Bu Yönetmelik hükümlerini Çay İşletmeleri Genel Müdürü yürütür. Yönetmeliğin eklerini görmek için tıklayınız

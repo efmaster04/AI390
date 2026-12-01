@@ -134,6 +134,10 @@ ALTINCI BÖLÜM. Ambalaj Atıklarının Yönetimi ve Geri Dönüşüm/Geri Kazan
 
 (1) Bu Yönetmeliğin yürürlüğe girmesinden önce Bakanlıkça belirlenen usul ve esaslar uyarınca hazırlanıp onaylanan depozito uygulama planları kapsamında yürütülen yeninden/tekrar kullanılabilir ambalajlara yönelik depozito yönetim sistemi uygulamaları Ajans tarafından belirlenen usul ve esasların yürürlüğe girmesine kadar bu Yönetmeliğe uyumlu olarak sürdürülür. Yürürlük
 
+## MADDE 29 {#madde-29}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 30 {#madde-30}
 
-MADDE 29. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Çevre ve Şehircilik Bakanı yürütür. Ekleri için tıklayınız
+(1) Bu Yönetmelik hükümlerini Çevre ve Şehircilik Bakanı yürütür. Ekleri için tıklayınız

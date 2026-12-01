@@ -34,9 +34,13 @@ Vergiye tabi ilan ve reklamlarda, ilan ve reklam işinin mükellefçe yapılmas�
 
 ÜÇÜNCÜ BÖLÜM. Eğlence Vergisi Konu: Bu Kanunun 21 inci maddesinde belirtilen ve belediye sınırları ile mücavir alanlar içinde yer alan eğlence işletmelerinin faaliyetleri Eğlence Vergisine tabidir. Mükellef:
 
+## MADDE 18 {#madde-18}
+
+Verginin mükellefi, eğlence yerlerini işleten gerçek veya tüzelkişilerdir. İstisna ve muaflıklar:
+
 ## MADDE 19 {#madde-19}
 
-MADDE 18. Verginin mükellefi, eğlence yerlerini işleten gerçek veya tüzelkişilerdir. İstisna ve muaflıklar: Aşağıda belirtilen eğlence faaliyetlerinden bu vergi alınmaz: 1. Ulusal bayramlar veya tarihi özellik taşıyan günler nedeniyle genel ve katma bütçeli idareler ile il özel idareleri, belediyeler, köyler ve bunların kurdukları birlikleri tarafından düzenlenen ve kazanç amacı gütmeyen tören, şenlik, müsabaka ve gösterilerle balo, temsil ve benzeri faaliyetler, 2. Genel ve katma bütçeli idareler, il özel idareleri, belediyeler ve köyler tarafından kültürel, sosyal, turistik ve ekonomik amaçlarla düzenlenen kongre, konferans, fuar, festival, şenlik, sergi ve benzeri faaliyetler ile tertip edilen eğlenceler ve konserler. 3. Eğitim ve öğretim kuruluşları ile okul dernekleri, kamu yararına çalışan dernekler, orduevleri, askeri gazinolar ve askeri dinlenme tesislerinde tertiplenen eğlenceler. 4. (Değişik: 14/3/2007-5602/10 md.) Spor Toto Teşkilat Başkanlığı tarafından düzenlenen müşterek bahis oynanması. 5. (Ek: 3/10/1984 – 3048/1 md.) Bira, alkollü içki içilmeyen, satılmayan ve ruhsatnamelerde kahvehane, kıraathane, çayhane ve çay ocakları olduğu belirtilen yerler. (Ek fıkra:24/6/2026-7587/14 md.) Bu Kanunun 21 inci maddesinin birinci fıkrasının (I) numaralı bendi kapsamında biletle girilen yerlerde, 18 yaşını veya tahsilde olup 25 yaşını doldurmamış kişilere düzenlenen biletler için vergi alınmaz. Matrah:
+Aşağıda belirtilen eğlence faaliyetlerinden bu vergi alınmaz: 1. Ulusal bayramlar veya tarihi özellik taşıyan günler nedeniyle genel ve katma bütçeli idareler ile il özel idareleri, belediyeler, köyler ve bunların kurdukları birlikleri tarafından düzenlenen ve kazanç amacı gütmeyen tören, şenlik, müsabaka ve gösterilerle balo, temsil ve benzeri faaliyetler, 2. Genel ve katma bütçeli idareler, il özel idareleri, belediyeler ve köyler tarafından kültürel, sosyal, turistik ve ekonomik amaçlarla düzenlenen kongre, konferans, fuar, festival, şenlik, sergi ve benzeri faaliyetler ile tertip edilen eğlenceler ve konserler. 3. Eğitim ve öğretim kuruluşları ile okul dernekleri, kamu yararına çalışan dernekler, orduevleri, askeri gazinolar ve askeri dinlenme tesislerinde tertiplenen eğlenceler. 4. (Değişik: 14/3/2007-5602/10 md.) Spor Toto Teşkilat Başkanlığı tarafından düzenlenen müşterek bahis oynanması. 5. (Ek: 3/10/1984 – 3048/1 md.) Bira, alkollü içki içilmeyen, satılmayan ve ruhsatnamelerde kahvehane, kıraathane, çayhane ve çay ocakları olduğu belirtilen yerler. (Ek fıkra:24/6/2026-7587/14 md.) Bu Kanunun 21 inci maddesinin birinci fıkrasının (I) numaralı bendi kapsamında biletle girilen yerlerde, 18 yaşını veya tahsilde olup 25 yaşını doldurmamış kişilere düzenlenen biletler için vergi alınmaz. Matrah:
 
 ## MADDE 20 {#madde-20}
 
@@ -50,13 +54,13 @@ Eğlence Vergisi aşağıdaki nispet ve miktarlarda alınır. Verginin Nispeti %
 
 1. Vergi biletle girilen yerlerde bilet bedellerine eklenmek suretiyle hesaplanır ve belediye tarafından özel damga konulması sırasında ödenir. Bu suretle alınan biletlerin kullanılmadan iadesi halinde peşin olarak ödenen vergi geri verilir. Genel ve Katma Bütçeli idarelerle İl Özel İdareleri ve köyler tarafından yürütülen spor müsabakaları, at yarışları ve benzeri faaliyetlerde bilet bedeli ile birlikte alınan vergi takip eden 20 gün içinde ilgili belediyeye ödenir. 2. Müşterek bahislerde her aya ait vergi o ayı takip eden ayın 20 nci günü akşamına kadar ilgili belediyeye bir beyanname ile bildirilir ve aynı sürede ödenir. 3. Biletle girilmesi zorunlu olmayan eğlence yerlerinde her aya ait vergi o ayı takip eden ayın 20 nci günü akşamına kadar ilgili belediyeye yatırılır.
 
-## BEŞİNCİ BÖLÜM {#besinci-bolum}
+## MADDE 23 {#madde-23}
 
-DÖRDÜNCÜ BÖLÜM. Akaryakıt Tüketim Vergisi MADDE 23. 28 – (Mülga: 7/11/1984 – 3074/8 md.) Çeşitli Vergiler 1. Haberleşme vergisi: Konu:
+DÖRDÜNCÜ BÖLÜM. Akaryakıt Tüketim Vergisi 28 – (Mülga: 7/11/1984 – 3074/8 md.)
 
 ## MADDE 29 {#madde-29}
 
-(Değişik: 4/12/1985 – 3239/119 md.) Belediye sınırları ve mücavir alanlar içinde Posta Telgraf Telefon işletmesi tarafından tahsil edilen telefon, teleks, faksimili ve data ücretleri (tesis, devir ve nakil ücretleri hariç) Haberleşme Vergisine tabidir. Mükellef:
+BEŞİNCİ BÖLÜM. Çeşitli Vergiler 1. Haberleşme vergisi: Konu: (Değişik: 4/12/1985 – 3239/119 md.) Belediye sınırları ve mücavir alanlar içinde Posta Telgraf Telefon işletmesi tarafından tahsil edilen telefon, teleks, faksimili ve data ücretleri (tesis, devir ve nakil ücretleri hariç) Haberleşme Vergisine tabidir. Mükellef:
 
 ## MADDE 30 {#madde-30}
 
@@ -102,13 +106,21 @@ Elektrik enerjisini tedarik eden veya havagazını dağıtan kuruluşlar tahsil 
 
 Belediye sınırları ve mücavir alanlar içindeki menkul ve gayrimenkul mallar için yapılan yangın sigortaları dolayısıyla alınan primler; Yangın Sigortası Vergisine tabidir. Mükellef:
 
+## MADDE 41 {#madde-41}
+
+Yangın Sigortası Vergisini, sigorta şirketleri ödemekle mükelleftir. Matrah:
+
 ## MADDE 42 {#madde-42}
 
-MADDE 41. Yangın Sigortası Vergisini, sigorta şirketleri ödemekle mükelleftir. Matrah: Yangın Sigortası Vergisinin matrahı, yapılan yangın sigorta muameleleri dolayısıyla alınan primlerin tutarıdır. Sigorta şirketleri vergilendirme dönemi içinde iptal edilen yangın sigorta muamelelerine ait primleri, iptalin vukubulduğu döneme ait matrahtan indirilebilirler. Nispet:
+Yangın Sigortası Vergisinin matrahı, yapılan yangın sigorta muameleleri dolayısıyla alınan primlerin tutarıdır. Sigorta şirketleri vergilendirme dönemi içinde iptal edilen yangın sigorta muamelelerine ait primleri, iptalin vukubulduğu döneme ait matrahtan indirilebilirler. Nispet:
+
+## MADDE 43 {#madde-43}
+
+Yangın Sigortası Vergisinin nispeti yüzde 10’dur. Beyan ve ödeme:
 
 ## MADDE 44 {#madde-44}
 
-MADDE 43. Yangın Sigortası Vergisinin nispeti yüzde 10’dur. Beyan ve ödeme: Mükellefler bir ay içindeki vergiye tabi muamelelerini ertesi ayın 20 nci günü akşamına kadar bağlı bulundukları belediyeye bir beyanname ile bildirmeye ve hesaplanan vergiyi aynı sürede ödemeye mecburdurlar. Beyannamelerin şekil ve muhtevası Maliye ve Ticaret bakanlıklarının görüşü alınarak Çevre ve Şehircilik Bakanlığınca tayin ve tespit olunur.[10] 4. Çevre temizlik vergisi:[11] Mükerrer
+Mükellefler bir ay içindeki vergiye tabi muamelelerini ertesi ayın 20 nci günü akşamına kadar bağlı bulundukları belediyeye bir beyanname ile bildirmeye ve hesaplanan vergiyi aynı sürede ödemeye mecburdurlar. Beyannamelerin şekil ve muhtevası Maliye ve Ticaret bakanlıklarının görüşü alınarak Çevre ve Şehircilik Bakanlığınca tayin ve tespit olunur.[10] 4. Çevre temizlik vergisi:[11] Mükerrer
 
 ## MADDE 44 {#madde-44-2}
 
@@ -138,13 +150,13 @@ Aşağıda gösterilen kara taşıtlarının işgalleri İşgal Harcından müst
 
 İşgal harcı aşağıda gösterilen hadler içinde düzenlenecek tarifeye göre alınır. (Değişik Tarife: 30/12/2004-5281/19 md.) Harcın Tutarı (YTL) En az En çok 1. 52 nci maddenin (1) ve (2) numaralı bentlerinde yazılı işgallerde beher metrekare için günde: 0,5 2,5 2. 52 nci maddenin (1) numaralı bendinde yazılı hayvan satıcılarının işgallerinde; a) Satışı yapılan küçükbaş hayvan başına: b) Satışı yapılan büyükbaş hayvan başına: 0,5 2,5 3. 52 nci maddenin (3) numaralı bendinde yazılı işgallerde; a) Her taşıttan beher saat için: b) Parkmetre çalıştırılan yerlerde beher saat için: 0,25 1,25 0,5 2,5 Tarifenin (1) numaralı bendindeki harçların hesabında metrekare kesirleri tam sayılır ve tam günü aşan işgallerde altı saatten az süreler atılır, fazlası tam gün sayılır. (Ek fıkra: 24/12/2020-7261/11 md.) Kullanıcılara kısa süreli elektrikli skuter kiralama imkânı veren paylaşımlı elektrikli skuter işgallerinde harç tutarı, her üç skuterin bir metrekare alan işgal ettiği kabulü ile beher metrekare için Tarifenin (1) numaralı bendindeki en az tarife üzerinden hesaplanır. Harcın ödenmesi:
 
-## ÜÇÜNCÜ BÖLÜM {#ucuncu-bolum}
+## MADDE 57 {#madde-57}
 
-MADDE 57. İşgal harcı belediyelerin yetkili kılacakları memur veya kişilerce makbuz karşılığında tahsil edilir. Tatil Günlerinde Çalışma Ruhsatı Harcı Konu:
+İşgal harcı belediyelerin yetkili kılacakları memur veya kişilerce makbuz karşılığında tahsil edilir.
 
 ## MADDE 58 {#madde-58}
 
-Ulusal bayram günlerinde çalışmaları belediyelerce izne bağlı işyerlerine ruhsat verilmesi, Tatil Günlerinde Çalışma Ruhsatı Harcına tabidir.[16] Mükellef:
+ÜÇÜNCÜ BÖLÜM. Tatil Günlerinde Çalışma Ruhsatı Harcı Konu: Ulusal bayram günlerinde çalışmaları belediyelerce izne bağlı işyerlerine ruhsat verilmesi, Tatil Günlerinde Çalışma Ruhsatı Harcına tabidir.[16] Mükellef:
 
 ## MADDE 59 {#madde-59}
 
@@ -158,17 +170,21 @@ Tatil Günlerinde Çalışma Ruhsatı Harcının mükellefi kendisine çalışma
 
 Tatil Günlerinde Çalışma Ruhsatı Harcının mükellefiyet dönemi, çalışma izninin kullanılacağı takvim yılıdır. Yıl içinde mükellefiyete girilmesi veya işin terk edilmesi hallerinde mükellefiyet, çalışılan süreye inhisar eder. Mükellefiyete girilen veya mükellefiyetten çıkılan ay kesirleri tam ay sayılır. Tatil Günlerinde Çalışma Ruhsatı Harcı, makbuz karşılığında peşin olarak alınır. Harcı ödenmemiş ruhsatlar geçerli değildir. Adi ortaklıklarda harcın muhatabı:
 
-## DÖRDÜNCÜ BÖLÜM {#dorduncu-bolum}
+## MADDE 62 {#madde-62}
 
-MADDE 62. Adi Ortaklıklarda harç, ortaklık adına ortaklardan birinden alınır. Ortaklardan herbiri harcın ödenmesinden müteselsilen sorumludur. Kaynak Suları Harcı Konu:
+Adi Ortaklıklarda harç, ortaklık adına ortaklardan birinden alınır. Ortaklardan herbiri harcın ödenmesinden müteselsilen sorumludur.
 
 ## MADDE 63 {#madde-63}
 
-Özel kaplara doldurulup satılacak olan kaynak sularının (işlenmiş sular dahil) belediyelerce denetlenerek hangi kaynaklara ait olduklarını gösterecek şekilde bu kaplara özel işaret konulması, Kaynak Suları Harcına tabidir.[19] Mükellef:
+DÖRDÜNCÜ BÖLÜM. Kaynak Suları Harcı Konu: Özel kaplara doldurulup satılacak olan kaynak sularının (işlenmiş sular dahil) belediyelerce denetlenerek hangi kaynaklara ait olduklarını gösterecek şekilde bu kaplara özel işaret konulması, Kaynak Suları Harcına tabidir.[19] Mükellef:
+
+## MADDE 64 {#madde-64}
+
+Kaynak Suları Harcını, kaynak sularını özel işaretli kaplara doldurup satanlar ödemekle mükelleftirler. Tarife:[20]
 
 ## MADDE 65 {#madde-65}
 
-MADDE 64. Kaynak Suları Harcını, kaynak sularını özel işaretli kaplara doldurup satanlar ödemekle mükelleftirler. Tarife:[20] Kaynak suları harcı, aşağıdaki hadler içinde düzenlenecek tarifeye göre alınır. (Değişik tarife: 30/12/2004-5281/21 md.) Harcın Tutarı (YTL) En az En çok 1 litreye kadar olan şişe ve benzeri kaplardan (kap başına) 0,01 0,03 1 litreden büyük şişe ve benzeri kaplardan (beher litre) 0,005 0,015 Harcın ödenmesi:
+Kaynak suları harcı, aşağıdaki hadler içinde düzenlenecek tarifeye göre alınır. (Değişik tarife: 30/12/2004-5281/21 md.) Harcın Tutarı (YTL) En az En çok 1 litreye kadar olan şişe ve benzeri kaplardan (kap başına) 0,01 0,03 1 litreden büyük şişe ve benzeri kaplardan (beher litre) 0,005 0,015 Harcın ödenmesi:
 
 ## MADDE 66 {#madde-66}
 
@@ -190,37 +206,41 @@ Telallık Harcının matrahı, harcın konusuna giren satışların gayri safi t
 
 Tellallık Harcının nispeti, yüzde 2’dir. 100 Yeni Türk Lirasını aşan satışlarda aşan kısım için nispet yüzde 1’dir.[21] Harcın ödenmesi:
 
-## ALTINCI BÖLÜM {#altinci-bolum}
+## MADDE 71 {#madde-71}
 
-MADDE 71. Tellallık Harcı, belediyelerce görevlendirilecek yetkililer tarafından makbuz mukabili tahsil olunur. Hayvan Kesimi, Muayene ve Denetleme Harcı Konu:
+Tellallık Harcı, belediyelerce görevlendirilecek yetkililer tarafından makbuz mukabili tahsil olunur.
 
 ## MADDE 72 {#madde-72}
 
-Belediye sınırları ve mücavir alanlar içinde, belediyelerce veya yetkili mercilerce verilen izne dayanılarak özel kişi ve kuruluşlarca tesis edilenmez baha ve kanaralarda kesilen hayvanların kesim öncesi ve sonrası muayenesi veya belediye sınırları ve mücavir alanlar dışında kesilmiş olup da belediye sınırı içinde satışa arz edilecek etlerin sağlık bakımından muayene ve denetlenmesi, hayvan Kesimi Muayene ve Denetleme Harcına tabidir. (Ek fıkra: 4/12/1985 – 3239/120 md.) 2678 sayılı Kanuna göre kurulan resmi ve özel kombinalar bu harçtan muaftır. Mükellef:
+ALTINCI BÖLÜM. Hayvan Kesimi, Muayene ve Denetleme Harcı Konu: Belediye sınırları ve mücavir alanlar içinde, belediyelerce veya yetkili mercilerce verilen izne dayanılarak özel kişi ve kuruluşlarca tesis edilenmez baha ve kanaralarda kesilen hayvanların kesim öncesi ve sonrası muayenesi veya belediye sınırları ve mücavir alanlar dışında kesilmiş olup da belediye sınırı içinde satışa arz edilecek etlerin sağlık bakımından muayene ve denetlenmesi, hayvan Kesimi Muayene ve Denetleme Harcına tabidir. (Ek fıkra: 4/12/1985 – 3239/120 md.) 2678 sayılı Kanuna göre kurulan resmi ve özel kombinalar bu harçtan muaftır. Mükellef:
+
+## MADDE 73 {#madde-73}
+
+Harcı, hayvan veya et sahipleri ödemekle yükümlüdür. Tarife:
 
 ## MADDE 74 {#madde-74}
 
-MADDE 73. Harcı, hayvan veya et sahipleri ödemekle yükümlüdür. Tarife: Harç hayvan başına aşağıdaki tarifeye göre hesaplanır.[22] (Değişik tarife: 30/12/2004-5281/23 md.) Harcın Tutarı (YTL) En az En çok Hayvanın cinsi: a) Küçükbaş b) Büyükbaş 2,5 7,5 Harcın ödenmesi:
+Harç hayvan başına aşağıdaki tarifeye göre hesaplanır.[22] (Değişik tarife: 30/12/2004-5281/23 md.) Harcın Tutarı (YTL) En az En çok Hayvanın cinsi: a) Küçükbaş b) Büyükbaş 2,5 7,5 Harcın ödenmesi:
 
-## YEDİNCİ BÖLÜM {#yedinci-bolum}
+## MADDE 75 {#madde-75}
 
-MADDE 75. Harç, makbuz mukabilinde peşin olarak alınır. Ölçü ve Tartı Aletleri Muayene Harcı Konu:
+Harç, makbuz mukabilinde peşin olarak alınır.
 
 ## MADDE 76 {#madde-76}
 
-Ölçü ve tartı alet ve vasıtaları ile ölçeklerin ilgili mevzuat hükümlerine göre belediyelerce damgalanması, Ölçü ve Tartı Aletleri Muayene Harcına t tabidir.[23] Harcın tarifesi:
+YEDİNCİ BÖLÜM. Ölçü ve Tartı Aletleri Muayene Harcı Konu: Ölçü ve tartı alet ve vasıtaları ile ölçeklerin ilgili mevzuat hükümlerine göre belediyelerce damgalanması, Ölçü ve Tartı Aletleri Muayene Harcına t tabidir.[23] Harcın tarifesi:
 
 ## MADDE 77 {#madde-77}
 
 Bu harç, ölçü ve tartı alet ve vasıtaları ile ölçeklerin belediyelerce damgalanması karşılığında aşağıdaki tarifeye göre alınır.[24] (Değişik tarife: 30/12/2004-5281/24 md.) Harcın Tutarı (YTL) En az En çok a) Tartı ağırlıklarının her birinden 0,5 1,5 b) Uzunluk ölçülerinin her birinden 0,5 1,5 c) Akıcı ve kuru daneli maddelerin hacim ölçeklerinin her birinden d) El terazilerinden e) Normal masa terazilerinden f) Otomatik (ibreli) terazilerden g) Elektronik terazilerden h) Kantar ve basküllerden Harcın ödeme şekli:
 
-## YEDİNCİ BÖLÜM {#yedinci-bolum-2}
+## MADDE 78 {#madde-78}
 
-MADDE 78. Bu harç damgalama sırasında makbuz karşılığında ödenir. MÜKERRER Bina İnşaat Harcı Konu, vergiyi doğuran olay:
+Bu harç damgalama sırasında makbuz karşılığında ödenir. MÜKERRER
 
 ## EK MADDE 1 {#ek-madde-1}
 
-(Ek: 21/1/1982 – 2589/1 md.) Belediye sınırları ve mücavir alanlar içinde yapılan her türlü bina inşaatı (ilave ve tadiller dahil), inşaat veya tadilat ruhsatının alınmasında Ek Madde 6’da yer alan tarifede gösterilen nispet ve hadlerde bina inşaat harcına tabidir. Konut veya işyerlerinin kullanılış tarzlarının değiştirilmesi (konutun işyerine veya harca tabi olmayan işyerinin harca tabi işyerine dönüştürülmesi) halinde de bu değişiklik tadilat sayılarak ek harca tabi tutulur. İnşaata ruhsatsız başlanması halinde de harç alacağı doğmuş sayılır. Bu hükümlerin yürürlüğe girmesinden önce inşa edilmiş olan binaların yüzölçümlerine ilave veya binada tadilat yapılması halinde harç, binanın toplam yüzölçümüne göre tabi olduğu tarife esas alınarak ve yalnız ilave edilen kısmın yüzölçümü üzerinden hesaplanır. Bu hükümlerin yürürlüğe girdiği tarihten sonra inşa adilmiş olan binalarda tadil veya ilaveler yapılması halinde harç, binanın önceki yüzölçümü ile ilave kısmın yüzölçümü toplamı üzerinden hesaplanır. Ancak, daha önce aynı konut ve işyeri birimleri için ödenmiş bulunan bina inşaat harcı yeniden hesaplanan harçtan mahsup edilir. İstisnalar:
+YEDİNCİ BÖLÜM. Bina İnşaat Harcı Konu, vergiyi doğuran olay: (Ek: 21/1/1982 – 2589/1 md.) Belediye sınırları ve mücavir alanlar içinde yapılan her türlü bina inşaatı (ilave ve tadiller dahil), inşaat veya tadilat ruhsatının alınmasında Ek Madde 6’da yer alan tarifede gösterilen nispet ve hadlerde bina inşaat harcına tabidir. Konut veya işyerlerinin kullanılış tarzlarının değiştirilmesi (konutun işyerine veya harca tabi olmayan işyerinin harca tabi işyerine dönüştürülmesi) halinde de bu değişiklik tadilat sayılarak ek harca tabi tutulur. İnşaata ruhsatsız başlanması halinde de harç alacağı doğmuş sayılır. Bu hükümlerin yürürlüğe girmesinden önce inşa edilmiş olan binaların yüzölçümlerine ilave veya binada tadilat yapılması halinde harç, binanın toplam yüzölçümüne göre tabi olduğu tarife esas alınarak ve yalnız ilave edilen kısmın yüzölçümü üzerinden hesaplanır. Bu hükümlerin yürürlüğe girdiği tarihten sonra inşa adilmiş olan binalarda tadil veya ilaveler yapılması halinde harç, binanın önceki yüzölçümü ile ilave kısmın yüzölçümü toplamı üzerinden hesaplanır. Ancak, daha önce aynı konut ve işyeri birimleri için ödenmiş bulunan bina inşaat harcı yeniden hesaplanan harçtan mahsup edilir. İstisnalar:
 
 ## EK MADDE 2 {#ek-madde-2}
 
@@ -270,9 +290,13 @@ Mevzuat gereğince alınması zorunlu veya isteğe bağlı görülen ve belediye
 
 Yaptıkları işler ve gördükleri hizmetler dolayısıyla özel mevzuatı gereğince belediyelerden sağlık belgesi almak mecburiyetinde olan kişilere verilecek bu tür belgeler ile bunların belli aralıklarla yenilenmeleri “Sağlık Belgesi Harcına” tabidir. Esnaf muaflığı belgesi harcı: Mükerrer
 
+## MADDE 83 {#madde-83-2}
+
+(Ek: 22/7/1998-4369/79 md.; Mülga: 11/8/1999-4444/14 md.) Çeşitli harçlara ait tarifeler:
+
 ## MADDE 84 {#madde-84}
 
-MADDE 83. (Ek: 22/7/1998-4369/79 md.; Mülga: 11/8/1999-4444/14 md.) Çeşitli harçlara ait tarifeler: Bu bölümde yazılı çeşitli harçlar aşağıdaki tarifeye göre alınır.[31] (Değişik tarife: 30/12/2004-5281/26 md.) Harcın Tutarı (YTL) En az En çok 1. Kayıt ve suret harçları: a) Her sayfa başına 0,25 0,75 b) Harita plân ve krokilerin beher metrekaresi 2. İmarla ilgili harçlar (Ticaret ve konut bölgeleri için ayrı ayrı): a) İlk parselasyon harcı (beher metrekare için) 0,05 0,15 b) İfraz ve tevhid harcı (beher metrekare için) 0,05 0,15 c) Plân ve proje tasdik harcı (beher inşaat metrekaresi için) 0,05 0,15 d) Zemin açma izni ve toprak hafriyatı harcı da) Toprak (beher metreküp için) 0,15 0,45 db) Kanal (beher metrekare için) 0,50 1,50 e)Yapı kullanma izni harcı (beher inşaat metrekaresi için) 0,05 0,15 3. İşyeri açma izni harcı: (beher metrekare için işin mahiyetine göre) Ancak bu miktar hiçbir suretle beşbin metrekareye isabet edecek tutarı aşamaz. 0,10 4. Muayene ruhsat ve rapor harcı 5. Sağlık belgesi harcı Çeşitli harçların uygulama esasları ve ödenmesi:
+Bu bölümde yazılı çeşitli harçlar aşağıdaki tarifeye göre alınır.[31] (Değişik tarife: 30/12/2004-5281/26 md.) Harcın Tutarı (YTL) En az En çok 1. Kayıt ve suret harçları: a) Her sayfa başına 0,25 0,75 b) Harita plân ve krokilerin beher metrekaresi 2. İmarla ilgili harçlar (Ticaret ve konut bölgeleri için ayrı ayrı): a) İlk parselasyon harcı (beher metrekare için) 0,05 0,15 b) İfraz ve tevhid harcı (beher metrekare için) 0,05 0,15 c) Plân ve proje tasdik harcı (beher inşaat metrekaresi için) 0,05 0,15 d) Zemin açma izni ve toprak hafriyatı harcı da) Toprak (beher metreküp için) 0,15 0,45 db) Kanal (beher metrekare için) 0,50 1,50 e)Yapı kullanma izni harcı (beher inşaat metrekaresi için) 0,05 0,15 3. İşyeri açma izni harcı: (beher metrekare için işin mahiyetine göre) Ancak bu miktar hiçbir suretle beşbin metrekareye isabet edecek tutarı aşamaz. 0,10 4. Muayene ruhsat ve rapor harcı 5. Sağlık belgesi harcı Çeşitli harçların uygulama esasları ve ödenmesi:
 
 ## MADDE 85 {#madde-85}
 
@@ -414,21 +438,45 @@ Bu Kanunun yürürlük tarihinden önceki dönemlere ait Bina İnşaat Vergisini
 
 24/7/1993 tarihini izleyen aybaşında inci maddesi 29/7/1998 uncu maddesi 1/1/2000 1/1/2002 tarihinden geçerli olmak üzere 3/3/2001 tarihinde Mükerrer Madde 44, Geçici Madde 5 2/1/2004 21,52 12/3/2004 Mükerrer
 
+## MADDE 97 {#madde-97-3}
+
+5/6/2004 15, 21, Mükerrer Madde 44, 56, 60, 63, 70, 74, 77, 84 ve
+
 ## EK MADDE 6 {#ek-madde-6-2}
 
-MADDE 97. 5/6/2004 15, 21, Mükerrer Madde 44, 56, 60, 63, 70, 74, 77, 84 ve 1/1/2005 tarihinden geçerli olmak üzere 31/12/2004 19, 20, 21 21/3/2007 tarihini izleyen aybaşında
+1/1/2005 tarihinden geçerli olmak üzere 31/12/2004 19, 20, 21 21/3/2007 tarihini izleyen aybaşında
+
+## EK MADDE 2 {#ek-madde-2-2}
+
+, Madde 80 7/6/2007 35, 37, 39 26/7/2008
 
 ## GEÇİCİ MADDE 6 {#gecici-madde-6-2}
 
-EK MADDE 2. , Madde 80 7/6/2007 35, 37, 39 26/7/2008 10/7/2009 6/12/2012 Anayasa Mahkemesinin 29/12/2011 tarihli ve E.: 2010/62 ve K.: 2011/175 sayılı Kararı 96/B 19/5/2012 tarihinden başlayarak bir yıl sonra (19/5/2013) 20, 60, 96 19/5/2013 tarihinden geçerli olmak üzere 11/6/2013 Mükerrer
+10/7/2009 6/12/2012 Anayasa Mahkemesinin 29/12/2011 tarihli ve E.: 2010/62 ve K.: 2011/175 sayılı Kararı 96/B 19/5/2012 tarihinden başlayarak bir yıl sonra (19/5/2013) 20, 60, 96 19/5/2013 tarihinden geçerli olmak üzere 11/6/2013 Mükerrer
 
-## MADDE 79 {#madde-79-3}
+## MADDE 44 {#madde-44-4}
 
-MADDE 44. 19/2/2014 96, GEÇİCİ MADDE 7. 1/3/2014 EK MADDE 2. , 80 9/8/2016 1/7/2017 Mükerrer 10/3/2018 KHK/700 Mükerrer
+19/2/2014 96,
 
 ## GEÇİCİ MADDE 7 {#gecici-madde-7-2}
 
-MADDE 44. , 76, Mükerrer Madde 79, 89, 93, 96, 100, 24/6/2018 tarihinde birlikte yapılan Türkiye Büyük Millet Meclisi ve Cumhurbaşkanlığı seçimleri sonucunda Cumhurbaşkanının andiçerek göreve başladığı tarihte (9/7/2018) KHK/703 Mükerrer 24/6/2018 tarihinde birlikte yapılan Türkiye Büyük Millet Meclisi ve Cumhurbaşkanlığı seçimleri sonucunda Cumhurbaşkanının andiçerek göreve başladığı tarihte (9/7/2018) 33, 44, Mükerrer 44, 85, 89, 94, 95, Mükerrer 97,104 10/12/2018 30/1/2019 30/12/2020
+1/3/2014
+
+## EK MADDE 2 {#ek-madde-2-3}
+
+, 80 9/8/2016 1/7/2017 Mükerrer
+
+## MADDE 79 {#madde-79-3}
+
+10/3/2018 KHK/700 Mükerrer
+
+## MADDE 44 {#madde-44-5}
+
+, 76, Mükerrer Madde 79, 89, 93, 96, 100,
+
+## GEÇİCİ MADDE 7 {#gecici-madde-7-3}
+
+24/6/2018 tarihinde birlikte yapılan Türkiye Büyük Millet Meclisi ve Cumhurbaşkanlığı seçimleri sonucunda Cumhurbaşkanının andiçerek göreve başladığı tarihte (9/7/2018) KHK/703 Mükerrer 24/6/2018 tarihinde birlikte yapılan Türkiye Büyük Millet Meclisi ve Cumhurbaşkanlığı seçimleri sonucunda Cumhurbaşkanının andiçerek göreve başladığı tarihte (9/7/2018) 33, 44, Mükerrer 44, 85, 89, 94, 95, Mükerrer 97,104 10/12/2018 30/1/2019 30/12/2020
 
 ## EK MADDE 7 {#ek-madde-7-2}
 

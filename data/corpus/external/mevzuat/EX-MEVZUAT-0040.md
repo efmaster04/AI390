@@ -6,9 +6,13 @@
 
 ASANSÖRLERİN TASARIMINA İLİŞKİN USUL VE ESASLARA DAİR TEBLİĞ (SGM: 2017/18) Amaç (1) Bu Tebliğin amacı, 29/6/2016 tarihli ve 29757 sayılı Resmî Gazete’de yayımlanan Asansör Yönetmeliği (2014/33/AB) kapsamında piyasaya arzı amaçlanan asansörlerin tasarım sürecine ilişkin usul ve esasları belirlemektir. Kapsam
 
+## MADDE 2 {#madde-2}
+
+(1) Bu Tebliğ, Asansör Yönetmeliği (2014/33/AB) kapsamında piyasaya arzı amaçlanan asansörlerin tasarımını kapsar. Dayanak
+
 ## MADDE 3 {#madde-3}
 
-MADDE 2. (1) Bu Tebliğ, Asansör Yönetmeliği (2014/33/AB) kapsamında piyasaya arzı amaçlanan asansörlerin tasarımını kapsar. Dayanak (1) Bu Tebliğ; a) 10/6/1930 tarihli ve 1705 sayılı Ticarette Tağşişin Men’i ve İhracatın Murakabesi ve Korunması Hakkında Kanuna, b) (Değişik:RG-28/3/2023-32146) 5/3/2020 tarihli ve 7223 sayılı Ürün Güvenliği ve Teknik Düzenlemeler Kanununa, c) (Değişik:RG-28/3/2023-32146) 1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesinin 388 inci ve 508 inci maddelerine, ç) 29/6/2016 tarihli ve 29757 sayılı Resmî Gazete’de yayımlanan Asansör Yönetmeliği (2014/33/AB)’ne, dayanılarak hazırlanmıştır. Tanımlar
+(1) Bu Tebliğ; a) 10/6/1930 tarihli ve 1705 sayılı Ticarette Tağşişin Men’i ve İhracatın Murakabesi ve Korunması Hakkında Kanuna, b) (Değişik:RG-28/3/2023-32146) 5/3/2020 tarihli ve 7223 sayılı Ürün Güvenliği ve Teknik Düzenlemeler Kanununa, c) (Değişik:RG-28/3/2023-32146) 1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesinin 388 inci ve 508 inci maddelerine, ç) 29/6/2016 tarihli ve 29757 sayılı Resmî Gazete’de yayımlanan Asansör Yönetmeliği (2014/33/AB)’ne, dayanılarak hazırlanmıştır. Tanımlar
 
 ## MADDE 4 {#madde-4}
 
@@ -42,6 +46,10 @@ MADDE 2. (1) Bu Tebliğ, Asansör Yönetmeliği (2014/33/AB) kapsamında piyasay
 
 (1) Asansör monte eden ile asansör yaptırıcısı arasında yapılan sözleşme neticesinde TS EN 81-1 +A3 veya TS EN 81-2 +A3 standartlarında yer alan yapım ve montaj için güvenlik gerekliliklerine göre hazırlanan ve 1/9/2017 tarihine kadar ilgili ruhsat makamı tarafından onaylanan asansör avan veya uygulama projelerine uygun olacak şekilde 1/9/2017 tarihi itibarıyla piyasaya arz edilen asansörlerin periyodik kontrolünde ve tescilinde, TS EN 81-20 ve TS EN 81-50 standart gereklilikleri aranmaz. (2) (Ek:RG-5/12/2017-30261)(1) Kamu kurum ve kuruluşlarınca/kamu iktisadi teşebbüslerince 1/9/2017 tarihine kadar asansörler için TS EN 81-1 +A3 veya TS EN 81-2 +A3 standartlarında yer alan yapım ve montaj için güvenlik gerekliliklerine göre hazırlanan ihale şartnameleri ve bu şartnamelere göre imzalanan sözleşmeler kapsamında piyasaya arz edilen asansörlerin periyodik kontrolünde ve tescilinde, TS EN 81-20 ve TS EN 81-50 standart gereklilikleri aranmaz. (3) İlgili ruhsat makamı tarafından 1/9/2017 tarihinden sonra onaylanan asansör avan veya uygulama projelerine uygun olacak şekilde piyasaya arz edilen asansörlerin periyodik kontrolünde ve tescilinde, TS EN 81-20 ve TS EN 81-50 standartlarında yer alan yapım ve montaj için güvenlik gereklilikleri aranır. (4) (Ek:RG-21/5/2018-30427) Bu maddenin birinci ve ikinci fıkralarında belirtilen şartları sağlayan asansörlerin tescilinde, ilgili standarda atıf yapılarak onaylanmış kuruluşlar tarafından düzenlenen ve yürürlük tarihi geçmemiş olan uygunluk belgeleri/sertifikaları veya raporlar ilgili ruhsat makamı tarafından kabul edilir. Yürürlük
 
+## MADDE 11 {#madde-11}
+
+(1) Bu Tebliğ yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 12 {#madde-12}
 
-MADDE 11. (1) Bu Tebliğ yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Tebliğ hükümlerini (Mülga ibare:RG-28/3/2023-32146) Sanayi ve Teknoloji Bakanı yürütür. ___________________ (1) 5/12/2017 tarihli ve 30261 sayılı Resmi Gazete’de yayımlanan değişiklik ile Tebliğ’in geçici 1 inci maddesine ikinci fıkra eklenmiş, diğer fıkra buna göre teselsül ettirilmiştir. Tebliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 14/6/2017 Tebliğde Değişiklik Yapan Tebliğlerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 5/12/2017 2. 21/5/2018 3. 28/3/2023
+(1) Bu Tebliğ hükümlerini (Mülga ibare:RG-28/3/2023-32146) Sanayi ve Teknoloji Bakanı yürütür. ___________________ (1) 5/12/2017 tarihli ve 30261 sayılı Resmi Gazete’de yayımlanan değişiklik ile Tebliğ’in geçici 1 inci maddesine ikinci fıkra eklenmiş, diğer fıkra buna göre teselsül ettirilmiştir. Tebliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 14/6/2017 Tebliğde Değişiklik Yapan Tebliğlerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 5/12/2017 2. 21/5/2018 3. 28/3/2023

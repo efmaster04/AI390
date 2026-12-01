@@ -36,4 +36,8 @@ Tasdik veya tasvip için üst mercilere gönderilecek kararlarda muhalefet şerh
 
 ## MADDE 8 {#madde-8}
 
-Bu Yönetmelik Genel Kurulun onayını müteakip usulünce ilanından itibaren yürürlüğe girer ve eski yönetmelik yürürlükten kalkar. MADDE 9. Bu yönetmelik hükümlerini Genel Müdür yürütür.
+Bu Yönetmelik Genel Kurulun onayını müteakip usulünce ilanından itibaren yürürlüğe girer ve eski yönetmelik yürürlükten kalkar.
+
+## MADDE 9 {#madde-9}
+
+Bu yönetmelik hükümlerini Genel Müdür yürütür.

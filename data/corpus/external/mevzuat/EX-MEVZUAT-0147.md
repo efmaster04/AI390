@@ -54,9 +54,13 @@
 
 (1) Çiftlik hayvanları sağlıklarının sürdürülmesi ve besin ihtiyaçlarının karşılanması için; yaşlarına, ağırlıklarına, davranışlarına ve fizyolojik ihtiyaçlarına göre uyarlanmış yeterli miktarlarda uygun bir yemle beslenir. Hiç bir hayvana, gereksiz yere acı çektirecek ya da yaralanmalarına yol açabilecek her türlü maddeyi ihtiva eden gıdalar ya da sıvılar verilemez. (2) Tüm hayvanların, fizyolojik ihtiyaçlarına uygun olan aralıklarda kolayca yeme erişebilme imkânı sağlanır. (3) Tüm hayvanların yeterli miktarlarda, taze suya erişimi sağlanarak günlük sıvı alımı ihtiyaçları giderilir. (4) Beslenme ve içme suyu donanımı; gıdanın ve suyun kontamine olmasını engelleyecek ve hayvanlar arasındaki rekabetin zararlı etkilerini asgariye indirgeyecek şekilde tasarlanarak inşa edilir ve yerleştirilir. (5) Tedavi, koruma ya da zooteknik tedavi amacıyla Bakanlıkça kullanımına izin verilen maddeler dışında herhangi bir başka maddenin kullanımına, bilimsel çalışmalar ya da edinilen tecrübe ile söz konusu maddenin etkisinin hayvanın sağlığı ya da refahına zararlı olmadığı gösterilmedikçe izin verilmez. Uygun olmayan müdahaleler
 
+## MADDE 14 {#madde-14}
+
+(1) Hayvanlara tedavi amaçlı olmayan müdahaleler yapılmaz. Üreme usulleri
+
 ## MADDE 15 {#madde-15}
 
-MADDE 14. (1) Hayvanlara tedavi amaçlı olmayan müdahaleler yapılmaz. Üreme usulleri (1) Çiftlik hayvanlarında, acı duymalarına ve yaralanmalarına neden olan veya neden olması muhtemel, doğal ya da suni üreme prosedürleri uygulanamaz. Yönetmeliğin bu maddesi; hayvanların minumum ya da kalıcı düzeyde acı çekmelerine ya da yaralanmalarına yol açabilecek veya yaralanmalarına sebep olmayacak müdahalelerin gerekli olduğu bazı prosedürlerin uygulanmasına, Ulusal hükümlerce izin verildiği taktirde engel değildir. (2) Bir hayvan, genotipi ve fenotipi gereği sağlığına ve refahına zarar verilmemesi şartıyla bakılabilir veya yetiştirilebilir.
+(1) Çiftlik hayvanlarında, acı duymalarına ve yaralanmalarına neden olan veya neden olması muhtemel, doğal ya da suni üreme prosedürleri uygulanamaz. Yönetmeliğin bu maddesi; hayvanların minumum ya da kalıcı düzeyde acı çekmelerine ya da yaralanmalarına yol açabilecek veya yaralanmalarına sebep olmayacak müdahalelerin gerekli olduğu bazı prosedürlerin uygulanmasına, Ulusal hükümlerce izin verildiği taktirde engel değildir. (2) Bir hayvan, genotipi ve fenotipi gereği sağlığına ve refahına zarar verilmemesi şartıyla bakılabilir veya yetiştirilebilir.
 
 ## MADDE 16 {#madde-16}
 
@@ -66,6 +70,10 @@ MADDE 14. (1) Hayvanlara tedavi amaçlı olmayan müdahaleler yapılmaz. Üreme 
 
 (1) 23/12/2011 tarihli ve 28151 sayılı Resmî Gazete’de yayımlanan Çiftlik Hayvanlarının Refahına İlişkin Yönetmelik yürürlükten kaldırılmıştır. Yürürlük
 
+## MADDE 18 {#madde-18}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 19 {#madde-19}
 
-MADDE 18. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Gıda, Tarım ve Hayvancılık Bakanı yürütür. Eki için tıklayınız.
+(1) Bu Yönetmelik hükümlerini Gıda, Tarım ve Hayvancılık Bakanı yürütür. Eki için tıklayınız.

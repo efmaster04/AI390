@@ -6,9 +6,13 @@
 
 AYDIN BÜYÜKŞEHİR BELEDİYESİ İMAR YÖNETMELİĞİ BİRİNCİ BÖLÜM. Başlangıç Hükümleri Amaç (1) Bu Yönetmeliğin amacı; Aydın Büyükşehir Belediyesi sınırları içerisinde plan, fen, sağlık ve sürdürülebilir çevre şartlarına uygun yapı ve yapılaşma ile projelendirmeye ve denetime ilişkin usul ve esasları belirlemektir. Kapsam
 
+## MADDE 2 {#madde-2}
+
+(1) Bu Yönetmelik, uygulama imar planı bulunan alanları kapsar. Dayanak
+
 ## MADDE 3 {#madde-3}
 
-MADDE 2. (1) Bu Yönetmelik, uygulama imar planı bulunan alanları kapsar. Dayanak (1) Bu Yönetmelik, 3/5/1985 tarihli ve 3194 sayılı İmar Kanunu, 1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesinin altıncı kısmının dördüncü bölüm hükümleri ile 3/7/2017 tarihli ve 30113 sayılı Resmî Gazete’de yayımlanan Planlı Alanlar İmar Yönetmeliği’nin 69 uncu maddesi hükümlerine dayanılarak hazırlanmıştır. Tanımlar
+(1) Bu Yönetmelik, 3/5/1985 tarihli ve 3194 sayılı İmar Kanunu, 1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesinin altıncı kısmının dördüncü bölüm hükümleri ile 3/7/2017 tarihli ve 30113 sayılı Resmî Gazete’de yayımlanan Planlı Alanlar İmar Yönetmeliği’nin 69 uncu maddesi hükümlerine dayanılarak hazırlanmıştır. Tanımlar
 
 ## MADDE 4 {#madde-4}
 
@@ -230,13 +234,13 @@ ALTINCI BÖLÜM. Projeler ve Yapı İzin Belgeleri Projeler ve yapı izin belgel
 
 YEDİNCİ BÖLÜM. Denetime Dair Hükümler Bakanlığın denetim yetkisi (1) Bakanlığın denetim yetkisine ilişkin hususlarda Planlı Alanlar İmar Yönetmeliğinin 67 nci maddesine uyulur. Fenni mesuliyet
 
-## SEKİZİNCİ BÖLÜM {#sekizinci-bolum}
+## MADDE 59 {#madde-59}
 
-MADDE 59. (1) Fenni mesuliyet hizmetlerine ilişkin hususlarda Planlı Alanlar İmar Yönetmeliğinin 68 inci maddesine uyulur. Yönetmeliğin Uygulanmasına İlişkin Esaslar Yönetmeliğin uygulanmasına ilişkin esaslar
+(1) Fenni mesuliyet hizmetlerine ilişkin hususlarda Planlı Alanlar İmar Yönetmeliğinin 68 inci maddesine uyulur.
 
 ## MADDE 60 {#madde-60}
 
-(1) Yönetmeliğin uygulanmasına ilişkin esaslar hakkında Planlı Alanlar İmar Yönetmeliğinin 69 uncu maddesine uyulur. (2) Bu Yönetmelik kapsamında düzenlenmesi gereken taahhütnameler, tutanaklar, yapı denetim defteri, yapı tatil zaptı, yapı kullanma izin belgesi formu ve yapı ruhsatı formu hakkında Planlı Alanlar İmar Yönetmeliğinin eklerinde yer alan örnekler ve formlar kullanılır.
+SEKİZİNCİ BÖLÜM. Yönetmeliğin Uygulanmasına İlişkin Esaslar Yönetmeliğin uygulanmasına ilişkin esaslar (1) Yönetmeliğin uygulanmasına ilişkin esaslar hakkında Planlı Alanlar İmar Yönetmeliğinin 69 uncu maddesine uyulur. (2) Bu Yönetmelik kapsamında düzenlenmesi gereken taahhütnameler, tutanaklar, yapı denetim defteri, yapı tatil zaptı, yapı kullanma izin belgesi formu ve yapı ruhsatı formu hakkında Planlı Alanlar İmar Yönetmeliğinin eklerinde yer alan örnekler ve formlar kullanılır.
 
 ## GEÇİCİ MADDE 1 {#gecici-madde-1}
 
@@ -262,6 +266,10 @@ DOKUZUNCU BÖLÜM. Çeşitli ve Son Hükümler Bakanlık denetçilerinin yetkile
 
 (1) Ofis/büro kullanım amaçlı bağımsız bölümlerde tadilat hakkında Planlı Alanlar İmar Yönetmeliğinin geçici 6 ncı maddesine uyulur. Yürürlük
 
+## MADDE 61 {#madde-61}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 62 {#madde-62}
 
-MADDE 61. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Aydın Büyükşehir Belediye Başkanı yürütür.
+(1) Bu Yönetmelik hükümlerini Aydın Büyükşehir Belediye Başkanı yürütür.

@@ -106,6 +106,10 @@ ALTINCI BÖLÜM. Abonelik Sözleşmesinin Feshi ve Sonuçları Sözleşmenin fes
 
 YEDİNCİ BÖLÜM. Çeşitli ve Son Hükümler Telefon kullanım ücreti (1) Abonelik sözleşmesine ilişkin olarak tüketicilerin iletişime geçebilmesi için satıcı veya sağlayıcı tarafından bir telefon hattı tahsis edilmesi durumunda, bu hat ile ilgili olarak satıcı veya sağlayıcı olağan ücret tarifesinden daha yüksek bir tarife seçemez. Yürürlük
 
+## MADDE 27 {#madde-27}
+
+(1) Bu Yönetmelik, yayımı tarihinden itibaren üç ay sonra yürürlüğe girer. Yürütme
+
 ## MADDE 28 {#madde-28}
 
-MADDE 27. (1) Bu Yönetmelik, yayımı tarihinden itibaren üç ay sonra yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Gümrük ve Ticaret Bakanı yürütür.
+(1) Bu Yönetmelik hükümlerini Gümrük ve Ticaret Bakanı yürütür.

@@ -98,25 +98,45 @@ Yatırımcının, iflas dahil, yatırıma devam etmediğinin, ilgili idarelerce 
 
 Devir ve tapuya ilişkin diğer işlemlerle ilgili her türlü vergi, resim, harç, katılma payı ve diğer masraflar yatırımcı tarafından karşılanır. Yürürlük
 
+## MADDE 24 {#madde-24}
+
+Sayıştay’ın görüşü alınarak hazırlanan bu Yönetmelik yayımlandığı tarihte yürürlüğe girer. Yürütme
+
 ## MADDE 25 {#madde-25}
 
-MADDE 24. Sayıştay’ın görüşü alınarak hazırlanan bu Yönetmelik yayımlandığı tarihte yürürlüğe girer. Yürütme Bu Yönetmelik hükümlerini Bakanlar Kurulu yürütür. (EK-1) ....................................................................NE/NA 29.01.2004 tarihli ve 5084 sayılı Kanunun 5 inci maddesinden yararlanmak istiyorum. Şahsım, yatırım ve taşınmaz ile ilgili bilgiler aşağıda gösterilmiş olup, istenilen belgeler dilekçe ekinde sunulmştur. Gereğini arz ederim. ...../...../ 20...... EK: adet belge. Kişi veya Yetkili Temsilcinin Adı Soyadı Tüzel Kişilerin Unvanı İmza / Kaşe TALEP FORMU Adı, Soyadı/ Unvanı Y A T Kanuni Temsilcilerinin Adı-Unvanları R Telefon Numaraları Vergi Sicil No Oda Sicil No Adres T Tapu Bilgileri 1. Taşınmaz 2. Taşınmaz 3. Taşınmaz A İli Ş İlçe Mah/Köy N Mevkii/Yöresi Pafta No/Cilt No A Parsel No/Sıra No Z Yüzölçümü (m2) Yatırım Yapılacak Alan (m²) Y Konusu A Türü T İstihdam Kapasitesi (Kişi) Faaliyete Geçme Tarihi R Yatırım Tutarı (TL) Yatırımın Tamamlanma Süresi (Yıl) Sair Hususlar 29.01.2004 TARİHLİ VE 5084 SAYILI KANUNA GÖRE YATIRIMCILARDAN İSTENECEK BELGELER LİSTESİ BELGENİN KİŞİ SIRA NO TARİHİ NO'SU ADEDİ MAHİYETİ GERÇEK TÜZEL Yatırım Bilgi Formu * + + Organize sanayi bölgesinde boş yer bulunmadığına ve yatırımın bu alanlarda yapılamayacağına ilişkin belge ** + + Endüstri bölgesinde boş yer bulunmadığına ve yatırımın bu alanlarda yapılamayacağına ilişkin belge *** + + Yatırım Takip Formu + + Avan Proje (Çap Üzerine Tesislerin Yerleşimini ve Ölçülerini Gösterir Vaziyet Planı) + + Oda Sicil Kayıt Örneği + + Banka Referans Mektubu + + Vergi Borcu Bulunmadığına İlişkin Belge + + İşletme Hesabı Özeti + - İşletmenin Son Üç Yıllık Bilançosu + / - + Son Üç Yıllık Mali Tablolar + / - + Halka Açık A.Ş.'lerde, Halka Açılma Oranını Gösteren Belge - + Şirket Ana Sözleşmesi - + Kanuni Temsilcilerin İmza Sirküleri ve Adresleri - + İstenecek Diğer Belgeler + + NOT: ( + ) : Karşısında artı işareti olan belgeler ilgili sütundaki kişiden istenir. ( - ) : Karşısında eksi işareti olan belgeler ilgili sütundaki kişiden istenmez. (+/-) : Karşısında artı veya aynı zamanda eksi işareti olan belgeler ilgili kişide varsa istenir. * : Bu formun tüm sayfaları yatırımcı tarafından tasdik edilecektir. ** : Organize Sanayi Bölgesi Yönetim Kurulu Başkanlığından alınacaktır. *** : Sanayi ve Ticaret Bakanlığı'ndan alınacaktır. (EK-3) YATIRIM TAAHHÜTNAMESİ
+Bu Yönetmelik hükümlerini Bakanlar Kurulu yürütür. (EK-1) ....................................................................NE/NA 29.01.2004 tarihli ve 5084 sayılı Kanunun 5 inci maddesinden yararlanmak istiyorum. Şahsım, yatırım ve taşınmaz ile ilgili bilgiler aşağıda gösterilmiş olup, istenilen belgeler dilekçe ekinde sunulmştur. Gereğini arz ederim. ...../...../ 20...... EK: adet belge. Kişi veya Yetkili Temsilcinin Adı Soyadı Tüzel Kişilerin Unvanı İmza / Kaşe TALEP FORMU Adı, Soyadı/ Unvanı Y A T Kanuni Temsilcilerinin Adı-Unvanları R Telefon Numaraları Vergi Sicil No Oda Sicil No Adres T Tapu Bilgileri 1. Taşınmaz 2. Taşınmaz 3. Taşınmaz A İli Ş İlçe Mah/Köy N Mevkii/Yöresi Pafta No/Cilt No A Parsel No/Sıra No Z Yüzölçümü (m2) Yatırım Yapılacak Alan (m²) Y Konusu A Türü T İstihdam Kapasitesi (Kişi) Faaliyete Geçme Tarihi R Yatırım Tutarı (TL) Yatırımın Tamamlanma Süresi (Yıl) Sair Hususlar 29.01.2004 TARİHLİ VE 5084 SAYILI KANUNA GÖRE YATIRIMCILARDAN İSTENECEK BELGELER LİSTESİ BELGENİN KİŞİ SIRA NO TARİHİ NO'SU ADEDİ MAHİYETİ GERÇEK TÜZEL Yatırım Bilgi Formu * + + Organize sanayi bölgesinde boş yer bulunmadığına ve yatırımın bu alanlarda yapılamayacağına ilişkin belge ** + + Endüstri bölgesinde boş yer bulunmadığına ve yatırımın bu alanlarda yapılamayacağına ilişkin belge *** + + Yatırım Takip Formu + + Avan Proje (Çap Üzerine Tesislerin Yerleşimini ve Ölçülerini Gösterir Vaziyet Planı) + + Oda Sicil Kayıt Örneği + + Banka Referans Mektubu + + Vergi Borcu Bulunmadığına İlişkin Belge + + İşletme Hesabı Özeti + - İşletmenin Son Üç Yıllık Bilançosu + / - + Son Üç Yıllık Mali Tablolar + / - + Halka Açık A.Ş.'lerde, Halka Açılma Oranını Gösteren Belge - + Şirket Ana Sözleşmesi - + Kanuni Temsilcilerin İmza Sirküleri ve Adresleri - + İstenecek Diğer Belgeler + + NOT: ( + ) : Karşısında artı işareti olan belgeler ilgili sütundaki kişiden istenir. ( - ) : Karşısında eksi işareti olan belgeler ilgili sütundaki kişiden istenmez. (+/-) : Karşısında artı veya aynı zamanda eksi işareti olan belgeler ilgili kişide varsa istenir. * : Bu formun tüm sayfaları yatırımcı tarafından tasdik edilecektir. ** : Organize Sanayi Bölgesi Yönetim Kurulu Başkanlığından alınacaktır. *** : Sanayi ve Ticaret Bakanlığı'ndan alınacaktır. (EK-3) YATIRIM TAAHHÜTNAMESİ
 
 ## MADDE 1 {#madde-1-2}
 
 DEVROLUNACAK ARAZİ VEYA ARSANIN TAPU KAYDI İLİ : İLÇESİ : KÖY/MAHALLESİ : MEVKİ/YÖRESİ : PAFTA/CİLT NO.SU : ADA/SAYFA NO.SU : PARSEL/SIRA NO.SU : VASFI/CİNSİ/TÜRÜ : YÜZÖLÇÜMÜ :
 
+## MADDE 2 {#madde-2-2}
+
+YATIRIMCININ ADI, SOYADI VEYA TİCARET ÜNVANI
+
+## MADDE 3 {#madde-3-2}
+
+ARAZİ VEYA ARSANIN DEVİR TARİHİ
+
 ## MADDE 4 {#madde-4-2}
 
-MADDE 2. YATIRIMCININ ADI, SOYADI VEYA TİCARET ÜNVANI MADDE 3. ARAZİ VEYA ARSANIN DEVİR TARİHİ YATIRIMIN KONUSU
+YATIRIMIN KONUSU
 
 ## MADDE 5 {#madde-5-2}
 
 YATIRIM TAKİP FORMU Yer teslim tarihinden itibaren 6 aylık dönemler halinde yatırımcı tarafından düzenlenen yatırım takip formu idareye verilecektir.
 
+## MADDE 6 {#madde-6-2}
+
+YATIRIMA BAŞLAMA TARİHİ
+
+## MADDE 7 {#madde-7-2}
+
+YATIRIMIN FAALİYETE GEÇECEĞİ TARİH
+
 ## MADDE 8 {#madde-8-2}
 
-MADDE 6. YATIRIMA BAŞLAMA TARİHİ MADDE 7. YATIRIMIN FAALİYETE GEÇECEĞİ TARİH İSTİHDAM EDİLECEK KİŞİ SAYISI
+İSTİHDAM EDİLECEK KİŞİ SAYISI
 
 ## MADDE 9 {#madde-9-2}
 
@@ -138,19 +158,23 @@ MÜLKİYET SORUMLULUĞU VE HUSUMETİ KABUL YÜKÜMLÜLÜĞÜ Taşınmaz ile ilgi
 
 DEVİR KOŞUL VE ESASLARINA UYULMADIĞI TAKDİRDE, TAŞINMAZI MUHDESATIYLA BİRLİKTE İLGİLİ İDARE ADINA KAYDETTİRME YÜKÜMLÜLÜĞÜ Yatırımcı; devirle ilgili Kanun, Yönetmelik ve bu Taahhütname hükümlerine uymadığı takdirde, verilen taşınmaz, üzerindeki muhdesat ile birlikte geri alınarak başkaca bir hüküm ve karar aranmaksızın ilgili idare adına kaydedilir. Devre konu taşınmaz üzerindeki kamuya ait bina ve müştemilatına ilişkin tahsil edilen bedel, devir tarihindeki mevcut durumunu koruması koşuluyla faizsiz olarak aynen iade edilir.
 
+## MADDE 14 {#madde-14-2}
+
+ÇEVREYİ KORUMA YÜKÜMLÜLÜĞÜ Yatırımcı, Çevre Kanunu ve bu Kanunla ilgili diğer düzenlemelere uymak zorundadır.
+
 ## MADDE 15 {#madde-15-2}
 
-MADDE 14. ÇEVREYİ KORUMA YÜKÜMLÜLÜĞÜ Yatırımcı, Çevre Kanunu ve bu Kanunla ilgili diğer düzenlemelere uymak zorundadır. HAFRİYAT SIRASINDA BULUNACAK KÜLTÜR VARLIKLARINI MÜLKİ AMİRLİĞE BİLDİRİM YÜKÜMLÜLÜĞÜ Yatırımcı, inşaat sırasında bulunacak olan taşınır kültür varlıklarını mülki amirliklere bildirmek zorundadır. YUKARIDAKİ ESAS, KOŞUL, KURAL VE YÖNTEMLERE UYACAĞIMI VE YERİNE GETİRECEĞİMİ, YATIRIM BİLGİ FORMUNDAKİ BİLGİLERİN DOĞRULUĞUNU TAAHHÜT EDERİM. ....../....../20..... TAŞINMAZI DEVRALACAK YATIRIMCI Kişi veya Yetkili Temsilcinin Adı Soyadı Tüzel Kişilerin Unvanı İmza / Kaşe (EK-4) 29.01.2004 TARİHLİ VE 5084 SAYILI KANUNA GÖRE ORGANİZE SANAYİ BÖLGESİ KURULMAK ÜZERE ORGANİZE SANAYİ BÖLGESİNE CE/CA TAŞINMAZ DEVRİNE İLİŞKİN PROTOKOL 29.01.2004 tarihli ve 5084 sayılı Yatırımların ve İstihdamın Teşviki ile Bazı Kanunlarda Değişiklik Yapılması Hakkında Kanunun 5 inci maddesinin uygulanmasına ilişkin olarak ........... tarihli ve ....... sayılı Resmi Gazetede Yayımlanan Yönetmeliğin 4 üncü maddesine göre organize sanayi bölgesi kurulmak üzere ....................ne/na ait taşınmazların Organize Sanayi Bölgesine ön tahsis ve satışına ilişkin işlemlerin uygulanışı konusunda aşağıdaki protokol düzenlenmiştir.
+HAFRİYAT SIRASINDA BULUNACAK KÜLTÜR VARLIKLARINI MÜLKİ AMİRLİĞE BİLDİRİM YÜKÜMLÜLÜĞÜ Yatırımcı, inşaat sırasında bulunacak olan taşınır kültür varlıklarını mülki amirliklere bildirmek zorundadır. YUKARIDAKİ ESAS, KOŞUL, KURAL VE YÖNTEMLERE UYACAĞIMI VE YERİNE GETİRECEĞİMİ, YATIRIM BİLGİ FORMUNDAKİ BİLGİLERİN DOĞRULUĞUNU TAAHHÜT EDERİM. ....../....../20..... TAŞINMAZI DEVRALACAK YATIRIMCI Kişi veya Yetkili Temsilcinin Adı Soyadı Tüzel Kişilerin Unvanı İmza / Kaşe (EK-4) 29.01.2004 TARİHLİ VE 5084 SAYILI KANUNA GÖRE ORGANİZE SANAYİ BÖLGESİ KURULMAK ÜZERE ORGANİZE SANAYİ BÖLGESİNE CE/CA TAŞINMAZ DEVRİNE İLİŞKİN PROTOKOL 29.01.2004 tarihli ve 5084 sayılı Yatırımların ve İstihdamın Teşviki ile Bazı Kanunlarda Değişiklik Yapılması Hakkında Kanunun 5 inci maddesinin uygulanmasına ilişkin olarak ........... tarihli ve ....... sayılı Resmi Gazetede Yayımlanan Yönetmeliğin 4 üncü maddesine göre organize sanayi bölgesi kurulmak üzere ....................ne/na ait taşınmazların Organize Sanayi Bölgesine ön tahsis ve satışına ilişkin işlemlerin uygulanışı konusunda aşağıdaki protokol düzenlenmiştir.
 
 ## MADDE 1 {#madde-1-3}
 
 Bu protokolün uygulanmasında; a) Taşınmaz: Tapu sicilinde ...................... adına kayıtlı taşınmazı, b) Kanun: 29.01.2004 tarihli ve 5084 sayılı Yatırımların ve İstihdamın Teşviki ile Bazı Kanunlarda Değişiklik Yapılması Hakkında Kanunu, c) Yönetmelik: Hazineye, Katma Bütçeli Kuruluşlara, Belediyelere veya İl Özel İdarelerine Ait Arazi veya Arsaların Gerçek veya Tüzel Kişilere Bedelsiz Devrine İlişkin Yönetmeliği, İfade eder.
 
-## MADDE 2 {#madde-2-2}
+## MADDE 2 {#madde-2-3}
 
 Bu protokolün 10’uncu maddesinde belirtilen taşınmazların imar planı, parselasyon planı ve alt yapı uygulama projesi yapılmak üzere Organize Sanayi Bölgesine ön tahsisleri yapılmıştır.
 
-## MADDE 3 {#madde-3-2}
+## MADDE 3 {#madde-3-3}
 
 Planlar, organize sanayi bölgesince, Sanayi ve Ticaret Bakanlığının belirlediği esas, usul ve sürelere göre yaptırılacaktır.
 
@@ -158,11 +182,15 @@ Planlar, organize sanayi bölgesince, Sanayi ve Ticaret Bakanlığının belirle
 
 Ön tahsisleri yapılan taşınmazlardan kesilecek düzenleme ortaklık payı, diğer parsellerin düzenleme ortaklık payı oranından yüksek olamaz.
 
-## MADDE 6 {#madde-6-2}
+## MADDE 5 {#madde-5-3}
 
-MADDE 5. Ön tahsisli taşınmazlar parselasyon planında müstakil imar parseli olarak ilgili idare adına tescil edilir. Ön tahsisli taşınmazların parselasyon sonucu oluşan zemininin; yol, yeşil alan ve park gibi umumi hizmetlere ayrılacak olan yerler dışında değiştirilmemesi esastır.
+Ön tahsisli taşınmazlar parselasyon planında müstakil imar parseli olarak ilgili idare adına tescil edilir.
 
-## MADDE 7 {#madde-7-2}
+## MADDE 6 {#madde-6-3}
+
+Ön tahsisli taşınmazların parselasyon sonucu oluşan zemininin; yol, yeşil alan ve park gibi umumi hizmetlere ayrılacak olan yerler dışında değiştirilmemesi esastır.
+
+## MADDE 7 {#madde-7-3}
 
 İmar ve parselasyon planları ile alt yapı uygulama projelerinin onaylanıp ön tahsisi yapılan taşınmazların tapularının ilgili idare adına kesinleşmesi tarihinden sonra bu parseller Yönetmelikte belirtilen şartları taşıyan yatırımcılara bedelsiz olarak devredilecektir. Devre konu edilmeyen parseller ise, diğer yatırımcılara bedeli karşılığında devredilmek üzere, Organize Sanayi Bölgesince satın alınabilecektir.
 

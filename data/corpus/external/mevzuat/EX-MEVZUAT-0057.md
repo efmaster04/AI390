@@ -30,6 +30,10 @@
 
 (1) Bu Tebliğde yer almayan hususlarda 5543 sayılı Kanun, 5543 sayılı İskân Kanunu Uygulama Yönetmeliği ve mer’i mevzuat hükümleri geçerlidir. Yürürlük
 
+## MADDE 7 {#madde-7}
+
+(1) Bu Tebliğ yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 8 {#madde-8}
 
-MADDE 7. (1) Bu Tebliğ yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Tebliğ hükümlerini Çevre ve Şehircilik Bakanı yürütür.
+(1) Bu Tebliğ hükümlerini Çevre ve Şehircilik Bakanı yürütür.

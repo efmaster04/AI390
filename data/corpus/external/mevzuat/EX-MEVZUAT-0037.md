@@ -34,6 +34,10 @@ TÜRK MÜHENDİS VE MİMAR ODALARI BİRLİĞİ MAKİNA MÜHENDİSLERİ ODASI ASA
 
 (1) Asansörlerin projeleri hazırlanırken aşağıdaki kurallara uyulur: a) Belgelendirme ve mesleki denetim işlemleri, Türk Mühendis ve Mimar Odaları Birliği Makina Mühendisleri Odası Serbest Müşavirlik Mühendislik Büroları Tescil ve Mesleki Denetim Yönetmeliği hükümleri gereğince yerine getirilir. b) Asansör SMM’ler tarafından yapılan hizmetlerin mesleki denetim kriterleri Oda tarafından hazırlanan mesleki denetim esaslarına göre gerçekleştirilir. Yürürlük
 
+## MADDE 8 {#madde-8}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 9 {#madde-9}
 
-MADDE 8. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Türk Mühendis ve Mimar Odaları Birliği Makina Mühendisleri Odası Yönetim Kurulu yürütür.
+(1) Bu Yönetmelik hükümlerini Türk Mühendis ve Mimar Odaları Birliği Makina Mühendisleri Odası Yönetim Kurulu yürütür.

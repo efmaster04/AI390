@@ -166,6 +166,10 @@ ALTINCI BÖLÜM. Çeşitli ve Son Hükümler Bilgi verme yükümlülüğü (1) (
 
 (Ek:RG-23/9/2020-31253) (1) İdareler, yeni ve revize projelerde tasarım aşamasından itibaren bu Tebliğin hükümlerinin uygulanmasını sağlar ve 10.000 kişi ve üzeri proje nüfusu için yapılacak olan yeni projeler ile 500 ve üzeri bağlantı sayısına sahip revize projeler için Bakanlığın görüşünü alır. (2) Projeler, ön proje aşamasında, EK VII’de yer alan rapor formatındaki hususları içerecek şekilde, proje sahibi idare ya da projelendirmeyi yapan kamu kurum/kuruluşlar tarafından resmi yazı ile bir nüsha halinde Bakanlığa sunulur. (3) Görüş için Bakanlığa sunulan projeler Bakanlığa geliş tarihi esas alınmak üzere 20 gün içinde değerlendirilir ve görüşler resmi yazı ile ilgili idareye ya da projelendirmeyi yapan kamu kurum/kuruluşuna bildirilir. Söz konusu projelerin nihai hali Bakanlığa bilgi amaçlı iletilir. (4) Bu Tebliğin yayımlandığı tarih itibarı ile projelendirme süreci başlamış olan projeler bu madde hükümlerinden muaf tutulur. Yürürlük
 
+## MADDE 39 {#madde-39}
+
+(1) Bu Tebliğ yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 40 {#madde-40}
 
-MADDE 39. (1) Bu Tebliğ yayımı tarihinde yürürlüğe girer. Yürütme (Değişik:RG-23/9/2020-31253) (1) Bu Tebliğ hükümlerini Tarım ve Orman Bakanı yürütür. Ekler için tıklayınız Tebliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 16/7/2015 Tebliğde Değişiklik Yapan Tebliğlerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 23/9/2020 2.
+(Değişik:RG-23/9/2020-31253) (1) Bu Tebliğ hükümlerini Tarım ve Orman Bakanı yürütür. Ekler için tıklayınız Tebliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 16/7/2015 Tebliğde Değişiklik Yapan Tebliğlerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 23/9/2020 2.

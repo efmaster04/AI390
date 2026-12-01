@@ -54,6 +54,10 @@
 
 (Ek:RG-31/8/2019-30874) (1) Bu maddenin yürürlüğe girdiği tarih itibarıyla hâlihazırda onaylanmış olan projeler hakkında Bakanlık görüşü alınmaz. Yürürlük
 
+## MADDE 12 {#madde-12}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 13 {#madde-13}
 
-MADDE 12. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (Değişik:RG-31/8/2019-30874) (1) Bu Yönetmelik hükümlerini Tarım ve Orman Bakanı yürütür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 8/5/2014 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 31/8/2019 2. (Mülga:RG-31/8/2019-30874) EK-1
+(Değişik:RG-31/8/2019-30874) (1) Bu Yönetmelik hükümlerini Tarım ve Orman Bakanı yürütür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 8/5/2014 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 31/8/2019 2. (Mülga:RG-31/8/2019-30874) EK-1

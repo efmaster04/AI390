@@ -62,9 +62,13 @@ Yapılacak yapıların: 1) Ön ve yol kenarına rastlayan yan bahçe mesafelerin
 
 (Değişik madde ve başlığı:RG-2/9/1999-23804) İfraz suretiyle elde edilecek parsellerin tapu kadastro veya tapulama haritasında bulunan ve kamu eline geçmiş bir yola cephesinin bulunması şarttır. Parselden terk suretiyle yol oluşturulamaz. Çıkmaz sokaklarda cephesi olan parseller ifraz edilemez. İfraz suretiyle çıkmaz sokak oluşturulamaz.
 
+## MADDE 16 {#madde-16}
+
+(Mülga:RG-2/9/1999-23804) Parselde Birden Fazla Yapı Yapılıp Yapılamayacağı
+
 ## MADDE 17 {#madde-17}
 
-MADDE 16. (Mülga:RG-2/9/1999-23804) Parselde Birden Fazla Yapı Yapılıp Yapılamayacağı Binaların hepsi tek ruhsata bağlanmak şartı ile bir parselde birden fazla bina yapılabilir. Bu takdirde (Ek ibare:RG-11/7/2021-31538) bitişik binalar hariç yapılacak binaların arasındaki mesafeler (Değişik ibare:RG-11/7/2021-31538) (6.00) m.den az olamaz. Bu tür yerlerde maliklerin talebi halinde tapu idareleri bu parseller üzerinde yatay kat mülkiyeti veya kat irtifakı tesis ederler. Yapı Yerinin Tayini
+Binaların hepsi tek ruhsata bağlanmak şartı ile bir parselde birden fazla bina yapılabilir. Bu takdirde (Ek ibare:RG-11/7/2021-31538) bitişik binalar hariç yapılacak binaların arasındaki mesafeler (Değişik ibare:RG-11/7/2021-31538) (6.00) m.den az olamaz. Bu tür yerlerde maliklerin talebi halinde tapu idareleri bu parseller üzerinde yatay kat mülkiyeti veya kat irtifakı tesis ederler. Yapı Yerinin Tayini
 
 ## MADDE 18 {#madde-18}
 
@@ -242,9 +246,13 @@ Genel olarak konut, otel, işhanı, büro, mağaza, dükkan ve benzeri, içerisi
 
 (Değişik:RG-2/9/1999-23804) Yeni ve ilave inşaatlarla esaslı tamirler için ilgili (Değişik ibare:RG-11/7/2021-31538) idarelere yapılacak müracaatlarda, dilekçelere eklenmesi gereken projeler ve yapılacak işlemler hakkında bu Yönetmeliğin 36, 38 ve 40 ıncı maddeleri hükümleri uygulanır.
 
+## MADDE 61 {#madde-61}
+
+Bu bölümde bulunmayan hususlarda bu Yönetmeliğin Dördüncü Bölümündeki hükümler geçerlidir.
+
 ## ALTINCI BÖLÜM {#altinci-bolum}
 
-MADDE 61. Bu bölümde bulunmayan hususlarda bu Yönetmeliğin Dördüncü Bölümündeki hükümler geçerlidir. Belediye ve Mücavir Alan Sınırları İçinde ve Dışındaki Yerleşme Alanı Dışında Kalan (İskân Dışı) Alanlarda Uygulanacak Esaslar İfraz ve Tevhid İşleri:
+Belediye ve Mücavir Alan Sınırları İçinde ve Dışındaki Yerleşme Alanı Dışında Kalan (İskân Dışı) Alanlarda Uygulanacak Esaslar İfraz ve Tevhid İşleri:
 
 ## MADDE 62 {#madde-62}
 

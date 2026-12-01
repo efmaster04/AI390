@@ -123,3 +123,12 @@ def test_mobile_phone_formats(text):
 ])
 def test_mobile_phone_nonmatches(text):
     assert not re.search(PERSONAL["mobile phone"], text)
+
+
+def test_short_article_keeps_its_own_heading():
+    filler = " ".join(f"kelime{i}" for i in range(320))
+    raw = f"BİRİNCİ BÖLÜM\nGenel Hükümler\nMADDE 1 – Kısa hüküm.\nMADDE 2 – {filler}\nMADDE 3 – Yürürlük."
+    sections = split_sections(raw)
+    assert sections[0].startswith("## MADDE 1") and "BİRİNCİ BÖLÜM" in sections[0] and "Kısa hüküm." in sections[0]
+    assert sections[1].startswith("## MADDE 2") and "Kısa hüküm." not in sections[1]
+    assert sections[2].startswith("## MADDE 3") and sections[2].rstrip().endswith("Yürürlük.")

@@ -206,9 +206,13 @@ ALTINCI BÖLÜM. 2960 Sayılı Boğaziçi Kanunu ile İlgili Hükümler Bu Kanun
 
 (Ek: 3/7/2005 - 5398/12 md.; Değişik: 24/7/2008-5793/15 md.) Özelleştirme programındaki kuruluşlara ait veya kuruluş lehine irtifak ve/veya kullanım hakkı alınmış arsa ve araziler ile özel kanunları uyarınca özelleştirilmek üzere özelleştirme programına alınan arsa ve arazilerin, 3621 sayılı Kıyı Kanunu veya 2634 sayılı Turizmi Teşvik Kanunu kapsamında kalan yerler dahil olmak üzere genel ve özel kanun hükümleri kapsamında yer alan tüm alanlarda imar planlarını yapmaya ve onaylamaya yetkili olan kurum veya kuruluşlardan görüş alınarak çevre imar bütünlüğünü bozmayacak her tür ve ölçekte plan, imar planı ile değişiklik ve revizyonları müellifi şehir plancısı olmak üzere Başbakanlık Özelleştirme İdaresi Başkanlığınca yapılarak veya yaptırılarak Özelleştirme Yüksek Kurulunca onaylanmak ve Resmi Gazetede yayımlanmak suretiyle kesinleşir (…)[48] yürürlüğe girer. İlgili kuruluşlar bu madde kapsamında yapılan planları devir tarihinden itibaren beş yıl süreyle değiştiremezler. Bu süre içerisinde imar planlarına ilişkin olarak, verilecek mahkeme kararlarının gereklerinin yerine getirilmesini teminen yapılacak imar planı değişikliğine ilişkin iş ve işlemler Özelleştirme İdaresi Başkanlığınca bu maddede belirtilen usul ve esaslara göre gerçekleştirilir. İlgili kuruluşlar görüşlerini onbeş gün içinde bildirirler. Bu madde kapsamında yapılan her ölçekteki plan ve imar planlarında 2863 sayılı Kültür ve Tabiat Varlıklarını Koruma Kanununun 17 nci maddesinin (a) bendinin ikinci ve sekizinci paragrafındaki hükümler uygulanmaz. Özelleştirme sürecinde ihtiyaç duyulması halinde, bu planlara göre yapılacak imar uygulamasına ilişkin parselasyon planları Özelleştirme İdaresi Başkanlığı tarafından yapılır veya yaptırılır. Bu parselasyon planları Özelleştirme İdaresi Başkanlığınca onaylanır (…)48 Bu planlara göre yapılacak yapılarda her türlü ruhsat ve diğer belgeler ile izinler, ilgili mevzuat çerçevesinde yetkili kurum ve kuruluşlarca verilir.
 
+## EK MADDE 4 {#ek-madde-4}
+
+(İptal: Anayasa Mahkemesi’nin 4/12/2014 tarihli ve E.:2013/114, K.: 2014/184 sayılı Kararı ile.)
+
 ## EK MADDE 5 {#ek-madde-5}
 
-EK MADDE 4. (İptal: Anayasa Mahkemesi’nin 4/12/2014 tarihli ve E.:2013/114, K.: 2014/184 sayılı Kararı ile.) (Ek: 16/5/2012-6306/14 md.) 3/7/2005 tarihli ve 5393 sayılı Belediye Kanunu ve bu Kanuna göre çıkarılacak yönetmeliklerden imar uygulamalarına ilişkin olanlar, bu Kanun ile bu Kanun uyarınca yürürlüğe konulan yönetmelikler ve beldenin şartları da gözetilerek, Çevre ve Şehircilik Bakanlığı tarafından onaylandıktan sonra Resmî Gazetede yayımlanarak yürürlüğe girer.
+(Ek: 16/5/2012-6306/14 md.) 3/7/2005 tarihli ve 5393 sayılı Belediye Kanunu ve bu Kanuna göre çıkarılacak yönetmeliklerden imar uygulamalarına ilişkin olanlar, bu Kanun ile bu Kanun uyarınca yürürlüğe konulan yönetmelikler ve beldenin şartları da gözetilerek, Çevre ve Şehircilik Bakanlığı tarafından onaylandıktan sonra Resmî Gazetede yayımlanarak yürürlüğe girer.
 
 ## EK MADDE 6 {#ek-madde-6}
 
@@ -266,9 +270,13 @@ Belediye hudutları ve mücavir sahalar içinde veya dışında bulunan gedik ve
 
 (Birinci fıkra iptal: Anayasa Mahkemesinin 11/12/1986 tarihli ve E. 1985/11 K. 1986/29 sayılı Kararı ile.) Boğaziçi alanında mevcut çekme katlar aynı gaberi içinde kalmak şartı ile tam kata iblağ edilir. Ancak teras kullanma hakkı daha önce tapuya tescil edilmemiş olan çatı katı malikleri emlak vergisi için beyan edilen daire bedelinin daire metrekaresine bölünerek bulunan bir metrekare değerinin kazanılan alan ile çarpımı sonucu bulunan değeri hisse nisbetlerine göre diğer kat maliklerine öder. Kendileri bulunmadıkları takdirde bu bedel isimlerine milli bir bankaya yatırılır. Yönetmeliklerin çıkarılma süresi:
 
+## GEÇİCİ MADDE 8 {#gecici-madde-8}
+
+Bu Kanunun uygulanmasını gösteren yönetmelikler Kanunun yayımından itibaren en geç 6 ay içinde çıkarılır.
+
 ## GEÇİCİ MADDE 9 {#gecici-madde-9}
 
-GEÇİCİ MADDE 8. Bu Kanunun uygulanmasını gösteren yönetmelikler Kanunun yayımından itibaren en geç 6 ay içinde çıkarılır. (Ek : 30/5/1997 - KHK - 572/2 md.) Bu Kanunun Ek 1 inci maddesinde öngörülen düzenlemelerin yapılmış ve yapılacak altyapı alanlarında ve yapılarda gerçekleştirilmesi için, imar yönetmelikleri ve kamu binaları ile ilgili mevzuatta 1/6/1998 tarihine kadar Bayındırlık ve İskan Bakanlığı tarafından gerekli değişiklikler yapılır.
+(Ek : 30/5/1997 - KHK - 572/2 md.) Bu Kanunun Ek 1 inci maddesinde öngörülen düzenlemelerin yapılmış ve yapılacak altyapı alanlarında ve yapılarda gerçekleştirilmesi için, imar yönetmelikleri ve kamu binaları ile ilgili mevzuatta 1/6/1998 tarihine kadar Bayındırlık ve İskan Bakanlığı tarafından gerekli değişiklikler yapılır.
 
 ## GEÇİCİ MADDE 10 {#gecici-madde-10}
 
@@ -342,17 +350,29 @@ Bu Kanunun 43/b, c, d, e; 46; 47 ve 48 inci maddeleri ile geçici 7 nci maddesi 
 
 Bu Kanun hükümlerini Bakanlar Kurulu yürütür. (Ek kroki ile sınır ve koordinat listesi:11/5/2018-7143/16 md.) (Değişik:27/12/2018-7159/4 md.) (İptal: Anayasa Mahkemesinin 24/9/2020 tarihli ve E.:2019/21; K.:2020/51 sayılı Kararı ile) 3194 SAYILI KANUNA EK VE DEĞİŞİKLİK GETİREN MEVZUATIN VEYA ANAYASA MAHKEMESİ KARARLARININ YÜRÜRLÜĞE GİRİŞ TARİHLERİNİ GÖSTERİR LİSTE Değiştiren Kanunun/ KHK’nin veya İptal Eden Anayasa Mahkemesi Kararının Numarası Sayılı Kanunun Değişen veya İptal Edilen Maddeleri Yürürlüğe Giriş Tarihi 30/6/1987 5, 38, 4/5/1989 27/11/1994 8/4/1997 KHK/572
 
+## EK MADDE 1 {#ek-madde-1-2}
+
+, Geçici Madde 9 6/6/1997 28/2/1998
+
 ## EK MADDE 2 {#ek-madde-2-2}
 
-EK MADDE 1. , Geçici Madde 9 6/6/1997 28/2/1998 EK MADDE 2. 2/8/1998 19/1/2002 19/7/2003 17/12/2003 19/7/2005 9, Ek Madde 21/7/2005 9 ve Geçici Madde 11 26/7/2008 11 ve Ek Madde 3 6/8/2008 28, 42, 44,
+2/8/1998 19/1/2002
+
+## EK MADDE 2 {#ek-madde-2-3}
+
+19/7/2003 17/12/2003 19/7/2005 9, Ek Madde 21/7/2005 9 ve Geçici Madde 11 26/7/2008 11 ve Ek Madde 3 6/8/2008 28, 42, 44,
 
 ## GEÇİCİ MADDE 12 {#gecici-madde-12-2}
 
 , 13 17/12/2009 28 inci maddesinin sekizinci fıkrasının son cümlesinde yer alan “inşaat ve tesisat işlerinde yetki belgesi olmayan usta çalıştıramaz” hükmü ile dokuzuncu fıkrasının müteahhitlere yetki belgesi verilmesine ilişkin hükümleri 1/1/2012 7/4/2015 Anayasa Mahkemesi’nin 4/12/2014 tarihli ve E.: 2013/114, K.: 2014/184 sayılı Kararı 8, Ek Madde 16/7/2015 5,11, 18,
 
+## GEÇİCİ MADDE 15 {#gecici-madde-15-2}
+
+26/4/2016 KHK/678 22/11/2016 1/7/2017 8/3/2018 28/4/2018
+
 ## GEÇİCİ MADDE 16 {#gecici-madde-16-2}
 
-GEÇİCİ MADDE 15. 26/4/2016 KHK/678 22/11/2016 1/7/2017 8/3/2018 28/4/2018 18/5/2018 KHK/700 24/6/2018 tarihinde birlikte yapılan Türkiye Büyük Millet Meclisi ve Cumhurbaşkanlığı seçimleri sonucunda Cumhurbaşkanının andiçerek göreve başladığı tarihte (9/7/2018) 5, 6, 8, 26, 28, 32, Ek Madde 6, Geçici Madde 17, Geçici Madde 18 10/12/2018
+18/5/2018 KHK/700 24/6/2018 tarihinde birlikte yapılan Türkiye Büyük Millet Meclisi ve Cumhurbaşkanlığı seçimleri sonucunda Cumhurbaşkanının andiçerek göreve başladığı tarihte (9/7/2018) 5, 6, 8, 26, 28, 32, Ek Madde 6, Geçici Madde 17, Geçici Madde 18 10/12/2018
 
 ## GEÇİCİ MADDE 16 {#gecici-madde-16-3}
 
@@ -362,15 +382,27 @@ GEÇİCİ MADDE 15. 26/4/2016 KHK/678 22/11/2016 1/7/2017 8/3/2018 28/4/2018 18/
 
 Kanunun 8 inci maddesinin birinci fıkrasının (b) bendinin sonuna eklenen paragrafın birinci cümlesi hükümleri 1/7/2020 tarihinde, diğer hükümleri yayımı tarihinde (20/2/2020) 42, Geçici Madde 23 26/3/2020
 
+## EK MADDE 9 {#ek-madde-9-2}
+
+, Geçici Madde 24 17/11/2020 Anayasa Mahkemesinin 24/9/2020 tarihli ve E.:2019/21; K.:2020/51 sayılı Kararı
+
 ## GEÇİCİ MADDE 16 {#gecici-madde-16-4}
 
-EK MADDE 9. , Geçici Madde 24 17/11/2020 Anayasa Mahkemesinin 24/9/2020 tarihli ve E.:2019/21; K.:2020/51 sayılı Kararı , Kroki İle Sınır Ve Koordinat Listesi 15/12/2020 28/7/2021
+, Kroki İle Sınır Ve Koordinat Listesi 15/12/2020 28/7/2021
+
+## GEÇİCİ MADDE 16 {#gecici-madde-16-5}
+
+15/4/2022 8, 42, Geçici Madde 25 15/6/2022
+
+## GEÇİCİ MADDE 11 {#gecici-madde-11-2}
+
+5/7/2022
 
 ## EK MADDE 10 {#ek-madde-10-2}
 
-GEÇİCİ MADDE 16. 15/4/2022 8, 42, Geçici Madde 25 15/6/2022 GEÇİCİ MADDE 11. 5/7/2022 26/11/2022 Anayasa Mahkemesinin 1/6/2023 tarihli ve E.:2021/5; K.:2023/109 sayılı Kararı
+26/11/2022 Anayasa Mahkemesinin 1/6/2023 tarihli ve E.:2021/5; K.:2023/109 sayılı Kararı
 
-## EK MADDE 9 {#ek-madde-9-2}
+## EK MADDE 9 {#ek-madde-9-3}
 
 , Geçici Madde 24 18/10/2023 Anayasa Mahkemesinin 18/5/2023 tarihli ve E.: 2020/42; K.: 2023/99 sayılı Kararı
 
@@ -378,7 +410,7 @@ GEÇİCİ MADDE 16. 15/4/2022 8, 42, Geçici Madde 25 15/6/2022 GEÇİCİ MADDE 
 
 Kararın Resmî Gazete’de yayımlanmasından başlayarak dokuz ay sonra (4/7/2024) Anayasa Mahkemesinin 23/7/2024 tarihli ve E.: 2023/74; K.: 2024/141 sayılı Kararı
 
-## GEÇİCİ MADDE 16 {#gecici-madde-16-5}
+## GEÇİCİ MADDE 16 {#gecici-madde-16-6}
 
 3/12/2024 5, 13, 18, Ek Madde 8, Ek Madde 9, Ek Madde 11, Geçici Madde 24 12/12/2024
 

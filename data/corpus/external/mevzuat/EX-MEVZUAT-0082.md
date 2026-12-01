@@ -22,6 +22,10 @@ BELEDİYE GELİRLERİ KANUNU GENEL TEBLİĞİ (SERİ NO: 48) Amaç ve kapsam (1)
 
 (1) Yatırım Teşvik Belgesinin iptali durumunda, bu belge kapsamında inşa edilen binalar (ilave ve tadiller dahil) ile yapı ve tesislere ilişkin olarak istisnadan faydalanıldığı için tahsil edilmeyen bina inşaat harcı ve imar ile ilgili harçlar, 4/1/1961 tarihli ve 213 sayılı Vergi Usul Kanunu ve 21/7/1953 tarihli ve 6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun hükümleri çerçevesinde ilgili belediyelerce tahsil edilecektir. Yürürlük
 
+## MADDE 6 {#madde-6}
+
+(1) Bu Tebliğ 9/8/2016 tarihinden geçerli olmak üzere yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 7 {#madde-7}
 
-MADDE 6. (1) Bu Tebliğ 9/8/2016 tarihinden geçerli olmak üzere yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Tebliğ hükümlerini Maliye Bakanı yürütür.
+(1) Bu Tebliğ hükümlerini Maliye Bakanı yürütür.

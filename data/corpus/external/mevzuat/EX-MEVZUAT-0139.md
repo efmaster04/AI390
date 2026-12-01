@@ -90,6 +90,10 @@ BEŞİNCİ BÖLÜM. Çeşitli ve Son Hükümler MTS işleri ile yetkili icra dai
 
 (1) Bu Yönetmelik, yürürlüğe girdiği tarihte derdest olan takipler hakkında uygulanmaz; bu takipler hakkında 2004 sayılı Kanun ile İcra ve İflas Kanunu Yönetmeliğinin ilgili hükümleri uygulanır. Yürürlük
 
+## MADDE 21 {#madde-21}
+
+(1) Bu Yönetmelik 1/6/2019 tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 22 {#madde-22}
 
-MADDE 21. (1) Bu Yönetmelik 1/6/2019 tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Adalet Bakanı yürütür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 29/5/2019 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 21/12/2023
+(1) Bu Yönetmelik hükümlerini Adalet Bakanı yürütür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 29/5/2019 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 21/12/2023

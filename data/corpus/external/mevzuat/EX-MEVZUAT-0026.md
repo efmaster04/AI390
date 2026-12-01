@@ -70,6 +70,10 @@ DÖRDÜNCÜ BÖLÜM. Çeşitli ve Son Hükümler Yürürlükten kaldırılan yö
 
 (Ek:RG-24/9/2021-31608) (1) 12/11/2012 tarihli ve 6360 sayılı On Dört İlde Büyükşehir Belediyesi ve Yirmi Yedi İlçe Kurulması ile Bazı Kanun ve Kanun Hükmünde Kararnamelerde Değişiklik Yapılmasına Dair Kanun ile büyükşehir belediyelerine bağlı ilçelerin mülki sınırları içerisinde tüzel kişiliği kaldırılarak köy iken mahalle olan ve belediye iken belde ismiyle tek mahalle olarak bağlı bulundukları ilçenin belediyesine katılan yerler ile büyükşehir dışındaki il belediyelerinin il ve ilçe merkez sınırları haricindeki belde ve köylerinde, temin edilen suyun yalnızca aynı yerleşim sınırları içinde kullanılması halinde Ek-1’de yer alan parametrelere göre yapılacak izleme 2025 yılına kadar yılda bir defa yapılır. Yürürlük
 
+## MADDE 15 {#madde-15}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 16 {#madde-16}
 
-MADDE 15. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Tarım ve Orman Bakanı yürütür. Eki için tıklayınız Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 6/7/2019 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 24/9/2021 2.
+(1) Bu Yönetmelik hükümlerini Tarım ve Orman Bakanı yürütür. Eki için tıklayınız Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 6/7/2019 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 24/9/2021 2.

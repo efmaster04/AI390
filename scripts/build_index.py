@@ -166,6 +166,11 @@ def build_index(db_path=DEFAULT_DB, *, no_embed=False, embed_batch=None, models=
                     db.execute("INSERT INTO retrieval_log SELECT * FROM published.retrieval_log")
             stats = database_stats(db)
             stats["total_words"] = sum(len(p.text.split()) for d in documents for p in d.passages)
+        # Readers open the index in WAL mode. A stale -wal/-shm pair from the old file must not
+        # be replayed onto the new one, so remove both sides' journals before the swap.
+        for target in (pending, path):
+            for suffix in ("-wal", "-shm"):
+                Path(str(target) + suffix).unlink(missing_ok=True)
         os.replace(pending, path)
     return stats
 

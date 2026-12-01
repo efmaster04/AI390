@@ -222,6 +222,10 @@ DÖRDÜNCÜ KISIM. Çeşitli ve Son Hükümler Çeşitli Hükümler Yasak fiille
 
 İKİNCİ BÖLÜM. Son Hükümler Yürürlükten kaldırılan hükümler (1) Bu Yönetmeliğin yürürlüğe girdiği tarihte 26.11.1999 tarih ve 575 sayılı Genel Kurul Kararı ile tadilen kabul edilerek 11.12.1999 tarihinde yayımlanarak en son haliyle yürürlüğe girmiş olan İSKİ İhale Yönetmeliği yürürlükten kaldırılmıştır. Yürürlük
 
+## MADDE 51 {#madde-51}
+
+(1) Sayıştay’ın görüşü alınan bu Yönetmelik, yayımlanarak ilan edildiği tarihte yürürlüğe girer. Yürütme
+
 ## MADDE 52 {#madde-52}
 
-MADDE 51. (1) Sayıştay’ın görüşü alınan bu Yönetmelik, yayımlanarak ilan edildiği tarihte yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini İSKİ Genel Müdürü yürütür.
+(1) Bu Yönetmelik hükümlerini İSKİ Genel Müdürü yürütür.

@@ -54,6 +54,10 @@ ALTINCI BÖLÜM. Çeşitli ve Son Hükümler Hüküm bulunmayan haller (1) Bu Y�
 
 (1) Göçer hayvan sevklerinde Kanun kapsamında verilen nakil belgeleri, Yurt İçinde Canlı Hayvan ve Hayvansal Ürünlerin Nakilleri Hakkında Yönetmelik, Sığır Cinsi Hayvanların Tanımlanması, Tescili ve İzlenmesi Yönetmeliği, Koyun ve Keçi Türü Hayvanların Tanımlanması, Tescili ve İzlenmesi Yönetmeliği ile Tek Tırnaklı Hayvanların Tanımlanması ve İzlenmesine Dair Yönetmelik kapsamında verilen belgelerdir. Bu belgelerin alınması diğer kamu kurum ve kuruluşları tarafından ilgili mevzuata göre verilen izin veya belgelerin alınması mükellefiyetini ortadan kaldırmaz. Yürürlük
 
+## MADDE 14 {#madde-14}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 15 {#madde-15}
 
-MADDE 14. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Tarım ve Orman Bakanı yürütür. (Ek:RG-18/11/2023-32373) (Mülga:RG-5/9/2025-33008)1 Ek-1 Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 28/11/2020 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 18/11/2023 2. 5/9/2025 [1] Bu değişiklik 1/1/2026 tarihinde yürürlüğe girer.
+(1) Bu Yönetmelik hükümlerini Tarım ve Orman Bakanı yürütür. (Ek:RG-18/11/2023-32373) (Mülga:RG-5/9/2025-33008)1 Ek-1 Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 28/11/2020 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 18/11/2023 2. 5/9/2025 [1] Bu değişiklik 1/1/2026 tarihinde yürürlüğe girer.

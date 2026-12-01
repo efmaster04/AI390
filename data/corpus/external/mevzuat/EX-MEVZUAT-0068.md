@@ -102,6 +102,14 @@ Bakanlıkça onaylı ve belirli bir proje adına gönderilen kamulaştırma ve d
 
 1.7.1982 gün ve 17741 sayılı Resmi Gazetede yayınlanan imar uygulamaları (kamulaştırma-Düzenleme) ödeneklerinin proje düzenlenmesi, tahsis, harcama, mahsup ve denetim esaslarına ilişkin yönetmelik yürürlükten kaldırılmıştır.
 
+## MADDE 26 {#madde-26}
+
+Yönetmelikle ilgili sayıştay görüşü alınmıştır. Yürürlük,
+
 ## MADDE 27 {#madde-27}
 
-MADDE 26. Yönetmelikle ilgili sayıştay görüşü alınmıştır. Yürürlük, Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme, MADDE 28. Bu Yönetmeliği Bayındırlık ve İskan Bakanı yürütür.
+Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme,
+
+## MADDE 28 {#madde-28}
+
+Bu Yönetmeliği Bayındırlık ve İskan Bakanı yürütür.

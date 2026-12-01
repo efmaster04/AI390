@@ -54,9 +54,13 @@ Gönüllüler gerekli görülen alanlarda detayları il özel idaresince veya be
 
 Gönüllüler tarafından yapılacak hizmetleri planlayıp sonuçlarını takip etmek, eğitimlerini yürütmek ve gerekli kayıtları tutmak üzere bir birim oluşturulur veya ilgili birimlerden birine görev verilir. Yönerge
 
+## MADDE 13 {#madde-13}
+
+İl özel idaresi ve belediye bu Yönetmeliğe aykırı olmamak kaydıyla uygulama yönergesi çıkarabilir. Yürürlük
+
 ## MADDE 14 {#madde-14}
 
-MADDE 13. İl özel idaresi ve belediye bu Yönetmeliğe aykırı olmamak kaydıyla uygulama yönergesi çıkarabilir. Yürürlük Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
 
 ## MADDE 15 {#madde-15}
 

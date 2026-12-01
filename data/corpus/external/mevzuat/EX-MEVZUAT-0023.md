@@ -30,25 +30,65 @@ Alıcı su ortamlarında evsel, endüstriyel, tarımsal, deniz trafiği ve benze
 
 ÜÇÜNCÜ BÖLÜM. Su Ortamlarının Kalite Sınıflandırılması Kıtaiçi Yüzeysel Suların Sınıflandırılması (Mülga:RG-30/11/2012-28483) Su Kalite Sınıfının Belirlenmesi
 
+## MADDE 8 {#madde-8}
+
+(Mülga:RG-30/11/2012-28483) Göl Sularının Kalite Sınıflandırılması
+
+## MADDE 9 {#madde-9}
+
+(Mülga:RG-30/11/2012-28483) Göllerde Ötrofikasyon Kontrolü
+
 ## MADDE 10 {#madde-10}
 
-MADDE 8. (Mülga:RG-30/11/2012-28483) Göl Sularının Kalite Sınıflandırılması MADDE 9. (Mülga:RG-30/11/2012-28483) Göllerde Ötrofikasyon Kontrolü (Mülga:RG-30/11/2012-28483) Kıta içi yüzeysel Suların Kalitesine İlişkin Planlama Esasları
+(Mülga:RG-30/11/2012-28483) Kıta içi yüzeysel Suların Kalitesine İlişkin Planlama Esasları
+
+## MADDE 11 {#madde-11}
+
+(Mülga:RG-30/11/2012-28483) Yeraltı Sularının Sınıflandırılması
+
+## MADDE 12 {#madde-12}
+
+(Mülga:RG-7/4/2012-28257)(3) Yeraltı Sularının Sınıflarının Belirlenmesi
 
 ## MADDE 13 {#madde-13}
 
-MADDE 11. (Mülga:RG-30/11/2012-28483) Yeraltı Sularının Sınıflandırılması MADDE 12. (Mülga:RG-7/4/2012-28257)(3) Yeraltı Sularının Sınıflarının Belirlenmesi (Mülga:RG-7/4/2012-28257)(3) Deniz ve Kıyı Sularının Sınıflandırılması
+(Mülga:RG-7/4/2012-28257)(3) Deniz ve Kıyı Sularının Sınıflandırılması
+
+## MADDE 14 {#madde-14}
+
+(Mülga:RG-30/11/2012-28483) Deniz ve Kıyı Sularının Kalite Kriterleri
+
+## MADDE 15 {#madde-15}
+
+(Mülga:RG-30/11/2012-28483)
 
 ## DÖRDÜNCÜ BÖLÜM {#dorduncu-bolum}
 
-MADDE 14. (Mülga:RG-30/11/2012-28483) Deniz ve Kıyı Sularının Kalite Kriterleri MADDE 15. (Mülga:RG-30/11/2012-28483) Su Kalitesine İlişkin Planlama Esasları ve Yasaklar İçme ve Kullanma Suyu Temin Edilen Kıtaiçi Yüzeysel Sularla İlgili Kirletme Yasakları
+Su Kalitesine İlişkin Planlama Esasları ve Yasaklar İçme ve Kullanma Suyu Temin Edilen Kıtaiçi Yüzeysel Sularla İlgili Kirletme Yasakları
+
+## MADDE 16 {#madde-16}
+
+(Mülga:RG-14/2/2018-30332) Mutlak Koruma Alanı
+
+## MADDE 17 {#madde-17}
+
+(Mülga:RG-14/2/2018-30332) Kısa Mesafeli Koruma Alanı
 
 ## MADDE 18 {#madde-18}
 
-MADDE 16. (Mülga:RG-14/2/2018-30332) Mutlak Koruma Alanı MADDE 17. (Mülga:RG-14/2/2018-30332) Kısa Mesafeli Koruma Alanı (Mülga:RG-14/2/2018-30332) Orta Mesafeli Koruma Alanı
+(Mülga:RG-14/2/2018-30332) Orta Mesafeli Koruma Alanı
+
+## MADDE 19 {#madde-19}
+
+(Mülga:RG-14/2/2018-30332) Uzun Mesafeli Koruma Alanı
+
+## MADDE 20 {#madde-20}
+
+(Mülga:RG-14/2/2018-30332) Göllerle İlgili Kirletme Yasakları
 
 ## MADDE 21 {#madde-21}
 
-MADDE 19. (Mülga:RG-14/2/2018-30332) Uzun Mesafeli Koruma Alanı MADDE 20. (Mülga:RG-14/2/2018-30332) Göllerle İlgili Kirletme Yasakları İçme ve kullanma suyu temini dışındaki amaçlarla yapılmış olan rezervuarlar ile bu amaçlar dışında kullanılan göl ve göletlere, arıtılmamış evsel ve endüstriyel nitelikli atıksular verilemez. Ayrıca, göllere atıksu deşarjı ile ilgili olarak bu Yönetmeliğin 33, 34 ve 35 inci maddelerinde belirtilen esaslar uyarınca derin deniz deşarjı kriterleri uygulanamaz. (Değişik üçüncü fıkra:RG-17/12/2022-32046) Arıtılmış evsel atıksuların tam arıtma ilkelerine göre sağlamaları gereken deşarj standartları, bu Yönetmeliğin 32 nci maddesinde verilmiştir. Ayrıca toplam koliform ve ötrofikasyona yol açan azot ve fosfor elementlerinin alıcı göl ortamında, 30/11/2012 tarihli ve 28483 sayılı Resmî Gazete'de yayımlanan Yerüstü Su Kalitesi Yönetmeliğinde tanımlanan sınırlara uyması esastır. Bakanlık, özellikle kirlilik ve ötrofikasyon kontrolü açısından göllere verilecek evsel ve endüstriyel atıksuların bu Yönetmeliğin 31 inci ve 32 nci maddeleri uyarınca gerekli deşarj standartlarını sağlamak amacıyla 8/1/2006 tarihli ve 26047 sayılı Resmî Gazete’de yayımlanan Kentsel Atıksu Arıtımı Yönetmeliğinde belirtilen deşarj standartlarını sağlayacak bir ileri arıtma tesisinde arıtıldıktan sonra göllere ve/veya bu kaynakları besleyen akarsulara deşarj edilmesini ister. Bu konuda yapılacak yatırımların çok yüksek bulunması hâlinde, ekonomik kıyaslaması yapılmak kaydıyla atıksuların söz konusu gölün su toplama havzası dışına kollektör veya kapalı kanal sistemleriyle tahliyesi yapılır. Alınan bütün bu tedbirlere rağmen, alıcı ortam olarak göl sularının kalitesinin mevcut kullanım durumlarını olumsuz yönde etkilediğinin tespit edilmesi durumunda, su kalitesinin iyileştirilmesi amacıyla bir havza koruma planı hazırlanır. Bu yolla hazırlanacak koruyucu plana uyulması esastır. (Ek fıkra:RG-17/12/2022-32046) Doğal göl ve baraj göllerinde yapılacak dip taraması ve oluşan dip tortusunun çevre ve insan sağlığına zarar vermeyecek şekilde bertarafına; ilgili kurum ve kuruluşların görüşleri alınarak Bakanlıkça karar verilir. Değerlendirmede dip çamurunun kalitesi ve miktarı, tarama malzemesinin taşınacağı alandaki toprak ve yeraltı suyu kullanım durumları dikkate alınarak karar verilir. Yeraltı Suları ile İlgili Kirletme Yasakları ve Düzenlemeler
+İçme ve kullanma suyu temini dışındaki amaçlarla yapılmış olan rezervuarlar ile bu amaçlar dışında kullanılan göl ve göletlere, arıtılmamış evsel ve endüstriyel nitelikli atıksular verilemez. Ayrıca, göllere atıksu deşarjı ile ilgili olarak bu Yönetmeliğin 33, 34 ve 35 inci maddelerinde belirtilen esaslar uyarınca derin deniz deşarjı kriterleri uygulanamaz. (Değişik üçüncü fıkra:RG-17/12/2022-32046) Arıtılmış evsel atıksuların tam arıtma ilkelerine göre sağlamaları gereken deşarj standartları, bu Yönetmeliğin 32 nci maddesinde verilmiştir. Ayrıca toplam koliform ve ötrofikasyona yol açan azot ve fosfor elementlerinin alıcı göl ortamında, 30/11/2012 tarihli ve 28483 sayılı Resmî Gazete'de yayımlanan Yerüstü Su Kalitesi Yönetmeliğinde tanımlanan sınırlara uyması esastır. Bakanlık, özellikle kirlilik ve ötrofikasyon kontrolü açısından göllere verilecek evsel ve endüstriyel atıksuların bu Yönetmeliğin 31 inci ve 32 nci maddeleri uyarınca gerekli deşarj standartlarını sağlamak amacıyla 8/1/2006 tarihli ve 26047 sayılı Resmî Gazete’de yayımlanan Kentsel Atıksu Arıtımı Yönetmeliğinde belirtilen deşarj standartlarını sağlayacak bir ileri arıtma tesisinde arıtıldıktan sonra göllere ve/veya bu kaynakları besleyen akarsulara deşarj edilmesini ister. Bu konuda yapılacak yatırımların çok yüksek bulunması hâlinde, ekonomik kıyaslaması yapılmak kaydıyla atıksuların söz konusu gölün su toplama havzası dışına kollektör veya kapalı kanal sistemleriyle tahliyesi yapılır. Alınan bütün bu tedbirlere rağmen, alıcı ortam olarak göl sularının kalitesinin mevcut kullanım durumlarını olumsuz yönde etkilediğinin tespit edilmesi durumunda, su kalitesinin iyileştirilmesi amacıyla bir havza koruma planı hazırlanır. Bu yolla hazırlanacak koruyucu plana uyulması esastır. (Ek fıkra:RG-17/12/2022-32046) Doğal göl ve baraj göllerinde yapılacak dip taraması ve oluşan dip tortusunun çevre ve insan sağlığına zarar vermeyecek şekilde bertarafına; ilgili kurum ve kuruluşların görüşleri alınarak Bakanlıkça karar verilir. Değerlendirmede dip çamurunun kalitesi ve miktarı, tarama malzemesinin taşınacağı alandaki toprak ve yeraltı suyu kullanım durumları dikkate alınarak karar verilir. Yeraltı Suları ile İlgili Kirletme Yasakları ve Düzenlemeler
 
 ## MADDE 22 {#madde-22}
 
@@ -126,9 +166,13 @@ Atıksuların derin deniz deşarjlarıyla bertaraf edilmesi durumunda, alıcı o
 
 (Başlığıyla birlikte değişik:RG-30/3/2010-27537) (2) Bir alıcı ortama atıksu deşarjından dolayı bazı olumsuz etkilerin oluştuğunun belirlenmesi hâlinde veya bu deşarjdan dolayı zarar gören veya zarar görmesi muhtemel olan üçüncü kişiler, izni veren idareye delilleriyle birlikte başvurarak, alıcı ortama atıksu deşarjı olan kurum, kuruluş ve işletmeler için çevre iznine itiraz etme hakkına sahiptirler. Bu itirazların uygun bulunması hâlinde, deşarjı yapanlar gerekli iyileştirme tedbirlerini almak mecburiyetindedirler. Deşarj ön izin işlemi ve deşarj izin işlemi
 
+## MADDE 40 {#madde-40}
+
+(Mülga:RG-30/3/2010-27537) (2) Kirlenmeye karşı tedbir yükümlülüğü
+
 ## MADDE 41 {#madde-41}
 
-MADDE 40. (Mülga:RG-30/3/2010-27537) (2) Kirlenmeye karşı tedbir yükümlülüğü (Başlığıyla birlikte değişik:RG-30/3/2010-27537) (2) Atıksu altyapı tesisleri yönetimleri ile alıcı ortama atıksu deşarjı ve/veya derin deniz deşarjı konularında çevre izni alan kurum, kuruluş ve işletmeler, tesislerini kurup işletmeye aldıktan sonra da çevre izin belgesinde öngörülenin ötesinde kirletici atmamakla ve gerek alıcı ortam, gerekse deşarj standartlarını aşmamakla yükümlüdürler. Derin deniz deşarjı olan kurum, kuruluş ve işletmeler için çevre izni
+(Başlığıyla birlikte değişik:RG-30/3/2010-27537) (2) Atıksu altyapı tesisleri yönetimleri ile alıcı ortama atıksu deşarjı ve/veya derin deniz deşarjı konularında çevre izni alan kurum, kuruluş ve işletmeler, tesislerini kurup işletmeye aldıktan sonra da çevre izin belgesinde öngörülenin ötesinde kirletici atmamakla ve gerek alıcı ortam, gerekse deşarj standartlarını aşmamakla yükümlüdürler. Derin deniz deşarjı olan kurum, kuruluş ve işletmeler için çevre izni
 
 ## MADDE 42 {#madde-42}
 
@@ -186,9 +230,13 @@ Bu Yönetmelik çerçevesinde, tesisler için kurulacak atıksu arıtım sisteml
 
 (Değişik:RG-13/2/2008-26786) Bu Yönetmelikteki yasaklara aykırı hareket edenler ve belirtilen yükümlülükleri yerine getirmeyenlere; ek süre verilmesi ve bu süre sonunda da yerine getirmediği takdirde faaliyetlerinin kısmen veya tamamen durdurulması Çevre Kanununun 15 inci maddesinde belirtilen makamlar tarafından, aynı Kanunun 20 nci ve 23 üncü maddelerinde belirtilen idari nitelikteki cezalar ise yine aynı Kanunun 24 üncü maddesinde belirtilen yetkili merciler tarafından verilir. Yürürlükten Kaldırılan Hükümler
 
+## MADDE 56 {#madde-56}
+
+4/9/1988 tarihli ve 19919 sayılı Resmi Gazete’de yayımlanan Su Kirliliği Kontrolü Yönetmeliği yürürlükten kaldırılmıştır.
+
 ## EK MADDE 1 {#ek-madde-1}
 
-MADDE 56. 4/9/1988 tarihli ve 19919 sayılı Resmi Gazete’de yayımlanan Su Kirliliği Kontrolü Yönetmeliği yürürlükten kaldırılmıştır. (Ek:RG-13/2/2008-26786) Bakanlık, ihtiyaç duyulması hâlinde bu Yönetmeliğin uygulanması ile ilgili olarak tebliğ çıkartabilir
+(Ek:RG-13/2/2008-26786) Bakanlık, ihtiyaç duyulması hâlinde bu Yönetmeliğin uygulanması ile ilgili olarak tebliğ çıkartabilir
 
 ## GEÇİCİ MADDE 1 {#gecici-madde-1}
 
@@ -242,6 +290,10 @@ Belediye ve organize sanayi bölgeleri alt yapı yönetimleri atıksu arıtma te
 
 (Ek:RG-17/12/2022-32046) Bu maddenin yayımından önce faaliyette olup, 33 üncü maddenin dördüncü fıkrası kapsamında olan ve kıyıya deşarj yapan işletmeler için bu Yönetmeliğin ekinde yer alan Tablo 2’de belirtilen seyrelme kriterlerini sağlamaları şartı ile kıyı deşarjına devam edilmesine izin verilebilir. Ancak bu işletmeler bu maddenin yayım tarihinden itibaren iki yıl içinde Tablo 2’de belirtilen seyrelme kriterlerini sağladığını belgelemek zorundadır. Yürürlük
 
+## MADDE 57 {#madde-57}
+
+Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 58 {#madde-58}
 
-MADDE 57. Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme Bu Yönetmelik hükümlerini (Değişik ibare:RG-17/12/2022-32046) Çevre, Şehircilik ve İklim Değişikliği Bakanı yürütür. ______________ (1) 13/2/2008 tarihli ve 26786 sayılı Resmi Gazete’de yayınlanan Yönetmelik değişikliği ile 27 nci maddenin başlığı “Alıcı Su Ortamına Doğrudan Boşaltım” iken “Alıcı ortama doğrudan boşaltım” olarak değiştirilmiştir. (2) Bu değişiklik 1/4/2010 tarihinde yürürlüğe girer. (3) Bu madde 7/4/2012 tarihli ve 28257 sayılı Resmi Gazete’de yayımlanan “Yeraltı Sularının Kirlenmeye ve Bozulmaya Karşı Korunması Hakkında Yönetmelik”in 17 nci maddesi ile yürürlükten kaldırılmıştır. Eki için tıklayınız. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 31/12/2004 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 13/2/2008 2. 30/3/2010 3. 24/4/2011 4. 25/3/2012 .5. 10/1/2016 6. 14/2/2018 7. 14/1/2020 8. 17/12/2022 9. 12/5/2023 10. 23/10/2025
+Bu Yönetmelik hükümlerini (Değişik ibare:RG-17/12/2022-32046) Çevre, Şehircilik ve İklim Değişikliği Bakanı yürütür. ______________ (1) 13/2/2008 tarihli ve 26786 sayılı Resmi Gazete’de yayınlanan Yönetmelik değişikliği ile 27 nci maddenin başlığı “Alıcı Su Ortamına Doğrudan Boşaltım” iken “Alıcı ortama doğrudan boşaltım” olarak değiştirilmiştir. (2) Bu değişiklik 1/4/2010 tarihinde yürürlüğe girer. (3) Bu madde 7/4/2012 tarihli ve 28257 sayılı Resmi Gazete’de yayımlanan “Yeraltı Sularının Kirlenmeye ve Bozulmaya Karşı Korunması Hakkında Yönetmelik”in 17 nci maddesi ile yürürlükten kaldırılmıştır. Eki için tıklayınız. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 31/12/2004 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 13/2/2008 2. 30/3/2010 3. 24/4/2011 4. 25/3/2012 .5. 10/1/2016 6. 14/2/2018 7. 14/1/2020 8. 17/12/2022 9. 12/5/2023 10. 23/10/2025

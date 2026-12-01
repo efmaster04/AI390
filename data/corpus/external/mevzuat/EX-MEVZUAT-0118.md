@@ -38,9 +38,13 @@ DÖRDÜNCÜ BÖLÜM. Çeşitli ve Son Hükümler Denetim ve izleme (1) Atık ara
 
 (1) Atık ara depolama tesisi, il müdürlüğünden kapatma planı onayı alınmadan kapatılamaz. (2) Atık ara depolama tesisinin, sahibi tarafından kapatılmak istenmesi ve/veya resen Bakanlıkça/il müdürlüğünce kapatılmasına karar verilmesi halinde, Ek-3’te yer alan kapatma planı formatına uygun olarak hazırlanan kapatma planı tesis sahibi tarafından il müdürlüğüne sunulur ve onay alınır. (3) Sunulan kapatma planı kapsamında il müdürlüğünce yerinde inceleme yapılır. Kapatma planında eksiklik tespit edilmesi durumunda, tespit edilen eksiklikler il müdürlüğünün belirleyeceği süre içerisinde tamamlanır ve tekrar onaya sunulur. Eksiklik bulunmaması/giderilmesi halinde il müdürlüğü tarafından kapatma planı onaylanır. (4) Onaylanan kapatma planına göre tesiste bulunan atıkların yönetimi sağlanır. Atıkların onaylı kapatma planına göre atık işleme tesislerine gönderilmesi ve çevrimiçi kütle-denge bildirimlerinin tamamlanması sonrasında il müdürlüğüne başvurulur ve il müdürlüğünce yerinde tespit yapılır. (5) İl müdürlüğü tarafından yerinde tespit yapılarak kapatma sürecinin tamamlandığı Bakanlığa bildirilir ve tesisin çevre lisansı Bakanlık tarafından iptal edilir. İdari yaptırım
 
+## MADDE 10 {#madde-10}
+
+(1) Bu Tebliğde belirtilen şartlara uyulmaması halinde, 2872 sayılı Kanun uyarınca yaptırımlar uygulanır. Teminat
+
 ## MADDE 11 {#madde-11}
 
-MADDE 10. (1) Bu Tebliğde belirtilen şartlara uyulmaması halinde, 2872 sayılı Kanun uyarınca yaptırımlar uygulanır. Teminat (1) Atık ara depolama tesisleri, işletme sırasında ve/veya işletme sonrasında doğabilecek çevresel zararların giderilmesi ve tesiste depolanan atıkların nihai bertarafı maksadıyla 5.000.000 TL’lik kesin ve süresiz mali teminat mektubunu Bakanlığa sunar. Mali teminatlar her yıl yeniden değerleme oranında artırılır. Yürürlükten kaldırılan tebliğ
+(1) Atık ara depolama tesisleri, işletme sırasında ve/veya işletme sonrasında doğabilecek çevresel zararların giderilmesi ve tesiste depolanan atıkların nihai bertarafı maksadıyla 5.000.000 TL’lik kesin ve süresiz mali teminat mektubunu Bakanlığa sunar. Mali teminatlar her yıl yeniden değerleme oranında artırılır. Yürürlükten kaldırılan tebliğ
 
 ## MADDE 12 {#madde-12}
 
@@ -54,6 +58,10 @@ MADDE 10. (1) Bu Tebliğde belirtilen şartlara uyulmaması halinde, 2872 sayıl
 
 (1) Karekod sistemi uygulamaya geçinceye kadar, tüm atıklar için, Ek-2’de verilen Taşıma ve Ambalaj Etiket Formu kullanılır. Karekod ile etiketlenmiş atıklar, tesiste önceden bulunan diğer atıklardan ayrı olarak depolanır. Yürürlük
 
+## MADDE 13 {#madde-13}
+
+(1) Bu Tebliğ yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 14 {#madde-14}
 
-MADDE 13. (1) Bu Tebliğ yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Tebliğ hükümlerini Çevre, Şehircilik ve İklim Değişikliği Bakanı yürütür. Ekleri için tıklayınız
+(1) Bu Tebliğ hükümlerini Çevre, Şehircilik ve İklim Değişikliği Bakanı yürütür. Ekleri için tıklayınız

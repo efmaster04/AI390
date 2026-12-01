@@ -62,6 +62,10 @@ HGK Çalışma Grubu Görevleri, Ulusal Komite ve Tavsiye Komisyonlarının Kuru
 
 DÖRDÜNCÜ BÖLÜM. Çeşitli ve Son Hükümler Yürürlükten kaldırılan yönetmelik (1) 21/6/2003 tarihli ve 25145 sayılı Resmî Gazete’de yayımlanan Hayvan Gen Kaynaklarının Korunması Hakkında Yönetmelik yürürlükten kaldırılmıştır. Yürürlük
 
+## MADDE 14 {#madde-14}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 15 {#madde-15}
 
-MADDE 14. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini (Değişik ibare:RG-13/3/2025-32840) Tarım ve Orman Bakanı yürütür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 22/12/2011 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 13/3/2025 2.
+(1) Bu Yönetmelik hükümlerini (Değişik ibare:RG-13/3/2025-32840) Tarım ve Orman Bakanı yürütür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 22/12/2011 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 13/3/2025 2.

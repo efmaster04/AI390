@@ -226,13 +226,13 @@ ALTINCI BÖLÜM. Projeler ve Yapı İzin Belgeleri Projeler ve yapı izin belgel
 
 YEDİNCİ BÖLÜM. Denetime Dair Hükümler Bakanlığın denetim yetkisi (1) Bakanlığın denetim yetkisine ilişkin hususlarda Planlı Alanlar İmar Yönetmeliğinin 67 nci maddesine uyulur. Fenni mesuliyet
 
-## SEKİZİNCİ BÖLÜM {#sekizinci-bolum}
+## MADDE 57 {#madde-57}
 
-MADDE 57. (1) Fenni mesuliyet hizmetlerine ilişkin hususlarda Planlı Alanlar İmar Yönetmeliğinin 68 inci maddesine uyulur. Yönetmeliğin Uygulanmasına İlişkin Esaslar Yönetmeliğin uygulanmasına ilişkin esaslar
+(1) Fenni mesuliyet hizmetlerine ilişkin hususlarda Planlı Alanlar İmar Yönetmeliğinin 68 inci maddesine uyulur.
 
 ## MADDE 58 {#madde-58}
 
-(1) Yönetmeliğin uygulanmasına ilişkin esaslar hakkında Planlı Alanlar İmar Yönetmeliğinin 69 uncu maddesine uyulur. (2) Bu Yönetmelik kapsamında düzenlenmesi gereken taahhütnameler, tutanaklar, yapı denetim defteri, yapı tatil zaptı, yapı kullanma izin belgesi formu ve yapı ruhsatı formu hakkında Planlı Alanlar İmar Yönetmeliğinin eklerinde yer alan örnekler ve formlar kullanılır.
+SEKİZİNCİ BÖLÜM. Yönetmeliğin Uygulanmasına İlişkin Esaslar Yönetmeliğin uygulanmasına ilişkin esaslar (1) Yönetmeliğin uygulanmasına ilişkin esaslar hakkında Planlı Alanlar İmar Yönetmeliğinin 69 uncu maddesine uyulur. (2) Bu Yönetmelik kapsamında düzenlenmesi gereken taahhütnameler, tutanaklar, yapı denetim defteri, yapı tatil zaptı, yapı kullanma izin belgesi formu ve yapı ruhsatı formu hakkında Planlı Alanlar İmar Yönetmeliğinin eklerinde yer alan örnekler ve formlar kullanılır.
 
 ## GEÇİCİ MADDE 1 {#gecici-madde-1}
 
@@ -250,6 +250,10 @@ DOKUZUNCU BÖLÜM. Çeşitli ve Son Hükümler Bakanlık denetçilerinin yetkile
 
 (1) Mevcut haberleşme istasyonları hakkında Planlı Alanlar İmar Yönetmeliğinin geçici 4 üncü maddesine uyulur. Yürürlük
 
+## MADDE 59 {#madde-59}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 60 {#madde-60}
 
-MADDE 59. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Eskişehir Büyükşehir Belediye Başkanı yürütür.
+(1) Bu Yönetmelik hükümlerini Eskişehir Büyükşehir Belediye Başkanı yürütür.

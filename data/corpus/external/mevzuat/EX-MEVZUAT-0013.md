@@ -46,13 +46,13 @@ Bu Yönetmelik kapsamına girmesine rağmen adı ve nitelikleri belirtilmeyen s�
 
 Adresi ve işleticisi aynı olan ve birden fazla faaliyet konusu bulunan işyerlerine, ana faaliyet dalı esas alınarak tek ruhsat düzenlenir. Talî faaliyet konuları ruhsatta ayrıca belirtilir. Aynı adreste bulunsa bile ana faaliyet konusu veya işletmecisi farklı olan işyerlerine ayrı ayrı ruhsat düzenlenir. İşyerlerinin depo olarak kullandıkları yerler, işyeri açma ve çalışma ruhsatında gösterilir. (Ek fıkra: 23/5/2011 – 2011/1900 K.) Gayrisıhhî müesseseler kapsamına giren maden üretim faaliyetleri ile bu faaliyetlere dayalı olarak üretim yapılan geçici tesisler için birlikte veya ayrı ayrı verilen işyeri açma ve çalışma ruhsatı, ÇED kapsamındaki madencilik faaliyetleri için ÇED koordinatları içindeki alanı, bunun dışındaki madencilik faaliyetleri için maden ruhsat alanının tamamı ile geçici tesisleri kapsar. Maden ruhsat sahasındaki faaliyetler esas alınarak maden ruhsat sahibi adına ya da maden ruhsat sahibinin muvafakati bulunmak kaydıyla işletmeci adına işyeri açma ve çalışma ruhsatı düzenlenir. Ancak, aynı maden ruhsat sahasında bulunsa bile işletmecisi farklı olan maden üretim faaliyetleri ve bu faaliyetlere dayalı olarak üretim yapılan geçici tesisler için ayrı ayrı işyeri açma ve çalışma ruhsatı düzenlenir. (Ek fıkra: RG-25/8/2022-31934-C.K-5987/3 md.) Gayrisıhhî müesseselerde tâlî faaliyet konuları, ana faaliyet konusunun sınıfıyla aynı veya alt düzeyde olacak şekilde belirlenir. Ruhsatın işyerinde bulundurulması
 
-## BİRİNCİ BÖLÜM {#birinci-bolum}
+## MADDE 11 {#madde-11}
 
-MADDE 11. İşyeri açma ve çalışma ruhsatı, işyerinde herkesin görebileceği şekilde asılır. İKİNCİ KISIM. Sıhhî İşyerleri Ruhsatların Düzenlenmesi ve Kesinleşmesi Ruhsatın düzenlenmesi
+İşyeri açma ve çalışma ruhsatı, işyerinde herkesin görebileceği şekilde asılır.
 
 ## MADDE 12 {#madde-12}
 
-Sıhhî işyeri açmak isteyen gerçek ve tüzel kişiler, işyerlerini bu Yönetmeliğe uygun olarak tanzim ettikten sonra Örnek 1’de yer alan başvuru ve beyan formuyla yetkili idareye müracaat eder. Başvurunun Yönetmelikte öngörülen kriterlere uygun olduğunun tespiti halinde başkaca bir işleme gerek kalmaksızın işyeri açma ve çalışma ruhsatı düzenlenerek ilgiliye aynı gün içinde verilir. Umuma açık istirahat ve eğlence yerlerinin ruhsatlandırılmasında bu Yönetmeliğin dördüncü kısmında belirtilen süreler geçerlidir. İşyeri açma ve çalışma ruhsatı müracaatı sırasında bu Yönetmelikte belirtilen bilgi ve belgeler dışında başka herhangi bir belge istenemez ve başvuru formundaki beyana göre ruhsat işlemleri sonuçlandırılır. İlgilinin beyanına göre tanzim edilen ruhsat müktesep hak doğurmaz. İşyeri açma ve çalışma ruhsatının kesinleşmesi
+İKİNCİ KISIM. Sıhhî İşyerleri BİRİNCİ BÖLÜM. Ruhsatların Düzenlenmesi ve Kesinleşmesi Ruhsatın düzenlenmesi Sıhhî işyeri açmak isteyen gerçek ve tüzel kişiler, işyerlerini bu Yönetmeliğe uygun olarak tanzim ettikten sonra Örnek 1’de yer alan başvuru ve beyan formuyla yetkili idareye müracaat eder. Başvurunun Yönetmelikte öngörülen kriterlere uygun olduğunun tespiti halinde başkaca bir işleme gerek kalmaksızın işyeri açma ve çalışma ruhsatı düzenlenerek ilgiliye aynı gün içinde verilir. Umuma açık istirahat ve eğlence yerlerinin ruhsatlandırılmasında bu Yönetmeliğin dördüncü kısmında belirtilen süreler geçerlidir. İşyeri açma ve çalışma ruhsatı müracaatı sırasında bu Yönetmelikte belirtilen bilgi ve belgeler dışında başka herhangi bir belge istenemez ve başvuru formundaki beyana göre ruhsat işlemleri sonuçlandırılır. İlgilinin beyanına göre tanzim edilen ruhsat müktesep hak doğurmaz. İşyeri açma ve çalışma ruhsatının kesinleşmesi
 
 ## MADDE 13 {#madde-13}
 
@@ -118,7 +118,7 @@ Gayrisıhhî müesseselerde yetkili idarenin izni olmadan kirlilik yükünü art
 
 Gayrisıhhî müesseselerde işletmenin faaliyet alanının değişmesi durumunda yeniden ruhsat alınması zorunludur. (Mülga fıkra: RG-9/6/2020-31150-C.K-2626/5 md.) Gayrisıhhî müesseselerin yeniden sınıflandırılması veya tesiste yapılan bir değişiklik neticesinde bir alt sınıfa geçen tesislerin yeniden ruhsat alması gerekmez. Ancak gayrisıhhî müesseselerin yeniden sınıflandırılmasında yapılan değişiklik neticesinde üst sınıfa geçmiş olan tesislerin bir yıl içinde yeni sınıfa göre açılma ruhsatı alması zorunludur.
 
-## BİRİNCİ BÖLÜM {#birinci-bolum-2}
+## BİRİNCİ BÖLÜM {#birinci-bolum}
 
 DÖRDÜNCÜ KISIM. Umuma Açık İstirahat ve Eğlence Yerleri İçkili Yer Bölgesi İçkili yer bölgesinin tespiti
 
@@ -246,9 +246,13 @@ Bu Yönetmelik yürürlüğe girmeden önce mevzuatına uygun olarak ruhsatland�
 
 (Ek: RG-10/1/2026-33133-C.K-10852/1 md.) Bu Yönetmelik kapsamında itfaiye raporu alınması gereken ve 27/11/2007 tarihli ve 2007/12937 sayılı Bakanlar Kurulu Kararı ile yürürlüğe konulan Binaların Yangından Korunması Hakkında Yönetmeliğin geçici 4 üncü maddesi gereğince, malzeme temini için süreç gerektiren eksikliklerin giderilmesi için süre verilmiş olan konaklama yerlerinde, yetkili idarelerce denetim yapılır ve bu denetimler sonucunda, Binaların Yangından Korunması Hakkında Yönetmeliğe uygunluğu gösterir itfaiye raporunun ibraz edilememesi halinde ek 3 üncü madde kapsamında bu iş yerleri 31/5/2026 tarihine kadar derhal faaliyetten men edilir. Bu madde kapsamında verilen süre, itfaiye raporunun tanzimi için aykırılıkların ya da noksanlıkların giderilmesini teminen yapı içinde yapılacak imalat ve tadilatlar için kullandırılır ve bu süre içinde faaliyetin icrasına müsaade edilmez. Süre sonunda itfaiye raporu ibraz edilemeyen iş yerleri, işyeri açma ve çalışma ruhsatı iptal edilerek kapatılır. Yürürlük
 
+## MADDE 47 {#madde-47}
+
+Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 48 {#madde-48}
 
-MADDE 47. Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme Bu Yönetmelik hükümlerini Cumhurbaşkanı yürütür.[30] 14/7/2005 TARİHLİ VE 2005/9207 SAYILI BAKANLAR KURULU KARARI İLE YÜRÜRLÜĞE KONULAN YÖNETMELİĞE İŞLENMEYEN HÜKÜMLER 1) 2010/671 Sayılı Bakanlar Kurulu Kararı Eki Yönetmeliğin Geçici Maddesi:
+Bu Yönetmelik hükümlerini Cumhurbaşkanı yürütür.[30] 14/7/2005 TARİHLİ VE 2005/9207 SAYILI BAKANLAR KURULU KARARI İLE YÜRÜRLÜĞE KONULAN YÖNETMELİĞE İŞLENMEYEN HÜKÜMLER 1) 2010/671 Sayılı Bakanlar Kurulu Kararı Eki Yönetmeliğin Geçici Maddesi:
 
 ## GEÇİCİ MADDE 1 {#gecici-madde-1-2}
 
@@ -258,19 +262,31 @@ Bu Yönetmeliğin yürürlüğe girdiği tarihte mevzuata uygun olarak ruhsatlan
 
 , Ek 1 6/12/2012 10/11/2014 2014/7002 5, Geçici Madde 3 26/11/2014 12/12/2016 2016/9607 3/1/2017 12/12/2016 2016/9741 21/1/2017 20/3/2017 2017/10085 Ek-1, Geçici Madde 4 30/3/2017 Ek ve Değişiklik Getiren Yönetmeliği Yürürlüğe Koyan Cumhurbaşkanı Kararının 14/7/2005 Tarihli Yönetmeliğin Değişen Maddeleri Yürürlüğe Giriş Tarihi Tarihi Numarası 18/4/2019 45, 48 19/4/2019 24/1/2020 5, 32, 34, Ek-1, Geçici Madde 25/1/2020 8/6/2020 3, 4, 8, 9, 28, Ek Madde 2, Ek Madde 3, Geçici Madde 6, Geçici Madde 7, Örnek 1, Örnek 2, Ek 1, Ek 2 9/6/2020 8/9/2020
 
+## GEÇİCİ MADDE 6 {#gecici-madde-6-2}
+
+9/9/2020 24/12/2020
+
 ## EK MADDE 3 {#ek-madde-3-2}
 
-GEÇİCİ MADDE 6. 9/9/2020 24/12/2020 , Örnek 1, Ek 1 25/12/2020 16/4/2021 4, 5, 8, 15, 32, Ek Madde 2, Ek Madde 3, Ek-1, Ek-2 17/4/2021 29/7/2021
+, Örnek 1, Ek 1 25/12/2020 16/4/2021 4, 5, 8, 15, 32, Ek Madde 2, Ek Madde 3, Ek-1, Ek-2 17/4/2021 29/7/2021
 
-## GEÇİCİ MADDE 6 {#gecici-madde-6-2}
+## GEÇİCİ MADDE 6 {#gecici-madde-6-3}
 
 30/7/2021 24/8/2022 3,9,10,17,23,45,Ek Madde 2, Geçici Madde 6, Geçici Madde 8, Ek-1, Ek-2 25/8/2022 21/2/2023
 
+## MADDE 38 {#madde-38-2}
+
+22/2/2023 28/7/2023
+
+## GEÇİCİ MADDE 6 {#gecici-madde-6-4}
+
+, Ek-2, Ek-9, Ek-10 29/7/2023 5/4/2024
+
 ## GEÇİCİ MADDE 5 {#gecici-madde-5-2}
 
-MADDE 38. 22/2/2023 28/7/2023 GEÇİCİ MADDE 6. , Ek-2, Ek-9, Ek-10 29/7/2023 5/4/2024 , Ek-1 6/4/2024 9/10/2024
+, Ek-1 6/4/2024 9/10/2024
 
-## GEÇİCİ MADDE 6 {#gecici-madde-6-3}
+## GEÇİCİ MADDE 6 {#gecici-madde-6-5}
 
 , Ek-2 10/10/2024 10/12/2025 3, 4, 5, 43, 45, Geçici Madde 8, Ek-1, Ek-2, Ek-3 11/12/2025 9/1/2026
 

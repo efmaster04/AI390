@@ -78,9 +78,13 @@ Hayvanları koruma kurulu münhasıran hayvanların korunması, sorunların tesp
 
 İKİNCİ BÖLÜM. Denetim (…)[22] Denetim Bu Kanun hükümlerine uyulup uyulmadığını denetleme yetkisi Bakanlığa aittir. Gerektiğinde bu yetki Bakanlıkça mahallin en büyük mülkî amirine yetki devri suretiyle devredilebilir. Denetim elemanlarının nitelikleri ve denetime ilişkin usul ve esaslar ile kayıt ve izleme sistemi kurma, bildirim yükümlülüğü ile bunları verecekler hakkındaki usul ve esaslar Bakanlıkça çıkarılacak yönetmelikle belirlenir. Yerel yönetimler, (…)[23] sahipsiz hayvanların kayıt altına alınması ile ilgili işlemleri yapmakla yükümlüdürler. Yerel hayvan koruma görevlilerinin sorumlulukları
 
+## MADDE 18 {#madde-18}
+
+(Mülga: 30/7/2024-7527/15 md.)
+
 ## MADDE 19 {#madde-19}
 
-MADDE 18. (Mülga: 30/7/2024-7527/15 md.) ÜÇÜNCÜ BÖLÜM. Hayvanların Korunmasının Desteklenmesi Mali destek (Değişik birinci cümle: 30/7/2024-7527/8 md.) İnsan, hayvan ve çevre sağlığının korunması amacıyla bakımevleri, hastaneler ve ameliyathaneler kurmak, bunlara ilişkin ilaç, alet ve ekipmanları temin etmek ile bakımevlerinde bakım, rehabilitasyon ve sahiplendirme gibi faaliyetleri yürütmek için, başta yerel yönetimler olmak üzere diğer ilgili kurum ve kuruluşlara teşvik veya Bakanlıkça uygun görülen miktarlarda mali destek sağlanır. Bu amaçla Bakanlık bütçesine gerekli ödenek konulur. Bu ödeneğin kullanımına ilişkin esas ve usuller, Hazine ve Maliye Bakanlığının olumlu görüşü alınmak suretiyle Bakanlıkça çıkarılacak yönetmelikle belirlenir.[24] (Ek ikinci fıkra:9/7/2021-7332/8 md.) Birinci fıkra kapsamındaki faaliyetlerde kullanılmak üzere, gerçek ve tüzel kişilerce ayni veya nakdî bağış Bakanlığa ve yerel yönetimlere yapılabilir.
+ÜÇÜNCÜ BÖLÜM. Hayvanların Korunmasının Desteklenmesi Mali destek (Değişik birinci cümle: 30/7/2024-7527/8 md.) İnsan, hayvan ve çevre sağlığının korunması amacıyla bakımevleri, hastaneler ve ameliyathaneler kurmak, bunlara ilişkin ilaç, alet ve ekipmanları temin etmek ile bakımevlerinde bakım, rehabilitasyon ve sahiplendirme gibi faaliyetleri yürütmek için, başta yerel yönetimler olmak üzere diğer ilgili kurum ve kuruluşlara teşvik veya Bakanlıkça uygun görülen miktarlarda mali destek sağlanır. Bu amaçla Bakanlık bütçesine gerekli ödenek konulur. Bu ödeneğin kullanımına ilişkin esas ve usuller, Hazine ve Maliye Bakanlığının olumlu görüşü alınmak suretiyle Bakanlıkça çıkarılacak yönetmelikle belirlenir.[24] (Ek ikinci fıkra:9/7/2021-7332/8 md.) Birinci fıkra kapsamındaki faaliyetlerde kullanılmak üzere, gerçek ve tüzel kişilerce ayni veya nakdî bağış Bakanlığa ve yerel yönetimlere yapılabilir.
 
 ## MADDE 20 {#madde-20}
 
@@ -94,9 +98,13 @@ Bir hayvana çarpan ve ona zarar veren sürücü, onu en yakın veteriner hekim 
 
 İşletme sahipleri ve belediyeler hayvanat bahçelerini, doğal yaşama ortamına en uygun şekilde tanzim etmekle ve ettirmekle yükümlüdürler. (Mülga ikinci cümle: 9/7/2021-7332/10 md.) (Ek ikinci fıkra:9/7/2021-7332/10 md.) Gerçek veya tüzel kişiler, hayvanların etolojisine ve habitatına uygun, serbest dolaşımlarına imkan sağlayan doğal yaşam parkları kurabilir. (Ek üçüncü fıkra:9/7/2021-7332/10 md.) Hayvanat bahçeleri ile doğal yaşam parklarının kuruluşu ile çalışma usul ve esasları Bakanlıkça çıkarılacak yönetmelikle belirlenir. Yasak ve izinler
 
+## MADDE 23 {#madde-23}
+
+(Mülga: 11/6/2010-5996/47 md.) Koruma altına alma
+
 ## MADDE 24 {#madde-24}
 
-MADDE 23. (Mülga: 11/6/2010-5996/47 md.) Koruma altına alma Bu Kanunun hayvanları korumaya yönelik hükümlerine aykırı hareket eden veya sahiplendiği hayvanların bakımını ciddi şekilde ihmal eden ya da onlara ağrı, acı veya zarar veren kişilerin denetimle yetkili merci tarafından hayvan bulundurması yasaklanır ve hayvanlarına el konulur. (Değişik son cümle: 30/7/2024-7527/9 md.) Söz konusu hayvanlardan sahiplendirilme niteliği olanlar sahiplendirilinceye kadar hayvan bakımevinde barındırılır.[26]
+Bu Kanunun hayvanları korumaya yönelik hükümlerine aykırı hareket eden veya sahiplendiği hayvanların bakımını ciddi şekilde ihmal eden ya da onlara ağrı, acı veya zarar veren kişilerin denetimle yetkili merci tarafından hayvan bulundurması yasaklanır ve hayvanlarına el konulur. (Değişik son cümle: 30/7/2024-7527/9 md.) Söz konusu hayvanlardan sahiplendirilme niteliği olanlar sahiplendirilinceye kadar hayvan bakımevinde barındırılır.[26]
 
 ## BİRİNCİ BÖLÜM {#birinci-bolum-2}
 
@@ -106,9 +114,13 @@ DÖRDÜNCÜ KISIM. Cezai Hükümler İdari Para Cezası Verme Yetkisi, Cezalar, 
 
 Bu Kanunda öngörülen idarî para cezaları bu Kanunun 17 nci maddesinde belirtilen denetime yetkili merci tarafından verilir. İdari para cezalarına itiraz
 
+## MADDE 26 {#madde-26}
+
+(Mülga: 23/1/2008 – 5728/578 md.) İdarî para cezalarının ödenme süresi ve tahsili
+
 ## MADDE 27 {#madde-27}
 
-MADDE 26. (Mülga: 23/1/2008 – 5728/578 md.) İdarî para cezalarının ödenme süresi ve tahsili (Mülga: 23/1/2008 – 5728/578 md.) İdarî para cezaları[27][28]
+(Mülga: 23/1/2008 – 5728/578 md.) İdarî para cezaları[27][28]
 
 ## MADDE 28 {#madde-28}
 
@@ -154,9 +166,13 @@ Bu Kanun gereğince çıkarılması gerekli bulunan yönetmelikler, Kanunun yür
 
 (Ek:9/7/2021-7332/16 md.) (Değişik: 30/7/2024-7527/14 md.) Büyükşehir belediyeleri, il belediyeleri ve nüfusu yirmi beş bini aşan belediyeler 31/12/2028 tarihine kadar ek 1 inci maddenin birinci fıkrasında belirtilen hayvan bakımevlerini kurmakla ve mevcut bakımevlerinin koşullarını iyileştirmekle yükümlüdür. Belediyeler 31/12/2028 tarihine kadar birinci fıkra gereğince hayvan bakımevleri kurmak, rehabilitasyon işlemlerini gerçekleştirmek ve sahipsiz hayvanlara sahiplendirilinceye kadar bakmak için kesinleşmiş en son bütçe gelirlerinin binde beşi oranında kaynak ayırır. Bu oran büyükşehir belediyelerinde binde üç olarak uygulanır. Bu fıkra uyarınca ayrılan ödenekler başka bir amaç için kullanılamaz. Belediyelerce bu maddenin ikinci fıkrasında belirlenen oranların üzerinde yapılan harcamaların yüzde 40’ı, tevsik edilmesi kaydıyla ilgili belediyeye Hazine ve Maliye Bakanlığınca aktarılır. Ancak, aktarılacak tutar hiçbir şekilde ikinci fıkrada belirlenen oranların yüzde 40’ını geçemez. Bu fıkranın uygulanmasına ilişkin usul ve esaslar Hazine ve Maliye Bakanlığınca belirlenir. Kedi ve köpek sahipleri, hayvanlarını en geç 31/12/2025 tarihine kadar dijital kimliklendirme yöntemleriyle kayıt altına aldırmak zorundadır. Yürürlük
 
+## MADDE 32 {#madde-32}
+
+Bu Kanun yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 33 {#madde-33}
 
-MADDE 32. Bu Kanun yayımı tarihinde yürürlüğe girer. Yürütme Bu Kanun hükümlerini Bakanlar Kurulu yürütür. SAYILI KANUNA EK VE DEĞİŞİKLİK GETİREN MEVZUATIN YÜRÜRLÜĞE GİRİŞ TARİHİNİ GÖSTERİR LİSTE Değiştiren Kanunun/ KHK’nin veya İptal Eden Anayasa Mahkemesi Kararının Numarası 5199 Sayılı Kanunun Değişen veya İptal Edilen Maddeleri Yürürlüğe Giriş Tarihi 26, 27, 28, 29 8/2/2008 13/12/2010 3, 4, 5, 6, 8, 9, 10, 14, 15, 16, 17, 19, 20, 22, 28, 28/A,
+Bu Kanun hükümlerini Bakanlar Kurulu yürütür. SAYILI KANUNA EK VE DEĞİŞİKLİK GETİREN MEVZUATIN YÜRÜRLÜĞE GİRİŞ TARİHİNİ GÖSTERİR LİSTE Değiştiren Kanunun/ KHK’nin veya İptal Eden Anayasa Mahkemesi Kararının Numarası 5199 Sayılı Kanunun Değişen veya İptal Edilen Maddeleri Yürürlüğe Giriş Tarihi 26, 27, 28, 29 8/2/2008 13/12/2010 3, 4, 5, 6, 8, 9, 10, 14, 15, 16, 17, 19, 20, 22, 28, 28/A,
 
 ## EK MADDE 1 {#ek-madde-1-2}
 

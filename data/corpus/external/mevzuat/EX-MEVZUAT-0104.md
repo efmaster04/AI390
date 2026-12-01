@@ -56,4 +56,12 @@ DÖRDÜNCÜ BÖLÜM. Çeşitli Hükümler Bu yönetmelik kapsamına giren kuruml
 
 ## MADDE 14 {#madde-14}
 
-Cami ve Mescidler ile bunların çevresinin bakım, onarım, temizlik ve tanzimi gibi hizmetlerin yürütülmesinde, bu yönetmelikte hüküm bulunmayan hallerde, Başkanlık ve Genel Müdürlük mevzuatının ilgili hükümleri uygulanır. Yürürlük MADDE 15. Bu Yönetmelik yayımlandığı tarihte yürürlüğe girer. Yürütme MADDE 16. Bu Yönetmeliği Devlet Bakanı yürütür.
+Cami ve Mescidler ile bunların çevresinin bakım, onarım, temizlik ve tanzimi gibi hizmetlerin yürütülmesinde, bu yönetmelikte hüküm bulunmayan hallerde, Başkanlık ve Genel Müdürlük mevzuatının ilgili hükümleri uygulanır. Yürürlük
+
+## MADDE 15 {#madde-15}
+
+Bu Yönetmelik yayımlandığı tarihte yürürlüğe girer. Yürütme
+
+## MADDE 16 {#madde-16}
+
+Bu Yönetmeliği Devlet Bakanı yürütür.

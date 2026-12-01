@@ -78,6 +78,10 @@ BEŞİNCİ BÖLÜM. Çeşitli ve Son Hükümler Yürürlükten kaldırılan mevz
 
 (Ek:RG-7/12/2018-30618) (1) Bu Yönetmeliğin yürürlüğe girdiği tarihten önce veya sonra yapılan yapı ruhsatı başvuruları; talep edilmesi halinde, (Değişik ibare:RG-19/12/2020-31339) 31/3/2021 tarihine kadar bu Yönetmeliğin yürürlüğe girmesinden önceki Yönetmeliğe göre sonuçlandırılır. (2) (Ek:RG-25/3/2021-31434) 5 inci maddenin birinci fıkrasının (j) bendinde yer alan “% 5” oranı, 1/1/2023 tarihine kadar “%2” olarak uygulanır. (3) (Ek:RG-25/3/2021-31434) 6 ncı maddenin beşinci fıkrasında yer alan “%10” oranı, 1/1/2023 tarihine kadar “%5” olarak uygulanır. Bu tarihe kadar hızlı şarj kapasitesi zorunluluğu aranmaz. (4) (Ek:RG-16/6/2022-31868) 10 uncu maddenin birinci fıkrasında yer alan “250 m2” ibaresi; fıkrada belirtilen yapılardan bitişik nizam olanlar için 1/7/2023 tarihine kadar “350 m2” olarak uygulanır. Yürürlük
 
+## MADDE 16 {#madde-16}
+
+(Değişik:RG-7/9/2018-30528) (1) Bu Yönetmelik 15/9/2018 tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 17 {#madde-17}
 
-MADDE 16. (Değişik:RG-7/9/2018-30528) (1) Bu Yönetmelik 15/9/2018 tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini (Değişik ibare:RG-16/6/2022-31868) Çevre, Şehircilik ve İklim Değişikliği Bakanı yürütür. Eki için tıklayınız Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 22/2/2018 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 31/5/2018 2. 7/9/2018 3. 7/12/2018 4. 31/5/2019 5. 31/12/2019 30995 (5.Mükerrer) 6. 24/3/2020 7. 30/6/2020 8. 19/12/2020 9. 25/3/2021 10. 21/10/2021 11. 16/6/2022 12. 12/8/2023 13. 27/12/2025
+(1) Bu Yönetmelik hükümlerini (Değişik ibare:RG-16/6/2022-31868) Çevre, Şehircilik ve İklim Değişikliği Bakanı yürütür. Eki için tıklayınız Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 22/2/2018 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 31/5/2018 2. 7/9/2018 3. 7/12/2018 4. 31/5/2019 5. 31/12/2019 30995 (5.Mükerrer) 6. 24/3/2020 7. 30/6/2020 8. 19/12/2020 9. 25/3/2021 10. 21/10/2021 11. 16/6/2022 12. 12/8/2023 13. 27/12/2025
