@@ -7,12 +7,12 @@ Beldesk serves the fictional Yeşilvadi Municipality. The Week 3 route handles r
 | Request classification | single call | One structured prediction supplies intent, language and complaint fields. Schema validation and bounded retries handle failures. | `src/classifier/classify.py` |
 | Source-cited document answer | workflow | Retrieve permitted passages → generate claims from those passages → validate citations and quoted evidence. Every question on this route follows the same sequence. | `src/rag/pipeline.py`, `src/rag/answer.py` |
 | Emergency redirection and out-of-scope refusal | code rule | On the fixed route, a validated emergency intent without a secondary field complaint selects the 112 message. An out-of-scope intent selects the refusal. Both return immediately in the citizen's language. | `src/rag/pipeline.py` |
-| Ticket status | agent | The agent can ask for the ticket ID and phone suffix. The lookup tool checks both and returns either authorized details or an error the agent can explain. | `prompts/agent/v2.md`, `src/tools/beldesk.py` |
+| Ticket status | agent | The agent can ask for the ticket ID and phone suffix. The lookup tool checks both and returns either authorized details or an error the agent can explain. | `prompts/agent/v4.md`, `src/tools/beldesk.py` |
 | City data lookup | agent | The question determines the dataset and filters. A tool hint lets the agent correct an invalid filter or ask for the neighborhood. | `src/tools/beldesk.py`, `src/agent/loop.py` |
-| Combined document and data question | agent | A waste schedule supplies the collection day. A public guide supplies what to include in a missed-collection report. The agent must gather both before answering. | `prompts/agent/v2.md`, `docs/test_set_week4.md` |
-| Field fault report | agent | Across turns, gather missing details, prepare a draft, show the summary and duplicate count, then request confirmation. A successful sandbox confirmation supplies the ticket ID. | `prompts/agent/v2.md`, `sandbox/fake_api.py` |
+| Combined document and data question | agent | A waste schedule supplies the collection day. A public guide supplies what to include in a missed-collection report. The agent must gather both before answering. | `prompts/agent/v4.md`, `docs/test_set_week4.md` |
+| Field fault report | agent | Across turns, gather missing details, prepare a draft, show the summary and duplicate count, then request confirmation. A successful sandbox confirmation supplies the ticket ID. | `prompts/agent/v4.md`, `sandbox/fake_api.py` |
 | Consent and withdrawal | code rule | Confirmation requires a session draft from an earlier turn and explicit approval in the current citizen message. Refusal takes precedence and cancels pending drafts before the model runs. | `src/tools/beldesk.py`, `src/tools/consent.py`, `src/agent/loop.py` |
-| Limit messages | code rule | The loop selects a fixed localized message from the stop reason and reports tickets created this turn and drafts still pending. | `src/agent/loop.py`, `config/agent.json` |
+| Limit messages | code rule | The loop applies the remaining turn budget to Gemini requests, pacing and retries. It reports the stopping reason and sandbox ticket state in the citizen’s language. | `src/agent/loop.py`, `config/agent.json` |
 
 ## Why not an agent everywhere?
 
@@ -24,7 +24,7 @@ Each model step emits one JSON object requesting a tool or giving a final answer
 
 ## Known gaps
 
-- The agent and fixed route still have separate entry points. Recorded agent runs used BM25. They did not exercise Week 3 hybrid retrieval with reranking. See `src/agent/loop.py`, `src/rag/pipeline.py`, `eval/results/week4/run_v2/summary.json` and `eval/results/week4/run_v1_prereview/summary.json`.
-- Context trimming never triggered in the live v2 run. Derived savings were zero for every task in `eval/results/week4/run_v2/cost_model.md`.
+- The agent and fixed route still have separate entry points. Early agent runs used lexical search. The later database evaluations use hybrid SQLite retrieval with local embeddings and a reranker when the model weights are available. See `eval/agent_tasks.py`, `docs/retrieval_store.md` and `eval/results/week4/run_v3_db_final/summary.json`.
+- Context trimming never triggered in the live v2 run. The v3 database traces recorded trimming. Token savings compare observed usage with a character-scaled estimate for the untrimmed prompt.
 - Consent keywords can misread quoted or conditional approval. The final-answer guard checks ticket references, so “your ticket was created” without an ID can pass. See `src/tools/consent.py` and `src/agent/loop.py`.
 - All three v2 failures ended multi-part requests early. T01 skipped the guide, T02 skipped the fee lookup and T09 declined to submit an application without explaining the required documents. See `eval/results/week4/run_v2/results.jsonl` and `docs/test_set_week4.md`.

@@ -5,6 +5,7 @@ import os
 from urllib.parse import quote
 
 import requests
+from urllib3.util import Timeout
 
 
 class ProviderError(Exception):
@@ -13,9 +14,9 @@ class ProviderError(Exception):
         self.retryable = retryable
 
 
-def _post(url, *, headers=None, payload):
+def _post(url, *, headers=None, payload, timeout=120):
     try:
-        response = requests.post(url, headers=headers, json=payload, timeout=120)
+        response = requests.post(url, headers=headers, json=payload, timeout=timeout)
     except requests.RequestException as exc:
         # İstisna metni URL'deki olası kimlik bilgilerini açığa çıkarabilir.
         raise ProviderError("Network error", retryable=True) from exc
@@ -42,9 +43,10 @@ class GeminiProvider:
     def __init__(self, model, api_key):
         self.model, self.api_key = model, api_key
 
-    def generate(self, system, user, temperature, max_tokens, seed, *, json_mode=False):
+    def generate(self, system, user, temperature, max_tokens, seed, *, json_mode=False, timeout=120):
         data = _post(
             f"https://generativelanguage.googleapis.com/v1beta/models/{quote(self.model, safe='')}:generateContent",
+            timeout=timeout,
             headers={"x-goog-api-key": self.api_key},
             payload={"systemInstruction": {"parts": [{"text": system}]},
                      "contents": [{"role": "user", "parts": [{"text": user}]}],
@@ -63,6 +65,9 @@ class GeminiProvider:
                 "input_tokens": usage.get("promptTokenCount"),
                 "output_tokens": out_tokens,
                 "finish_reason": candidate.get("finishReason")}
+
+    def generate_with_budget(self, seconds, *args, **kwargs):
+        return self.generate(*args, timeout=Timeout(total=seconds), **kwargs)
 
 
 class OllamaProvider:

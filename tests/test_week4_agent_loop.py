@@ -214,12 +214,12 @@ def test_malformed_response_is_provider_error(response):
     json.dumps(session.trace())
 
 
-def test_v3_prompt_language_and_explicit_override():
+def test_current_prompt_language_and_explicit_override():
     session = AgentSession(Script(final(), final()), Registry())
     session.run_turn("Where is my ticket?")
     assert session.run_turn("Yes, confirm")["language"] == "en"
     assert [t["language"] for t in session.trace()["turns"]] == ["en", "en"]
-    assert session.prompt_version == "v3" and session.context_policy.max_result_chars == 4200
+    assert session.prompt_version == "v4" and session.context_policy.max_result_chars == 4200
     for term in ("P1", "P2", "P3", "P4", "Duration", "count of possible duplicates",
                  "explicit confirmation", "cancelled", "Beyaz Masa", "no longer visible"):
         assert term in session.system
@@ -227,7 +227,9 @@ def test_v3_prompt_language_and_explicit_override():
                  "say so before citing other sources", "apply to Istanbul, not Yeşilvadi"):
         assert rule in session.system
     v2 = AgentSession(Script(final()), Registry(), prompt_path="prompts/agent/v2.md")
-    assert v2.prompt_version == "v2" and session.system.startswith(v2.system.split("\n\nAvailable tools:")[0])
+    assert v2.prompt_version == "v2"
+    assert "Issue each lookup in a separate model turn" in session.system
+    assert "Issue each lookup in a separate model turn" not in v2.system
     old = AgentSession(Script(final()), Registry(), prompt_path="prompts/agent/v1.md", language="tr")
     assert old.prompt_version == "v1" and old.run_turn("Yes, confirm")["language"] == "tr"
 
