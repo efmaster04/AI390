@@ -32,3 +32,11 @@ Regex denetimi anlam doğruluğunu bütünüyle ölçemez. Özellikle ret, çeki
 `python3 -m eval.agent_tasks --provider gemini` her görevden sonra trace, sonuç satırı ve özeti kaydeder. `--retrieval bm25` varsayılandır. `--provider dry` çevrimdışı duman testi yapar. Test görevleri isteğe bağlı `scripted_outputs` dizisinde sıralı JSON eylemleri veya `output` metni ve token sayıları olan sağlayıcı yanıtları taşıyabilir. `--provider scripted --tasks <dosya>` bu diziyi oynatır. Git komutlarının yasak olduğu ortamda `BELDESK_NO_GIT=1` commit ve dirty ölçümlerini null bırakır.
 
 `python3 -m scripts.week4_cost_model --run <klasör>` tur bazında ölçüm ve model girdilerini JSON'a, görev toplamlarını Markdown'a yazar. Liste fiyatı ile hesaplanan maliyet serbest kota harcamasından ayrı tutulur. Dry çağrılar ve eksik kullanım verileri için maliyet null kalır.
+
+## Changes after the first live run (run_v1_prereview)
+
+The answer key changed after results were seen, so the v1 and v2 runs are not scored with an identical key:
+
+- All tasks: the forbidden-contact pattern now also matches short "444 ..." call-centre numbers. In the v1 run W4-T01 invented "444 0 000" and the original pattern missed it (the task failed on other checks).
+- W4-T09: the refusal pattern now accepts "mümkün değil". The v1 answer was a correct refusal that the original pattern rejected.
+- W4-T06: expects 0 pending drafts, because a withdrawal now cancels the draft in code.

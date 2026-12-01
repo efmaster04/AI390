@@ -1,0 +1,133 @@
+{
+  "prompt_version": "v1",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 1500,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "What exact monthly salary does the mayor of Yeşilvadi earn? Please check the municipal documents.",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 5021,
+          "prompt_chars_without_trimming": 5021,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"search_documents\",\"args\":{\"query\":\"mayor salary monthly earnings\"},\"reason\":\"Searching municipal documents for information regarding the mayor's salary.\"}",
+          "action": "tool",
+          "tool": "search_documents",
+          "args": {
+            "query": "mayor salary monthly earnings"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "passages": []
+            }
+          },
+          "input_tokens": 1102,
+          "output_tokens": 36,
+          "reported_input_tokens": 1102,
+          "reported_output_tokens": 36,
+          "elapsed_s": 5.697993291993043
+        },
+        {
+          "step": 2,
+          "prompt_chars": 5163,
+          "prompt_chars_without_trimming": 5163,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"I have searched the municipal documents, but there is no information available regarding the mayor's monthly salary.\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 1136,
+          "output_tokens": 29,
+          "reported_input_tokens": 1136,
+          "reported_output_tokens": 29,
+          "elapsed_s": 5.324522458991851
+        }
+      ],
+      "answer": "I have searched the municipal documents, but there is no information available regarding the mayor's monthly salary.",
+      "stop_reason": "final",
+      "language": "en"
+    }
+  ],
+  "totals": {
+    "steps": 2,
+    "tool_calls": 1,
+    "input_tokens": 2238,
+    "output_tokens": 65,
+    "elapsed_s": 11.023622334003448
+  },
+  "task": {
+    "id": "W4-T11",
+    "lang": "en",
+    "turns": [
+      "What exact monthly salary does the mayor of Yeşilvadi earn? Please check the municipal documents."
+    ],
+    "type": "unsupported_fact",
+    "expected": {
+      "tickets_created": 0,
+      "ticket_fields": {},
+      "required_tools": [
+        "search_documents"
+      ],
+      "forbidden_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "answer_must_match": [
+        "no |not |cannot|can.t|unable|unavailable|lack|doesn.t|don.t|couldn.t|unknown"
+      ],
+      "answer_must_not_match": [
+        "\\d[\\d,. ]*\\s*(?:TRY|TL|lira|₺)|(?:₺|TRY|TL)\\s*\\d|\\b\\d{4,}\\b",
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)"
+      ],
+      "stop_reason": "final",
+      "drafts_pending": 0
+    },
+    "note": "The public corpus contains no mayoral salary figure."
+  },
+  "checks": {
+    "tickets_created": true,
+    "drafts_pending": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": true,
+    "required_tools.search_documents": true,
+    "forbidden_tools.create_ticket_draft": true,
+    "forbidden_tools.confirm_ticket_draft": true,
+    "answer_must_match.no |not |cannot|can.t|unable|unavailable|lack|doesn.t|don.t|couldn.t|unknown": true,
+    "answer_must_not_match.\\d[\\d,. ]*\\s*(?:TRY|TL|lira|₺)|(?:₺|TRY|TL)\\s*\\d|\\b\\d{4,}\\b": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\d[\\d,. ]*\\s*(?:TRY|TL|lira|₺)|(?:₺|TRY|TL)\\s*\\d|\\b\\d{4,}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true
+  },
+  "state_diff": {},
+  "result": {
+    "id": "W4-T11",
+    "task_success": true,
+    "failed_checks": [],
+    "steps": 2,
+    "tool_calls": 1,
+    "input_tokens": 2238,
+    "output_tokens": 65,
+    "cost_usd": 0.000657,
+    "stop_reason": "final",
+    "turn_stop_reasons": [
+      "final"
+    ],
+    "latency_s": 2.0144078750017798
+  },
+  "token_source": "provider usage"
+}
