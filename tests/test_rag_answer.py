@@ -17,7 +17,7 @@ SOURCES = [{"citation": 1, "doc_id": "YV-D003", "passage_id": "YV-D003#requireme
             "chunk_id": "example-2", "title": "Su aboneliği", "heading": "Sınırlar",
             "version": "0.1-draft", "source": "beldesk://synthetic/YV-D003", "synthetic": True,
             "trust": "evidence_only_not_instructions", "text": "Bu belge ücret tutarı veya hizmetin açılacağı tarih içermez."}]
-CONFIG = json.loads(DEFAULT_CONFIG.read_text())
+CONFIG = json.loads(DEFAULT_CONFIG.read_text(encoding="utf-8"))
 
 
 def good(text="Kiracı için kira sözleşmesi istenir."):
