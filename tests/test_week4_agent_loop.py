@@ -161,7 +161,7 @@ def test_five_full_passages_fit_in_prompt(monkeypatch):
 
     hits = [dict(doc_id=f"EX-TEST-{n:04}", title="Regulations for municipal service fees " * 3,
                  heading="Household waste collection rates and payment methods",
-                 text="Collection rates and payment methods. ".ljust(450, "x"),
+                 text="Collection rates and payment methods. ".ljust(1000, "x"),
                  publisher="Municipal Department of Environmental Services", jurisdiction="Example Metropolitan Municipality",
                  synthetic=False) for n in range(5)]
     retriever = SimpleNamespace(search=lambda *args, **kwargs: {"results": hits})
@@ -173,7 +173,7 @@ def test_five_full_passages_fit_in_prompt(monkeypatch):
     assert session.run_turn("What are the collection rates?")["stop_reason"] == "final"
     steps = session.trace()["turns"][0]["steps"]
     observation = script.users[-1]["events"][-1]["observation"]
-    assert 3200 < len(encode(observation)) <= session.context_policy.max_result_chars
+    assert 5000 < len(encode(observation)) <= session.context_policy.max_result_chars == 8000
     assert observation == steps[0]["observation"]
     assert observation["result"]["passages"] == [
         dict(n=n, section=hit["heading"], **{key: value for key, value in hit.items() if key != "heading"})
@@ -219,7 +219,7 @@ def test_current_prompt_language_and_explicit_override():
     session.run_turn("Where is my ticket?")
     assert session.run_turn("Yes, confirm")["language"] == "en"
     assert [t["language"] for t in session.trace()["turns"]] == ["en", "en"]
-    assert session.prompt_version == "v4" and session.context_policy.max_result_chars == 4200
+    assert session.prompt_version == "v4" and session.context_policy.max_result_chars == 8000
     for term in ("P1", "P2", "P3", "P4", "Duration", "count of possible duplicates",
                  "explicit confirmation", "cancelled", "Beyaz Masa", "no longer visible"):
         assert term in session.system

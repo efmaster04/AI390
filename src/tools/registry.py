@@ -43,14 +43,18 @@ def _error(code, message, hint=""):
     return {"ok": False, "error": {"code": code, "message": message, "hint": hint or _ERROR_HINTS[code]}}
 
 
-def _concise(value):
+def _concise(value, string_limit=450):
     if isinstance(value, dict):
-        return {key: _concise(item) for key, item in value.items()}
+        result = {key: _concise(item, 1300 if key == "text" else 450) for key, item in value.items()}
+        passage = value.get("text")
+        if isinstance(passage, str) and len(passage) > 1300:
+            result["truncated"] = True
+        return result
     if isinstance(value, list):
         return [_concise(item) for item in value[:5]]
-    if isinstance(value, str) and len(value) > 450:
-        boundary = value.rfind(" ", 0, 450)
-        return value[:boundary if boundary != -1 else 450] + "…"
+    if isinstance(value, str) and len(value) > string_limit:
+        boundary = value.rfind(" ", 0, string_limit)
+        return value[:boundary if boundary != -1 else string_limit] + "…"
     return value
 
 

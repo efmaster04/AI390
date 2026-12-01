@@ -127,8 +127,14 @@ def check_task(task, trace, diff):
                 if "error" in call:
                     matches.append(obs.get("error", {}).get("code") == call["error"])
                 else:
-                    matches.append(obs.get("ok") and
-                                   ("nonempty" not in call or bool(obs["result"].get(call["nonempty"]))))
+                    matched = obs.get("ok")
+                    if matched and "nonempty" in call:
+                        value = obs["result"].get(call["nonempty"])
+                        if isinstance(value, dict) and {"count", "items"} <= value.keys():
+                            matched = value["count"] > 0 and bool(value["items"])
+                        else:
+                            matched = bool(value)
+                    matches.append(matched)
             checks[scope + "call." + json.dumps(call, sort_keys=True)] = any(matches)
 
     verify("", expected, steps, turns[-1]["answer"])

@@ -13,6 +13,22 @@ def tool(name, **args):
     return dict(action="tool", tool=name, args=args, reason="process request")
 
 
+@pytest.mark.parametrize("value,expected", [
+    ({"count": 0, "items": []}, False),
+    ({"count": 2, "items": [{"status": "open"}, {"status": "closed"}]}, True),
+    ({"count": 2, "items": []}, False),
+    ({"count": 0, "items": [{"status": "open"}]}, False),
+    (["item"], True), ([], False), ("item", True), ("", False),
+])
+def test_nonempty_call_check(value, expected):
+    call = dict(tool="create_ticket_draft", args={}, nonempty="possible_duplicates")
+    task = dict(turns=["Draft a report"], expected=dict(tickets_created=0, stop_reason="final", calls=[call]))
+    step = dict(tool=call["tool"], args={}, observation=dict(ok=True, result={"possible_duplicates": value}))
+    trace = dict(turns=[dict(steps=[step], answer="Draft ready", stop_reason="final")])
+    checks = runner.check_task(task, trace, {})
+    assert checks["call." + json.dumps(call, sort_keys=True)] is expected
+
+
 def select(tmp_path, monkeypatch, selected, *options):
     monkeypatch.setenv("BELDESK_NO_GIT", "1")
     cli = runner.parser()

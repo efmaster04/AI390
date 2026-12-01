@@ -5,7 +5,6 @@ import json
 import os
 from pathlib import Path
 import sqlite3
-import sys
 from tempfile import NamedTemporaryFile
 
 from src.rag.chunking import chunk_documents
@@ -91,6 +90,7 @@ def embed_missing(db, config, models, batch_size):
 EXTERNAL_MAX_WORDS = 90
 EXTERNAL_OVERLAP_WORDS = 15
 HEURISTIC_MAX_CHARS = 1200
+INDEX_IN_USE = "index is in use; close readers and rerun"
 
 
 def _fit_rule(models, config):
@@ -134,7 +134,7 @@ def fit_chunks(chunks, too_long):
 def checkpoint(db):
     busy, _, _ = db.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()
     if busy:
-        raise sqlite3.OperationalError("WAL checkpoint could not finish before index replacement")
+        raise RuntimeError(INDEX_IN_USE)
 
 
 def build_index(db_path=DEFAULT_DB, *, no_embed=False, embed_batch=None, models=None, config_path=None,
@@ -192,19 +192,24 @@ def build_index(db_path=DEFAULT_DB, *, no_embed=False, embed_batch=None, models=
             if db.execute("PRAGMA journal_mode=DELETE").fetchone()[0] != "delete":
                 raise sqlite3.OperationalError("Could not switch the new index to DELETE journal mode")
         if path.exists():
-            with closing(sqlite3.connect(path)) as db:
-                checkpoint(db)
-        os.replace(pending, path)
+            try:
+                with closing(sqlite3.connect(path, timeout=0)) as db:
+                    checkpoint(db)
+                    if db.execute("PRAGMA journal_mode=DELETE").fetchone()[0] != "delete":
+                        raise RuntimeError(INDEX_IN_USE)
+            except sqlite3.OperationalError as exc:
+                if getattr(exc, "sqlite_errorcode", None) in (sqlite3.SQLITE_BUSY, sqlite3.SQLITE_LOCKED):
+                    raise RuntimeError(INDEX_IN_USE) from exc
+                raise
         for suffix in ("-wal", "-shm"):
             sidecar = path.with_name(path.name + suffix)
             try:
                 size = sidecar.stat().st_size
             except FileNotFoundError:
                 continue
-            if size == 0:
-                sidecar.unlink(missing_ok=True)
-            else:
-                print(f"Warning: leaving nonempty SQLite sidecar {sidecar}", file=sys.stderr)
+            if size > 0:
+                raise RuntimeError(INDEX_IN_USE)
+        os.replace(pending, path)
     return stats
 
 

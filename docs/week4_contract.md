@@ -110,9 +110,10 @@ Error codes: `unknown_tool`, `invalid_arguments`, `not_found`,
 `not_authorized`, `confirmation_required`, `expired`, `unavailable`.
 `hint` tells the model what to do next (for example which argument to fix or to
 ask the citizen for the missing value). Results are concise: at most 5 list
-items and no internal columns. Strings longer than 450 characters are cut at the
-last space within the first 450 characters, or after character 450 if there is
-no space to cut at. An ellipsis marks the cut.
+items and no internal columns. String fields named `text` allow 1,300 characters.
+Other strings allow 450. Longer strings are cut at the last space before their
+limit, or at the limit when no space is available. An ellipsis marks the cut.
+For a cut `text` field, its containing object also gets `truncated: true`.
 
 Schema validation is a small local validator (`src/tools/schema.py`,
 `validate(schema, value) -> list[str]`) supporting: `type` (object, string,
@@ -138,19 +139,19 @@ The five tools (`src/tools/beldesk.py`, `build_registry(api, retriever) -> ToolR
   Facility filters are park, library, social_center, health_clinic and recycling_point.
   Unknown filter values return invalid_arguments with the valid choices. Fees accept a keyword.
 - Three unsuccessful credential verifications lock get_ticket_status for the session. The third failure and subsequent lookups return not_authorized and direct the citizen to Beyaz Masa in person.
-- Confirmation gate (deterministic, not model-trusted): `create_ticket_draft`
-  records `drafts_created_at_turn[draft_id] = context.user_turn_index`.
-  `confirm_ticket_draft` returns `confirmation_required` unless
-  `context.user_turn_index` is greater than the turn in which that draft was
-  created, and the current citizen text contains a TR/EN approval phrase. A
-  refusal, a question mark, or a listed TR/EN condition or change word blocks confirmation.
-  The confirm schema accepts only the JSON boolean true. A refusal such as “hayır”, “vazgeçtim”,
-  “göndermeyin” or “don’t confirm” takes precedence over an approval. Before the next model call
-  the loop cancels all drafts pending in that session and adds a state event with cancelled_drafts.
-  Confirm errors expired and not_found remove the draft from both in-memory pending trackers.
-  The keyword gate can miss unlisted wording or misread quotations. It also
-  blocks genuine approvals containing words such as “sonra” or “after”. An
-  unnecessary confirmation turn is preferable to creating a ticket by mistake.
+- The confirmation gate requires JSON boolean `true`, a draft created in the
+  same session on an earlier turn, and a TR/EN approval phrase in the current
+  citizen message. A refusal, a listed change or condition phrase, or a question
+  mark blocks approval. Matching normalizes Turkish uppercase I and İ. “Hayır”
+  and “no” count as refusals only at the start of a message or sentence with
+  following punctuation or at the end of the sentence. “No thanks” and “no
+  thank you” also qualify there. On a refusal, the loop cancels pending drafts
+  before the next model call and records `cancelled_drafts`. Confirm errors
+  `expired` and `not_found` remove the draft from both in-memory trackers.
+  A successful new draft cancels earlier drafts tracked by the tool in that
+  session and lists their IDs in `replaced_drafts` when applicable.
+  The keyword gate can misread quotations or allow unlisted wording through.
+  Asking again after a false refusal costs less than creating a ticket by mistake.
 - Write tools reach the world only through `context.api`. `src/tools/` never
   imports `requests`, `urllib`, `http`, `socket` or `subprocess`.
 
@@ -227,7 +228,7 @@ Behaviour:
 - Context management: the prompt for each model call is rebuilt from the
   session history. All user turns and assistant final answers are kept. Tool
   results: the newest `keep_full_results` are included verbatim (capped at
-  `max_result_chars`, set to 4200 in `config/agent.json`); older ones are replaced by a stub of at most
+  `max_result_chars`, set to 8000 in `config/agent.json`); older ones are replaced by a stub of at most
   `stub_chars` characters that keeps tool name, ok flag, and the identifiers
   the model may still need (`draft_id`, `ticket_id`, passage `n`/`doc_id`,
   row count). Oversized recent results drop trailing list items and include truncated=true.
