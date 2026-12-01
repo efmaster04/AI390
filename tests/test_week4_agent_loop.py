@@ -42,6 +42,9 @@ class Registry:
         self.context = SimpleNamespace(user_turn_index=0)
         self.calls = []
 
+    def start_session(self):
+        return self
+
     def describe(self):
         return "TEST TOOL LIST"
 
@@ -147,15 +150,15 @@ def test_newest_result_cap_and_token_fallback():
     assert result["input_tokens"] == sum(s["prompt_chars"] // 4 for s in steps)
     assert result["output_tokens"] == sum(len(s["raw_output"]) // 4 for s in steps)
     clipped = script.users[-1]["events"][-1]["observation"]
+    assert clipped == {"ok": True, "result": {"truncated": True, "passages": []}}
     assert 0 < len(json.dumps(clipped)) <= 120 and steps[-1]["trimmed_results"] == 1
 
 
-@pytest.mark.parametrize("claim", [f"Ticket {TICKET} was created.", f"{TICKET} numaralı kayıt oluşturuldu."])
-def test_lookup_cannot_support_a_creation_claim(claim):
+@pytest.mark.parametrize("claim", [f"Ticket {TICKET.lower()} was created on Monday.", f"{TICKET} için yeni kayıt oluşturulmadı."])
+def test_lookup_can_cite_creation_date_or_negation(claim):
     script = Script(tool("get_ticket_status"), final(claim), final(claim))
     result = AgentSession(script, Registry(), language="en").run_turn("Status?")
-    assert result["stop_reason"] == "invalid_output" and TICKET not in result["answer"]
-    assert "No ticket was created" in result["answer"]
+    assert result["stop_reason"] == "final" and result["answer"] == claim
 
 
 def test_lookup_can_cite_id_and_correct_an_invented_id():
@@ -165,11 +168,73 @@ def test_lookup_can_cite_id_and_correct_an_invented_id():
     assert result["stop_reason"] == "final" and result["answer"] == f"Ticket {TICKET} is open."
 
 
-def test_citizen_reference_can_be_repeated_but_cannot_prove_creation():
+def test_citizen_reference_is_allowed_across_turns():
     ref = "YV-2026-000999"
     script = Script(final("Lütfen son dört haneyi paylaşın."), final(f"{ref} için kayıt bulamadım."),
                     final(f"Created ticket {ref}"), final(f"Created ticket {ref}"))
     session = AgentSession(script, Registry())
     session.run_turn(f"{ref} kaydımı sorgulayın.")
     assert session.run_turn("0000")["stop_reason"] == "final"
-    assert session.run_turn("Create it.")["stop_reason"] == "invalid_output"
+    assert session.run_turn("Create it.")["stop_reason"] == "final"
+
+@pytest.mark.parametrize("response", [None, {}, {"output": []}, {"output": "{}", "input_tokens": "10"},
+                                      {"output": "{}", "output_tokens": -1}])
+def test_malformed_response_is_provider_error(response):
+    provider = SimpleNamespace(generate=lambda *args, **kwargs: response)
+    session = AgentSession(provider, Registry())
+    assert session.run_turn("Hello")["stop_reason"] == "provider_error"
+    json.dumps(session.trace())
+
+
+def test_v2_prompt_language_and_explicit_override():
+    session = AgentSession(Script(final(), final()), Registry())
+    session.run_turn("Where is my ticket?")
+    assert session.run_turn("Yes, confirm")["language"] == "en"
+    assert [t["language"] for t in session.trace()["turns"]] == ["en", "en"]
+    assert session.prompt_version == "v2" and session.context_policy.max_result_chars == 3200
+    for term in ("P1", "P2", "P3", "P4", "Duration", "count of possible duplicates",
+                 "explicit confirmation", "cancelled", "Beyaz Masa", "no longer visible"):
+        assert term in session.system
+    old = AgentSession(Script(final()), Registry(), prompt_path="prompts/agent/v1.md", language="tr")
+    assert old.prompt_version == "v1" and old.run_turn("Yes, confirm")["language"] == "tr"
+
+
+def test_read_repeat_uses_defaults_until_observation_is_stubbed():
+    from sandbox.fake_api import FakeMunicipalAPI
+    from src.tools.beldesk import build_registry
+    registry = build_registry(FakeMunicipalAPI(), None)
+    registry.describe = lambda: "TEST TOOL LIST"
+    search = tool("search_documents", query="park")
+    script = Script(search, tool("search_documents", query=" park ", k=5),
+                    tool("query_city_data", dataset="fees"), search, final())
+    session = AgentSession(script, registry, context_policy=ContextPolicy(keep_full_results=1))
+    assert session.run_turn("Park?")["tool_calls"] == 3
+    steps = session.trace()["turns"][0]["steps"]
+    assert steps[1]["observation"]["error"]["code"] == "repeated_call"
+    assert steps[3]["observation"]["error"]["code"] == "unavailable"
+
+
+@pytest.mark.parametrize("code", ["expired", "not_found"])
+def test_failed_confirmation_clears_pending(code):
+    from datetime import timedelta
+    from sandbox.fake_api import DEFAULT_TIME, FakeMunicipalAPI
+    from src.tools.beldesk import build_registry
+
+    now = DEFAULT_TIME
+    api = FakeMunicipalAPI(clock=lambda: now)
+    registry = build_registry(api, None)
+    registry.describe = lambda: "TEST TOOL LIST"
+    create = tool("create_ticket_draft", category="street_lighting", urgency="P3",
+                  urgency_reason="Single lamp", street=None, neighborhood="Merkez",
+                  description="Lamp beside the library is out.", contact_last4="0192", language="en")
+    confirm = tool("confirm_ticket_draft", draft_id=DRAFT, citizen_confirmed=True)
+    session = AgentSession(Script(create, final(), confirm, RuntimeError()), registry, language="en")
+    session.run_turn("Please prepare a draft.")
+    if code == "expired":
+        now += timedelta(minutes=15)
+    else:
+        api.cancel_draft(DRAFT)
+    result = session.run_turn("I approve.")
+    assert session.trace()["turns"][1]["steps"][0]["observation"]["error"]["code"] == code
+    assert not session.pending and not registry.context.drafts_created_at_turn
+    assert DRAFT not in result["answer"]

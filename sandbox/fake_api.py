@@ -31,6 +31,7 @@ _DROP_SCHEMA = """
 DROP TABLE IF EXISTS audit_log;
 DROP TABLE IF EXISTS ticket_updates;
 DROP TABLE IF EXISTS ticket_drafts;
+DROP TABLE IF EXISTS cancelled_draft_sequence;
 DROP TABLE IF EXISTS tickets;
 DROP TABLE IF EXISTS fees_2026;
 DROP TABLE IF EXISTS facilities;
@@ -84,6 +85,12 @@ class FakeMunicipalAPI:
             "SELECT 1 FROM sqlite_master WHERE type = ? AND name = ?", ("table", "tickets")
         ).fetchone():
             self.reset()
+        else:
+            self._ensure_sequence_table()
+
+    def _ensure_sequence_table(self):
+        self._db.execute("CREATE TABLE IF NOT EXISTS cancelled_draft_sequence "
+                         "(singleton INTEGER PRIMARY KEY CHECK(singleton = 1), draft_id TEXT NOT NULL)")
 
     def reset(self) -> None:
         """Recreate the sandbox tables and reload the original fixtures."""
@@ -92,6 +99,7 @@ class FakeMunicipalAPI:
         with self._db:
             # Only trusted, static SQL scripts are combined here.
             self._db.executescript("\n".join(("BEGIN IMMEDIATE;", _DROP_SCHEMA, schema, seed)))
+            self._ensure_sequence_table()
 
     def get_ticket(self, ticket_id, contact_last4) -> dict:
         row = None
@@ -173,7 +181,7 @@ class FakeMunicipalAPI:
         return [
             dict(row) for row in self._db.execute(
                 """
-                SELECT t.ticket_id, t.urgency, t.status, t.created_at
+                SELECT t.category, t.status, t.created_at
                 FROM tickets AS t
                 JOIN neighborhoods AS n ON n.id = t.neighborhood_id
                 WHERE fold_neighborhood(n.name) = fold_neighborhood(?)
@@ -202,9 +210,12 @@ class FakeMunicipalAPI:
             raise _invalid("urgency", "Use P1, P2, P3 or P4.")
         if not payload["urgency_reason"].strip():
             raise _invalid("urgency_reason", "Give a reason for the proposed urgency.")
-        if not 10 <= len(payload["description"]) <= 500:
-            raise _invalid("description", "Describe the fault in 10 to 500 characters.")
-        if not re.fullmatch(r"\d{4}", payload["contact_last4"]):
+        for field, maximum in (("urgency_reason", 200), ("street", 120), ("neighborhood", 60)):
+            if payload[field] is not None and len(payload[field]) > maximum:
+                raise _invalid(field, f"Use at most {maximum} characters.")
+        if not 10 <= len(payload["description"].strip()) <= 300:
+            raise _invalid("description", "Describe the fault in 10 to 300 characters.")
+        if not re.fullmatch(r"\d{4}", payload["contact_last4"], re.ASCII):
             raise _invalid("contact_last4", "Ask for exactly the last four digits.")
         if payload["language"] not in LANGUAGES:
             raise _invalid("language", "Use tr or en.")
@@ -217,6 +228,7 @@ class FakeMunicipalAPI:
 
     def create_draft(self, payload: dict) -> dict:
         self._validate_draft(payload)
+        payload = {**payload, "description": payload["description"].strip()}
         now = self._clock()
         expires_at = _timestamp(now + timedelta(minutes=15))
         with self._db:
@@ -234,6 +246,7 @@ class FakeMunicipalAPI:
                 SELECT COALESCE(MAX(CAST(substr(draft_id, 7) AS INTEGER)), 0) + 1
                 FROM (
                     SELECT draft_id FROM ticket_drafts
+                    UNION ALL SELECT draft_id FROM cancelled_draft_sequence
                     UNION ALL
                     SELECT detail FROM audit_log WHERE event_type = ? AND detail GLOB ?
                 )
@@ -263,8 +276,17 @@ class FakeMunicipalAPI:
             "expires_at": expires_at,
             "summary": summary,
             "department": department["name_en"],
-            "possible_duplicates": duplicates,
+            "possible_duplicates": {"count": len(duplicates), "items": duplicates[:5]},
         }
+
+    def cancel_draft(self, draft_id) -> None:
+        with self._db:
+            deleted = self._db.execute("DELETE FROM ticket_drafts WHERE draft_id = ?", (draft_id,))
+            if deleted.rowcount:
+                self._db.execute(
+                    "INSERT INTO cancelled_draft_sequence VALUES (1, ?) ON CONFLICT(singleton) "
+                    "DO UPDATE SET draft_id = max(draft_id, excluded.draft_id)", (draft_id,)
+                )
 
     def confirm_draft(self, draft_id, citizen_confirmed) -> dict:
         if citizen_confirmed is not True:

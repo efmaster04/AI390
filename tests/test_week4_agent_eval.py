@@ -38,7 +38,7 @@ def test_scripted_state_gates_cost_and_named_failures(tmp_path, monkeypatch):
     data = runner.run(args)
     assert data["complete"] and data["task_success"]["value"] == 2/3
     assert data["task_success"]["n"] == 3 and len(data["task_success"]["ci95"]) == 2
-    assert data["prompt_version"] == "v1" and len(data["testset_sha256"]) == 64
+    assert data["prompt_version"] == "v2" and len(data["testset_sha256"]) == 64
     assert data["mean_steps"] == 8/3 and data["mean_tool_calls"] == 4/3
     assert data["stop_reasons"] == {"final": 4}
     assert data["latency_p50_s"] >= 0 and data["input_tokens"] == 800 and data["output_tokens"] == 80
@@ -87,3 +87,15 @@ def test_provider_errors_checkpoint_and_never_leak(tmp_path, monkeypatch, retrya
         if file.is_file():
             assert "sensitive-test-detail" not in file.read_text()
     assert data["stop_reasons"] == {"provider_error": data["tasks_recorded"]}
+
+
+def test_withdrawal_deletes_draft_before_model_response(tmp_path, monkeypatch):
+    draft = tool("create_ticket_draft", category="waste_collection", urgency="P3", urgency_reason="Missed",
+                 neighborhood="Yeşilova", street=None, description="Missed collection", contact_last4="0524",
+                 language="tr")
+    args = select(tmp_path, monkeypatch, {"W4-T06": [
+        draft, action("Taslağı onaylıyor musunuz?"), action("Taslak iptal edildi.")
+    ]})
+    assert runner.run(args)["task_success"]["value"] == 1
+    trace = json.loads((args.out_dir / "traces/W4-T06.json").read_text())
+    assert trace["task"]["expected"]["drafts_pending"] == 0 and trace["state_diff"] == {}

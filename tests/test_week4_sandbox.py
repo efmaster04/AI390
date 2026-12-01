@@ -94,14 +94,21 @@ def test_create_draft_only_writes_to_drafts(api, payload):
     assert after["ticket_drafts"][0]["created_at"] == "2026-12-01T09:00:00Z"
     assert result["summary"]["neighborhood"] == "Çınarlık"
     assert "contact_last4" not in result["summary"]
-    assert len(result["possible_duplicates"]) == 2
+    duplicates = result["possible_duplicates"]
+    assert duplicates["count"] == len(duplicates["items"]) == 2
+    assert all(set(item) == {"category", "status", "created_at"} for item in duplicates["items"])
 
 
 @pytest.mark.parametrize("changes", [
     {"category": "permits_licensing"},
     {"neighborhood": "Unknown"},
     {"description": "short"},
-    {"description": "x" * 501},
+    {"description": "x" * 301},
+    {"description": "   short   "},
+    {"street": "x" * 121},
+    {"neighborhood": "x" * 61},
+    {"urgency_reason": "x" * 201},
+    {"contact_last4": "١٢٣٤"},
     {"department_id": 42},
     {"category": ["roads_sidewalks"]},
     {"urgency": "P0"},
@@ -194,9 +201,26 @@ def test_audit_failure_rolls_back_entire_confirmation(api, payload):
 
 def test_find_duplicates_filters_neighborhood_category_and_time(api):
     duplicates = api.find_duplicates("ÇINARLIK", "roads_sidewalks")
-    assert [row["ticket_id"] for row in duplicates] == ["YV-2026-000002", "YV-2026-000001"]
-    assert all(set(row) == {"ticket_id", "urgency", "status", "created_at"} for row in duplicates)
+    assert len(duplicates) == 2 and duplicates[0]["created_at"] >= duplicates[1]["created_at"]
+    assert all(set(row) == {"category", "status", "created_at"} for row in duplicates)
     assert api.find_duplicates("Çınarlık", "roads_sidewalks", hours=1) == []
     assert len(api.find_duplicates("Çınarlık", "roads_sidewalks", hours=96)) == 3
     assert api.find_duplicates("Çınarlık", "water_sewer") == []
     assert api.find_duplicates("Merkez", "roads_sidewalks") == []
+
+def test_cancelled_draft_stays_unconfirmable_after_next_draft(api, payload):
+    old = api.create_draft(payload)["draft_id"]
+    api.cancel_draft(old)
+    assert not api.snapshot()["ticket_drafts"]
+    assert api.create_draft(payload)["draft_id"] != old
+    with pytest.raises(ApiError) as error:
+        api.confirm_draft(old, True)
+    assert error.value.code == "not_found"
+
+
+def test_description_boundary_survives_review_and_confirmation(api, payload):
+    description = "ç" * 300
+    draft = api.create_draft({**payload, "description": "  " + description + "  "})
+    assert draft["summary"]["description"] == description
+    api.confirm_draft(draft["draft_id"], True)
+    assert api.snapshot()["tickets"][-1]["description"] == description

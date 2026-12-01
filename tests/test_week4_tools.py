@@ -81,9 +81,14 @@ def test_search_documents_maps_and_limits_public_passages():
         {"n": n, "doc_id": f"YV-D00{n}", "title": "Park guide", "section": "Hours", "text": "x" * 300}
         for n in range(1, 6)
     ]}}
+    from src.agent.context import ContextPolicy, render
+    import json
+    event = {"role": "tool", "tool": "search_documents", "observation": output}
+    message, _, trimmed = render([event], "en", ContextPolicy())
+    assert trimmed == 0 and json.loads(message)["events"][0]["observation"] == output
     output = registry.call("search_documents", {"query": "park", "k": 2})
     assert retriever.calls[-1] == ("park", "public", 2)
-    assert len(output["result"]["passages"]) == 2
+    assert [p["n"] for p in output["result"]["passages"]] == [6, 7]
     _error(registry.call("search_documents", {"query": "park", "role": "staff"}), "invalid_arguments")
     assert len(retriever.calls) == 2
 
@@ -163,8 +168,12 @@ def test_ticket_draft_confirmation_requires_a_later_turn(registry):
     assert registry.context.api.snapshot()["tickets"] == original
 
     registry.context.user_turn_index += 1
-    _error(registry.call(name, {**args, "citizen_confirmed": False}), "confirmation_required")
+    _error(registry.call(name, {**args, "citizen_confirmed": False}), "invalid_arguments")
     assert registry.context.api.snapshot()["tickets"] == original
+    for message in ("", "More details?", "onaylamıyorum", "don’t confirm", "göndermeyin", "yes, cancel"):
+        registry.context.citizen_text = message
+        _error(registry.call(name, args), "confirmation_required")
+    registry.context.citizen_text = "Yes, confirm"
     output = registry.call(name, args)
     assert output["ok"] is True
     assert output["result"]["target_hours"] == 72
@@ -200,3 +209,23 @@ def test_sources_have_no_network_or_subprocess_imports():
     for directory in ("sandbox", "src/tools"):
         for path in (root / directory).rglob("*.py"):
             assert not imports.search(path.read_text(encoding="utf-8")), path
+
+def test_status_lock_persists_until_new_session(registry):
+    from src.agent.loop import AgentSession
+    args = {"ticket_id": "YV-2026-000001", "contact_last4": "0000"}
+    for _ in range(3):
+        _error(registry.call("get_ticket_status", args), "not_authorized")
+    args["contact_last4"] = "4821"
+    locked = registry.call("get_ticket_status", args)
+    _error(locked, "not_authorized")
+    assert "Beyaz Masa in person" in locked["error"]["hint"]
+    registry.context.drafts_created_at_turn["DRAFT-0001"] = 1
+    registry.context.passage_count = 5
+    AgentSession(None, registry)
+    assert registry.context.drafts_created_at_turn == {} and registry.context.passage_count == 0
+    assert registry.call("get_ticket_status", args)["ok"]
+
+
+@pytest.mark.parametrize("value", ["١٢٣٤", "1234\n"])
+def test_schema_matches_entire_ascii_pattern(value):
+    assert validate({"type": "string", "pattern": r"\d{4}"}, value)

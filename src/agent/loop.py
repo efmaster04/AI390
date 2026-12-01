@@ -8,15 +8,12 @@ import re
 import time
 
 from src.rag.answer import _language
+from src.tools.consent import REFUSAL
 from .context import ContextPolicy, render
 
 
 ROOT = Path(__file__).resolve().parents[2]
 TICKET = re.compile(r"YV-[0-9]{4}-[0-9]{6}", re.I)
-CREATION = re.compile(
-    r"\b(created|opened|submitted|filed|registered|issued|new ticket|"
-    r"oluştur\w*|açıldı|açtım|kaydedildi|kaydettim|yeni kayıt)\b", re.I
-)
 
 
 @dataclass
@@ -60,14 +57,15 @@ def parse_action(raw):
 
 class AgentSession:
     def __init__(self, provider, registry, *, limits=None, context_policy=None,
-                 prompt_path="prompts/agent/v1.md", clock=time.monotonic, language=None):
+                 prompt_path=None, clock=time.monotonic, language=None):
         config = json.loads((ROOT / "config/agent.json").read_text(encoding="utf-8"))
-        if prompt_path == "prompts/agent/v1.md":
+        if prompt_path is None:
             prompt_path = config["prompt_path"]
         path = ROOT / prompt_path
         self.system = path.read_text(encoding="utf-8") + "\nAvailable tools:\n" + registry.describe()
         self.prompt_version = path.stem
-        self.provider, self.registry = provider, registry
+        self.provider, self.registry = provider, registry.start_session()
+        self.specs = {spec.name: spec for spec in registry.specs()}
         self.limits = limits or AgentLimits(**config["limits"])
         self.context_policy = context_policy or ContextPolicy(**config["context_policy"])
         self.clock, self.language = clock, language
@@ -89,10 +87,10 @@ class AgentSession:
             elif tool == "confirm_ticket_draft":
                 self.pending.discard(args["draft_id"])
                 created.append(result["ticket_id"])
-                self.confirmed.add(result["ticket_id"])
+                self.confirmed.add(result["ticket_id"].upper())
             elif tool == "get_ticket_status":
-                self.looked_up.add(result["ticket_id"])
-        elif tool == "confirm_ticket_draft" and obs["error"]["code"] == "expired":
+                self.looked_up.add(result["ticket_id"].upper())
+        elif tool == "confirm_ticket_draft" and obs["error"]["code"] in {"expired", "not_found"}:
             self.pending.discard(args.get("draft_id"))
 
     def _stop_message(self, reason, lang, created):
@@ -105,12 +103,24 @@ class AgentSession:
         started = self.clock()
         self.citizen_ticket_ids.update(ref.upper() for ref in TICKET.findall(user_text))
         lang = _language(user_text, self.language)
-        self.registry.context.user_turn_index = len(self.turns) + 1
+        if self.language is None and re.fullmatch(r"\s*yes(?:[,\s]+confirm)?[.!]?\s*", user_text, re.I):
+            lang = "en"
+        self.language = lang
+        context = self.registry.context
+        context.user_turn_index = len(self.turns) + 1
+        context.citizen_text = user_text
         steps = []
         turn = {"user": user_text, "steps": steps}
         self.turns.append(turn)
         self.events.append({"role": "user", "text": user_text})
-        seen = set()
+        if self.pending and REFUSAL.search(user_text):
+            cancelled = sorted(self.pending)
+            for draft_id in cancelled:
+                context.api.cancel_draft(draft_id)
+                context.drafts_created_at_turn.pop(draft_id, None)
+                self.pending.remove(draft_id)
+            self.events.append({"role": "state", "cancelled_drafts": cancelled})
+        seen = {}
         created = []
         repeats = invalid = input_tokens = output_tokens = tool_calls = 0
         limits = self.limits
@@ -147,17 +157,22 @@ class AgentSession:
                     self.system, user, 0, min(limits.max_output_tokens, remaining_tokens),
                     42, json_mode=True,
                 )
+                raw = response["output"]
+                if not isinstance(raw, str):
+                    raise ValueError("Expected provider output text")
+                usage = {}
+                for key, size in (("input_tokens", step["prompt_chars"]), ("output_tokens", len(raw))):
+                    count = response.get(key)
+                    if count is not None and (type(count) is not int or count < 0):
+                        raise ValueError("Invalid provider token count")
+                    usage["reported_" + key] = count
+                    usage[key] = size // 4 if count is None else count
+                step.update(raw_output=raw, **usage)
             except Exception:
                 stop = "provider_error"
                 break
             finally:
                 step["elapsed_s"] = self.clock() - call_started
-            raw = response.get("output")
-            step["raw_output"] = raw
-            for key, size in (("input_tokens", step["prompt_chars"]), ("output_tokens", len(raw or ""))):
-                count = response.get(key)
-                step["reported_" + key] = count
-                step[key] = size // 4 if count is None else count
             input_tokens += step["input_tokens"]
             output_tokens += step["output_tokens"]
             stop = resource_limit()
@@ -168,13 +183,11 @@ class AgentSession:
                 step["action"] = action["action"]
                 if action["action"] == "final":
                     answer = action["answer"]
-                    allowed = self.confirmed.copy()
-                    if not CREATION.search(answer):
-                        allowed.update(self.looked_up, self.citizen_ticket_ids)
+                    allowed = self.confirmed | self.looked_up | self.citizen_ticket_ids
                     unsupported = {ref.upper() for ref in TICKET.findall(answer)} - allowed
                     if unsupported:
                         ticket = sorted(unsupported)[0]
-                        raise ValueError(f"Unsupported ticket ID or creation claim for {ticket}. "
+                        raise ValueError(f"Unsupported ticket ID {ticket}. "
                                          "Only confirmation creates a ticket; lookup permits status only.")
                     stop = "final"
                     break
@@ -192,8 +205,18 @@ class AgentSession:
 
             tool, args = action["tool"], action["args"]
             step.update(tool=tool, args=args)
-            signature = (tool, json.dumps(args, sort_keys=True, separators=(",", ":")))
-            repeated = signature in seen
+            spec = self.specs.get(tool)
+            normalized = {key: value.strip() if isinstance(value, str) else value for key, value in args.items()}
+            if spec:
+                for key, field in spec.input_schema["properties"].items():
+                    if "default" in field:
+                        normalized.setdefault(key, field["default"])
+            signature = (tool, json.dumps(normalized, sort_keys=True, separators=(",", ":")))
+            exact = (tool, json.dumps(args, sort_keys=True, separators=(",", ":")))
+            previous = seen.get(exact, seen.get(signature))
+            repeated = previous is not None
+            if repeated and spec and spec.risk == "read":
+                repeated = tool_calls - previous < self.context_policy.keep_full_results
             if repeated:
                 repeats += 1
                 obs = {"ok": False, "error": {"code": "repeated_call", "message": "Already executed this turn.",
@@ -202,9 +225,12 @@ class AgentSession:
                 stop = resource_limit()
                 if stop:
                     break
-                seen.add(signature)
                 obs = self.registry.call(tool, args)
                 tool_calls += 1
+                if obs.get("error", {}).get("code") == "invalid_arguments":
+                    seen[exact] = tool_calls
+                else:
+                    seen[signature] = tool_calls
                 self._record_result(tool, args, obs, created)
             step["observation"] = obs
             if repeated:

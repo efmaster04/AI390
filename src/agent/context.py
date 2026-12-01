@@ -1,4 +1,5 @@
 """Render chronological events for a single-message provider."""
+from copy import deepcopy
 from dataclasses import dataclass
 import json
 
@@ -6,7 +7,7 @@ import json
 @dataclass
 class ContextPolicy:
     keep_full_results: int = 2
-    max_result_chars: int = 1500
+    max_result_chars: int = 3200
     stub_chars: int = 160
 
     def __post_init__(self):
@@ -38,6 +39,27 @@ def compact(event, budget):
     return stub if len(encode(stub)) <= budget else None
 
 
+def shorten(observation, budget):
+    shortened = deepcopy(observation)
+    body = shortened.get("result", shortened)
+    body["truncated"] = True
+
+    def lists(value):
+        if isinstance(value, list):
+            yield value
+        elif isinstance(value, dict):
+            for item in value.values():
+                yield from lists(item)
+
+    for items in lists(body):
+        while items and len(encode(shortened)) > budget:
+            items.pop()
+    if len(encode(shortened)) <= budget:
+        return shortened
+    marker = {"ok": observation["ok"], "truncated": True}
+    return marker if len(encode(marker)) <= budget else None
+
+
 def render(events, language, policy):
     remaining = sum("observation" in event for event in events)
     shown = []
@@ -49,15 +71,7 @@ def render(events, language, policy):
                 event = {**event, "observation": compact(event, min(policy.stub_chars, policy.max_result_chars))}
                 trimmed += 1
             elif len(raw) > policy.max_result_chars:
-                # Clip only the payload. The outer message remains valid JSON.
-                lo, hi = 0, min(len(raw), policy.max_result_chars)
-                while lo < hi:
-                    middle = (lo + hi + 1) // 2
-                    if len(encode(raw[:middle])) <= policy.max_result_chars:
-                        lo = middle
-                    else:
-                        hi = middle - 1
-                event = {**event, "observation": raw[:lo]}
+                event = {**event, "observation": shorten(event["observation"], policy.max_result_chars)}
                 trimmed += 1
             if event["observation"] is None or policy.max_result_chars < 2:
                 event = {k: v for k, v in event.items() if k != "observation"}

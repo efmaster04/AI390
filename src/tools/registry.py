@@ -1,6 +1,7 @@
 """Register tools, validate calls, and return public result envelopes."""
 
 import json
+from copy import copy
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
@@ -32,6 +33,9 @@ class ToolContext:
     api: FakeMunicipalAPI
     retriever: object | None
     user_turn_index: int = 0
+    citizen_text: str = ""
+    failed_verifications: int = 0
+    passage_count: int = 0
     drafts_created_at_turn: dict = field(default_factory=dict)
 
 
@@ -56,6 +60,12 @@ class ToolRegistry:
         self._specs = {spec.name: spec for spec in specs}
         self.context = context
 
+    def start_session(self):
+        session = copy(self)
+        session.context = ToolContext(self.context.api, self.context.retriever)
+        self.context = session.context
+        return session
+
     def specs(self) -> list[ToolSpec]:
         return list(self._specs.values())
 
@@ -71,6 +81,8 @@ class ToolRegistry:
             spec = self._specs.get(name) if isinstance(name, str) else None
             if spec is None:
                 return _error("unknown_tool", "That tool is not registered.")
+            if name == "create_ticket_draft" and isinstance(args, dict) and isinstance(args.get("description"), str):
+                args = {**args, "description": args["description"].strip()}
             errors = validate(spec.input_schema, args)
             if errors:
                 return _error("invalid_arguments", "The tool arguments are invalid.", " ".join(errors))
