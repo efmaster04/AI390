@@ -374,7 +374,7 @@ def test_historical_calibration_keeps_v1_sources_after_citizen_corpus_revision()
 
 
 from src.rag.corpus import ROOT
-FALLBACK_EN = json.loads((ROOT/"config/rag_answer.json").read_text())["fallback"]["en"]
+FALLBACK_EN = json.loads((ROOT/"config/rag_answer.json").read_text(encoding="utf-8"))["fallback"]["en"]
 
 
 def refusal_row(answer=FALLBACK_EN, label="unsupported"):
