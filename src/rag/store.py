@@ -1,0 +1,204 @@
+"""SQLite evidence retrieval and query auditing."""
+from contextlib import closing, contextmanager
+from datetime import datetime, timezone
+import fcntl
+import json
+import math
+import os
+from pathlib import Path
+import sqlite3
+from time import perf_counter
+
+from .corpus import ROOT, permitted
+from .lexical import reciprocal_rank_fusion, tokenize
+
+DEFAULT_DB = ROOT / "data/index/beldesk.sqlite"
+ACCESS = "EXISTS (SELECT 1 FROM json_each(d.access_json) WHERE value IN ('public', :role))"
+JOIN = " FROM chunks c JOIN documents d ON d.doc_id=c.doc_id "
+SCORES = ("bm25_score", "dense_score", "rrf_score", "reranker_score")
+
+
+def config_for(path=None):
+    return json.loads(Path(path or ROOT / "config/retrieval.json").read_text(encoding="utf-8"))
+
+
+def utc_now():
+    return datetime.now(timezone.utc).isoformat()
+
+
+@contextmanager
+def index_lock(path, *, exclusive=False):
+    # Dizin kilidi, atomik dosya değişimi sırasında eski inode'a günlük yazılmasını önler.
+    fd = os.open(path.parent, os.O_RDONLY)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX if exclusive else fcntl.LOCK_SH)
+        yield
+    finally:
+        os.close(fd)
+
+
+def database_stats(db):
+    stats = {}
+    for table in ("documents", "chunks", "embeddings"):
+        stats[table] = db.execute(f"SELECT count(*) FROM {table}").fetchone()[0]
+    stats["publishers"] = dict(db.execute("SELECT publisher,count(*) FROM documents GROUP BY publisher"))
+    stats.update(dict(db.execute("SELECT key,value FROM meta WHERE key IN ('corpus_sha256','index_sha256')")))
+    return stats
+
+
+class SqliteRetriever:
+    def __init__(self, db_path=DEFAULT_DB, *, models=None, config_path=None, log=True, caller=None):
+        self.path = Path(db_path).resolve()
+        self.config = config_for(config_path)
+        self.models, self.log, self.caller = models, log, caller
+        self._matrix_key = None
+        self._matrix = self._indices = None
+
+    @contextmanager
+    def _connection(self):
+        with index_lock(self.path):
+            with closing(sqlite3.connect(self.path.as_uri() + "?mode=rw", uri=True)) as db:
+                db.row_factory = sqlite3.Row
+                yield db
+
+    def stats(self):
+        with self._connection() as db:
+            return database_stats(db)
+
+    def _model_key(self):
+        return (self.config["embedding_model"], self.config["embedding_revision"])
+
+    def _has_embeddings(self, db):
+        return bool(db.execute("SELECT 1 FROM embeddings WHERE model=? AND revision=? LIMIT 1",
+                               self._model_key()).fetchone())
+
+    @property
+    def has_embeddings(self):
+        with self._connection() as db:
+            return self._has_embeddings(db)
+
+    @property
+    def auto_mode(self):
+        return "hybrid" if self.models is not None and self.has_embeddings else "bm25"
+
+    def _dense(self, db, query, role, index_key, limit):
+        import numpy as np
+        if self._matrix_key != index_key:
+            rows = db.execute("SELECT chunk_id,dim,vector FROM embeddings WHERE model=? AND revision=? "
+                              "ORDER BY chunk_id", self._model_key())
+            indices, vectors = {}, []
+            for i, (cid, dim, blob) in enumerate(rows):
+                vector = np.frombuffer(blob, dtype="<f4")
+                if len(vector) != dim:
+                    raise ValueError("invalid stored embedding dimension")
+                indices[cid] = i
+                vectors.append(vector)
+            matrix = np.stack(vectors)
+            norms = np.linalg.norm(matrix, axis=1, keepdims=True)
+            self._matrix = matrix / np.where(norms == 0, 1, norms)
+            self._indices, self._matrix_key = indices, index_key
+        q = np.asarray(self.models.encode([query], "query"), dtype=np.float32)
+        if q.shape != (1, self._matrix.shape[1]) or not np.isfinite(q).all():
+            raise ValueError("invalid query embedding")
+        q = q[0] / (np.linalg.norm(q) or 1)
+        eligible = [row[0] for row in db.execute("SELECT c.chunk_id" + JOIN + "WHERE " + ACCESS,
+                                                  {"role": role})]
+        ids = [cid for cid in eligible if cid in self._indices]
+        scores = self._matrix[[self._indices[cid] for cid in ids]] @ q
+        ranked = sorted(zip(ids, scores), key=lambda pair: (-pair[1], pair[0]))[:limit]
+        return {cid: float(score) for cid, score in ranked}
+
+    @contextmanager
+    def _audit(self, db, query, role, mode, k, rerank):
+        if not self.log:
+            yield {}
+            return
+        start = perf_counter()
+        entry = {}
+        try:
+            yield entry
+        except Exception as exc:
+            entry["error_type"] = type(exc).__name__
+            raise
+        finally:
+            if "timings" in entry or "error_type" in entry:
+                timings = entry.get("timings", {"total": perf_counter()-start})
+                audit = [{key: row[key] for key in ("chunk_id", "doc_id", "rank", *SCORES)}
+                         for row in entry.get("results", [])]
+                db.execute("INSERT INTO retrieval_log(ts_utc,query,role,mode,k,rerank,results_json,timings_json,"
+                           "caller,error_type) VALUES(?,?,?,?,?,?,?,?,?,?)",
+                           (utc_now(), query, role, entry.get("mode", mode), k, rerank, json.dumps(audit),
+                            json.dumps(timings), self.caller, entry.get("error_type")))
+                db.commit()
+
+    def search(self, query, *, role="public", k=5, mode="hybrid", rerank=True):
+        start = perf_counter()
+        limit = self.config["candidate_k"]
+        permitted((), role)
+        if not isinstance(query, str) or type(k) is not int or not 1 <= k <= limit:
+            raise ValueError("expected a text query and k between 1 and candidate_k")
+        if mode not in {"auto", "hybrid", "dense", "bm25"}:
+            raise ValueError("unknown retrieval mode")
+        apply_rerank = rerank and self.models is not None
+        with self._connection() as db, self._audit(db, query, role, mode, k, apply_rerank) as entry:
+            meta = dict(db.execute("SELECT key,value FROM meta"))
+            available = self.models is not None and self._has_embeddings(db)
+            used = ("hybrid" if available else "bm25") if mode == "auto" else mode
+            entry["mode"] = used
+            if used != "bm25" and not available:
+                raise ValueError(f"{used} requires models and indexed embeddings; use bm25 or auto")
+            lexical, dense, fusion, reranked = {}, {}, {}, {}
+            terms = list(dict.fromkeys(tokenize(query[:16384])))[:64]
+            if terms and used in ("bm25", "hybrid"):
+                expression = " OR ".join(f'"{term}"' for term in terms)
+                lexical = dict(db.execute(
+                    "SELECT c.chunk_id,-bm25(chunks_fts)" + JOIN +
+                    "JOIN chunks_fts ON chunks_fts.rowid=c.rowid WHERE chunks_fts MATCH :expression AND " +
+                    ACCESS + " ORDER BY bm25(chunks_fts),c.chunk_id LIMIT :limit",
+                    dict(expression=expression, role=role, limit=limit)))
+            if terms and used in ("dense", "hybrid"):
+                dense = self._dense(db, query, role, meta["built_at"], limit)
+            if used == "hybrid":
+                order, fusion = reciprocal_rank_fusion([list(lexical), list(dense)], self.config["rrf_constant"])
+            else:
+                order = list(dense if used == "dense" else lexical)
+            order = order[:limit]
+            rows = {}
+            if order:
+                placeholders = ",".join("?" for _ in order)
+                rows = {r["chunk_id"]: dict(r) for r in db.execute(
+                    "SELECT c.*,d.title,d.title_en,d.source,d.version,d.access_json,d.publisher,"
+                    "d.jurisdiction,d.synthetic" + JOIN + f"WHERE c.chunk_id IN ({placeholders})", order)}
+            passages = [rows[cid]["passage_id"] for cid in order]
+            retrieved = perf_counter()
+            if apply_rerank and order:
+                scores = list(map(float, self.models.rerank(query, [rows[cid]["search_text"] for cid in order])))
+                if len(scores) != len(order) or not all(map(math.isfinite, scores)):
+                    raise ValueError("invalid reranker scores")
+                reranked = dict(zip(order, scores))
+                order.sort(key=lambda cid: (-reranked[cid], cid))
+            results = []
+            for rank, cid in enumerate(order[:k], 1):
+                row = rows[cid]
+                row.update(rank=rank, access=tuple(json.loads(row.pop("access_json"))),
+                           synthetic=bool(row["synthetic"]), bm25_score=lexical.get(cid),
+                           dense_score=dense.get(cid), rrf_score=fusion.get(cid), reranker_score=reranked.get(cid))
+                results.append(row)
+            end = perf_counter()
+            timings = dict(retrieval=retrieved-start, reranking=end-retrieved, total=end-start)
+            entry.update(results=results, timings=timings)
+            return dict(query=query, role=role, mode=mode, mode_used=used, rerank=apply_rerank,
+                        corpus_sha256=meta["corpus_sha256"], index_sha256=meta["index_sha256"],
+                        candidate_passage_ids=passages, results=results, timings_s=timings)
+
+    def recent_searches(self, n=10):
+        if type(n) is not int or n < 0:
+            raise ValueError("n must be a nonnegative integer")
+        with self._connection() as db:
+            return [dict(row) for row in db.execute("SELECT * FROM retrieval_log ORDER BY id DESC LIMIT ?", (n,))]
+
+    def searches_returning(self, doc_id):
+        with self._connection() as db:
+            return [dict(row) for row in db.execute(
+                "SELECT * FROM retrieval_log WHERE EXISTS (SELECT 1 FROM json_each(results_json) "
+                "WHERE json_extract(value,'$.doc_id')=?) ORDER BY id DESC", (doc_id,))]

@@ -31,7 +31,8 @@ def _search_documents(args, context):
     hits = context.retriever.search(args["query"], role="public", k=k)
     passages = [
         {"n": number, "doc_id": hit["doc_id"], "title": hit["title"],
-         "section": hit["heading"], "text": hit["text"]}
+         "section": hit["heading"], "text": hit["text"],
+         **({"publisher": hit["publisher"]} if hit.get("publisher") else {})}
         for number, hit in enumerate(hits["results"][:k], context.passage_count + 1)
     ]
     context.passage_count += len(passages)

@@ -1,0 +1,128 @@
+import json
+import sqlite3
+
+import numpy as np
+import pytest
+
+from scripts.build_index import build_index
+from src.rag.chunking import Chunk, chunk_documents
+from src.rag.corpus import load_corpus
+from src.rag.retrieval import source_context
+from src.rag.store import SqliteRetriever
+
+
+class Models:
+    def __init__(self):
+        self.batches = []
+        self.stop_after = None
+
+    def encode(self, texts, kind):
+        if kind == "passage":
+            if self.stop_after == len(self.batches):
+                raise RuntimeError("interrupted")
+            self.batches.append(list(texts))
+        return np.array([[text.lower().count("nikâh"), len(text) % 7, 1] for text in texts])
+
+    def rerank(self, query, texts):
+        return [text.lower().count(query.lower()) for text in texts]
+
+
+@pytest.fixture
+def database(tmp_path):
+    path = tmp_path / "index.sqlite"
+    stats = build_index(path, no_embed=True)
+    assert stats["documents"] == 31
+    assert stats["chunks"] == len(chunk_documents(load_corpus()))
+    assert stats["embeddings"] == 0
+    return path
+
+
+def test_fts_and_audit(database):
+    store = SqliteRetriever(database, caller="unit")
+    for query, doc_ids in [("nikâh", {"YV-D001"}), ("çöp", {"YV-D011", "YV-D012"})]:
+        response = store.search(query, mode="auto")
+        assert response["mode_used"] == "bm25"
+        assert doc_ids.intersection(r["doc_id"] for r in response["results"])
+        assert source_context(response)[0]["chunk_id"] == response["results"][0]["chunk_id"]
+        assert all(set(Chunk.__dataclass_fields__) <= r.keys() for r in response["results"])
+    log = store.recent_searches(1)[0]
+    assert log["caller"] == "unit" and log["query"] == "çöp" and log["mode"] == "bm25"
+    result = response["results"][0]
+    assert store.searches_returning(result["doc_id"])[0] == log
+    audit = json.loads(log["results_json"])[0]
+    assert audit["rank"] == 1 and audit["bm25_score"] == result["bm25_score"]
+    assert "text" not in audit
+    assert store.stats()["documents"] == sum(store.stats()["publishers"].values())
+    for mode in ("dense", "hybrid"):
+        with pytest.raises(ValueError, match="embeddings"):
+            store.search("park", mode=mode)
+    SqliteRetriever(database, log=False).search("park", mode="bm25")
+    assert len(store.recent_searches()) == 4
+    assert store.recent_searches(1)[0]["error_type"] == "ValueError"
+
+
+def test_fts_literals_and_limits(database):
+    store = SqliteRetriever(database)
+    for q in ("", " )! *:'", '" OR NOT * ); DROP TABLE chunks; --', " ".join(map(str, range(20000)))):
+        results = store.search(q, mode="bm25")["results"]
+        if q in ("", " )! *:'"):
+            assert results == []
+    assert store.stats()["chunks"] == 92
+    with pytest.raises(ValueError, match="role"):
+        store.search("park", role="unknown", mode="auto")
+
+
+def test_resume_atomic_and_dense(database):
+    store = SqliteRetriever(database)
+    store.search("park", mode="auto")
+    original = database.read_bytes()
+    models = Models()
+    models.stop_after = 1
+    with pytest.raises(RuntimeError, match="interrupted"):
+        build_index(database, models=models, embed_batch=11)
+    assert database.read_bytes() == original
+    models.stop_after = None
+    stats = build_index(database, models=models, embed_batch=11)
+    assert stats["chunks"] == stats["embeddings"] == sum(map(len, models.batches)) == 92
+    count = len(models.batches)
+    build_index(database, models=models)
+    assert len(models.batches) == count
+    assert len(store.recent_searches()) == 1
+    assert store.auto_mode == "bm25"
+    store.models = models
+    private = next(d for d in load_corpus() if d.access == ("staff",))
+    query = private.title
+    for mode in ("bm25", "dense", "hybrid", "auto"):
+        response = store.search(query, mode=mode, k=20)
+        assert response["mode_used"] == ("hybrid" if mode == "auto" else mode)
+        assert response["results"]
+        assert all(r["doc_id"] != private.doc_id for r in response["results"])
+        assert all(not pid.startswith(private.doc_id + "#") for pid in response["candidate_passage_ids"])
+        assert all(r["reranker_score"] is not None for r in response["results"])
+    assert any(r["doc_id"] == private.doc_id for r in store.search(
+        query, role="staff", mode="bm25", k=20, rerank=False)["results"])
+    assert len(store.searches_returning(private.doc_id)) == 1
+    dense = store.search("nikâh", mode="dense", rerank=False)["results"]
+    assert all(-1.00001 <= r["dense_score"] <= 1.00001 for r in dense)
+    with sqlite3.connect(database) as db:
+        assert db.execute("SELECT count(*) FROM embeddings WHERE length(vector)=4*dim").fetchone() == (92,)
+
+
+def test_external_provenance_and_changed_search_text(tmp_path):
+    from src.rag.external import DEFAULT_EXTERNAL
+    import shutil
+
+    root = tmp_path / "external"
+    shutil.copytree(DEFAULT_EXTERNAL / "_sample", root)
+    path = tmp_path / "external.sqlite"
+    models = Models()
+    first = build_index(path, models=models, external_dir=root)
+    assert first["documents"] == 33 and first["publishers"]["Sample"] == 2
+    file = next(root.rglob("EX-SA-0001.md"))
+    file.write_text(file.read_text().replace('"title":"Sample Library"', '"title":"Kitaplık"'))
+    models.batches.clear()
+    second = build_index(path, models=models, external_dir=root)
+    assert second["corpus_sha256"] != first["corpus_sha256"]
+    assert len(models.batches) == len(models.batches[0]) == 1
+    row, = SqliteRetriever(path).search("kitaplık", mode="auto")["results"]
+    assert (row["publisher"], row["jurisdiction"], row["synthetic"]) == ("Sample", "Example Town", False)

@@ -229,3 +229,14 @@ def test_status_lock_persists_until_new_session(registry):
 @pytest.mark.parametrize("value", ["١٢٣٤", "1234\n"])
 def test_schema_matches_entire_ascii_pattern(value):
     assert validate({"type": "string", "pattern": r"\d{4}"}, value)
+
+
+def test_search_includes_publisher_when_available(registry):
+    class Published:
+        def search(self, query, *, role, k):
+            return {"results": [dict(doc_id="EX-SA-0001", title="Guide", heading="Hours",
+                                     text="Open today", publisher="Sample")]}
+
+    registry.context.retriever = Published()
+    output = registry.call("search_documents", {"query": "hours"})
+    assert output["result"]["passages"][0]["publisher"] == "Sample"
