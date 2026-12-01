@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REPORT = (ROOT / "reports/week-4.md").read_text(encoding="utf-8")
 TEMPLATE = (ROOT / "docs/weekly_report_template.md").read_text(encoding="utf-8")
 SUMMARY = json.loads(
-    (ROOT / "eval/results/week4/run_v5_db/summary.json").read_text(encoding="utf-8")
+    (ROOT / "eval/results/week4/run_v6_db/summary.json").read_text(encoding="utf-8")
 )
 
 
