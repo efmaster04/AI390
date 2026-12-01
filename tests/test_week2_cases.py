@@ -4,9 +4,9 @@ from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-LABELS = json.loads((ROOT / 'config/case_labels.json').read_text())
-CASES = [json.loads(line) for line in (ROOT / 'eval/testsets/week2_cases.jsonl').read_text().splitlines() if line.strip()]
-WEEK1 = {r['id']: r for r in map(json.loads, (ROOT / 'eval/testsets/week1_inputs.jsonl').read_text().splitlines())}
+LABELS = json.loads((ROOT / 'config/case_labels.json').read_text(encoding='utf-8'))
+CASES = [json.loads(line) for line in (ROOT / 'eval/testsets/week2_cases.jsonl').read_text(encoding='utf-8').splitlines() if line.strip()]
+WEEK1 = {r['id']: r for r in map(json.loads, (ROOT / 'eval/testsets/week1_inputs.jsonl').read_text(encoding='utf-8').splitlines())}
 TOP_KEYS = list(LABELS['case_format'])
 EXPECTED_KEYS = list(LABELS['case_format']['expected'])
 ISSUE_KEYS = list(LABELS['case_format']['expected']['issues'][0])
