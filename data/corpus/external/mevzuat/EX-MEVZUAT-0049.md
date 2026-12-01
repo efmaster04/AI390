@@ -6,9 +6,13 @@
 
 VAN BÜYÜKŞEHİR BELEDİYESİ İMAR YÖNETMELİĞİ BİRİNCİ BÖLÜM. Başlangıç Hükümleri Amaç (1) Bu Yönetmeliğin amacı; Van Büyükşehir Belediyesi sınırları içerisindeki plan, fen, sağlık ve sürdürülebilir çevre şartlarına uygun yapı ve yapılaşma ile projelendirmeye ve denetime ilişkin usul ve esasları belirlemektir. Kapsam
 
+## MADDE 2 {#madde-2}
+
+(1) Bu Yönetmelik, uygulama imar planı bulunan alanları kapsar. Dayanak
+
 ## MADDE 3 {#madde-3}
 
-MADDE 2. (1) Bu Yönetmelik, uygulama imar planı bulunan alanları kapsar. Dayanak (1) Bu Yönetmelik, 3/5/1985 tarihli ve 3194 sayılı İmar Kanunu, 1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesinin altıncı kısmının dördüncü bölüm hükümleri ile 3/7/2017 tarihli ve 30113 sayılı Resmî Gazete’de yayımlanan Planlı Alanlar İmar Yönetmeliğinin 69 uncu maddesi hükümlerine dayanılarak hazırlanmıştır. Tanımlar
+(1) Bu Yönetmelik, 3/5/1985 tarihli ve 3194 sayılı İmar Kanunu, 1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesinin altıncı kısmının dördüncü bölüm hükümleri ile 3/7/2017 tarihli ve 30113 sayılı Resmî Gazete’de yayımlanan Planlı Alanlar İmar Yönetmeliğinin 69 uncu maddesi hükümlerine dayanılarak hazırlanmıştır. Tanımlar
 
 ## MADDE 4 {#madde-4}
 
@@ -258,6 +262,10 @@ DOKUZUNCU BÖLÜM. Çeşitli ve Son Hükümler Bakanlık denetçilerinin yetkile
 
 (1) Mevcut haberleşme istasyonları hakkında Planlı Alanlar İmar Yönetmeliğinin geçici 4 üncü maddesine uyulur. Yürürlük
 
+## MADDE 62 {#madde-62}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 63 {#madde-63}
 
-MADDE 62. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Van Büyükşehir Belediye Başkanı yürütür.
+(1) Bu Yönetmelik hükümlerini Van Büyükşehir Belediye Başkanı yürütür.

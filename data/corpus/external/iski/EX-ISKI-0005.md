@@ -118,13 +118,13 @@ ALTINCI BÖLÜM. Hizmet İçi Eğitime Katılma, Sınavlar, Belgeler, İzinler, 
 
 (1) Hizmet içi eğitim faaliyetine katılması kararlaştırılmış olan personel Yönetmeliğin 27 nci maddesinde belirtilen izinler dışında eğitim faaliyetini düzenli bir şekilde izlemek zorundadır. (2) Bu konuda özürsüz olarak ihmali görülen veya eğitim faaliyetinin düzenli bir şekilde yürütülmesini engelleyici davranışlarda bulunanlar hakkında disiplin cezalarına ilişkin hükümler uygulanır. (3) Sınavlarda kopya çeken veya sınav disiplinini bozanlar, düzenlenecek bir tutanaktan sonra sınav yerinden çıkarılır ve bunlar o eğitim programında başarısız sayılır. Haklarında ayrıca idari işlem yapılır. (4) Eğitim sonunda sınavlardan herhangi birine mazeretsiz olarak katılmayanlar başarısız sayılır, ayrıca haklarında tâbi oldukları disiplin mevzuatı hükümleri uygulanır. Anket uygulaması
 
-## YEDİNCİ BÖLÜM {#yedinci-bolum}
+## MADDE 29 {#madde-29}
 
-MADDE 29. (1) Hizmet içi eğitime katılan kursiyerlere anket uygulaması yapılabilir. İSKİ HİZMET İÇİ EĞİTİM YÖNETMELİĞİ Eğitimlere İlişkin Mali Hükümler Eğitim giderleri
+(1) Hizmet içi eğitime katılan kursiyerlere anket uygulaması yapılabilir. İSKİ HİZMET İÇİ EĞİTİM YÖNETMELİĞİ
 
 ## MADDE 30 {#madde-30}
 
-(1) Hizmet içi eğitim faaliyetinin gerektirdiği bütün harcamalar İdare bütçesinden karşılanır. (2) Hizmet içi eğitimler için hizmet satın alınabilir. Eğitim görevlilerinin giderleri
+YEDİNCİ BÖLÜM. Eğitimlere İlişkin Mali Hükümler Eğitim giderleri (1) Hizmet içi eğitim faaliyetinin gerektirdiği bütün harcamalar İdare bütçesinden karşılanır. (2) Hizmet içi eğitimler için hizmet satın alınabilir. Eğitim görevlilerinin giderleri
 
 ## MADDE 31 {#madde-31}
 
@@ -146,6 +146,10 @@ SEKİZİNCİ BÖLÜM. Çeşitli Hükümler Yönetmelikte hüküm bulunmayan hall
 
 (1) Bu Yönetmeliğin yayımlanarak ilan edildiği tarihte: a) 20/05/1997 tarihli, 1997/306 sayılı İSKİ Genel Kurul kararı ile kabul edilerek, 24/06/1997 tarihinde yayımlanmak suretiyle yürürlüğe giren İstanbul Su ve Kanalizasyon İdaresi Genel Müdürlüğü Aday Memurların Yetiştirilmelerine İlişkin Yönetmelik, b) 21/12/1993 tarihli, 1993/119 sayılı İSKİ Genel Kurul kararı ile kabul edilerek yeni şekli verilmiş olan İstanbul Su ve Kanalizasyon İdaresi Genel Müdürlüğü Hizmet İçi Eğitim Yönetmeliği hükümleri yürürlükten kaldırılmıştır. Yürürlük
 
+## MADDE 36 {#madde-36}
+
+(1) Bu Yönetmelik, yayımlanarak ilan edildiği tarihte yürürlüğe girer. Yürütme
+
 ## MADDE 37 {#madde-37}
 
-MADDE 36. (1) Bu Yönetmelik, yayımlanarak ilan edildiği tarihte yürürlüğe girer. Yürütme (1) Bu Yönetmeliği İstanbul Su ve Kanalizasyon İdaresi Genel Müdürü yürütür.
+(1) Bu Yönetmeliği İstanbul Su ve Kanalizasyon İdaresi Genel Müdürü yürütür.

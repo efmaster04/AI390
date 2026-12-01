@@ -194,6 +194,10 @@ ONUNCU BÖLÜM. Çeşitli ve Son Hükümler Tehlike arz eden hayvanlar (1) Tehli
 
 (1) 12/5/2006 tarihli ve 26166 sayılı Resmî Gazete’de yayımlanan Hayvanların Korunmasına Dair Uygulama Yönetmeliği yürürlükten kaldırılmıştır. Yürürlük
 
+## MADDE 44 {#madde-44}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 45 {#madde-45}
 
-MADDE 44. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Tarım ve Orman Bakanı yürütür. Ekleri için tıklayınız
+(1) Bu Yönetmelik hükümlerini Tarım ve Orman Bakanı yürütür. Ekleri için tıklayınız

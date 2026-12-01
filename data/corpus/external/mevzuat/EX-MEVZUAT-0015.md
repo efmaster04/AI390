@@ -6,9 +6,13 @@
 
 PLANLI ALANLAR İMAR YÖNETMELİĞİ BİRİNCİ BÖLÜM. Amaç, Kapsam, Dayanak ve Tanımlar Amaç (1) Bu Yönetmeliğin amacı; plan, fen, sağlık ve sürdürülebilir çevre şartlarına uygun yapı ve yapılaşma ile projelendirmeye ve denetime ilişkin usul ve esasları belirlemektir. Kapsam
 
+## MADDE 2 {#madde-2}
+
+(1) Bu Yönetmelik, uygulama imar planı bulunan alanları kapsar. Dayanak
+
 ## MADDE 3 {#madde-3}
 
-MADDE 2. (1) Bu Yönetmelik, uygulama imar planı bulunan alanları kapsar. Dayanak (Değişik:RG-01/3/2019-30701) (1) Bu Yönetmelik, 3/5/1985 tarihli ve 3194 sayılı İmar Kanunu ve 10/7/2018 tarihli ve 30474 sayılı Resmî Gazete’de yayımlanan 1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesinde (Değişik ibare:RG-18/8/2022-31927) Çevre, Şehircilik ve İklim Değişikliği Bakanlığının Teşkilat ve Görevlerini düzenleyen 6 ncı kısım 3 üncü bölüm hükümlerine dayanılarak hazırlanmıştır. Tanımlar
+(Değişik:RG-01/3/2019-30701) (1) Bu Yönetmelik, 3/5/1985 tarihli ve 3194 sayılı İmar Kanunu ve 10/7/2018 tarihli ve 30474 sayılı Resmî Gazete’de yayımlanan 1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesinde (Değişik ibare:RG-18/8/2022-31927) Çevre, Şehircilik ve İklim Değişikliği Bakanlığının Teşkilat ve Görevlerini düzenleyen 6 ncı kısım 3 üncü bölüm hükümlerine dayanılarak hazırlanmıştır. Tanımlar
 
 ## MADDE 4 {#madde-4}
 

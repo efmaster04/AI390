@@ -38,9 +38,17 @@ Mahallin en büyük mülki amiri, a) Belediye mücavir alan sınırları dışı
 
 Hafriyat toprağı ve inşaat/yıkıntı atıkları üreticileri, a) Atıkların çevre ve insan sağlığına yönelik olumsuz etkilerini, bu Yönetmelik hükümlerine uygun olarak en aza düşürecek şekilde atık yönetimini sağlamakla, b) Atıkların oluşumu, taşınması ve depolanması aşamalarında gerekli izinleri ve onayları almakla, c) Faaliyetleri sırasında atıkları bileşenlerine göre ayrı toplamak, geri kazanmak, biriktirmek ve atığın içinde zararlı, tehlikeli ve yabancı madde bulundurmamakla, d) Faaliyete başlamadan önce, atıkların taşınması ve depolanması ile ilgili olarak EK-2’de verilen Atık Taşıma ve Kabul Belgesi’ni almakla, e) Atıklarını belediyenin veya mülki amirin izin verdiği geri kazanım veya depolama tesisi dışındaki yerlere dökmemekle, f) Atıklarının yönetimi amacıyla yapılacak harcamaları karşılamakla, g) Atıkların oluşumu, taşınması ve depolanması aşamalarında meydana gelebilecek kazalarda oluşacak zararı tazmin etmek ve kaza sonucu oluşacak kirliliği gidermekle, yükümlüdürler. Depolama Sahası İşletenlerin Görev ve Yetkileri
 
+## MADDE 10 {#madde-10}
+
+(Mülga:RG-26/3/2010-27533)1 Geri Kazanım Tesisi İşletenlerin Görev ve Yetkileri
+
+## MADDE 11 {#madde-11}
+
+(Mülga:RG-9/10/2021-31623) Kriz Merkezinin Görevleri
+
 ## MADDE 12 {#madde-12}
 
-MADDE 10. (Mülga:RG-26/3/2010-27533)1 Geri Kazanım Tesisi İşletenlerin Görev ve Yetkileri MADDE 11. (Mülga:RG-9/10/2021-31623) Kriz Merkezinin Görevleri Kriz Merkezi, a) Olası bir doğal afet öncesinde, oluşabilecek atıkların yönetimiyle ilgili planlamalar yapmakla, b) Oluşabilecek atık miktarı ile bunların kaldırılması ve taşınması için gerekli araç-gereç ve ekipmanı belirlemekle ve kullanımıyla ilgili koordinasyonu sağlamakla, c) Oluşacak atıkların depolanacağı uygun alanları Yönetmelikte belirtilen esaslara göre önceden tespit etmekle, mevcut depolama ve geri kazanım tesisleri ile koordinasyonu sağlamakla, d) Çalışmaları hakkında Bakanlığa bilgi vermekle, yükümlüdür.
+Kriz Merkezi, a) Olası bir doğal afet öncesinde, oluşabilecek atıkların yönetimiyle ilgili planlamalar yapmakla, b) Oluşabilecek atık miktarı ile bunların kaldırılması ve taşınması için gerekli araç-gereç ve ekipmanı belirlemekle ve kullanımıyla ilgili koordinasyonu sağlamakla, c) Oluşacak atıkların depolanacağı uygun alanları Yönetmelikte belirtilen esaslara göre önceden tespit etmekle, mevcut depolama ve geri kazanım tesisleri ile koordinasyonu sağlamakla, d) Çalışmaları hakkında Bakanlığa bilgi vermekle, yükümlüdür.
 
 ## MADDE 13 {#madde-13}
 
@@ -114,13 +122,21 @@ Doğal kaynakların korunması, sürdürülebilir üretim, depolanacak atık mik
 
 Yol, havaalanı pisti ve benzeri yapıların tadilatı/tamiratı ve yıkımı sırasında oluşan asfalt atıkları, diğer inşaat/yıkım atıklarından ayrı olarak toplanır, taşınır ve geri kazanılır. Asfalt atıklarının gelişigüzel yerlere atılması yasaktır. Asfalt atıklarının geri kazanılması esas olup, geri kazanım tesislerinde ikincil ürün haline getirilen asfalt atıkları düşük trafik yoğunluklu yollarda dolgu malzemesi olarak veya asfalt üretim tesislerinde öncelikli olarak kullanılır. İnşaat/Yıkıntı Atığı Geri Kazanım Tesisleri
 
+## MADDE 29 {#madde-29}
+
+(Mülga:RG-9/10/2021-31623) Geri Kazanım Tesisleri İçin Yapılacak Başvurularda İstenecek Belgeler
+
 ## MADDE 30 {#madde-30}
 
-MADDE 29. (Mülga:RG-9/10/2021-31623) Geri Kazanım Tesisleri İçin Yapılacak Başvurularda İstenecek Belgeler (Mülga:RG-9/10/2021-31623) Geri Kazanım Tesislerine İzin Verilmesi ve İptali
+(Mülga:RG-9/10/2021-31623) Geri Kazanım Tesislerine İzin Verilmesi ve İptali
+
+## MADDE 31 {#madde-31}
+
+(Mülga:RG-9/10/2021-31623) Geri Kazanım Tesislerine Atık Kabul Prosedürü
 
 ## MADDE 32 {#madde-32}
 
-MADDE 31. (Mülga:RG-9/10/2021-31623) Geri Kazanım Tesislerine Atık Kabul Prosedürü (Mülga:RG-9/10/2021-31623) Geri Kazanım Ürünleri ve Kullanım Alanları
+(Mülga:RG-9/10/2021-31623) Geri Kazanım Ürünleri ve Kullanım Alanları
 
 ## MADDE 33 {#madde-33}
 
@@ -130,21 +146,45 @@ Geri kazanılmış ürünler, ilgili standartları sağlamak şartı ile gerekli
 
 Hafriyat Toprağı, İnşaat ve Yıkıntı Atıkları Depolama Sahalarının Yer Seçimi, İnşası ve İşletilmesine İlişkin Esaslar Atıkların Depolanması
 
+## MADDE 34 {#madde-34}
+
+(Mülga:RG-26/3/2010-27533)1 Depolama Tesisleri
+
 ## MADDE 35 {#madde-35}
 
-MADDE 34. (Mülga:RG-26/3/2010-27533)1 Depolama Tesisleri (Mülga:RG-26/3/2010-27533)1 Hafriyat Toprağı İle İnşaat/ Yıkıntı Atıkları Depolama Sahaları İçin Yapılacak Başvurularda İstenecek Belgeler
+(Mülga:RG-26/3/2010-27533)1 Hafriyat Toprağı İle İnşaat/ Yıkıntı Atıkları Depolama Sahaları İçin Yapılacak Başvurularda İstenecek Belgeler
+
+## MADDE 36 {#madde-36}
+
+(Mülga:RG-26/3/2010-27533)1 Hafriyat Toprağı, İnşaat/Yıkıntı Atıkları İnceleme Kurulu
 
 ## MADDE 37 {#madde-37}
 
-MADDE 36. (Mülga:RG-26/3/2010-27533)1 Hafriyat Toprağı, İnşaat/Yıkıntı Atıkları İnceleme Kurulu (Mülga:RG-26/3/2010-27533)1 Depolama Tesislerine İzin Verilmesi ve İptali
+(Mülga:RG-26/3/2010-27533)1 Depolama Tesislerine İzin Verilmesi ve İptali
+
+## MADDE 38 {#madde-38}
+
+(Mülga:RG-26/3/2010-27533)1 Depolanması Yasak Olan Atıklar
+
+## MADDE 39 {#madde-39}
+
+(Mülga:RG-26/3/2010-27533)1 Atık Kabul Prosedürü
 
 ## MADDE 40 {#madde-40}
 
-MADDE 38. (Mülga:RG-26/3/2010-27533)1 Depolanması Yasak Olan Atıklar MADDE 39. (Mülga:RG-26/3/2010-27533)1 Atık Kabul Prosedürü (Mülga:RG-26/3/2010-27533)1 Atıkların Depolanması
+(Mülga:RG-26/3/2010-27533)1 Atıkların Depolanması
+
+## MADDE 41 {#madde-41}
+
+(Mülga:RG-26/3/2010-27533)1 Depolama Sahalarının Kapatılması ve Rehabilitasyonu
+
+## MADDE 42 {#madde-42}
+
+(Mülga:RG-26/3/2010-27533)1 Rehabilitasyon Projeleri
 
 ## MADDE 43 {#madde-43}
 
-MADDE 41. (Mülga:RG-26/3/2010-27533)1 Depolama Sahalarının Kapatılması ve Rehabilitasyonu MADDE 42. (Mülga:RG-26/3/2010-27533)1 Rehabilitasyon Projeleri Rehabilitasyon projesi, çalışma alanında döküm işlemlerinin başlamasından önce hazırlanacak, çalışmaların tümü ile veya öngörülen şekli ile kısmen sonuçlanmasını müteakiben en geç 1 yıl içinde uygulamaya konulacaktır. Söz konusu alanın ne amaçla değerlendirileceği yerel koşullar da göz önüne alınarak belirlendikten sonra buna uygun projelendirme yapılacaktır. Bu projelerde, bitkilendirme planı, yaban hayatı koruma planı, yüzey suları yönetim planı ile bunlara ait çizim ve hesaplar yer alacaktır. Bu çalışmalarda esas olacak ana kriterler aşağıda sıralanmaktadır; a) Rehabilitasyon çalışmaları sonucunda, sahaya doğal görünüm kazandırılacaktır. b) Projenin uygulanması sonucunda ortaya çıkacak yapının veya oluşan yeni alanın kullanımı, yerel çevre koşulları ile tam uyum içinde olacak ve tüm canlılar için tartışmasız güvenli bir ortam sağlanacaktır. c) İnsanların dolaşımına açılan alanlarda 3.0 metreden yüksek kademe ve 5.0 metreden dar basamak bulunmayacaktır. d) Bütün şev yüzeyleri dayanma duvarı ile tutulmaksızın doğal hali ile stabil olacak şekilde düzenlenecektir. e) Alanın dış çevresinde eğimli yüzey var ise taş ve parça yuvarlanmaları ile kaymalara karşı kesin önlem alınacaktır. f) Rehabilitasyon sırasında, atıkların şev açılarının değiştirilmesi söz konusu ise, verilecek yeni eğim örtü toprağının serilmesine, bitki örtüsünün gelişmesine izin verecek, erozyonu ve atıkların yüzeye çıkmasını önleyecek değerlerde olacaktır. g) Alan çevresi su trafiği açısından yeterince güvenli hale getirilecektir. Yörenin en yoğun yağış koşullarında, su toplama ve akma kanalları ile çevre doğal drenaj sistemi yeterli olacak şekilde planlanacak, çukur alanların su baskınına uğraması olasılığına karşı yeterli önlemler alınmış olacaktır. h) Alanın üzeri yapılacak bitkilendirme çalışmasına bağlı olarak bitkisel üst örtü toprağı ile kaplanacak ve ağaçlandırılacaktır. Doğal Afet Atıklarının Yönetimi
+Rehabilitasyon projesi, çalışma alanında döküm işlemlerinin başlamasından önce hazırlanacak, çalışmaların tümü ile veya öngörülen şekli ile kısmen sonuçlanmasını müteakiben en geç 1 yıl içinde uygulamaya konulacaktır. Söz konusu alanın ne amaçla değerlendirileceği yerel koşullar da göz önüne alınarak belirlendikten sonra buna uygun projelendirme yapılacaktır. Bu projelerde, bitkilendirme planı, yaban hayatı koruma planı, yüzey suları yönetim planı ile bunlara ait çizim ve hesaplar yer alacaktır. Bu çalışmalarda esas olacak ana kriterler aşağıda sıralanmaktadır; a) Rehabilitasyon çalışmaları sonucunda, sahaya doğal görünüm kazandırılacaktır. b) Projenin uygulanması sonucunda ortaya çıkacak yapının veya oluşan yeni alanın kullanımı, yerel çevre koşulları ile tam uyum içinde olacak ve tüm canlılar için tartışmasız güvenli bir ortam sağlanacaktır. c) İnsanların dolaşımına açılan alanlarda 3.0 metreden yüksek kademe ve 5.0 metreden dar basamak bulunmayacaktır. d) Bütün şev yüzeyleri dayanma duvarı ile tutulmaksızın doğal hali ile stabil olacak şekilde düzenlenecektir. e) Alanın dış çevresinde eğimli yüzey var ise taş ve parça yuvarlanmaları ile kaymalara karşı kesin önlem alınacaktır. f) Rehabilitasyon sırasında, atıkların şev açılarının değiştirilmesi söz konusu ise, verilecek yeni eğim örtü toprağının serilmesine, bitki örtüsünün gelişmesine izin verecek, erozyonu ve atıkların yüzeye çıkmasını önleyecek değerlerde olacaktır. g) Alan çevresi su trafiği açısından yeterince güvenli hale getirilecektir. Yörenin en yoğun yağış koşullarında, su toplama ve akma kanalları ile çevre doğal drenaj sistemi yeterli olacak şekilde planlanacak, çukur alanların su baskınına uğraması olasılığına karşı yeterli önlemler alınmış olacaktır. h) Alanın üzeri yapılacak bitkilendirme çalışmasına bağlı olarak bitkisel üst örtü toprağı ile kaplanacak ve ağaçlandırılacaktır. Doğal Afet Atıklarının Yönetimi
 
 ## MADDE 44 {#madde-44}
 
@@ -166,6 +206,10 @@ Mevcut hafriyat toprağı ve inşaat/yıkıntı atıkları geri kazanım ve depo
 
 Bu Yönetmeliğin yürürlüğe girdiği tarihten itibaren 1 (bir) yıl içinde, belediye sınırları içindeki yerlerde belediyeler, büyükşehir belediyesi olan yerlerde büyükşehir belediyeleri; belediye sınırları ile mücavir alan sınırları dışında kalan yerlerde mahallin en büyük mülki amiri, inşaat/yıkıntı atığı geri kazanım ve depolama tesislerini kurmak/kurdurmakla yükümlüdürler. Yürürlük
 
+## MADDE 47 {#madde-47}
+
+Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 48 {#madde-48}
 
-MADDE 47. Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme Bu Yönetmelik hükümlerini Çevre ve Orman Bakanı yürütür. ________________ 1 26/3/2010 tarihli ve 27533 sayılı Resmi Gazete’de yayımlanan Atıkların Düzenli Depolanmasına Dair Yönetmelik ile bu maddeler 1/4/2010 tarihinden itibaren yürürlükten kaldırılmıştır. Ekleri için tıklayınız. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 18/3/2004 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 9/10/2021 2.
+Bu Yönetmelik hükümlerini Çevre ve Orman Bakanı yürütür. ________________ 1 26/3/2010 tarihli ve 27533 sayılı Resmi Gazete’de yayımlanan Atıkların Düzenli Depolanmasına Dair Yönetmelik ile bu maddeler 1/4/2010 tarihinden itibaren yürürlükten kaldırılmıştır. Ekleri için tıklayınız. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 18/3/2004 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 9/10/2021 2.

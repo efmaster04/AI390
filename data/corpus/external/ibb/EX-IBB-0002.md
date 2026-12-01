@@ -74,9 +74,13 @@ DÖRDÜNCÜ KISIM. İzin Ve Denetim İşlemleri BİRİNCİ BÖLÜM. İzin İşle
 
 BEŞİNCİ KISIM. Diğer Hükümler Reklam Koordinasyon Birimi (1) Bu yönetmelik çerçevesindeki mecraların daha etkin ve verimli bir şekilde yönetilmesi ve kontrolünün sağlanması için genel ilke ve esaslar belirleyerek uygulamaya yönelik kararlar almak üzere İstanbul Büyükşehir Belediyesi bünyesinde Reklam Koordinasyon Birimi kurulur. Reklam Koordinasyon Birimi, Genel Sekreterin veya görevlendireceği kişinin Başkanlığında, Emlak Yönetimi Daire Başkanlığı, Mali Hizmetler Daire Başkanlığı, Zabıta Daire Başkanlığı ve Etüd ve Projeler Daire Başkanlığı ile gündemdeki konularla ilgili Daire Başkanlıklarından belirlenecek yeterince üyeden oluşur. Birimin sekretaryası Reklam Yönetimi Müdürlüğü tarafından yürütülür. Reklam Koordinasyon Birimi, gerek görmesi halinde; yapacağı çalışmalar ve belirleyeceği ilke ve esaslar hakkında İstanbul Ticaret Odası, İstanbul Esnaf ve Sanatkarlar Odası veya ilgili Odalarla istişarede bulunabileceği gibi yazlı görüş ve öneriler de alabilir. Yönetmelikte bahsedilmeyen / tereddüt hasıl olan uygulamalar
 
+## MADDE 18 {#madde-18}
+
+(1) Bu Yönetmelikte hüküm bulunmayan hallerde ilgili mevzuat hükümleri uygulanır. Yürürlük
+
 ## MADDE 19 {#madde-19}
 
-MADDE 18. (1) Bu Yönetmelikte hüküm bulunmayan hallerde ilgili mevzuat hükümleri uygulanır. Yürürlük (1)Bu Yönetmelik, İstanbul Büyükşehir Belediye Meclisinde kabul edilerek yayım tarihinde yürürlüğe girer. (2) Bu Yönetmeliğin yürürlüğe girmesinden itibaren 18.07.2014 tarih ve 1156 sayılı İstanbul Büyükşehir Belediyesi Meclis kararı ile kabul edilen İstanbul Büyükşehir Belediyesi Reklam, İlan ve Tanıtım Yönetmeliği yürürlükten kaldırılmıştır. Yürütme
+(1)Bu Yönetmelik, İstanbul Büyükşehir Belediye Meclisinde kabul edilerek yayım tarihinde yürürlüğe girer. (2) Bu Yönetmeliğin yürürlüğe girmesinden itibaren 18.07.2014 tarih ve 1156 sayılı İstanbul Büyükşehir Belediyesi Meclis kararı ile kabul edilen İstanbul Büyükşehir Belediyesi Reklam, İlan ve Tanıtım Yönetmeliği yürürlükten kaldırılmıştır. Yürütme
 
 ## MADDE 20 {#madde-20}
 

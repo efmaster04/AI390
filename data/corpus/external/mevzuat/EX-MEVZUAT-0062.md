@@ -6,9 +6,13 @@
 
 BÜYÜKŞEHİR BELEDİYELERİ ÖZÜRLÜ HİZMET BİRİMLERİ YÖNETMELİĞİ BİRİNCİ BÖLÜM. Amaç, Kapsam, Dayanak ve Tanımlar Amaç (1) Bu Yönetmeliğin amacı; büyükşehir belediyesi ve mücavir alanları içerisinde yaşayan özürlülerin, toplum hayatına katılımını kolaylaştıracak ve toplumsal fırsatlardan özürlü olmayan diğer bireyler gibi eşit faydalanmalarını sağlamak üzere; büyükşehir belediyelerinde özürlülerle ilgili bilgilendirme, bilinçlendirme, yönlendirme, danışmanlık, bakım, sosyal ve mesleki rehabilitasyon hizmetleri verecek olan özürlü hizmet birimlerinin kuruluş, işleyiş ve görevleri ile bu birimde çalışan personelin, yetki, sorumluluk ve görevlerine ilişkin usul ve esaslarını düzenlemektir. Kapsam
 
+## MADDE 2 {#madde-2}
+
+(1) Bu Yönetmelik, büyükşehir belediyelerinde oluşturulan özürlü hizmet birimlerini kapsar. Dayanak
+
 ## MADDE 3 {#madde-3}
 
-MADDE 2. (1) Bu Yönetmelik, büyükşehir belediyelerinde oluşturulan özürlü hizmet birimlerini kapsar. Dayanak (1) Bu Yönetmelik, 10/7/2004 tarihli ve 5216 sayılı Büyükşehir Belediyesi Kanununun Ek 1 inci maddesine dayanılarak hazırlanmıştır. Tanımlar
+(1) Bu Yönetmelik, 10/7/2004 tarihli ve 5216 sayılı Büyükşehir Belediyesi Kanununun Ek 1 inci maddesine dayanılarak hazırlanmıştır. Tanımlar
 
 ## MADDE 4 {#madde-4}
 
@@ -54,6 +58,10 @@ MADDE 2. (1) Bu Yönetmelik, büyükşehir belediyelerinde oluşturulan özürl�
 
 (1) Büyükşehir belediyeleri, bu Yönetmelikle ilgili hususlarda, bu Yönetmeliğe aykırı olmamak kaydıyla belediye meclisinin kararı ile düzenleme yapabilir. Yürürlük
 
+## MADDE 15 {#madde-15}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 16 {#madde-16}
 
-MADDE 15. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini (Değişik ibare:RG-23/5/2019-30782) Çevre ve Şehircilik Bakanı yürütür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 16/8/2006 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazete’lerin Tarihi Sayısı 1. 22/12/2011 2. 23/5/2019 3.
+(1) Bu Yönetmelik hükümlerini (Değişik ibare:RG-23/5/2019-30782) Çevre ve Şehircilik Bakanı yürütür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 16/8/2006 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazete’lerin Tarihi Sayısı 1. 22/12/2011 2. 23/5/2019 3.

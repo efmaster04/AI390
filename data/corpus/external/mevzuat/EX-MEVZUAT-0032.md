@@ -34,10 +34,18 @@ KENTSEL ATIKSU ARITIMI YÖNETMELİĞİ HASSAS VE AZ HASSAS SU ALANLARI TEBLİĞ�
 
 ÜÇÜNCÜ BÖLÜM. Çeşitli ve Son Hükümler Diğer hükümler (1) Bakanlık yapılacak analiz ve teknik çalışmalar neticesinde gerekli gördüğü yerlerde, 50.000 ve üzerinde eşdeğer nüfusa sahip yerleşim alanlarında ikincil arıtmaya ek olarak Kentsel Atıksu Arıtımı Yönetmeliği ekinde yer alan Tablo 2'de belirtilen şartlarda uygun arıtma isteyebilir. (2) Gri alanlarda kentsel atık su deşarjlarının, ötrofikasyona neden olabileceği ve alanın kullanım amacı göz önünde bulundurularak; uygun arıtma ile beraber derin deniz deşarjı ile bertarafına izin verilebilir. (3) Yüzme ve rekreasyon amacıyla kullanılan hassas, az hassas ve gri alanlara yapılacak kentsel atıksu deşarjlarının, dezenfeksiyon yapıldıktan sonra deşarjı veya Derin Deniz Deşarjı ile bertarafı sağlanır. (4) Bu Tebliğin yayım tarihinden sonra yapılacak bu Tebliğ kapsamına giren tüm proje onaylarında bu Tebliğ hükümleri uygulanır. İzleme ve denetim
 
+## MADDE 8 {#madde-8}
+
+(1) Bu Tebliğe konu olan alanların değerlendirilmesi için Bakanlık tarafından izlenme programları hazırlanır. Yaptırım
+
 ## MADDE 9 {#madde-9}
 
-MADDE 8. (1) Bu Tebliğe konu olan alanların değerlendirilmesi için Bakanlık tarafından izlenme programları hazırlanır. Yaptırım (1) Bu Tebliğ hükümlerini yerine getirmeyenlere 2872 sayılı Çevre Kanunu ve diğer ilgili mevzuat hükümlerine göre yaptırım uygulanır. Yürürlük
+(1) Bu Tebliğ hükümlerini yerine getirmeyenlere 2872 sayılı Çevre Kanunu ve diğer ilgili mevzuat hükümlerine göre yaptırım uygulanır. Yürürlük
+
+## MADDE 10 {#madde-10}
+
+(1) Bu Tebliğ yayımı tarihinde yürürlüğe girer. Yürütme
 
 ## MADDE 11 {#madde-11}
 
-MADDE 10. (1) Bu Tebliğ yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Tebliğ hükümlerini Çevre ve Orman Bakanı yürütür.
+(1) Bu Tebliğ hükümlerini Çevre ve Orman Bakanı yürütür.

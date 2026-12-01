@@ -70,9 +70,13 @@ Su tesisleri Harcamalarına Katılma Payı bu yönetmeliğin 7 nci maddesinde be
 
 ÜÇÜNCÜ BÖLÜM. Ortak Hükümler Payın Üst Sınırı Harcamalara Katılma Payı bina ve arsalarda vergi değerinin (Değişik ibare:RG-14/4/2021-31454) % 2’sini geçemez. Muaflıklar
 
+## MADDE 17 {#madde-17}
+
+İbadet yerleri Harcamalara Katılma Paylarından muaftır. Sahip Deyimi
+
 ## MADDE 18 {#madde-18}
 
-MADDE 17. İbadet yerleri Harcamalara Katılma Paylarından muaftır. Sahip Deyimi (Değişik:RG-1/11/1994-22098) Bu Yönetmelikte geçen sahip deyimi gayrimenkulün malikini, varsa intifa hakkı sahibini veya tahsisli olduğu kamu kurum ve kuruluşunu, bunlar yoksa gayrimenkulü sahibi gibi kullananları ifade eder. Payların İlanı
+(Değişik:RG-1/11/1994-22098) Bu Yönetmelikte geçen sahip deyimi gayrimenkulün malikini, varsa intifa hakkı sahibini veya tahsisli olduğu kamu kurum ve kuruluşunu, bunlar yoksa gayrimenkulü sahibi gibi kullananları ifade eder. Payların İlanı
 
 ## MADDE 19 {#madde-19}
 

@@ -134,6 +134,10 @@ Bu Yönetmelikte yer almayan hususlar hakkında 3/5/1985 tarihli ve 3194 sayıl�
 
 YEDİNCİ BÖLÜM. Yürürlük ve Yürütme (Ek:RG-5/1/2017-29939) Bu maddenin yürürlüğe girdiği tarihten önce başlatılan plan ve projeler, bu maddenin yürürlüğe girdiği tarihten önceki Yönetmelik hükümleri uyarınca tamamlanır. Yürürlük
 
+## MADDE 29 {#madde-29}
+
+(Değişik:RG-5/1/2017-29939) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 30 {#madde-30}
 
-MADDE 29. (Değişik:RG-5/1/2017-29939) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme Bu Yönetmelik hükümlerini Kültür ve Turizm Bakanı yürütür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 26/7/2005 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 5/1/2017
+Bu Yönetmelik hükümlerini Kültür ve Turizm Bakanı yürütür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 26/7/2005 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 5/1/2017

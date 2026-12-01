@@ -76,4 +76,8 @@ DÖRDÜNCÜ BÖLÜM. Son Hükümler Vekâlet ücreti ile ilgili esaslar (1) İSK
 
 ## MADDE 18 {#madde-18}
 
-(1) İş bu Yönetmelik, İSKİ Genel Kurulu’nca kabul ve usulünce ilan edildikten sonra yürürlüğe girer. İSTANBUL SU VE KANALİZASYON İDARESİ GENEL MÜDÜRLÜĞÜ HUKUK MÜŞAVİRLİĞİ YÖNETMELİĞİ Yürütme MADDE 19. (1) Bu Yönetmelik hükümlerini, Genel Müdür yürütür.
+(1) İş bu Yönetmelik, İSKİ Genel Kurulu’nca kabul ve usulünce ilan edildikten sonra yürürlüğe girer. İSTANBUL SU VE KANALİZASYON İDARESİ GENEL MÜDÜRLÜĞÜ HUKUK MÜŞAVİRLİĞİ YÖNETMELİĞİ Yürütme
+
+## MADDE 19 {#madde-19}
+
+(1) Bu Yönetmelik hükümlerini, Genel Müdür yürütür.

@@ -226,25 +226,57 @@ BEŞİNCİ BÖLÜM. Yapılara İlişkin Hükümler Yapı ünite fonksiyonlarına
 
 ALTINCI BÖLÜM. Projeler ve Yapı İzin Belgeleri Projeler ve yapı izin belgelerine ilişkin hususlar (Başlığı ile Birlikte Değişik:RG-2/8/2025-32974) (1) Projeler ve yapı izin belgelerine ilişkin hususlarda; a) Yapı ruhsatına ilişkin genel hükümlere ilişkin olarak Planlı Alanlar İmar Yönetmeliğinin 54 üncü maddesi, b) Yapı ruhsatı işlemlerine ilişkin olarak Planlı Alanlar İmar Yönetmeliğinin 55 inci maddesi, c) Kamu alanlarında yapılacak yapılarda ruhsata ilişkin olarak Planlı Alanlar İmar Yönetmeliğinin 56 ncı maddesi, ç) Yapı projelerine ilişkin olarak Planlı Alanlar İmar Yönetmeliğinin 57 nci maddesi, d) Binalarda tasarruf tedbirleri ve iklim değişikliğine dair ilkelere ilişkin olarak Planlı Alanlar İmar Yönetmeliğinin 57/A maddesi, e) Esaslı tadilata ilişkin olarak Planlı Alanlar İmar Yönetmeliğinin 58 inci maddesi, f) Yapı ruhsatı gerekmeyen inşai faaliyetlere ilişkin olarak Planlı Alanlar İmar Yönetmeliğinin 59 uncu maddesi, g) İstinat duvarlarına ilişkin olarak Planlı Alanlar İmar Yönetmeliğinin 60 ıncı maddesi, ğ) Muvakkat yapıya ilişkin olarak Planlı Alanlar İmar Yönetmeliğinin 61 inci maddesi, h) Elektronik haberleşme istasyonlarına ilişkin olarak Planlı Alanlar İmar Yönetmeliğinin 62 nci maddesi, ı) Şantiye binaları hakkında Planlı Alanlar İmar Yönetmeliğinin 63 üncü maddesi, i) Yapı kullanma iznine ilişkin olarak Planlı Alanlar İmar Yönetmeliğinin 64 üncü maddesi, j) Yapı kullanma izinlerinde başvuru sahibinden bilgi ve belge istenmesine ilişkin esaslar hakkında Planlı Alanlar İmar Yönetmeliğinin 65 inci maddesi, k) Mimari estetik komisyonları hakkında Planlı Alanlar İmar Yönetmeliğinin 66 ncı maddesi, uygulanır. Yapı ruhsatı işlemleri
 
+## MADDE 57 {#madde-57}
+
+(Mülga:RG-2/8/2025-32974) Kamu alanlarında yapılacak yapılarda ruhsat
+
+## MADDE 58 {#madde-58}
+
+(Mülga:RG-2/8/2025-32974) Yapı projeleri
+
 ## MADDE 59 {#madde-59}
 
-MADDE 57. (Mülga:RG-2/8/2025-32974) Kamu alanlarında yapılacak yapılarda ruhsat MADDE 58. (Mülga:RG-2/8/2025-32974) Yapı projeleri (Mülga:RG-2/8/2025-32974) Esaslı tadilat
+(Mülga:RG-2/8/2025-32974) Esaslı tadilat
+
+## MADDE 60 {#madde-60}
+
+(Mülga:RG-2/8/2025-32974) Yapı ruhsatı gerekmeyen inşai faaliyetler
+
+## MADDE 61 {#madde-61}
+
+(Mülga:RG-2/8/2025-32974) İstinat duvarları
 
 ## MADDE 62 {#madde-62}
 
-MADDE 60. (Mülga:RG-2/8/2025-32974) Yapı ruhsatı gerekmeyen inşai faaliyetler MADDE 61. (Mülga:RG-2/8/2025-32974) İstinat duvarları (Mülga:RG-2/8/2025-32974) Muvakkat yapı
+(Mülga:RG-2/8/2025-32974) Muvakkat yapı
+
+## MADDE 63 {#madde-63}
+
+(Mülga:RG-2/8/2025-32974) Elektronik haberleşme istasyonları
+
+## MADDE 64 {#madde-64}
+
+(Mülga:RG-2/8/2025-32974) Şantiye binaları
 
 ## MADDE 65 {#madde-65}
 
-MADDE 63. (Mülga:RG-2/8/2025-32974) Elektronik haberleşme istasyonları MADDE 64. (Mülga:RG-2/8/2025-32974) Şantiye binaları (Mülga:RG-2/8/2025-32974) Yapı kullanma izni
+(Mülga:RG-2/8/2025-32974) Yapı kullanma izni
+
+## MADDE 66 {#madde-66}
+
+(Mülga:RG-2/8/2025-32974) Yapı kullanma izinlerinde başvuru sahibinden bilgi ve belge istenmesine ilişkin esaslar
 
 ## MADDE 67 {#madde-67}
 
-MADDE 66. (Mülga:RG-2/8/2025-32974) Yapı kullanma izinlerinde başvuru sahibinden bilgi ve belge istenmesine ilişkin esaslar (Mülga:RG-2/8/2025-32974) Mimari estetik komisyonları
+(Mülga:RG-2/8/2025-32974) Mimari estetik komisyonları
+
+## MADDE 68 {#madde-68}
+
+(Mülga:RG-2/8/2025-32974)
 
 ## MADDE 69 {#madde-69}
 
-MADDE 68. (Mülga:RG-2/8/2025-32974) YEDİNCİ BÖLÜM. Denetime Dair Hükümler Bakanlığın denetim yetkisi (Değişik:RG-2/8/2025-32974) (1) Bakanlığın denetim yetkisine ilişkin hususlarda Planlı Alanlar İmar Yönetmeliğinin 67 nci maddesi uygulanır. Fenni mesuliyet
+YEDİNCİ BÖLÜM. Denetime Dair Hükümler Bakanlığın denetim yetkisi (Değişik:RG-2/8/2025-32974) (1) Bakanlığın denetim yetkisine ilişkin hususlarda Planlı Alanlar İmar Yönetmeliğinin 67 nci maddesi uygulanır. Fenni mesuliyet
 
 ## MADDE 70 {#madde-70}
 
@@ -270,6 +302,10 @@ DOKUZUNCU BÖLÜM. Çeşitli ve Son Hükümler Bakanlık denetçilerinin yetkile
 
 (Ek:RG-2/8/2025-32974) (1) Mevcut haberleşme istasyonları hakkında Planlı Alanlar İmar Yönetmeliğinin geçici 4 üncü maddesi uygulanır. Yürürlük
 
+## MADDE 72 {#madde-72}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 73 {#madde-73}
 
-MADDE 72. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Büyükşehir Belediye Başkanı yürütür. Ekleri için tıklayınız Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 1/11/2018 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 2/8/2025 2. [1] 2/8/2025 tarihli ve 32974 sayılı Resmî Gazete’de yayımlanan değişiklik ile Yönetmeliğin bu maddesine dördüncü fıkradan sonra gelmek üzere fıkra eklenmiş ve diğer fıkralar buna göre teselsül ettirilmiştir. [2] 2/8/2025 tarihli ve 32974 sayılı Resmî Gazete’de yayımlanan değişiklik ile Yönetmeliğin bu maddesine on yedinci fıkrasından sonra gelmek üzere fıkra eklenmiş ve diğer fıkralar buna göre teselsül ettirilmiştir.
+(1) Bu Yönetmelik hükümlerini Büyükşehir Belediye Başkanı yürütür. Ekleri için tıklayınız Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 1/11/2018 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 2/8/2025 2. [1] 2/8/2025 tarihli ve 32974 sayılı Resmî Gazete’de yayımlanan değişiklik ile Yönetmeliğin bu maddesine dördüncü fıkradan sonra gelmek üzere fıkra eklenmiş ve diğer fıkralar buna göre teselsül ettirilmiştir. [2] 2/8/2025 tarihli ve 32974 sayılı Resmî Gazete’de yayımlanan değişiklik ile Yönetmeliğin bu maddesine on yedinci fıkrasından sonra gelmek üzere fıkra eklenmiş ve diğer fıkralar buna göre teselsül ettirilmiştir.

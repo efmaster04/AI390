@@ -82,6 +82,10 @@ DÖRDÜNCÜ BÖLÜM. Çeşitli ve Son Hükümler Yürürlükten kaldırılan yö
 
 (1) 15 inci maddenin birinci fıkrasının (b) bendi kapsamında, kamu kuruluşları tarafından oluşturulan evcil hayvan tipi, hattı, ekotipi ve hibritlerinden bu Yönetmeliğin yayınlanmasından önce başvuru koşullarına sahip olanlar, tescil başvurularını 31/12/2012 tarihine kadar yapabilir. Yürürlük
 
+## MADDE 19 {#madde-19}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 20 {#madde-20}
 
-MADDE 19. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini (Değişik ibare:RG-13/3/2025-32840) Tarım ve Orman Bakanı yürütür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 22/12/2021 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 13/3/2025 2.
+(1) Bu Yönetmelik hükümlerini (Değişik ibare:RG-13/3/2025-32840) Tarım ve Orman Bakanı yürütür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 22/12/2021 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 13/3/2025 2.

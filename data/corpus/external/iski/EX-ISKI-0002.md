@@ -98,6 +98,10 @@ DÖRDÜNCÜ BÖLÜM. Çeşitli ve Son Hükümler Yönetmelikte yer almayan husus
 
 (1) Bu Yönetmeliğin yürürlüğe girdiği tarihte, 26/05/2012 tarihinde yayımlanarak yürürlüğe giren İSKİ Esas Yönetmeliği yürürlükten kalkar. Yürürlük
 
+## MADDE 24 {#madde-24}
+
+(1) Bu Yönetmelik; Genel Kurul onayını müteakip, usulünce ilanından sonra yürürlüğe girer. Yürütme
+
 ## MADDE 25 {#madde-25}
 
-MADDE 24. (1) Bu Yönetmelik; Genel Kurul onayını müteakip, usulünce ilanından sonra yürürlüğe girer. Yürütme (1) Bu Yönetmelik İSKİ Genel Müdürü tarafından yürütülür.
+(1) Bu Yönetmelik İSKİ Genel Müdürü tarafından yürütülür.

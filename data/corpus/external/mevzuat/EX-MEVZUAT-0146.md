@@ -54,6 +54,10 @@ DÖRDÜNCÜ BÖLÜM. Denetim, Yaptırımlar ve Son Hükümler Denetim ‒ (1) İ
 
 (1) Yapılan denetimlerde bu Yönetmelik hükümlerine uyulmadığının tespiti, görülen aksaklıkların verilen süre içinde giderilmemesi, eksikliklerin ve ihlallerin devam etmesi durumunda 5996 sayılı Veteriner Hizmetleri, Bitki Sağlığı, Gıda ve Yem Kanununun 36 ncı maddesine göre işlem yapılır. Yürürlük
 
+## MADDE 14 {#madde-14}
+
+‒ (1) Bu Yönetmelik (Değişik ibare:RG-24/12/2017-30280) 31/12/2019 tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 15 {#madde-15}
 
-MADDE 14. ‒ (1) Bu Yönetmelik (Değişik ibare:RG-24/12/2017-30280) 31/12/2019 tarihinde yürürlüğe girer. Yürütme ‒ (1) Bu Yönetmelik hükümlerini Gıda, Tarım ve Hayvancılık Bakanı yürütür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 30/5/2015 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 29/12/2015 2. 24/12/2016 3. 24/12/2017 Ek-1 DENETİM TUTANAĞI 1. Dinlendirme İstasyonunun: a) Ticari Adı: b) Sahibinin Adı ve Soyadı: c) Açık Adresi : d) Telefon No: e) Denetimin Yapıldığı Tarih: 2. Tespit edilen eksiklikler: 3.Yapılan öneriler: Denetleyen Resmi Veteriner Hekim Denetleyen Resmi Veteriner Hekim Tesis Sahibi
+‒ (1) Bu Yönetmelik hükümlerini Gıda, Tarım ve Hayvancılık Bakanı yürütür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 30/5/2015 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 29/12/2015 2. 24/12/2016 3. 24/12/2017 Ek-1 DENETİM TUTANAĞI 1. Dinlendirme İstasyonunun: a) Ticari Adı: b) Sahibinin Adı ve Soyadı: c) Açık Adresi : d) Telefon No: e) Denetimin Yapıldığı Tarih: 2. Tespit edilen eksiklikler: 3.Yapılan öneriler: Denetleyen Resmi Veteriner Hekim Denetleyen Resmi Veteriner Hekim Tesis Sahibi

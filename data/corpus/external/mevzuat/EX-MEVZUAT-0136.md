@@ -78,6 +78,10 @@ ALTINCI BÖLÜM. Çeşitli ve Son Hükümler Hayvan park ve panayırları ile il
 
 ‒ (1) Kurban bayramlarında kurbanlıkların alım satımının yapıldığı geçici hayvan satış yerlerine ait hususlar kurban hizmetleri komisyonu ve Bakanlıkça belirlenir. Yürürlük
 
+## MADDE 16 {#madde-16}
+
+‒ (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 17 {#madde-17}
 
-MADDE 16. ‒ (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme ‒ (Değişik:RG-18/2/2020-31043) (1) Bu Yönetmelik hükümlerini Tarım ve Orman Bakanı yürütür. Ekleri için tıklayınız. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 24/12/2011 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 3/5/2018 18/2/2020 19/7/2020
+‒ (Değişik:RG-18/2/2020-31043) (1) Bu Yönetmelik hükümlerini Tarım ve Orman Bakanı yürütür. Ekleri için tıklayınız. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 24/12/2011 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 3/5/2018 18/2/2020 19/7/2020

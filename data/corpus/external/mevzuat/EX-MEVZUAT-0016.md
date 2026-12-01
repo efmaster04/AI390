@@ -6,9 +6,13 @@
 
 BELEDİYE İTFAİYE YÖNETMELİĞİ(1)(2) BİRİNCİ BÖLÜM. Amaç, Kapsam, Dayanak ve Tanımlar Amaç (1) Bu Yönetmeliğin amacı; belediye itfaiye teşkilâtının kuruluş, görev, yetki ve sorumluluklarını, (Değişik ibare:RG-18/12/2021-31693) itfaiye personelinin niteliklerini, görevde yükselme ve mesleki eğitimlerini, kıyafetlerini, kullanacakları araç, teçhizat ve malzeme ile denetim usul ve esaslarını düzenlemektir. Kapsam
 
+## MADDE 2 {#madde-2}
+
+(1) Bu Yönetmelik, belediye itfaiye teşkilatını kapsar. Dayanak
+
 ## MADDE 3 {#madde-3}
 
-MADDE 2. (1) Bu Yönetmelik, belediye itfaiye teşkilatını kapsar. Dayanak (Değişik:RG-18/12/2021-31693) (1) Bu Yönetmelik, 3/7/2005 tarihli ve 5393 sayılı Belediye Kanununun 52 nci maddesi ile 10/7/2004 tarihli ve 5216 sayılı Büyükşehir Belediyesi Kanununun 7 nci maddesine dayanılarak hazırlanmıştır. Tanımlar
+(Değişik:RG-18/12/2021-31693) (1) Bu Yönetmelik, 3/7/2005 tarihli ve 5393 sayılı Belediye Kanununun 52 nci maddesi ile 10/7/2004 tarihli ve 5216 sayılı Büyükşehir Belediyesi Kanununun 7 nci maddesine dayanılarak hazırlanmıştır. Tanımlar
 
 ## MADDE 4 {#madde-4}
 
@@ -30,9 +34,13 @@ MADDE 2. (1) Bu Yönetmelik, belediye itfaiye teşkilatını kapsar. Dayanak (De
 
 ÜÇÜNCÜ BÖLÜM. Kadro ve Unvanlar Kadro ve unvanlar (Değişik:RG-18/12/2021-31693) (1) Belediye itfaiye teşkilatı personel kadro ve unvanları, Belediye ve Bağlı Kuruluşları ile Mahalli İdare Birlikleri Norm Kadro İlke ve Standartlarına Dair Yönetmeliğe göre itfaiye personeli; itfaiye daire başkanı, itfaiye müdürü, itfaiye şube müdürü, itfaiye amiri, itfaiye çavuşu ve itfaiye eri kadroları ile diğer kadrolardan oluşur. Belediye itfaiye yangın personeli
 
+## MADDE 9 {#madde-9}
+
+(Mülga:RG-18/12/2021-31693)
+
 ## MADDE 10 {#madde-10}
 
-MADDE 9. (Mülga:RG-18/12/2021-31693) DÖRDÜNCÜ BÖLÜM. İtfaiye Personelinin Görevleri İtfaiye birim amirinin görevleri (Başlığı ile Birlikte Değişik:RG-18/12/2021-31693) (1) İtfaiye birim amirinin görevleri şunlardır: a) İtfaiye hizmetlerini bir bütün olarak itfaiye stratejileri doğrultusunda planlamak, yönlendirmek, koordine etmek ve denetleyerek hizmetin etkin ve verimli bir şekilde yürütülmesini sağlamak. b) Personelin hizmet içi eğitimini yaptırmak, hizmet verimliliklerini ve mesleki bilgilerinin geliştirilmesini sağlamak. c) Görevde yükselme sınav kurulu üyeliği yapmak. ç) Motorlu araçlar dâhil tüm malzeme ve teçhizatın ikmal, bakım ve onarımını yaptırmak; hizmete hazır durumda tutmak, teknolojik gelişmelere uygun olarak yenilenmesini sağlamak. d) Belediye başkanının izniyle itfaiye hizmetleri konusunda kamuoyunu bilgilendirmek. e) İtfaiye olaylarına ve su kaynaklarına ulaşım genel planı yapmak. f) EK-7’de yer alan örneğe göre günlük, aylık ve yıllık istatistiklerin tutulmasını sağlamak, değerlendirmek ve takip eden yıl ocak ayı içerisinde yıllık olarak Bakanlığa ve talep edilmesi halinde ilgili kurumlara göndermek. g) İlgili mevzuat ve standartlara uygun olarak yangın hidrantlarının konulacağı yerleri belirleyerek ilgili kuruluşlara bildirmek ve çalışır durumda olmalarını sağlamak veya sağlatmak. ğ) İtfaiyenin su alabileceği açık havuz ve su depoları yapılmasını sağlamak veya sağlatmak. h) Kamu ve özel kurumlara ait itfaiye kuruluşlarını denetlemek ve işbirliğini sağlamak, talep üzerine eğitimlerini vermek ve gerektiğinde yardıma çağırmak. ı) Halkı, kurum ve kuruluşları yangından korunma ve yangınla mücadele konularında bilgilendirmek. i) Binaların Yangından Korunması Hakkında Yönetmelikle verilen görevleri yerine getirmek. j) EK-12’de yer alan örneğe göre itfaiye olayı ihbar formunun doldurulmasını sağlamak. k) EK-16’da yer alan örneğe göre itfaiye olayı raporunun düzenlenmesini sağlamak. l) Belediye başkanının vereceği diğer görevleri yerine getirmek. İtfaiye şube müdürünün görevleri
+DÖRDÜNCÜ BÖLÜM. İtfaiye Personelinin Görevleri İtfaiye birim amirinin görevleri (Başlığı ile Birlikte Değişik:RG-18/12/2021-31693) (1) İtfaiye birim amirinin görevleri şunlardır: a) İtfaiye hizmetlerini bir bütün olarak itfaiye stratejileri doğrultusunda planlamak, yönlendirmek, koordine etmek ve denetleyerek hizmetin etkin ve verimli bir şekilde yürütülmesini sağlamak. b) Personelin hizmet içi eğitimini yaptırmak, hizmet verimliliklerini ve mesleki bilgilerinin geliştirilmesini sağlamak. c) Görevde yükselme sınav kurulu üyeliği yapmak. ç) Motorlu araçlar dâhil tüm malzeme ve teçhizatın ikmal, bakım ve onarımını yaptırmak; hizmete hazır durumda tutmak, teknolojik gelişmelere uygun olarak yenilenmesini sağlamak. d) Belediye başkanının izniyle itfaiye hizmetleri konusunda kamuoyunu bilgilendirmek. e) İtfaiye olaylarına ve su kaynaklarına ulaşım genel planı yapmak. f) EK-7’de yer alan örneğe göre günlük, aylık ve yıllık istatistiklerin tutulmasını sağlamak, değerlendirmek ve takip eden yıl ocak ayı içerisinde yıllık olarak Bakanlığa ve talep edilmesi halinde ilgili kurumlara göndermek. g) İlgili mevzuat ve standartlara uygun olarak yangın hidrantlarının konulacağı yerleri belirleyerek ilgili kuruluşlara bildirmek ve çalışır durumda olmalarını sağlamak veya sağlatmak. ğ) İtfaiyenin su alabileceği açık havuz ve su depoları yapılmasını sağlamak veya sağlatmak. h) Kamu ve özel kurumlara ait itfaiye kuruluşlarını denetlemek ve işbirliğini sağlamak, talep üzerine eğitimlerini vermek ve gerektiğinde yardıma çağırmak. ı) Halkı, kurum ve kuruluşları yangından korunma ve yangınla mücadele konularında bilgilendirmek. i) Binaların Yangından Korunması Hakkında Yönetmelikle verilen görevleri yerine getirmek. j) EK-12’de yer alan örneğe göre itfaiye olayı ihbar formunun doldurulmasını sağlamak. k) EK-16’da yer alan örneğe göre itfaiye olayı raporunun düzenlenmesini sağlamak. l) Belediye başkanının vereceği diğer görevleri yerine getirmek. İtfaiye şube müdürünün görevleri
 
 ## MADDE 10/A {#madde-10-a}
 
@@ -146,9 +154,13 @@ ALTINCI BÖLÜM. Görevde Yükselme Esasları Görevde yükselme şartları (De�
 
 (Başlığı ile Birlikte Değişik:RG-18/12/2021-31693) (1) Görevde yükselme sınavının sonucuna göre yapılan atamalar, atamanın yapıldığı tarihten itibaren bir ay içerisinde, bir liste halinde Bakanlığa gönderilir. Sınavı kazananların atanması
 
+## MADDE 28 {#madde-28}
+
+(Mülga:RG-18/12/2021-31693) Sınav belgelerinin saklanması
+
 ## MADDE 29 {#madde-29}
 
-MADDE 28. (Mülga:RG-18/12/2021-31693) Sınav belgelerinin saklanması Görevde yükselme sınavında başarılı olarak ataması yapılanların, sınavla ilgili belgeleri özlük dosyalarında, diğer belgeler ise bir sonraki sınav tarihine kadar insan kaynakları birimince saklanır.
+Görevde yükselme sınavında başarılı olarak ataması yapılanların, sınavla ilgili belgeleri özlük dosyalarında, diğer belgeler ise bir sonraki sınav tarihine kadar insan kaynakları birimince saklanır.
 
 ## MADDE 30 {#madde-30}
 
@@ -190,9 +202,13 @@ ONUNCU BÖLÜM. Personelin Sosyal Hakları ve Disiplin Cezaları Yemek (1) 24 sa
 
 (1) Görevlerinde üstün başarı ve yararlılık gösteren itfaiye personeline, başarı ve yararlılığının derecesine göre yürürlükteki mevzuat hükümlerine uygun olarak ödül verilebilir. Sağlık taraması
 
+## MADDE 40 {#madde-40}
+
+(Değişik:RG-18/12/2021-31693) (1) İtfaiye personeli, yılda bir kez sağlık taramasından geçirilir. Disiplin cezaları
+
 ## MADDE 41 {#madde-41}
 
-MADDE 40. (Değişik:RG-18/12/2021-31693) (1) İtfaiye personeli, yılda bir kez sağlık taramasından geçirilir. Disiplin cezaları (Değişik:RG-18/12/2021-31693) (1) İtfaiye personeline uygulanacak disiplin cezaları şunlardır: a) Uyarma, b) Kınama, c) Aylıktan kesme, ç) Kademe ilerlemesinin durdurulması, d) Devlet memurluğundan çıkarma. (2) Birinci fıkraya göre verilecek disiplin cezalarında, 657 sayılı Kanunun ilgili hükümleri uygulanır.
+(Değişik:RG-18/12/2021-31693) (1) İtfaiye personeline uygulanacak disiplin cezaları şunlardır: a) Uyarma, b) Kınama, c) Aylıktan kesme, ç) Kademe ilerlemesinin durdurulması, d) Devlet memurluğundan çıkarma. (2) Birinci fıkraya göre verilecek disiplin cezalarında, 657 sayılı Kanunun ilgili hükümleri uygulanır.
 
 ## MADDE 42 {#madde-42}
 
@@ -254,6 +270,10 @@ ONİKİNCİ BÖLÜM. Çeşitli ve Son Hükümler Kimlik belgesi (Değişik:RG-18
 
 (Ek:RG-18/12/2021-31693) (1) Bu maddenin yayımı tarihinden önce başlamış olan görevde yükselme sınavına ilişkin işlemler, işlemlerin başlatıldığı tarihte yürürlükte bulunan mevzuat hükümlerine göre sonuçlandırılır. Yürürlük
 
+## MADDE 50 {#madde-50}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 51 {#madde-51}
 
-MADDE 50. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini (Değişik ibare:RG-18/12/2021-31693) Çevre, Şehircilik ve İklim Değişikliği Bakanı yürütür. __________________ (1) Danıştay Onikinci Dairesinin 2011/5607 Esas numaralı dosyası üzerinden verdiği 21/9/2011 tarihli kararı ile bu Yönetmeliğin 16 ncı maddesinin 2, 3, 4, 5, 6, 7, 8 ve 9 uncu fıkralarının yürütülmesi durdurulmuştur. (2) Danıştay İdari Dava Daireleri Kurulunun YD. İtiraz No:2008/238 numaralı dosyası üzerinden verdiği 27/3/2008 tarihli kararı ile bu Yönetmeliğin 15 inci maddesinin birinci fıkrasının (ç) bendinin yürütülmesi durdurulmuştur. (3) 14/11/2017 tarihli ve 30240 sayılı Resmi Gazete’de yayımlanan değişiklik ile bu yönetmeliğin ‘Atama Şartları’ olan beşinci bölüm başlığı “Sınav ve Atamaya İlişkin Esaslar” olarak değiştirilmiştir. (4) 18/12/2021 tarihli ve 31693 sayılı Resmî Gazete’de yayımlanan değişiklik ile bu bölüm başlığı “Spor ve Tesisler” iken metne işlendiği şekilde değiştirilmiştir. Yönetmeliğin eklerini görmek için tıklayınız Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 21/10/2006 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 11/4/2007 2. 9/1/2012 3. 14/11/2017 4. 23/5/2019 5. 2/4/2020 6. 18/12/2021
+(1) Bu Yönetmelik hükümlerini (Değişik ibare:RG-18/12/2021-31693) Çevre, Şehircilik ve İklim Değişikliği Bakanı yürütür. __________________ (1) Danıştay Onikinci Dairesinin 2011/5607 Esas numaralı dosyası üzerinden verdiği 21/9/2011 tarihli kararı ile bu Yönetmeliğin 16 ncı maddesinin 2, 3, 4, 5, 6, 7, 8 ve 9 uncu fıkralarının yürütülmesi durdurulmuştur. (2) Danıştay İdari Dava Daireleri Kurulunun YD. İtiraz No:2008/238 numaralı dosyası üzerinden verdiği 27/3/2008 tarihli kararı ile bu Yönetmeliğin 15 inci maddesinin birinci fıkrasının (ç) bendinin yürütülmesi durdurulmuştur. (3) 14/11/2017 tarihli ve 30240 sayılı Resmi Gazete’de yayımlanan değişiklik ile bu yönetmeliğin ‘Atama Şartları’ olan beşinci bölüm başlığı “Sınav ve Atamaya İlişkin Esaslar” olarak değiştirilmiştir. (4) 18/12/2021 tarihli ve 31693 sayılı Resmî Gazete’de yayımlanan değişiklik ile bu bölüm başlığı “Spor ve Tesisler” iken metne işlendiği şekilde değiştirilmiştir. Yönetmeliğin eklerini görmek için tıklayınız Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 21/10/2006 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 11/4/2007 2. 9/1/2012 3. 14/11/2017 4. 23/5/2019 5. 2/4/2020 6. 18/12/2021

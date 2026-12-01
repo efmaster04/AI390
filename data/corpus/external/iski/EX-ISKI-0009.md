@@ -42,6 +42,14 @@ BİRİNCİ BÖLÜM. Amaç Kapsam Dayanak Amaç ve kapsam (1) Bu Yönetmeliğin a
 
 ÜÇÜNCÜ BÖLÜM. Çeşitli ve Son Hükümler Üst yöneticinin takdir hakkı ve yetkisi Genel Müdürlük Makamına İç Denetim Birimi Başkanlığınca sunulan İSKİ mevzuatına ilişkin yeni teklif veya değişiklik teklif taslakları istişari mahiyette olup, bunlar hakkında Genel Müdürlük Makamının tasarruf ve takdir yetkisi saklıdır. Yönetmelikte yer almayan hususlar
 
+## MADDE 10 {#madde-10}
+
+(1) İş bu Yönetmelikte yer almayan hususlarda yürürlükteki ilgili mevzuat hükümleri uygulanır. Yürürlük
+
 ## MADDE 11 {#madde-11}
 
-MADDE 10. (1) İş bu Yönetmelikte yer almayan hususlarda yürürlükteki ilgili mevzuat hükümleri uygulanır. Yürürlük (1) Bu Yönetmelik hükümleri yayımlandığı tarihte yürürlüğe girer. Yürütme MADDE 12. (1) Bu Yönetmelik hükümlerini Genel Müdür tarafından yürütür.
+(1) Bu Yönetmelik hükümleri yayımlandığı tarihte yürürlüğe girer. Yürütme
+
+## MADDE 12 {#madde-12}
+
+(1) Bu Yönetmelik hükümlerini Genel Müdür tarafından yürütür.

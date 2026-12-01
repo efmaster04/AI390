@@ -49,12 +49,15 @@ def split_sections(raw):
     if not found:
         words = raw.split()
         sections = [(f"Section {i//400+1}", " ".join(words[i:i+400])) for i in range(0, len(words), 400)]
-    # A fragment under 15 words is a part heading or the title of the next article ("Amaç:"),
-    # not a passage. Carry it into the following section instead of emitting a tiny passage.
+    # A part or chapter heading fragment under 15 words is not a passage. Carry it into the
+    # following section instead of emitting a tiny passage.
     merged, carry = [], ""
     if len(raw.split()) >= MERGE_FROM_WORDS:
         for heading, body in sections:
-            if len((carry + " " + body).split()) < MIN_SECTION_WORDS:
+            # A numbered article keeps its own heading however short it is; merging it into the
+            # next article would file its text under the wrong article number.
+            is_article = bool(re.search(r"MADDE\s+\d", heading, re.I))
+            if not is_article and len((carry + " " + body).split()) < MIN_SECTION_WORDS:
                 piece = body if heading == "Introduction" or not found else f"{heading}. {body}".strip()
                 carry = (carry + " " + piece).strip()
                 continue

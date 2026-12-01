@@ -138,9 +138,13 @@ ALTINCI BÖLÜM. Çeşitli ve Son Hükümler İdari yaptırım (1) Bu Yönetmeli
 
 (1) Bu Yönetmeliğin yayımı tarihinden önce çevre lisansı almış tesisler ile çevre lisansı başvurusunda bulunan tesisler, 16 ncı maddenin birinci fıkrasında yer alan hükmü, bu Yönetmeliğin yayımı tarihini takip eden bir yıl içinde sağlamak zorundadır. Yetki Belgesi
 
+## GEÇİCİ MADDE 5 {#gecici-madde-5}
+
+(Mülga:RG-18/8/2022-31927) Geçiş hükmü
+
 ## GEÇİCİ MADDE 6 {#gecici-madde-6}
 
-GEÇİCİ MADDE 5. (Mülga:RG-18/8/2022-31927) Geçiş hükmü (Ek:RG-18/8/2022-31927) (1) Tıbbi atıkların sağlık kuruluşlarının geçici depolarından toplanması, taşınması ve tıbbi atık işleme tesislerinde işlenmesinde görevlendirilen veya görevlendirilmesi öngörülen personel için MYK tarafından MYK Mesleki Yeterlilik Belgesi zorunluluğu getirilinceye kadar İl Müdürlükleri tarafından usul ve esasları Bakanlıkça belirlenen eğitim programı düzenlenir. Bu eğitim programı tıbbi atıkların yönetimi aşamasında uyulacak kurallar ve dikkat edilmesi gereken hususlar, bu atıkların oluşturduğu sağlık riskleri ve neden olabilecekleri yaralanma ve hastalıklar ile bir kaza veya yaralanma anında alınacak tedbirleri içerir ve tıbbi atık eğitimini başarı ile tamamlayan katılımcılara Yetki Belgesi düzenlenir. Yürürlük
+(Ek:RG-18/8/2022-31927) (1) Tıbbi atıkların sağlık kuruluşlarının geçici depolarından toplanması, taşınması ve tıbbi atık işleme tesislerinde işlenmesinde görevlendirilen veya görevlendirilmesi öngörülen personel için MYK tarafından MYK Mesleki Yeterlilik Belgesi zorunluluğu getirilinceye kadar İl Müdürlükleri tarafından usul ve esasları Bakanlıkça belirlenen eğitim programı düzenlenir. Bu eğitim programı tıbbi atıkların yönetimi aşamasında uyulacak kurallar ve dikkat edilmesi gereken hususlar, bu atıkların oluşturduğu sağlık riskleri ve neden olabilecekleri yaralanma ve hastalıklar ile bir kaza veya yaralanma anında alınacak tedbirleri içerir ve tıbbi atık eğitimini başarı ile tamamlayan katılımcılara Yetki Belgesi düzenlenir. Yürürlük
 
 ## MADDE 31 {#madde-31}
 

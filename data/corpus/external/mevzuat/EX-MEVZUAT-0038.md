@@ -46,9 +46,13 @@ Yetki belgesi eğitimleri için başvuruda istenecek belgeler şunlardır: a) OD
 
 a) Asansör Mühendis Yetki Belgesi eğitimi aşağıdaki konuları kapsar: (1) Teknik eğitim. (2) Asansörler hakkında genel bilgiler. (3) Röleve alma ve değerlendirme. (4) Genel yerleşim planı. (5) Makina dairesi tasarımı. (6) Metraj listelerinin hazırlanması. (7) Asansör montaj usulleri. (8) Asansörlerin bakımı. (9) Uygulama. (10) ODA ve konu ile ilgili yönetmelik ve mevzuatın anlatılması. b) Eğitim içeriği ve süresi değişen teknik, idari ve hukuksal koşullara göre Asansör Belgelendirme Kurulu önerisi ve OYK onayı ile değiştirilebilir ve geliştirilebilir. Diğer Konular
 
+## MADDE 12 {#madde-12}
+
+Bu Yönetmelikte yer almayan hususlarda TMMOB Makina Mühendisleri Odası’nın diğer yönetmelik hükümleri geçerlidir. Yürürlük
+
 ## MADDE 13 {#madde-13}
 
-MADDE 12. Bu Yönetmelikte yer almayan hususlarda TMMOB Makina Mühendisleri Odası’nın diğer yönetmelik hükümleri geçerlidir. Yürürlük Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
 
 ## MADDE 14 {#madde-14}
 

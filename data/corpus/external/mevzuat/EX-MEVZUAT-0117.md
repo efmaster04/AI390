@@ -46,6 +46,10 @@ ATIK İŞLEME SEKTÖRÜNE İLİŞKİN MEVCUT EN İYİ TEKNİKLER TEBLİĞİ BİR
 
 ÜÇÜNCÜ BÖLÜM. Çeşitli ve Son Hükümler Avrupa Birliği mevzuatına uyum (1) Bu Tebliğ, Endüstriyel ve Hayvancılık Emisyonlarına İlişkin 15/7/2024 tarihli ve 2024/1785 sayılı Avrupa Parlamentosu ve Konsey Direktifi ile değiştirilen Endüstriyel Emisyonlara İlişkin 24/11/2010 tarihli ve 2010/75/AB sayılı Avrupa Parlamentosu ve Konsey Direktifi dikkate alınarak Avrupa Komisyonu Ortak Araştırmalar Merkezi (JRC) tarafından yayımlanan Mevcut En İyi Teknikler Referans Dokümanları ve Sonuç Dokümanlarına uyum çerçevesinde hazırlanmıştır. Yürürlük
 
+## MADDE 12 {#madde-12}
+
+(1) Bu Tebliğ 1/12/2025 tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 13 {#madde-13}
 
-MADDE 12. (1) Bu Tebliğ 1/12/2025 tarihinde yürürlüğe girer. Yürütme (1) Bu Tebliğ hükümlerini Çevre, Şehircilik ve İklim Değişikliği Bakanı yürütür. Ekleri için tıklayınız.
+(1) Bu Tebliğ hükümlerini Çevre, Şehircilik ve İklim Değişikliği Bakanı yürütür. Ekleri için tıklayınız.

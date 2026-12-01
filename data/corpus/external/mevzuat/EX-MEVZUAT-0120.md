@@ -98,6 +98,10 @@ DÖRDÜNCÜ BÖLÜM. Çeşitli ve Son Hükümler Denetim esasları (1) Karayolun
 
 (1) Basılı UATF’ler bu Tebliğin yürürlük tarihi itibari ile mobil sistemle birlikte iki yıl boyunca kullanılmaya devam edilir. Bu süre içerisinde basılı UATF olmadan atık taşınamaz ve atık işleme tesisleri tarafından kabul edilemez. Yürürlük
 
+## MADDE 20 {#madde-20}
+
+(1) Bu Tebliğ yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 21 {#madde-21}
 
-MADDE 20. (1) Bu Tebliğ yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Tebliğ hükümlerini Çevre ve Şehircilik Bakanı yürütür. Ekler için tıklayınız Tebliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 20/3/2015 Tebliğde Değişiklik Yapan Tebliğlerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 8/7/2019 Mükerrer 2. 1/8/2021
+(1) Bu Tebliğ hükümlerini Çevre ve Şehircilik Bakanı yürütür. Ekler için tıklayınız Tebliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 20/3/2015 Tebliğde Değişiklik Yapan Tebliğlerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 8/7/2019 Mükerrer 2. 1/8/2021

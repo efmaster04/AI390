@@ -110,6 +110,10 @@ DOKUZUNCU BÖLÜM. Çeşitli ve Son Hükümler Eğitim (1) Çalışanların, per
 
 (1) Bu Tebliğin yürürlüğe girdiği tarihten önce yakma veya beraber yakma tesislerine ön işlem yapan ve/veya ATY hazırlayan ve bu faaliyet için lisans almamış tesislerin üç ay içerisinde lisans müracaatı yapması zorunludur. Yürürlük
 
+## MADDE 25 {#madde-25}
+
+(1) Bu Tebliğ yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 26 {#madde-26}
 
-MADDE 25. (1) Bu Tebliğ yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Tebliğ hükümlerini Çevre ve Şehircilik Bakanı yürütür. Tebliğin Ekleri Tebliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 20/6/2014 Tebliğde Değişiklik Yapan Tebliğlerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 23/12/2014 2. 13/4/2017
+(1) Bu Tebliğ hükümlerini Çevre ve Şehircilik Bakanı yürütür. Tebliğin Ekleri Tebliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 20/6/2014 Tebliğde Değişiklik Yapan Tebliğlerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 23/12/2014 2. 13/4/2017

@@ -6,9 +6,13 @@
 
 İSTANBUL İMAR YÖNETMELİĞİ BİRİNCİ BÖLÜM. Amaç, Kapsam, Dayanak ve Tanımlar Amaç (1) Bu Yönetmeliğin amacı; plan, fen, sağlık ve sürdürülebilir çevre şartlarına uygun yapı ve yapılaşma ile projelendirmeye ve denetime ilişkin usul ve esasları belirlemektir. Kapsam
 
+## MADDE 2 {#madde-2}
+
+(1) Bu Yönetmelik, uygulama imar planı bulunan alanları kapsar. Dayanak
+
 ## MADDE 3 {#madde-3}
 
-MADDE 2. (1) Bu Yönetmelik, uygulama imar planı bulunan alanları kapsar. Dayanak (1) Bu Yönetmelik, 3/5/1985 tarihli ve 3194 sayılı İmar Kanunu ve 29/6/2011 tarihli ve 644 sayılı Çevre ve Şehircilik Bakanlığının Teşkilat ve Görevleri Hakkında Kanun Hükmünde Kararname hükümlerine dayanılarak hazırlanmıştır. Tanımlar
+(1) Bu Yönetmelik, 3/5/1985 tarihli ve 3194 sayılı İmar Kanunu ve 29/6/2011 tarihli ve 644 sayılı Çevre ve Şehircilik Bakanlığının Teşkilat ve Görevleri Hakkında Kanun Hükmünde Kararname hükümlerine dayanılarak hazırlanmıştır. Tanımlar
 
 ## MADDE 4 {#madde-4}
 
@@ -298,6 +302,10 @@ DOKUZUNCU BÖLÜM. Çeşitli ve Son Hükümler Bakanlık denetçilerinin yetkile
 
 (1) Kat karşılığı ve hasılat paylaşımı modelleri hariç olmak üzere, kamu kurum ve kuruluşlarınca 1/10/2017 tarihinden önce ihale kararı veya ihale tarihi alınmış veya ihalesi yapılmış olan ancak ruhsat düzenlenmemiş yapıların ruhsat işlemleri 1/10/2017 tarihinden önce yürürlükte olan Yönetmeliğe göre sonuçlandırılır. (2) 1/10/2017 tarihinden önce riskli yapı tespiti yapılmış ya da riskli alan kapsamına alınmış olup, maliklerin en az üçte ikisi ile noter onaylı kat karşılığı inşaat sözleşmesi düzenlenmiş olup yapı ruhsatı düzenlenmemiş yapıların ruhsat işlemleri, talep edilmesi halinde 1/10/2017 tarihinden önce yürürlükte olan Yönetmeliğe göre sonuçlandırılır. (3) (Değişik ibare:RG-7/12/2018-30618) 1/10/2017 tarihinden önce ruhsat alınmış yapılara ilişkin ruhsat süresi içerisinde yapılan tadilat ruhsatı başvuruları; talep edilmesi halinde ruhsatın düzenlendiği Yönetmeliğe göre sonuçlandırılabileceği gibi mevzuatına uygun olarak düzenlenmiş olan ruhsat ve eki projesinde belirlenen emsal harici alanlar toplamı aşılmamak kaydıyla 5 inci maddenin sekizinci fıkrasında belirtilen %30 sınırı ile yirmi altıncı fıkrasında belirtilen kademe şartı olmaksızın, bu Yönetmeliğe göre de sonuçlandırılabilir. Bu durumda 0,00 kotunun altı ve üstü ayrı ayrı değerlendirilerek emsal hesabı yapılır. Ancak tamamen gömülü bodrum katlarda yapılacak ortak alan otoparklar için ruhsat ve eki projesinde belirlenen emsal harici alanlar toplamı aşılmamak şartı aranmaz. (4) Bu Yönetmeliğin yürürlüğe girmesinden önceki mevzuat doğrultusunda yapımı bitirilip yapı kullanma izin belgesi almış yapılarda, mevcut yapının emsal ve inşaat alanını, kullanım amacını, ortak alanları, bağımsız bölümlerin arsa paylarını, diğer bağımsız bölümlerle olan duvar ve döşeme gibi ortak yapı elemanlarını değiştirmemek, binanın taşıyıcı sistem özelliklerini olumsuz etkilememek, saçak seviyesi ve çekme mesafelerini ihlal etmemek, ayrıca yürürlükteki yangın, deprem, ısı ve su yalıtımı, çevre ve enerji verimliliği ile ilgili tedbirlerin alınması kaydıyla yapılacak tadilat işlemleri, yapı ruhsatının düzenlendiği tarihteki mevzuat hükümlerine göre sonuçlandırılabilir. Yürürlük
 
+## MADDE 73 {#madde-73}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 74 {#madde-74}
 
-MADDE 73. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini İstanbul Büyükşehir Belediye Başkanı yürütür. ___ (1) 7/12/2018 tarihli ve 30618 sayılı Resmi Gazete’de yayımlanan değişiklik ile bu Yönetmeliğin 14 üncü maddesine sekizinci fıkra eklenmiş ve diğer fıkralar buna göre teselsül ettirilmiştir. Ekleri için tıklayınız
+(1) Bu Yönetmelik hükümlerini İstanbul Büyükşehir Belediye Başkanı yürütür. ___ (1) 7/12/2018 tarihli ve 30618 sayılı Resmi Gazete’de yayımlanan değişiklik ile bu Yönetmeliğin 14 üncü maddesine sekizinci fıkra eklenmiş ve diğer fıkralar buna göre teselsül ettirilmiştir. Ekleri için tıklayınız

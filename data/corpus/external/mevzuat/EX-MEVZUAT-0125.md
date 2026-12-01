@@ -82,6 +82,10 @@ BEŞİNCİ BÖLÜM. Çeşitli ve Son Hükümler Tapu müdürlüğüne şerh veri
 
 (1) 12/12/2024 tarihinden önce; üzerinde riskli yapı şerhi bulunan taşınmazlar için plan onama yetkisini haiz idarelere başvuru yapılarak resmî kayıt numarası almış uygulama imar planı değişikliği başvurularında; riskli yapının meri imar planı ve plan notları ile verilmiş emsale esas inşaat alanının bir buçuk katına kadar artan kısmına ilişkin plan değişikliklerinden değer artış payı alınmaz. Yürürlük
 
+## MADDE 18 {#madde-18}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 19 {#madde-19}
 
-MADDE 18. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Çevre, Şehircilik ve İklim Değişikliği Bakanı yürütür. Eki için tıklayınız
+(1) Bu Yönetmelik hükümlerini Çevre, Şehircilik ve İklim Değişikliği Bakanı yürütür. Eki için tıklayınız

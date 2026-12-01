@@ -114,6 +114,10 @@ SEKİZİNCİ BÖLÜM. Çeşitli ve Son Hükümler Genel güvenlik önlemleri (1)
 
 (1) Bu Tebliğin yürürlüğe girdiği tarihte Bakanlığın 2012/24 sayılı Genelgesi ile arıtma tesisi çıkışlarına Gerçek Zamanlı Atıksu İzleme Sistemi kurulumunu tamamlamış tesisler, bu Tebliğin yayımlandığı tarihten itibaren en geç 4 ay içerisinde bu Tebliğde yer alan hükümlere göre sistemlerini uygun hale getirerek KOİ, AKM parametreleri için ölçüm cihazları ve SAİS Numune Alma Cihazını mevcut sistemlerine entegre etmekle yükümlüdür. (2) (Değişik:RG-16/7/2019-30833) Kurulu kapasitesi 5.000 m3/gün ve üzerinde olan ve kurulu kapasitesi itibari ile ilk kez Tebliğ kapsamına alınan tesisler, bu Tebliğin yürürlüğe girdiği tarihten itibaren, en geç 2 yıl içerisinde arıtma tesisleri çıkışlarına bu Tebliğ hükümlerine göre SAİS kurmakla yükümlüdür. Yürürlük
 
+## MADDE 28 {#madde-28}
+
+(1) Bu Tebliğ yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 29 {#madde-29}
 
-MADDE 28. (1) Bu Tebliğ yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Tebliğ hükümlerini Çevre ve Şehircilik Bakanı yürütür. Tebliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 22/3/2015 Tebliğde Değişiklik Yapan Tebliğlerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 16/7/2019 2. 3.
+(1) Bu Tebliğ hükümlerini Çevre ve Şehircilik Bakanı yürütür. Tebliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 22/3/2015 Tebliğde Değişiklik Yapan Tebliğlerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 16/7/2019 2. 3.

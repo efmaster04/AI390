@@ -126,9 +126,13 @@ Evlenmenin yapılacağı sırada taraflardan birinin iradesinin serbestçe açı
 
 (Değişik: 16/11/2006-2006/11269 K.) Evlenen her çifte evlendirme memurluğunca düzenlenmiş bir aile cüzdanı verilir. Aile cüzdanının alınması ve cüzdana kaydedilmiş şahısların kişisel durumlarında meydana gelen değişikliklerin bu cüzdana işlettirilmesi, eşlerden biri tarafından yaptırılır. Evlenme sonrasında nüfus müdürlüğüne veya dış temsilciliklerimize yapılan müracaatlar üzerine düzenlenen aile cüzdanı eşlerden birine veya özel temsil yetkisini kapsayan noterden onaylı vekillik belgesini ibraz eden kişiye verilir. Yabancı Kadınlara Haklarının Hatırlatılması
 
+## MADDE 31 {#madde-31}
+
+(Mülga: 28/7/2003 – 2003/5996 K.) Evlenmenin Nüfus İdaresine Bildirilmesi ve Aile Kütüklerine Tescili
+
 ## MADDE 32 {#madde-32}
 
-MADDE 31. (Mülga: 28/7/2003 – 2003/5996 K.) Evlenmenin Nüfus İdaresine Bildirilmesi ve Aile Kütüklerine Tescili (Değişik: 16/11/2006-2006/11269 K.) Yurt içinde yetkili Türk makamları önünde yapılan evlenmeler; evlenmenin yapıldığı tarihten itibaren on gün içinde usulüne uygun olarak düzenlenecek evlenme bildirim formu ile o yerin nüfus müdürlüğüne bildirilir. Büyükelçilik, başkonsolosluk ve konsolosluklar tarafından yapılan evlenmeler, evlenmenin yapıldığı tarihten itibaren otuz gün içinde ilgili nüfus müdürlüklerine bildirilir. Yurt dışında yabancı yetkili makamlar önünde yapılan evlenmeler, dış temsilciliklerimize intikal ettirildiği takdirde, usulüne uygun olarak düzenlenmiş evlenme bildirimi formu ile otuz gün içerisinde erkeğin, erkek yabancı uyruklu ise kadının kayıtlı olduğu ilçe nüfus müdürlüğüne bildirilir. İlçe nüfus müdürlüğüne gönderilen evlenme bildirimleri hakkında mevzuata göre gerekli işlemler yapılır. Bu maddede belirtilen yükümlülüklerini yerine getirmeyen görevliler hakkında 5490 sayılı Nüfus Hizmetleri Kanununun 68 inci maddesine göre işlem yapılır. Nüfus müdürlüğünce ilgili memurun bu maksatla savunması istenerek dosya hazırlanır. Memura savunma için verilecek süre onbeş gündür. Belirtilen süre içerisinde savunmanın yapılmaması halinde memur savunma hakkından vazgeçmiş sayılır. Tekerrür varsa gönderilen yazıda bu husus ayrıca belirtilir. Nüfus İdaresinin Yetkisi
+(Değişik: 16/11/2006-2006/11269 K.) Yurt içinde yetkili Türk makamları önünde yapılan evlenmeler; evlenmenin yapıldığı tarihten itibaren on gün içinde usulüne uygun olarak düzenlenecek evlenme bildirim formu ile o yerin nüfus müdürlüğüne bildirilir. Büyükelçilik, başkonsolosluk ve konsolosluklar tarafından yapılan evlenmeler, evlenmenin yapıldığı tarihten itibaren otuz gün içinde ilgili nüfus müdürlüklerine bildirilir. Yurt dışında yabancı yetkili makamlar önünde yapılan evlenmeler, dış temsilciliklerimize intikal ettirildiği takdirde, usulüne uygun olarak düzenlenmiş evlenme bildirimi formu ile otuz gün içerisinde erkeğin, erkek yabancı uyruklu ise kadının kayıtlı olduğu ilçe nüfus müdürlüğüne bildirilir. İlçe nüfus müdürlüğüne gönderilen evlenme bildirimleri hakkında mevzuata göre gerekli işlemler yapılır. Bu maddede belirtilen yükümlülüklerini yerine getirmeyen görevliler hakkında 5490 sayılı Nüfus Hizmetleri Kanununun 68 inci maddesine göre işlem yapılır. Nüfus müdürlüğünce ilgili memurun bu maksatla savunması istenerek dosya hazırlanır. Memura savunma için verilecek süre onbeş gündür. Belirtilen süre içerisinde savunmanın yapılmaması halinde memur savunma hakkından vazgeçmiş sayılır. Tekerrür varsa gönderilen yazıda bu husus ayrıca belirtilir. Nüfus İdaresinin Yetkisi
 
 ## MADDE 33 {#madde-33}
 
@@ -230,9 +234,13 @@ Uluslararası aile cüzdanları il ve ilçe mal sandıklarınca evlendirme memur
 
 (Değişik birinci fıkra: 28/11/2017-2017/11079 K.) Evli olmasına rağmen, başkasıyla evlenme işlemi yaptıran, kendisi evli olmamakla birlikte evli olduğunu bildiği bir kimse ile evlilik işlemi yaptıran, gerçek kimliğini saklamak suretiyle bir başkasıyla evlenme işlemi yaptıran kimseler hakkında 5237 sayılı Türk Ceza Kanununun 230 uncu maddesi uyarınca işlem yapılmak üzere durum belgelerle birlikte Cumhuriyet savcılığına intikal ettirilir. Yürürlükten Kaldırılan Talimatname
 
+## MADDE 57 {#madde-57}
+
+1/9/1926 tarihli Evlenme Talimatnamesi yürürlükten kaldırılmıştır. Hukuki Dayanak
+
 ## MADDE 58 {#madde-58}
 
-MADDE 57. 1/9/1926 tarihli Evlenme Talimatnamesi yürürlükten kaldırılmıştır. Hukuki Dayanak (Değişik: 16/11/2006-2006/11269 K.) Bu Yönetmelik 4721 sayılı Türk Medenî Kanunu ve 5490 sayılı Nüfus Hizmetleri Kanununa dayanılarak hazırlanmıştır.
+(Değişik: 16/11/2006-2006/11269 K.) Bu Yönetmelik 4721 sayılı Türk Medenî Kanunu ve 5490 sayılı Nüfus Hizmetleri Kanununa dayanılarak hazırlanmıştır.
 
 ## EK MADDE 1 {#ek-madde-1}
 
@@ -246,17 +254,25 @@ MADDE 57. 1/9/1926 tarihli Evlenme Talimatnamesi yürürlükten kaldırılmışt
 
 5/7/1984 tarihli ve 239 sayılı Kanun Hükmünde Kararnamenin yürürlüğe girdiği tarihten itibaren İçişleri Bakanlığınca kendilerine evlendirme yetkisi verilmiş sayılan belediye başkanları ve köy muhtarları, bu Yönetmelik hükümlerine göre yeni bir yetki düzenlemesi yapılıncaya kadar Yönetmeliğin yürürlüğe girdiği tarihten itibaren de yetkilerini kullanmaya devam ederler. Ancak, evlendirme işlerini bu Yönetmelik esaslarına göre yürütürler.
 
+## GEÇİCİ MADDE 3 {#gecici-madde-3}
+
+(Mülga: 28/7/2003-2003/5996 K.)
+
 ## GEÇİCİ MADDE 4 {#gecici-madde-4}
 
-GEÇİCİ MADDE 3. (Mülga: 28/7/2003-2003/5996 K.) Bu Yönetmelikte öngörülen ve evlendirme memurluklarınca düzenlenecek olan imza ve mühür örnekleri Yönetmeliğin yayımı tarihinden itibaren 2 ay içerisinde nüfus idarelerine gönderilir.
+Bu Yönetmelikte öngörülen ve evlendirme memurluklarınca düzenlenecek olan imza ve mühür örnekleri Yönetmeliğin yayımı tarihinden itibaren 2 ay içerisinde nüfus idarelerine gönderilir.
 
 ## GEÇİCİ MADDE 5 {#gecici-madde-5}
 
 Bu Yönetmelikte evlendirme memurları için öngörülen cübbeler sağlanıncaya kadar evlendirme memurları evlendirme yapabilirler.[23] Evlendirme memurları için gerekli cübbeler belediyeler veya köy idarelerince en geç bir yıl içerisinde yaptırılır. Yürürlük
 
+## MADDE 59 {#madde-59}
+
+Bu Yönetmelik, yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 60 {#madde-60}
 
-MADDE 59. Bu Yönetmelik, yayımı tarihinde yürürlüğe girer. Yürütme Bu Yönetmelik hükümlerini Bakanlar Kurulu yürütür. 28/7/2003 tarihli 2003/5996 sayılı Kararname ile yürürlüğe konan “Evlendirme Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik”in 13 üncü madesinde yeralan “Yönetmeliğin ekleri yürürlükten kaldırılmıştır” hükmü gereğince Yönetmelik ekleri metinden çıkarılmıştır. 10/7/1985 TARİHLİ VE 85/9747 SAYILI BAKANLAR KURULU KARARI İLE YÜRÜRLÜĞE KONULAN YÖNETMELİĞE EK VE DEĞİŞİKLİK GETİREN YÖNETMELİKLERİN YÜRÜRLÜĞE GİRİŞ TARİHLERİNİ GÖSTEREN ÇİZELGE Ek ve Değişiklik Getiren Yönetmeliği Yürürlüğe Koyan Kararnamenin 85/9747 sayılı Bakanlar Kurulu Kararı Eki Yönetmeliğin Değişen Maddeleri Yürürlüğe Giriş Tarihi Tarihi Numarası 28/7/2003 2003/5996 14, 15, 16, 20, 31, 32, 35, 38, 40, 53, 56, 58, Geçici Madde 3 6/9/2003 16/11/2006 2006/11269 2, 7, 8, 9, 10, 11, 12, 14, 15, 16, 19, 20, 27, 28, 30, 32, 56, 58 8/12/2006 29/12/2014 2014/7126 1, 2, 6, 7, 8, 12, 15, 16, 18, 20, 21, 22, 23, 25, 28, 35, 37, 40, 41, 42, 55, 56, Dördüncü Bölüm Başlığı,
+Bu Yönetmelik hükümlerini Bakanlar Kurulu yürütür. 28/7/2003 tarihli 2003/5996 sayılı Kararname ile yürürlüğe konan “Evlendirme Yönetmeliğinde Değişiklik Yapılmasına Dair Yönetmelik”in 13 üncü madesinde yeralan “Yönetmeliğin ekleri yürürlükten kaldırılmıştır” hükmü gereğince Yönetmelik ekleri metinden çıkarılmıştır. 10/7/1985 TARİHLİ VE 85/9747 SAYILI BAKANLAR KURULU KARARI İLE YÜRÜRLÜĞE KONULAN YÖNETMELİĞE EK VE DEĞİŞİKLİK GETİREN YÖNETMELİKLERİN YÜRÜRLÜĞE GİRİŞ TARİHLERİNİ GÖSTEREN ÇİZELGE Ek ve Değişiklik Getiren Yönetmeliği Yürürlüğe Koyan Kararnamenin 85/9747 sayılı Bakanlar Kurulu Kararı Eki Yönetmeliğin Değişen Maddeleri Yürürlüğe Giriş Tarihi Tarihi Numarası 28/7/2003 2003/5996 14, 15, 16, 20, 31, 32, 35, 38, 40, 53, 56, 58, Geçici Madde 3 6/9/2003 16/11/2006 2006/11269 2, 7, 8, 9, 10, 11, 12, 14, 15, 16, 19, 20, 27, 28, 30, 32, 56, 58 8/12/2006 29/12/2014 2014/7126 1, 2, 6, 7, 8, 12, 15, 16, 18, 20, 21, 22, 23, 25, 28, 35, 37, 40, 41, 42, 55, 56, Dördüncü Bölüm Başlığı,
 
 ## GEÇİCİ MADDE 5 {#gecici-madde-5-2}
 

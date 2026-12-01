@@ -14,9 +14,13 @@ Mevcut gecekonduların ıslahı, tasfiyesi, yeniden gecekondu yapımının önle
 
 Bu kanunda sözü geçen (Gecekondu) deyimi ile, imar ve yapı işlerini düzenliyen mevzuata ve genel hükümlere bağlı kalınmaksızın, kendisine ait olmıyan arazi veya arsalar üzerinde, sahibinin rızası alınmadan yapılan izinsiz yapılar kastedilmektedir. Belediyelere arsa sağlanması:
 
+## MADDE 3 {#madde-3}
+
+(Mülga: 3/7/2003-4916/38 md.)
+
 ## MADDE 4 {#madde-4}
 
-MADDE 3. (Mülga: 3/7/2003-4916/38 md.) Gecekonduların ıslah, tasfiye ve önleme bölgeleri içinde bulunan binalı ve binasız vakıf taşınmaz mallardan 3 üncü maddenin ikinci fıkrası kapsamı dışında kalanları, bu kanunda belirtilen amaçlarda kullanılmak üzere, aşağıdaki şartlarla ve genel hükümlere göre bedeli ödenmek suretiyle ilgili belediyelerin mülkiyetine geçer: a) Arazi ve arsaların bedeli; bulunduğu şehir, kasaba ve bölgenin özellikleri, yapılmış ve yapılacak kamu hizmet ve tesislerinin durumu vesair hususlar da gözönünde bulundurularak, ilgili belediye ve Vakıflar İdaresi arasında anlaşma yolu ile tesbit edilir. b) Bu arazi ve arsalar üzerinde Vakıflar İdaresine ait herhangi bir yapı bulunduğu takdirde, bu yapının bedeli ayrıca hesaba katılır. c) Bedele ait anlaşmazlıklar mahalli asliye hukuk mahkemelerince basit muhakeme usulü ile hallolunur. Bu anlaşmazlıklar tapu tesciline engel olamaz. Vakıflar İdaresi ve tapu daireleri vakıf taşınmaz malların cins, miktar ve yerleri ile diğer vasıflarını açıkça belirten listeleri, talepleri üzerine en geç 2 ay içerisinde ilgili belediyelere bildirmekle yükümlüdürler. Belediyeler, kendi mali güçleri ve programlarına göre, bu taşınmaz malların tamamen veya peyderpey tescilini istiyebilirler. Sözü geçen bölgelerde Devlet veya diğer kamu tüzel kişileri tarafından yaptırılacak kamu hizmet ve tesisleri için lüzumlu vakıf taşınmaz mallar da yukarıdaki esaslara göre bu İdarelere intikal ettirilir.
+Gecekonduların ıslah, tasfiye ve önleme bölgeleri içinde bulunan binalı ve binasız vakıf taşınmaz mallardan 3 üncü maddenin ikinci fıkrası kapsamı dışında kalanları, bu kanunda belirtilen amaçlarda kullanılmak üzere, aşağıdaki şartlarla ve genel hükümlere göre bedeli ödenmek suretiyle ilgili belediyelerin mülkiyetine geçer: a) Arazi ve arsaların bedeli; bulunduğu şehir, kasaba ve bölgenin özellikleri, yapılmış ve yapılacak kamu hizmet ve tesislerinin durumu vesair hususlar da gözönünde bulundurularak, ilgili belediye ve Vakıflar İdaresi arasında anlaşma yolu ile tesbit edilir. b) Bu arazi ve arsalar üzerinde Vakıflar İdaresine ait herhangi bir yapı bulunduğu takdirde, bu yapının bedeli ayrıca hesaba katılır. c) Bedele ait anlaşmazlıklar mahalli asliye hukuk mahkemelerince basit muhakeme usulü ile hallolunur. Bu anlaşmazlıklar tapu tesciline engel olamaz. Vakıflar İdaresi ve tapu daireleri vakıf taşınmaz malların cins, miktar ve yerleri ile diğer vasıflarını açıkça belirten listeleri, talepleri üzerine en geç 2 ay içerisinde ilgili belediyelere bildirmekle yükümlüdürler. Belediyeler, kendi mali güçleri ve programlarına göre, bu taşınmaz malların tamamen veya peyderpey tescilini istiyebilirler. Sözü geçen bölgelerde Devlet veya diğer kamu tüzel kişileri tarafından yaptırılacak kamu hizmet ve tesisleri için lüzumlu vakıf taşınmaz mallar da yukarıdaki esaslara göre bu İdarelere intikal ettirilir.
 
 ## MADDE 5 {#madde-5}
 
@@ -54,9 +58,13 @@ Bu Kanundaki hizmetlerin yürütülebilmesi için aşağıdaki kaynaklardan sağ
 
 12 nci madde gereğince teşkil edilen fonda toplanan paralar, belediyelerce, Toplu Konut İdaresi Başkanlığının izni alınmak şartiyle: a) Bu kanundaki amaçlarda kullanılmak üzere arsa sağlanmasında, Toplu Konut İdaresi Başkanlığınca onanan plan ve projelere göre halk konutu, nüve konut veya geçici misafir konutu yapılmasında, b) Islah olunacak gecekondu bölgeleri ile yeniden tesis edilecek önleme bölgelerinin yol, meydan, kanalizasyon, su, elektrik ve benzerleri gibi kamu hizmet ve tesislerinin Toplu Konut İdaresi Başkanlığınca onanan projelerine göre yapılmasında veya onarılmasında, c) Kendi bütçe imkanlariyle karşılanamıyan ve fakat bu kanun gereğince yapılması gereken tesbit, harita alımı, plan ve projelendirme hizmetlerinde kullanılır.
 
+## MADDE 14 {#madde-14}
+
+(Mülga : 23/5/2000 - 4568/5 md.)
+
 ## MADDE 15 {#madde-15}
 
-MADDE 14. (Mülga : 23/5/2000 - 4568/5 md.) (Mülga : 23/5/2000 - 4568/5 md.) Gecekonduların tesbiti:
+(Mülga : 23/5/2000 - 4568/5 md.) Gecekonduların tesbiti:
 
 ## MADDE 16 {#madde-16}
 
@@ -146,17 +154,29 @@ Toplu Konut İdaresi Başkanlığı; bu kanunda sözü geçen yönetmelikleri, i
 
 (Değişik birinci fıkra: 23/1/2008-5728/318 md.) Bu Kanun hükümlerinden faydalanmak amacıyla yalan beyanda bulunan veya hakikate aykırı beyanname verenler ile bu Kanunun yayımından sonra belediye sınırları içinde veya dışında belediyelere, Hazineye, özel idarelere veya katma bütçeli dairelere ait arazi ve arsalar üzerinde veya Devletin hüküm ve tasarrufu altında bulunan yerlerde izinsiz yapı yapanlar, yaptıranlar, bu gibi yapıları satanlar, bağışlayanlar, rehin edenler veya diğer şekillerde devredenler ve bilerek devir ve satın alanlar, Türk Ceza Kanunu hükümlerine göre cezalandırılır. Özel kişilere veya bu maddenin 1 inci fıkrasında sözü geçenler dışında ki tüzel kişilere ait arazi ve arsalar üzerinde yapılacak izinsiz yapılar hakkında ise arsa sahibinin mülkiyet durumlarını vesikalandırmaları şartiyle yazılı müracaatları halinde bu madde hükümleri uygulanır. Bu kanun hükümlerine aykırı olarak işgalde bulunanlarla oturma hakkını kaybedenler, ilgili belediyelerce 6126 sayılı Kanunda belirtilen şekilde tahliye ettirilirler. Birinci ve ikinci fıkra uyarınca hüküm giyenler, bu kanundan bir daha faydalandırılmazlar ve borçları muacceliyet kesbeder. (Değişik beşinci fıkra: 23/1/2008-5728/318 md.) 17 nci maddede sözü geçen beyannameyi, haklı bir sebebe dayanmaksızın, zamanında vermeyenlere mahallî mülkî amir tarafından ikiyüz Türk Lirası idarî para cezası verilir.
 
+## MADDE 38 {#madde-38}
+
+(Mülga: 23/1/2008-5728/578 md.) Çeşitli hükümler:
+
 ## MADDE 39 {#madde-39}
 
-MADDE 38. (Mülga: 23/1/2008-5728/578 md.) Çeşitli hükümler: Bu kanunun Türkiye Emlak Kredi Bankasına tahmil ettiği vazifelerin ifasına karşılık olmak üzere adı geçen bankaya herhangi bir ücret ödenmez.
+Bu kanunun Türkiye Emlak Kredi Bankasına tahmil ettiği vazifelerin ifasına karşılık olmak üzere adı geçen bankaya herhangi bir ücret ödenmez.
+
+## MADDE 40 {#madde-40}
+
+Bu kanun gereğince yapılan kamulaştırmalarda 6830 sayılı İstimlak Kanununun 23 üncü maddesi uygulanmaz.
 
 ## MADDE 41 {#madde-41}
 
-MADDE 40. Bu kanun gereğince yapılan kamulaştırmalarda 6830 sayılı İstimlak Kanununun 23 üncü maddesi uygulanmaz. Bu kanunun uygulanması gereken yerlerde, diğer kanunların bu kanuna aykırı hükümleri uygulanmaz. Yürürlükten kaldırılan kanunlar:
+Bu kanunun uygulanması gereken yerlerde, diğer kanunların bu kanuna aykırı hükümleri uygulanmaz. Yürürlükten kaldırılan kanunlar:
+
+## MADDE 42 {#madde-42}
+
+6188, 7367, 5/9/1963 tarih ve 327 sayılı kanunlar yürürlükten kaldırılmıştır.
 
 ## EK MADDE 1 {#ek-madde-1}
 
-MADDE 42. 6188, 7367, 5/9/1963 tarih ve 327 sayılı kanunlar yürürlükten kaldırılmıştır. (Ek: 3/5/1985 – KHK- 247/4 md; Aynen kabul: 2/3/1988 - 3414/5 md.) 775 sayılı Gecekondu Kanununa göre yapılan hak sahipliği tespit işleminde beyan esası dikkate alınır.
+(Ek: 3/5/1985 – KHK- 247/4 md; Aynen kabul: 2/3/1988 - 3414/5 md.) 775 sayılı Gecekondu Kanununa göre yapılan hak sahipliği tespit işleminde beyan esası dikkate alınır.
 
 ## EK MADDE 2 {#ek-madde-2}
 
@@ -186,9 +206,13 @@ Bu kanunun yürürlüğe girmesinden önce, kendisine ait olmıyan ve bu kanun m
 
 Bu kanunun yürürlüğe girdiği tarihten önce gecekonduların ıslah, tasfiye ve önlenmesi ve konut yapımı amaçlariyle İmar ve İskan Bakanlığınca yapılmış ve yapılmakta olan kamulaştırma, yapı ve diğer uygulama işlerinde de bu kanun hükümleri uygulanır.
 
+## GEÇİCİ MADDE 4 {#gecici-madde-4}
+
+6188 sayılı Kanundan doğan müktesep haklar ve yükümlülükler saklıdır.
+
 ## GEÇİCİ MADDE 5 {#gecici-madde-5}
 
-GEÇİCİ MADDE 4. 6188 sayılı Kanundan doğan müktesep haklar ve yükümlülükler saklıdır. Gecekondu ıslah bölgelerinde bulunup belediyelere ait olan veya bu kanun uyarınca belediyelerin mülkiyetine geçmesi gereken arazi ve arsalar üzerinde, bu kanunun yürürlüğe girdiği tarihten önce yapılıp 16 ve 17 nci maddelere göre tesbit edilmiş bulunan gecekonduların konut olarak kullanılanlarından imar ve ıslah planları ve mevzuat icaplarına göre olduğu gibi veya değiştirilerek korunması gerekenlere, 30 uncu madde gereğince gecekondusunu tamir ve ıslah ettiği takdirde, yapılacak imar planlarına ve hazırlanacak parselasyona uygun olarak, bedeli mukabilinde tapuları verilir. Bu madde hükümlerinden faydalanacakların 25 inci maddedeki şartları haiz olmaları gerekir. Birden fazla gecekonduya sahip olanlar, bunlardan sadece seçecekleri bir tanesi için yukarıdaki hükümlerden faydalanabilirler.
+Gecekondu ıslah bölgelerinde bulunup belediyelere ait olan veya bu kanun uyarınca belediyelerin mülkiyetine geçmesi gereken arazi ve arsalar üzerinde, bu kanunun yürürlüğe girdiği tarihten önce yapılıp 16 ve 17 nci maddelere göre tesbit edilmiş bulunan gecekonduların konut olarak kullanılanlarından imar ve ıslah planları ve mevzuat icaplarına göre olduğu gibi veya değiştirilerek korunması gerekenlere, 30 uncu madde gereğince gecekondusunu tamir ve ıslah ettiği takdirde, yapılacak imar planlarına ve hazırlanacak parselasyona uygun olarak, bedeli mukabilinde tapuları verilir. Bu madde hükümlerinden faydalanacakların 25 inci maddedeki şartları haiz olmaları gerekir. Birden fazla gecekonduya sahip olanlar, bunlardan sadece seçecekleri bir tanesi için yukarıdaki hükümlerden faydalanabilirler.
 
 ## GEÇİCİ MADDE 6 {#gecici-madde-6}
 
@@ -210,23 +234,35 @@ GEÇİCİ MADDE 4. 6188 sayılı Kanundan doğan müktesep haklar ve yükümlül
 
 (Ek: 20/8/2016-6745/12 md.) (İptal birinci fıkra: Anayasa Mahkemesinin 20/12/2018 tarihli ve E.: 2016/181 K.: 2018/111 sayılı Kararı ile) (İptal birinci cümle: Anayasa Mahkemesinin 20/12/2018 tarihli ve E.: 2016/181 K.: 2018/111 sayılı Kararı ile) (İptal ikinci cümle: Anayasa Mahkemesinin 20/12/2018 tarihli ve E.: 2016/181 K.: 2018/111 sayılı Kararı ile) (İptal üçüncü cümle: Anayasa Mahkemesinin 20/12/2018 tarihli ve E.: 2016/181 K.: 2018/111 sayılı Kararı ile) Yürürlük maddeleri:
 
+## MADDE 43 {#madde-43}
+
+Bu kanun yayımı tarihinde yürürlüğe girer.
+
 ## MADDE 44 {#madde-44}
 
-MADDE 43. Bu kanun yayımı tarihinde yürürlüğe girer. Bu kanun hükümlerini Bakanlar Kurulu yürütür. 20/7/1966 TARİHLİ VE 775 SAYILI ANA KANUNA İŞLENEMEYEN HÜKÜMLER: 2/3/1988 tarihli ve 3414 sayılı Kanunun hükümleri:
+Bu kanun hükümlerini Bakanlar Kurulu yürütür. 20/7/1966 TARİHLİ VE 775 SAYILI ANA KANUNA İŞLENEMEYEN HÜKÜMLER: 2/3/1988 tarihli ve 3414 sayılı Kanunun hükümleri:
 
-## MADDE 3 {#madde-3}
+## MADDE 1 {#madde-1-2}
 
-MADDE 1. (Mülga:14/2/2020-7221/20 md.) (Birinci fıkra mülga : 23/5/2000 - 4568/5 md.) 775 sayılı Kanunun 12 nci maddesine göre kurulması öngörülen Fonların idaresi ile bu Fonlara ait her türlü hak ve vecibeler ilgili belediyelere devredilmiştir.Belediyeler bu hak, yetki ve görevleri yetkili organları eliyle kullanırlar.
+(Mülga:14/2/2020-7221/20 md.)
+
+## MADDE 3 {#madde-3-2}
+
+(Birinci fıkra mülga : 23/5/2000 - 4568/5 md.) 775 sayılı Kanunun 12 nci maddesine göre kurulması öngörülen Fonların idaresi ile bu Fonlara ait her türlü hak ve vecibeler ilgili belediyelere devredilmiştir.Belediyeler bu hak, yetki ve görevleri yetkili organları eliyle kullanırlar.
+
+## GEÇİCİ MADDE 1 {#gecici-madde-1-2}
+
+(Mülga: 22/3/2007-5609/3 md.)
 
 ## GEÇİCİ MADDE 2 {#gecici-madde-2-2}
 
-GEÇİCİ MADDE 1. (Mülga: 22/3/2007-5609/3 md.) 775 sayılı Gecekondu Kanununa göre çıkartılmış yönetmelikler bu Kanunun yürürlüğe girdiği tarihten itibaren 6 ay içerisinde Bayındırlık ve İskan Bakanlığınca yeniden düzenlenerek Resmi Gazete'de yayımlanır. Yeni yönetmelikler yürürlüğe girinceye kadar mezkur yönetmeliklerin aykırı olmayan hükümlerinin uygulanmasına devam edilir.
+775 sayılı Gecekondu Kanununa göre çıkartılmış yönetmelikler bu Kanunun yürürlüğe girdiği tarihten itibaren 6 ay içerisinde Bayındırlık ve İskan Bakanlığınca yeniden düzenlenerek Resmi Gazete'de yayımlanır. Yeni yönetmelikler yürürlüğe girinceye kadar mezkur yönetmeliklerin aykırı olmayan hükümlerinin uygulanmasına devam edilir.
 
 ## GEÇİCİ MADDE 3 {#gecici-madde-3-2}
 
 3/6/1986 tarihli ve 3296 sayılı Yetki Kanunu ile Bakanlar Kuruluna ve-rilen Kanun Hükmünde Kararname çıkarma yetkisi, 775 sayılı Gecekondu Kanunu için adı geçen Kanunla verilen süre bitimine kadar geçerlidir.
 
-## GEÇİCİ MADDE 4 {#gecici-madde-4}
+## GEÇİCİ MADDE 4 {#gecici-madde-4-2}
 
 (Ek : 29/11/2000 - 4608/2 md.; Değişik: 22/3/2007-5609/3 md.) 9/9/2000 tarihinden önce 775 sayılı Kanun ile 3414 sayılı Kanun hükümlerine göre başlatılmış olan iş ve işlemlere Toplu Konut İdaresi Başkanlığınca devam edilir. 9/9/2000 tarihinden sonra başlatılacak olan iş ve işlemleri yapmaya Toplu Konut İdaresi Başkanlığı yetkilidir.
 

@@ -46,17 +46,29 @@ ABONELİK SÖZLEŞMESİNDEN KAYNAKLANAN PARA ALACAKLARINA İLİŞKİN TAKİBİN 
 
 (1) Bu Kanunun abonelik sözleşmesinden kaynaklanan para alacaklarının takibine ilişkin hükümleri, Kanunun yürürlüğe girdiği tarihte derdest olan takipler hakkında uygulanmaz; bu takipler, açıldıkları tarihte yürürlükte bulunan hükümler uyarınca yürütülür.
 
+## MADDE 10 {#madde-10}
+
+17-(2004 sayılı Kanun ile ilgili olup yerine işlenmiştir.)
+
 ## MADDE 18 {#madde-18}
 
-MADDE 10. 17-(2004 sayılı Kanun ile ilgili olup yerine işlenmiştir.) 19- (2/7/1964 tarihli ve 492 sayılı Harçlar Kanunu ile ilgili olup yerine işlenmiştir.)
+19- (2/7/1964 tarihli ve 492 sayılı Harçlar Kanunu ile ilgili olup yerine işlenmiştir.)
+
+## MADDE 20 {#madde-20}
+
+21- (13/1/2011 tarihli ve 6102 sayılı Türk Ticaret Kanunu ile ilgili olup yerine işlenmiştir.)
 
 ## MADDE 22 {#madde-22}
 
-MADDE 20. 21- (13/1/2011 tarihli ve 6102 sayılı Türk Ticaret Kanunu ile ilgili olup yerine işlenmiştir.) 23- (7/6/2012 tarihli ve 6325 sayılı Hukuk Uyuşmazlıklarında Arabuluculuk Kanunu ile ilgili olup yerine işlenmiştir.)
+23- (7/6/2012 tarihli ve 6325 sayılı Hukuk Uyuşmazlıklarında Arabuluculuk Kanunu ile ilgili olup yerine işlenmiştir.)
+
+## MADDE 24 {#madde-24}
+
+25- (3/11/2016 tarihli ve 6754 sayılı Bilirkişilik Kanunu ile ilgili olup yerine işlenmiştir.) Yürürlük
 
 ## MADDE 26 {#madde-26}
 
-MADDE 24. 25- (3/11/2016 tarihli ve 6754 sayılı Bilirkişilik Kanunu ile ilgili olup yerine işlenmiştir.) Yürürlük (1) Bu Kanunun; a) 10, 20 ve 21 inci maddeleri 1/1/2019 tarihinde, b) 1 ila 9 uncu maddeleri, geçici 1 inci maddesi, 18 ve 19 uncu maddeleri 1/6/2019 tarihinde, c) Diğer maddeleri yayımı tarihinde, yürürlüğe girer. Yürütme
+(1) Bu Kanunun; a) 10, 20 ve 21 inci maddeleri 1/1/2019 tarihinde, b) 1 ila 9 uncu maddeleri, geçici 1 inci maddesi, 18 ve 19 uncu maddeleri 1/6/2019 tarihinde, c) Diğer maddeleri yayımı tarihinde, yürürlüğe girer. Yürütme
 
 ## MADDE 27 {#madde-27}
 

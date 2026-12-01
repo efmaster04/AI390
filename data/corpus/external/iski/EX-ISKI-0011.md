@@ -248,4 +248,8 @@ ONBEŞİNCİ BÖLÜM. Kaldırılan Hükümler, Yürürlük ve Yürütme Kaldır�
 
 ## MADDE 58 {#madde-58}
 
-Bu Yönetmelik İSKİ Genel Kurulunca kabul ve ilan edildikten sonra yürürlüğe girer. İSKİ REHBERLİK VE TEFTİŞ KURULU YÖNETMELİĞİ Yürütme MADDE 59. Bu Yönetmelik hükümlerini; Genel Müdür yürütür.
+Bu Yönetmelik İSKİ Genel Kurulunca kabul ve ilan edildikten sonra yürürlüğe girer. İSKİ REHBERLİK VE TEFTİŞ KURULU YÖNETMELİĞİ Yürütme
+
+## MADDE 59 {#madde-59}
+
+Bu Yönetmelik hükümlerini; Genel Müdür yürütür.

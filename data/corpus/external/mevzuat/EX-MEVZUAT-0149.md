@@ -70,6 +70,10 @@ BEŞİNCİ BÖLÜM. Çeşitli ve Son Hükümler Yetki ve sorumluluk (1) Bu Yöne
 
 (1) Bu Yönetmelik hükümlerini yerine getirmeyen satıcılar il/ilçe müdürlüklerince süre verilerek uyarılır. Hastalık, ölüm gibi mücbir sebep dışında verilen süre içerisinde yönetmelik hükümlerini yerine getirmeyen satıcıların çalışma izni belgeleri il/ilçe müdürlüğü tarafından iptal edilir. (2) İşletmelerde 5996 sayılı Kanun hükümlerine aykırı uygulamalar tespit edilirse Kanunun ilgili hükümlerine göre idari yaptırımlar uygulanır. Yanlış uygulama ikinci defa tespit edilirse satıcının çalışma izin belgesi iptal edilir. (3) (Mülga:RG-12/6/2020-31153) Yürürlük
 
+## MADDE 17 {#madde-17}
+
+(1) Bu Yönetmelik 31/12/2013 tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 18 {#madde-18}
 
-MADDE 17. (1) Bu Yönetmelik 31/12/2013 tarihinde yürürlüğe girer. Yürütme (Değişik:RG-18/2/2020-31043) (1) Bu Yönetmelik hükümlerini Tarım ve Orman Bakanı yürütür. Ekleri için tıklayınız. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 18/1/2012 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 18/2/2020 2. 12/6/2020
+(Değişik:RG-18/2/2020-31043) (1) Bu Yönetmelik hükümlerini Tarım ve Orman Bakanı yürütür. Ekleri için tıklayınız. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 18/1/2012 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 18/2/2020 2. 12/6/2020

@@ -82,6 +82,10 @@ BEŞİNCİ BÖLÜM. Çeşitli ve Son Hükümler İdari yaptırım (1) Bu Yönetm
 
 (1) 8 inci maddenin birinci fıkrasının (g) bendi, teminata ilişkin usul ve esaslar ile teminatın miktarı Bakanlıkça belirlenene kadar uygulanmaz. Yürürlük
 
+## MADDE 15 {#madde-15}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 16 {#madde-16}
 
-MADDE 15. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Çevre ve Şehircilik Bakanı yürütür. Ekleri için tıklayınız. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 9/10/2021 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 27/1/2022 2. 1/9/2022 3. 24/11/2022
+(1) Bu Yönetmelik hükümlerini Çevre ve Şehircilik Bakanı yürütür. Ekleri için tıklayınız. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 9/10/2021 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 27/1/2022 2. 1/9/2022 3. 24/11/2022

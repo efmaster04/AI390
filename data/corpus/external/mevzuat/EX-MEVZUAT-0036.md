@@ -202,6 +202,10 @@ YEDİNCİ BÖLÜM. Çeşitli ve Son Hükümler Komite işlemleri (1) Bakanlık K
 
 (1) Bakanlık, bu Yönetmeliğin yayımı tarihinden önce piyasaya arz edilmekle birlikte, bu Yönetmelik hükümlerine de uygun olan ve 31/1/2007 tarihli ve 26420 sayılı Resmî Gazete’de yayımlanan Asansör Yönetmeliği (95/16/AT) kapsamında yer alan asansörlerin hizmete sunulmasını veya asansör güvenlik aksamlarının piyasada bulundurulmasını engellemez. (2) 31/1/2007 tarihli ve 26420 sayılı Resmî Gazete’de yayımlanan Asansör Yönetmeliği (95/16/AT) kapsamında onaylanmış kuruluş tarafından düzenlenen sertifika veya karar, bu Yönetmelik kapsamında da Bakanlık tarafından geçerli sayılır. Yürürlük
 
+## MADDE 48 {#madde-48}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 49 {#madde-49}
 
-MADDE 48. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Bilim, Sanayi ve Teknoloji Bakanı yürütür. Ekleri için tıklayınız.
+(1) Bu Yönetmelik hükümlerini Bilim, Sanayi ve Teknoloji Bakanı yürütür. Ekleri için tıklayınız.

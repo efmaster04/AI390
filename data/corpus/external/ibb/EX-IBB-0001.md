@@ -66,9 +66,13 @@ DÖRDÜNCÜ KISIM. Çeşitli Hükümler Uygulanacak Hükümler: 14.01 Ruhsat sü
 
 13.10.2006 tarih, 1894 numaralı Meclis Kararı ile kabul edilen 01.11.2006 tarihinde yayımlanarak 17.12.1993 tarih ve 1063 sayılı Meclis Kararı ile yürürlüğe giren İstanbul Otopark Yönetmeliği ve bu yönetmelikle ilgili İ.B.B. Meclis Kararı ile yapılan düzenlemeler bu Yönetmeliğin yürürlüğe girdiği tarihten itibaren yürürlükten kalkar. Yürürlük:
 
+## MADDE 16 {#madde-16}
+
+Bu Yönetmelik, Büyükşehir Belediye Meclisinde kabul edilerek yayımlandığı tarihte yürürlüğe girer. Yürütme:
+
 ## MADDE 17 {#madde-17}
 
-MADDE 16. Bu Yönetmelik, Büyükşehir Belediye Meclisinde kabul edilerek yayımlandığı tarihte yürürlüğe girer. Yürütme: Bu Yönetmelik hükümlerini Büyükşehir Belediye Başkanlığı ve İlçe ve İlk Kademe Belediye Başkanlıkları yürütür.
+Bu Yönetmelik hükümlerini Büyükşehir Belediye Başkanlığı ve İlçe ve İlk Kademe Belediye Başkanlıkları yürütür.
 
 ## GEÇİCİ MADDE 1 {#gecici-madde-1}
 

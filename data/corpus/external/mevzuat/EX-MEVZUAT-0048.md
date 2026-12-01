@@ -6,9 +6,13 @@
 
 ERZURUM BÜYÜKŞEHİR BELEDİYESİ İMAR YÖNETMELİĞİ BİRİNCİ BÖLÜM. Başlangıç Hükümleri Amaç (1) Bu Yönetmeliğin amacı; Erzurum Büyükşehir Belediyesi sınırları içerisinde plan, fen, sağlık ve sürdürülebilir çevre şartlarına uygun yapı ve yapılaşma ile projelendirmeye ve denetime ilişkin usul ve esasları belirlemektir. Kapsam
 
+## MADDE 2 {#madde-2}
+
+(1) Bu Yönetmelik, uygulama imar planı bulunan alanları kapsar. Dayanak
+
 ## MADDE 3 {#madde-3}
 
-MADDE 2. (1) Bu Yönetmelik, uygulama imar planı bulunan alanları kapsar. Dayanak (1) Bu Yönetmelik, 3/5/1985 tarihli ve 3194 sayılı İmar Kanunu, 1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesinin altıncı kısmının dördüncü bölüm hükümleri ile 3/7/2017 tarihli ve 30113 sayılı Resmî Gazete’de yayımlanan Planlı Alanlar İmar Yönetmeliğinin 69 uncu maddesi hükümlerine dayanılarak hazırlanmıştır. Tanımlar
+(1) Bu Yönetmelik, 3/5/1985 tarihli ve 3194 sayılı İmar Kanunu, 1 sayılı Cumhurbaşkanlığı Teşkilatı Hakkında Cumhurbaşkanlığı Kararnamesinin altıncı kısmının dördüncü bölüm hükümleri ile 3/7/2017 tarihli ve 30113 sayılı Resmî Gazete’de yayımlanan Planlı Alanlar İmar Yönetmeliğinin 69 uncu maddesi hükümlerine dayanılarak hazırlanmıştır. Tanımlar
 
 ## MADDE 4 {#madde-4}
 
@@ -142,9 +146,13 @@ BEŞİNCİ BÖLÜM. Yapılara İlişkin Hükümler Yapı ünite fonksiyonlarına
 
 (1) Bu Yönetmelikte belirtilen, a) Çok yüksek yapılarda 30 m3’ten, b) Umumi binalar ve yüksek katlı yapılarda 15 m3’ten, c) Diğer binalarda 5 m3’ten, az olmamak üzere yapının kullanma amacı, günlük su ihtiyacı, seçilen yangın söndürme sistemi gibi kriterler ile ulusal ve uluslararası standartlara uyulmak ve gerekli drenaj ve yalıtım tedbirleri alınmak şartıyla hacmi belirlenen su deposu bulundurulması zorunludur. (2) Konut binalarında 10 bağımsız bölüm için 3 m3 su deposu bulundurulması zorunlu olup; sonraki artan her bağımsız bölüm için su deposu hacmi 0.50 m3 arttırılır. Su deposunun hacminin daha fazla yapılmasında ilgili idaresi yetkilidir. (3) Tüm binalarda cazibeli akımın mümkün olmadığı durumlarda hidrofor ve gerekli teçhizat konulması zorunludur. (4) Su depoları ve hidrofor, gerekli drenaj ve yalıtım tedbirleri alınarak binanın bodrum ya da çatı katında tertiplenebileceği gibi, aynı koşulları taşımak şartıyla, bina alanı dışında ön, yan ve arka bahçelerde toprağa gömülü şekilde de yerleştirilebilir. (5) Su depoları, taşıyıcı sistemden bağımsız olarak betonarme, paslanmaz çelik veya sıhhi şartlara uygun benzeri malzemeden yapılır. Fosseptikler
 
+## MADDE 37 {#madde-37}
+
+(1) Fosseptiklere ilişkin olarak Planlı Alanlar İmar Yönetmeliğinin 37 nci maddesi uygulanır. Korkuluklar
+
 ## MADDE 38 {#madde-38}
 
-MADDE 37. (1) Fosseptiklere ilişkin olarak Planlı Alanlar İmar Yönetmeliğinin 37 nci maddesi uygulanır. Korkuluklar (1) Binalarda; balkon, teras, galeri boşluğu, sahanlıkların boş kenarları 1'den fazla basamağı bulunan açık merdivenlerde ve rampalarda, istinat duvarı üstünde, 0.50 metreden daha aşağıda veya yukarıda teşekkül etmiş bahçelerde, 1.10 metreden düşük düzenlenmiş bahçe duvarlarında, bulunduğu katın taban döşemesinden itibaren kotu 0.90 metreden az olan pencere boşluklarında, döşeme kotundan itibaren en az 1.10 metre yüksekliğe kadar teknik gereklere ve standartlara uygun olarak korkuluk yapılması mecburidir. (2) Bina son kat açık teraslarında düzenlenen korkulukların ve parapetlerin 1.10 metresi bina yüksekliğinden sayılmaz. (3) Korkuluklar, kırılmaz veya kırıldığında dağılmayan malzemeden ve insan çarpması dâhil, tasarım yüklerini karşılayacak taşıyıcı malzeme ve montaj sistemleri ile yapılır. (4) Korkuluklar düşme, kayma, yuvarlanma gibi sebeplerle insanların can güvenliğini tehlikeye atacak boşluklar içermeyecek şekilde düzenlenir. Boşluklarda, yük altındaki deformasyonlar da dâhil, en fazla 0.10 metre çapında geçişe izin verilir. (5) Otopark rampası yan duvarları, rampa dış tarafındaki tabii zeminden en az 90 cm yükseklikte olmalıdır. Bu yükseklik korkulukla da sağlanabilir. Kapı ve pencereler
+(1) Binalarda; balkon, teras, galeri boşluğu, sahanlıkların boş kenarları 1'den fazla basamağı bulunan açık merdivenlerde ve rampalarda, istinat duvarı üstünde, 0.50 metreden daha aşağıda veya yukarıda teşekkül etmiş bahçelerde, 1.10 metreden düşük düzenlenmiş bahçe duvarlarında, bulunduğu katın taban döşemesinden itibaren kotu 0.90 metreden az olan pencere boşluklarında, döşeme kotundan itibaren en az 1.10 metre yüksekliğe kadar teknik gereklere ve standartlara uygun olarak korkuluk yapılması mecburidir. (2) Bina son kat açık teraslarında düzenlenen korkulukların ve parapetlerin 1.10 metresi bina yüksekliğinden sayılmaz. (3) Korkuluklar, kırılmaz veya kırıldığında dağılmayan malzemeden ve insan çarpması dâhil, tasarım yüklerini karşılayacak taşıyıcı malzeme ve montaj sistemleri ile yapılır. (4) Korkuluklar düşme, kayma, yuvarlanma gibi sebeplerle insanların can güvenliğini tehlikeye atacak boşluklar içermeyecek şekilde düzenlenir. Boşluklarda, yük altındaki deformasyonlar da dâhil, en fazla 0.10 metre çapında geçişe izin verilir. (5) Otopark rampası yan duvarları, rampa dış tarafındaki tabii zeminden en az 90 cm yükseklikte olmalıdır. Bu yükseklik korkulukla da sağlanabilir. Kapı ve pencereler
 
 ## MADDE 39 {#madde-39}
 
@@ -214,13 +222,13 @@ ALTINCI BÖLÜM. Projeler ve Yapı İzin Belgeleri Proje ve yapı izin belgeleri
 
 YEDİNCİ BÖLÜM. Denetime Dair Hükümler Bakanlığın denetim yetkisi (1) Bakanlığın denetim yetkisine ilişkin hususlarda Planlı Alanlar İmar Yönetmeliğinin 67 nci maddesine uyulur. Fenni mesuliyet
 
-## SEKİZİNCİ BÖLÜM {#sekizinci-bolum}
+## MADDE 56 {#madde-56}
 
-MADDE 56. (1) Fenni mesuliyet hizmetlerine ilişkin hususlarda Planlı Alanlar İmar Yönetmeliğinin 68 inci maddesine uyulur. Yönetmeliğin Uygulanmasına İlişkin Esaslar Yönetmeliğin uygulanmasına ilişkin esaslar
+(1) Fenni mesuliyet hizmetlerine ilişkin hususlarda Planlı Alanlar İmar Yönetmeliğinin 68 inci maddesine uyulur.
 
 ## MADDE 57 {#madde-57}
 
-(1) Yönetmeliğin uygulanmasına ilişkin esaslar hakkında Planlı Alanlar İmar Yönetmeliğinin 69 uncu maddesine uyulur. (2) Bu Yönetmelik kapsamında düzenlenmesi gereken taahhütnameler, tutanaklar, yapı denetim defteri, yapı tatil zaptı, yapı kullanma izin belgesi formu ve yapı ruhsatı formu hakkında Planlı Alanlar İmar Yönetmeliğinin eklerinde yer alan örnekler ve formlar kullanılır.
+SEKİZİNCİ BÖLÜM. Yönetmeliğin Uygulanmasına İlişkin Esaslar Yönetmeliğin uygulanmasına ilişkin esaslar (1) Yönetmeliğin uygulanmasına ilişkin esaslar hakkında Planlı Alanlar İmar Yönetmeliğinin 69 uncu maddesine uyulur. (2) Bu Yönetmelik kapsamında düzenlenmesi gereken taahhütnameler, tutanaklar, yapı denetim defteri, yapı tatil zaptı, yapı kullanma izin belgesi formu ve yapı ruhsatı formu hakkında Planlı Alanlar İmar Yönetmeliğinin eklerinde yer alan örnekler ve formlar kullanılır.
 
 ## GEÇİCİ MADDE 1 {#gecici-madde-1}
 
@@ -238,6 +246,10 @@ DOKUZUNCU BÖLÜM. Çeşitli ve Son Hükümler Bakanlık denetçilerinin yetkile
 
 (1) Mevcut haberleşme istasyonları hakkında Planlı Alanlar İmar Yönetmeliğinin geçici 4 üncü maddesine uyulur. Yürürlük
 
+## MADDE 58 {#madde-58}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 59 {#madde-59}
 
-MADDE 58. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Erzurum Büyükşehir Belediye Başkanı yürütür.
+(1) Bu Yönetmelik hükümlerini Erzurum Büyükşehir Belediye Başkanı yürütür.

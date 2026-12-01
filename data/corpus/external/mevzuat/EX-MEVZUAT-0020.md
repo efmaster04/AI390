@@ -106,6 +106,10 @@ YEDİNCİ BÖLÜM. Çeşitli ve Son Hükümler Yürürlükten kaldırılan yöne
 
 (1) Bu Yönetmelik çerçevesinde verilecek müzik yayın izni ve eğitim yetkinlik belgesine ilişkin usul ve esaslar Bakanlıkça bu Yönetmeliğin yayımı tarihinden itibaren 6 ay içerisinde belirlenir. Yürürlük
 
+## MADDE 22 {#madde-22}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 23 {#madde-23}
 
-MADDE 22. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Çevre, Şehircilik ve İklim Değişikliği Bakanı yürütür. Ekleri için tıklayınız.
+(1) Bu Yönetmelik hükümlerini Çevre, Şehircilik ve İklim Değişikliği Bakanı yürütür. Ekleri için tıklayınız.

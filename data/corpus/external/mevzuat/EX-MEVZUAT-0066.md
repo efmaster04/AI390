@@ -102,6 +102,10 @@ Büyükşehir belediyesi sınırları dahilinde arsa, konut ve işyeri üretilme
 
 Belediyeler, 3/5/1985 tarihli ve 3194 sayılı İmar Kanunu ve bu Kanuna dayanılarak çıkarılan yönetmelikler ile bu Yönetmelik hükümlerine aykırı olmamak kaydıyla arsa, konut ve işyeri üretimi, tahsisi, satışı ve kiralanmasına ilişkin diğer hususları belediye meclisi kararı ile çıkaracakları yönetmelikle düzenlerler. Yürürlük
 
+## MADDE 25 {#madde-25}
+
+Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 26 {#madde-26}
 
-MADDE 25. Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (Değişik:RG-3/10/2013-28784) Bu Yönetmelik hükümlerini (Mülga ibare:RG-23/5/2019-30782) (…) Çevre ve Şehircilik Bakanı yürütür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 29/9/2005 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 23/5/2019 2.
+(Değişik:RG-3/10/2013-28784) Bu Yönetmelik hükümlerini (Mülga ibare:RG-23/5/2019-30782) (…) Çevre ve Şehircilik Bakanı yürütür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 29/9/2005 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 23/5/2019 2.

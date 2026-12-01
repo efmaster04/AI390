@@ -78,6 +78,10 @@ DÖRDÜNCÜ BÖLÜM. Çeşitli ve Son Hükümler Önlemler ve idari yaptırımla
 
 (1) Bu Yönetmeliğin yayımı tarihinden önce PGD faaliyeti başlamış ancak neticelendirilmemiş asansöre ilişkin işlemler, 18 inci madde ile yürürlükten kaldırılan Yönetmelik hükümleri kapsamında yürütülür. Ancak, idari yaptırım kararlarını uygulama yetkisi bu Yönetmelik ile yetkili bulunanlardadır. Yürürlük
 
+## MADDE 19 {#madde-19}
+
+(1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 20 {#madde-20}
 
-MADDE 19. (1) Bu Yönetmelik yayımı tarihinde yürürlüğe girer. Yürütme (1) Bu Yönetmelik hükümlerini Sanayi ve Teknoloji Bakanı yürütür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 11/3/2022 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 12/8/2025
+(1) Bu Yönetmelik hükümlerini Sanayi ve Teknoloji Bakanı yürütür. Yönetmeliğin Yayımlandığı Resmî Gazete’nin Tarihi Sayısı 11/3/2022 Yönetmelikte Değişiklik Yapan Yönetmeliklerin Yayımlandığı Resmî Gazetelerin Tarihi Sayısı 1. 12/8/2025

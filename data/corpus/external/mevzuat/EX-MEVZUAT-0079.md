@@ -30,9 +30,13 @@ BELEDİYE GELİRLERİ KANUNU GENEL TEBLİĞİ (SERİ NO: 51) Amaç ve kapsam (1)
 
 (1) 2464 sayılı Kanunun mükerrer 44 üncü maddesinin onikinci fıkrasında, "Cumhurbaşkanı; beşinci fıkradaki tarifede yer alan bina gruplarını belirlemeye ve bu maddenin dördüncü ve beşinci fıkralarında yer alan tutarları yöreler, belediyelerin nüfusları ve bina grupları itibarıyla ayrı ayrı dörtte birine kadar indirmeye veya yarısına kadar artırmaya yetkilidir." hükmü yer almaktadır. (2) Bu hükmün verdiği yetkiye dayanılarak yürürlüğe konulan 13/12/2005 tarihli ve 2005/9817 sayılı Bakanlar Kurulu Kararının ekindeki Kararın 7 nci maddesine göre; konut, işyeri ve diğer şekilde kullanılan binalar için belirlenen tutarlar, büyükşehir belediye sınırları içinde bulunanlar hariç olmak üzere kalkınmada öncelikli yörelerdeki belediyeler ile nüfusu 5.000'den az olan belediyelerde %50 indirimli olarak uygulanacaktır. (3) Buna göre, kalkınmada öncelikli yörelerdeki belediyeler ile nüfusu 5.000'den az olan belediyelerde bulunan konutlara ait çevre temizlik vergisi su tüketim miktarı esas alınmak suretiyle metreküp başına 14 kuruş olarak hesaplanacak; işyeri ve diğer şekillerde kullanılan binalara ait çevre temizlik vergisi tutarları ise aşağıdaki tarifeye göre hesaplanacaktır. Yürürlük Bina Grupları Bina Dereceleri ve Yıllık Vergi Tutarları (TL) 1. Derece 2. Derece 3. Derece 4. Derece 5. Derece 1. Grup 1.750 1.350 1.100 2. Grup 1.100 3. Grup 4. Grup 5. Grup 6. Grup 7. Grup
 
+## MADDE 6 {#madde-6}
+
+(1) Bu Tebliğ 1/1/2019 tarihinde yürürlüğe girer. Yürütme
+
 ## MADDE 7 {#madde-7}
 
-MADDE 6. (1) Bu Tebliğ 1/1/2019 tarihinde yürürlüğe girer. Yürütme (1) Bu Tebliğ hükümlerini Hazine ve Maliye Bakanı yürütür. (b) Büyükşehir belediyelerinde uygulanacak çevre temizlik vergisi tarifesi: 2464 sayılı Kanunun mükerrer 44 üncü maddesinin beşinci fıkrasına göre, büyükşehir belediyelerinde çevre temizlik vergisi, diğer belediyelerde uygulanan çevre temizlik vergisi tutarları %25 artırılarak hesaplanacaktır. Buna göre büyükşehir belediyelerinde uygulanacak olan çevre temizlik vergisi tarifesi aşağıda yer almaktadır. İndirimli çevre temizlik vergisi uygulaması
+(1) Bu Tebliğ hükümlerini Hazine ve Maliye Bakanı yürütür. (b) Büyükşehir belediyelerinde uygulanacak çevre temizlik vergisi tarifesi: 2464 sayılı Kanunun mükerrer 44 üncü maddesinin beşinci fıkrasına göre, büyükşehir belediyelerinde çevre temizlik vergisi, diğer belediyelerde uygulanan çevre temizlik vergisi tutarları %25 artırılarak hesaplanacaktır. Buna göre büyükşehir belediyelerinde uygulanacak olan çevre temizlik vergisi tarifesi aşağıda yer almaktadır. İndirimli çevre temizlik vergisi uygulaması
 
 ## MADDE 5 {#madde-5-2}
 
@@ -40,4 +44,4 @@ MADDE 6. (1) Bu Tebliğ 1/1/2019 tarihinde yürürlüğe girer. Yürütme (1) Bu
 
 ## MADDE 7 {#madde-7-2}
 
-MADDE 6. (1) Bu Tebliğ 1/1/2019 tarihinde yürürlüğe girer. Yürütme (1) Bu Tebliğ hükümlerini Hazine ve Maliye Bakanı yürütür.
+(1) Bu Tebliğ hükümlerini Hazine ve Maliye Bakanı yürütür.
