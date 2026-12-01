@@ -81,8 +81,10 @@ def test_import_sections_and_manifest(tmp_path):
     main(["--manifest", str(manifest), "--output-dir", str(root)])
     docs = load_external(root)
     assert len(docs) == 2
-    assert [p.text for p in docs[0].passages] == ["Giriş.", "İlk kural.", "Son kural."]
-    assert [p.passage_id.split("#")[1] for p in docs[1].passages] == ["birinci-bolum", "madde-5", "2-hizmetler"]
+    assert [p.text for p in docs[0].passages] == ["Giriş.", "İlk kural.", "İlk kural.", "Son kural."]
+    assert [p.passage_id.split("#")[1] for p in docs[1].passages] == [
+        "birinci-bolum", "madde-5", "madde-6", "2-hizmetler",
+    ]
     with pytest.raises(FileExistsError):
         import_file(source, META, root)
     windows = split_sections(" ".join(f"word{i}" for i in range(811)))
@@ -132,3 +134,13 @@ def test_short_article_keeps_its_own_heading():
     assert sections[0].startswith("## MADDE 1") and "BİRİNCİ BÖLÜM" in sections[0] and "Kısa hüküm." in sections[0]
     assert sections[1].startswith("## MADDE 2") and "Kısa hüküm." not in sections[1]
     assert sections[2].startswith("## MADDE 3") and sections[2].rstrip().endswith("Yürürlük.")
+
+
+def test_repealed_articles_and_exact_nonarticle_duplicates():
+    sections = split_sections(
+        "Madde 4 – Mülga.\nMadde 5 – Mülga.\nMadde 5 – Mülga.\n"
+        "# Bir\nAynı.\n# İki\nAynı.\n# Bir\nAynı."
+    )
+    assert [s.splitlines()[0].split("{#")[1][:-1] for s in sections] == [
+        "madde-4", "madde-5", "madde-5-2", "bir", "iki",
+    ]

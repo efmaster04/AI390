@@ -4,6 +4,7 @@ from pathlib import Path
 import pytest
 
 from scripts import prepare_external
+from scripts.import_external import split_sections
 from src.rag.external import FIELDS, load_external, validate_meta
 
 
@@ -176,3 +177,57 @@ def test_contents_followed_by_plan_without_article_headings(separator):
     raw = ("İÇİNDEKİLER\nMADDE NO SAYFA NO\nA. Amaç 2\nB. Kapsam 3-5\n"
            + separator + "HAVZA KORUMA PLANI\nA. AMAÇ\nPlan koruma bölgesini tanımlar.\n")
     assert prepare_external.clean_text(raw) == "HAVZA KORUMA PLANI A. AMAÇ Plan koruma bölgesini tanımlar.\n"
+
+
+def test_article_subtitles_follow_their_article():
+    raw = ("Amaç\nMadde 1- İlk hüküm.\nKapsam\nMadde 2- İkinci hüküm.\n"
+           "Sınırların\ntespiti[5]\nMadde 3- Üçüncü hükümde\n"
+           "devam eden\nbir cümle\nMadde 4- Son hüküm.")
+    assert prepare_external.clean_text(raw).splitlines() == [
+        "MADDE 1 - Amaç. İlk hüküm.", "MADDE 2 - Kapsam. İkinci hüküm.",
+        "MADDE 3 - Sınırların tespiti[5]. Üçüncü hükümde devam eden bir cümle",
+        "MADDE 4 - Son hüküm.",
+    ]
+
+
+@pytest.mark.parametrize("label", ["Gecici", "Geçiçi"])
+def test_variant_provisional_article_keeps_anchor(label):
+    raw = f"MADDE 5 – Asıl hüküm.\n{label} Madde 5 – Geçiş."
+    assert split_sections(prepare_external.clean_text(raw)) == [
+        "## MADDE 5 {#madde-5}\n\nAsıl hüküm.",
+        "## GEÇİCİ MADDE 5 {#gecici-madde-5}\n\nGeçiş.",
+    ]
+
+
+def test_amendment_table_is_removed_before_splitting():
+    raw = ("Ek Madde 2- Gerçek hüküm.\nMadde 87- Son hüküm.\nEkler için\ntıklayınız.\n"
+           "5393\nSAYILI KANUNA EK VE DEĞİŞİKLİK GETİREN MEVZUATIN VEYA\n"
+           "ANAYASA MAHKEMESİ KARARLARININ YÜRÜRLÜĞE GİRİŞ\nTARİHLERİNİ GÖSTERİR TABLO\n"
+           "Ek Madde 2\n18/4/2007\n[1] Açıklama.")
+    assert prepare_external.clean_text(raw).splitlines() == [
+        "EK MADDE 2 - Gerçek hüküm.", "MADDE 87 - Son hüküm.",
+    ]
+
+
+def test_editorial_footnotes_only_removed_at_end():
+    raw = ("MADDE 15 – Son hüküm.\n______________\n(1) 18/3/2010 tarihli ve "
+           "27525 sayılı Resmi Gazete’de yayımlanmıştır.")
+    assert prepare_external.clean_text(raw) == "MADDE 15 – Son hüküm.\n"
+    for annex in ("EK–1", "EK- IV", "Ek"):
+        assert "Tarifeler uygulanır." in prepare_external.clean_text(raw + f"\n{annex}\nTarifeler uygulanır.")
+
+
+def test_pdf_header_spanning_contents_and_parenthesized_article():
+    title = "İSKİ TARİFE YÖNETMELİĞİ"
+    raw = (f"İÇİNDEKİLER\n13. Bir tarife 5\n2\n{title}\n14. Başka tarife 6\n"
+           f"MADDE 13- Ücret alınır.\nMADDE (14)- Bu tarife\n3\n{title}\nuygulanır.")
+    assert split_sections(prepare_external.clean_text(raw)) == [
+        "## MADDE 13 {#madde-13}\n\nÜcret alınır.", "## MADDE 14 {#madde-14}\n\nBu tarife uygulanır.",
+    ]
+
+
+def test_chapter_context_precedes_the_titled_article():
+    raw = "BİRİNCİ BÖLÜM\nGenel hükümler\nAmaç\nMadde 1- " + "Hüküm sürer. " * 155
+    chapter, article = split_sections(prepare_external.clean_text(raw))
+    assert "Genel hükümler" in chapter
+    assert article.startswith("## MADDE 1 {#madde-1}\n\nAmaç. Hüküm sürer.")
