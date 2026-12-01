@@ -115,6 +115,11 @@ class FakeMunicipalAPI:
             )
         return dict(row)
 
+    def require_neighborhood(self, neighborhood):
+        names = [row[0] for row in self._db.execute("SELECT name FROM neighborhoods ORDER BY id")]
+        if _fold_neighborhood(neighborhood.strip()) not in {_fold_neighborhood(name) for name in names}:
+            raise ApiError("not_found", "Unknown neighborhood.", "Valid neighborhoods: " + ", ".join(names))
+
     def list_collection_schedule(self, neighborhood, waste_type=None) -> list[dict]:
         return [
             dict(row) for row in self._db.execute(
@@ -317,10 +322,15 @@ class FakeMunicipalAPI:
             "target_hours": TARGET_HOURS[payload["urgency"]],
         }
 
-    def snapshot(self) -> dict:
+    def snapshot(self, *, all_tables=False) -> dict:
         """Return stable table contents for tests and evaluation."""
-        return {
+        state = {
             "tickets": [dict(row) for row in self._db.execute("SELECT * FROM tickets ORDER BY ticket_id")],
             "ticket_drafts": [dict(row) for row in self._db.execute("SELECT * FROM ticket_drafts ORDER BY draft_id")],
             "audit_log": [dict(row) for row in self._db.execute("SELECT * FROM audit_log ORDER BY id")],
         }
+        if all_tables:
+            for table in ("departments", "neighborhoods", "collection_schedule", "facilities",
+                          "fees_2026", "ticket_updates"):
+                state[table] = [dict(row) for row in self._db.execute(f"SELECT * FROM {table} ORDER BY 1")]
+        return state

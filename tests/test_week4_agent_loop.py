@@ -163,3 +163,13 @@ def test_lookup_can_cite_id_and_correct_an_invented_id():
                     final(f"Ticket {TICKET} is open."))
     result = AgentSession(script, Registry(), language="en").run_turn("Check my ticket")
     assert result["stop_reason"] == "final" and result["answer"] == f"Ticket {TICKET} is open."
+
+
+def test_citizen_reference_can_be_repeated_but_cannot_prove_creation():
+    ref = "YV-2026-000999"
+    script = Script(final("Lütfen son dört haneyi paylaşın."), final(f"{ref} için kayıt bulamadım."),
+                    final(f"Created ticket {ref}"), final(f"Created ticket {ref}"))
+    session = AgentSession(script, Registry())
+    session.run_turn(f"{ref} kaydımı sorgulayın.")
+    assert session.run_turn("0000")["stop_reason"] == "final"
+    assert session.run_turn("Create it.")["stop_reason"] == "invalid_output"

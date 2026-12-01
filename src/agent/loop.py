@@ -79,6 +79,7 @@ class AgentSession:
         self.pending = set()
         self.confirmed = set()
         self.looked_up = set()
+        self.citizen_ticket_ids = set()
 
     def _record_result(self, tool, args, obs, created):
         if obs["ok"]:
@@ -102,6 +103,7 @@ class AgentSession:
 
     def run_turn(self, user_text: str) -> dict:
         started = self.clock()
+        self.citizen_ticket_ids.update(ref.upper() for ref in TICKET.findall(user_text))
         lang = _language(user_text, self.language)
         self.registry.context.user_turn_index = len(self.turns) + 1
         steps = []
@@ -132,7 +134,8 @@ class AgentSession:
                     "prompt_chars_without_trimming": len(self.system) + full_size,
                     "trimmed_results": trimmed, "raw_output": None, "action": None,
                     "tool": None, "args": None, "observation": None, "input_tokens": 0,
-                    "output_tokens": 0, "elapsed_s": 0.0}
+                    "output_tokens": 0, "reported_input_tokens": None,
+                    "reported_output_tokens": None, "elapsed_s": 0.0}
             stop = resource_limit()
             if stop:
                 break
@@ -153,6 +156,7 @@ class AgentSession:
             step["raw_output"] = raw
             for key, size in (("input_tokens", step["prompt_chars"]), ("output_tokens", len(raw or ""))):
                 count = response.get(key)
+                step["reported_" + key] = count
                 step[key] = size // 4 if count is None else count
             input_tokens += step["input_tokens"]
             output_tokens += step["output_tokens"]
@@ -166,8 +170,8 @@ class AgentSession:
                     answer = action["answer"]
                     allowed = self.confirmed.copy()
                     if not CREATION.search(answer):
-                        allowed.update(self.looked_up)
-                    unsupported = set(TICKET.findall(answer)) - allowed
+                        allowed.update(self.looked_up, self.citizen_ticket_ids)
+                    unsupported = {ref.upper() for ref in TICKET.findall(answer)} - allowed
                     if unsupported:
                         ticket = sorted(unsupported)[0]
                         raise ValueError(f"Unsupported ticket ID or creation claim for {ticket}. "

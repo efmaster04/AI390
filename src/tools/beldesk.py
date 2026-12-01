@@ -44,8 +44,11 @@ def _query_city_data(args, context):
         if not neighborhood or not neighborhood.strip():
             raise ApiError("invalid_arguments", "A neighborhood is required for collection schedules.",
                            "Ask the citizen for their neighborhood and pass it as neighborhood.")
+        context.api.require_neighborhood(neighborhood)
         rows = context.api.list_collection_schedule(neighborhood, waste_type=filter_value)
     elif dataset == "facilities":
+        if neighborhood is not None:
+            context.api.require_neighborhood(neighborhood)
         rows = context.api.list_facilities(facility_type=filter_value, neighborhood=neighborhood)
     else:
         rows = context.api.list_fees(keyword=filter_value)
