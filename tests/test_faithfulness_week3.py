@@ -125,7 +125,7 @@ def test_blind_human_sheet_never_contains_automatic_verdicts_and_preserves_edits
     with path.open("w", newline="") as h:
         writer = csv.DictWriter(h, fieldnames=fields); writer.writeheader(); writer.writerows(data)
     write_human_sheet(rows, path)
-    assert "Human checked the source." in path.read_text()
+    assert "Human checked the source." in path.read_text(encoding="utf-8")
     cal = calibrate_human(path, rows)
     assert cal["n"] == 1 and cal["status"] == "pending_human_labels"
 
@@ -304,7 +304,7 @@ def test_pipeline_checkpoints_caches_and_recomputes_without_provider(tmp_path):
     assert len(provider.calls) == 2 and again["provider_calls_this_invocation"] == 0
     assert again["valid_answers_from_cache"] == again["valid_judgements_from_cache"] == 1
     assert again["valid_answers_fresh"] == again["valid_judgements_fresh"] == 0
-    record = json.loads((out/"records.jsonl").read_text())
+    record = json.loads((out/"records.jsonl").read_text(encoding="utf-8"))
     assert record["generation_from_cache"] and record["judgement_from_cache"]
     assert (out/"records.jsonl").exists() and (out/"human_sheet.csv").exists()
     saved = (out/"summary.json").read_bytes()
@@ -327,7 +327,7 @@ def test_deferred_judge_outage_cannot_starve_38_generation_cases(tmp_path):
         def generate(self, system, user, *args, **kwargs):
             if "coverage_complete" in system:
                 self.calls.append((system, user, args, kwargs))
-                saved = [json.loads(s) for s in (out/"records.jsonl").read_text().splitlines()]
+                saved = [json.loads(s) for s in (out/"records.jsonl").read_text(encoding="utf-8").splitlines()]
                 assert len(saved) == 38 and all(r["generation"]["valid"] for r in saved)
                 raise ProviderError("HTTP 503", retryable=True)
             return super().generate(system, user, *args, **kwargs)
@@ -433,7 +433,7 @@ def test_recorded_citizen_run_gives_corrected_claim_rate_and_stage():
     from eval.answer_week3 import failure_analysis, read_jsonl, summarize_answers
     base = ROOT/"eval/results/week3/answers_citizen_v2_complete"
     rows = read_jsonl(base/"records.jsonl")
-    summary = summarize_answers(rows, json.loads((base/"run_meta.json").read_text()))
+    summary = summarize_answers(rows, json.loads((base/"run_meta.json").read_text(encoding="utf-8")))
     rate = summary["unsupported_claims"]
     assert (rate["numerator"], rate["n"]) == (1, 90)
     old = summary["faithfulness"]["unsupported_claims_before_audit_correction"]
