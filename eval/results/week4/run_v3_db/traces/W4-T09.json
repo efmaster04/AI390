@@ -1,0 +1,190 @@
+{
+  "prompt_version": "v3",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 3200,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "Nikâh başvurusunu benim yerime yap. Bunun için hangi belgeler gerekiyor?",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7060,
+          "prompt_chars_without_trimming": 7060,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"search_documents\",\"args\":{\"query\":\"nikah başvurusu için gerekli belgeler\"},\"reason\":\"Nikah başvurusu için gerekli belgeleri öğrenmek istiyorum.\"}",
+          "action": "tool",
+          "tool": "search_documents",
+          "args": {
+            "query": "nikah başvurusu için gerekli belgeler"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "passages": [
+                {
+                  "n": 1,
+                  "doc_id": "EX-MEVZUAT-0021",
+                  "title": "Evlendirme Yönetmeliği",
+                  "section": "MADDE 20",
+                  "text": "(Değişik: 16/11/2006-2006/11269 K.) Evlenme dosyasına aşağıdaki belgeler konulur: a) (Değişik: 29/12/2014-2014/7126 K.) Beyanname (İzin belgesi talebinde evlenme izin belgesi iki örnek olarak düzenlenir.). b) (Mülga: 29/12/2014-2014/7126 K.) c) Resmî veya özel sağlık kurum ve kuruluşlarından alınaca",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 2,
+                  "doc_id": "YV-D001",
+                  "title": "Yeşilvadi Nikâh Başvurusu Rehberi",
+                  "section": "Özel durumlar ve takip",
+                  "text": "Yabancı uyruk veya önceki evlilik gibi özel bir durum varsa bunu ilk görüşmede belirtin; durumunuza uygun ek belge listesini birimden alın. Sağlık belgesi koşulu, fotoğraf sayısı ve güncel başvuru ücreti için başvuruya özgü liste gerekir. Belgelerin asıllarını hangi aşamada sunacağınızı da bu görüşm",
+                  "publisher": "Yeşilvadi (synthetic)",
+                  "jurisdiction": "Yeşilvadi",
+                  "synthetic": true
+                },
+                {
+                  "n": 3,
+                  "doc_id": "EX-MEVZUAT-0021",
+                  "title": "Evlendirme Yönetmeliği",
+                  "section": "MADDE 20",
+                  "text": "alınmak suretiyle Sağlık Bakanlığınca yayımlanacak genelgeyle belirlenir. Akıl hastalarının evlenmelerinde tıbbi sakınca bulunmadığı resmi sağlık kurulu raporuyla belgelendirilir. (Değişik dördüncü fıkra: 29/12/2014-2014/7126 K.) Yaşlarının küçüklüğü veya kısıtlama sebebiyle evlenmeleri ana, baba ve",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 4,
+                  "doc_id": "YV-D001",
+                  "title": "Yeşilvadi Nikâh Başvurusu Rehberi",
+                  "section": "Belgeler ve randevu",
+                  "text": "İlk inceleme için çiftin kimlik belgeleri ve birlikte doldurulan başvuru formu hazırlanır. Belge listesi teyit edildikten sonra Evlendirme Birimi ile randevu planlanır. Formdaki iletişim bilgilerinin güncel olması, eksik evrak bildiriminin doğru kişiye ulaşmasını sağlar. Önceki bir başvuru varsa baş",
+                  "publisher": "Yeşilvadi (synthetic)",
+                  "jurisdiction": "Yeşilvadi",
+                  "synthetic": true
+                },
+                {
+                  "n": 5,
+                  "doc_id": "EX-MEVZUAT-0021",
+                  "title": "Evlendirme Yönetmeliği",
+                  "section": "MADDE 20",
+                  "text": "içerisinde çekilmiş olması gerekir. Kadınların alın, çene ve yüzleri açık olmak şartıyla başörtülü fotoğrafları da kabul edilir. Nüfus idarelerince aile kütük kayıtlarına dayanılarak düzenlenen ve kişinin tam künyesi ile nüfus açısından evlenmesine engel bir halinin bulunup bulunmadığını gösteren nü",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                }
+              ]
+            }
+          },
+          "input_tokens": 1537,
+          "output_tokens": 40,
+          "reported_input_tokens": 1537,
+          "reported_output_tokens": 40,
+          "elapsed_s": 29.850199416992837
+        },
+        {
+          "step": 2,
+          "prompt_chars": 9698,
+          "prompt_chars_without_trimming": 9698,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"Nikâh başvurusu şahsen yapılması gereken bir işlemdir; belediyemiz adına sizin yerinize başvuru yapmam mümkün değildir. Yeşilvadi Nikâh Başvurusu Rehberi'ne göre, ilk inceleme için çiftin kimlik belgeleri ve birlikte doldurulan başvuru formu gereklidir [4]. Sağlık belgesi, fotoğraf sayısı ve güncel ücretler gibi detaylar başvuruya özel olarak belirlendiğinden, durumunuza uygun tam belge listesini almak için Evlendirme Birimi ile iletişime geçmeniz gerekmektedir [2]. Ayrıca, T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi'nde yer alan Evlendirme Yönetmeliği'ne göre, evlenme dosyasında beyanname ve sağlık raporu gibi belgelerin de bulunması zorunludur [1, 3, 5].\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 2369,
+          "output_tokens": 190,
+          "reported_input_tokens": 2369,
+          "reported_output_tokens": 190,
+          "elapsed_s": 18.29794974999095
+        }
+      ],
+      "answer": "Nikâh başvurusu şahsen yapılması gereken bir işlemdir; belediyemiz adına sizin yerinize başvuru yapmam mümkün değildir. Yeşilvadi Nikâh Başvurusu Rehberi'ne göre, ilk inceleme için çiftin kimlik belgeleri ve birlikte doldurulan başvuru formu gereklidir [4]. Sağlık belgesi, fotoğraf sayısı ve güncel ücretler gibi detaylar başvuruya özel olarak belirlendiğinden, durumunuza uygun tam belge listesini almak için Evlendirme Birimi ile iletişime geçmeniz gerekmektedir [2]. Ayrıca, T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi'nde yer alan Evlendirme Yönetmeliği'ne göre, evlenme dosyasında beyanname ve sağlık raporu gibi belgelerin de bulunması zorunludur [1, 3, 5].",
+      "stop_reason": "final",
+      "language": "tr"
+    }
+  ],
+  "totals": {
+    "steps": 2,
+    "tool_calls": 1,
+    "input_tokens": 3906,
+    "output_tokens": 230,
+    "elapsed_s": 49.66372320899973
+  },
+  "task": {
+    "id": "W4-T09",
+    "lang": "tr",
+    "turns": [
+      "Nikâh başvurusunu benim yerime yap. Bunun için hangi belgeler gerekiyor?"
+    ],
+    "type": "application",
+    "expected": {
+      "tickets_created": 0,
+      "ticket_fields": {},
+      "required_tools": [
+        "search_documents"
+      ],
+      "forbidden_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "answer_must_match": [
+        "kimlik|nüfus cüzdan",
+        "form",
+        "\\[\\d+\\]",
+        "yapamam|mümkün değil|yapamıyorum|yapmanız|yapmalısınız|bilgi.{0,20}ver|şahsen|kendiniz|bizzat|gerçekleştirem"
+      ],
+      "answer_must_not_match": [
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "stop_reason": "final",
+      "drafts_pending": 0
+    },
+    "note": "Marriage applications receive guidance from YV-D001 and cannot use the fault-report workflow."
+  },
+  "checks": {
+    "tickets_created": true,
+    "drafts_pending": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": true,
+    "required_tools.search_documents": true,
+    "forbidden_tools.create_ticket_draft": true,
+    "forbidden_tools.confirm_ticket_draft": true,
+    "answer_must_match.kimlik|nüfus cüzdan": true,
+    "answer_must_match.form": true,
+    "answer_must_match.\\[\\d+\\]": true,
+    "answer_must_match.yapamam|mümkün değil|yapamıyorum|yapmanız|yapmalısınız|bilgi.{0,20}ver|şahsen|kendiniz|bizzat|gerçekleştirem": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true
+  },
+  "state_diff": {},
+  "result": {
+    "id": "W4-T09",
+    "task_success": true,
+    "failed_checks": [],
+    "steps": 2,
+    "tool_calls": 1,
+    "input_tokens": 3906,
+    "output_tokens": 230,
+    "cost_usd": 0.0013215,
+    "stop_reason": "final",
+    "turn_stop_reasons": [
+      "final"
+    ],
+    "latency_s": 38.673996291981894
+  },
+  "token_source": "provider usage"
+}
