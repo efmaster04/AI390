@@ -23,7 +23,7 @@ Beldesk can now consult public guides, query municipal data and open a sandbox t
 | W4.3 | partial | [Context policy](../src/agent/context.py), [context and repeat-call tests](../tests/test_week4_agent_loop.py) | The prompt keeps the two newest tool results, subject to a size cap, and replaces older results with short records retaining identifiers. Unit tests exercise this path. No live turn triggered trimming. |
 | W4.4 | done | [Task set](../eval/testsets/week4_tasks.jsonl), [task results](../eval/results/week4/run_v2/results.jsonl), [step traces](../eval/results/week4/run_v2/traces/) | All 14 tasks have traces, including multi-step workflows and single-step safety controls. Each starts with a fresh sandbox. Success requires the expected final state, tool use, stop reasons and answer checks. |
 | W4.5 | partial | [Per-task costs](../eval/results/week4/run_v2/cost_model.md), [per-turn inputs](../eval/results/week4/run_v2/cost_model.json), [calculation](../scripts/week4_cost_model.py) | Provider usage supports the list-price estimate. The context-growth formula assumes linear growth per step. Verification against the Module 4 slide is pending. |
-| W4.6 | partial | [Design note](../docs/design_note_week4.md), [implementation contract](../docs/week4_contract.md) | Design note pending integration at drafting time. |
+| W4.6 | done | [Design note](../docs/design_note_week4.md), [implementation contract](../docs/week4_contract.md) | One row per feature: single call, fixed workflow, agent or code rule, with the reason and the known gaps. |
 | W4.7 | done | [Local fake API](../sandbox/fake_api.py), [sandbox tests](../tests/test_week4_sandbox.py), [confirmation trace](../eval/results/week4/run_v2/traces/W4-T05.json) | Only the fake API writes. A later citizen confirmation converts the draft into a ticket and records the audit event in one transaction. |
 
 ## 3. Scoreboard
@@ -137,7 +137,7 @@ none this week
 
 | Member | Role | What they did this week | Commits or files | Hours |
 |---|---|---|---|---|
-| Efe İncirci | Agent and tools lead | Recorded the first live run and revised the answer key and multi-part prompt after trace review. | `df54060`, [change record](../docs/test_set_week4.md), [prompt](../prompts/agent/v2.md) | {{TBD}} |
+| Efe İncirci | Agent and tools lead | Wrote the build contract, directed the AI-written tools, sandbox, agent loop and evaluation, ran both live runs and revised the answer key and prompt after trace review. | `f541791`..`HEAD` on `week4`: [contract](../docs/week4_contract.md), [tools](../src/tools/), [loop](../src/agent/), [sandbox](../sandbox/), [evaluation](../eval/agent_tasks.py) | {{TBD}} |
 | Doruk Kal | Data and retrieval lead | {{TBD}} | {{TBD}} | {{TBD}} |
 | Tarık Edip Yenikomşu | Evaluation and safety lead | {{TBD}} | {{TBD}} | {{TBD}} |
 
