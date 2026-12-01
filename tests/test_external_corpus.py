@@ -84,7 +84,8 @@ def test_import_sections_and_manifest(tmp_path):
     assert [p.passage_id.split("#")[1] for p in docs[1].passages] == ["birinci-bolum", "madde-5", "2-hizmetler"]
     with pytest.raises(FileExistsError):
         import_file(source, META, root)
-    assert len(split_sections(" ".join(f"word{i}" for i in range(811)))) == 3
+    windows = split_sections(" ".join(f"word{i}" for i in range(811)))
+    assert len(windows) == 2 and windows[-1].endswith("word810")  # the 11-word tail joins the previous window
     assert len(split_sections("# Çay\none\n# Cay\ntwo")) == 2
     with pytest.raises(ValueError):
         split_sections(" ")

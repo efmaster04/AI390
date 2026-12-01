@@ -15,6 +15,10 @@ HEADING = re.compile(
     r"([^\W\d_]+\s+(?:BÖLÜM|KISIM)\b.*)|((?:\d+\.)+\d*\s+.+|\d+\)\s+.+|\d+(?:\.\d+)+\s+.+))$", re.I)
 
 
+MIN_SECTION_WORDS = 15
+MERGE_FROM_WORDS = 300  # short notes and test fixtures keep their sections
+
+
 def slug(text):
     text = text.casefold().replace("ı", "i")
     ascii_text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
@@ -37,6 +41,24 @@ def split_sections(raw):
     if not found:
         words = raw.split()
         sections = [(f"Section {i//400+1}", " ".join(words[i:i+400])) for i in range(0, len(words), 400)]
+    # A fragment under 15 words is a part heading or the title of the next article ("Amaç:"),
+    # not a passage. Carry it into the following section instead of emitting a tiny passage.
+    merged, carry = [], ""
+    if len(raw.split()) >= MERGE_FROM_WORDS:
+        for heading, body in sections:
+            if len((carry + " " + body).split()) < MIN_SECTION_WORDS:
+                piece = body if heading == "Introduction" or not found else f"{heading}. {body}".strip()
+                carry = (carry + " " + piece).strip()
+                continue
+            merged.append((heading, (carry + " " + body).strip()))
+            carry = ""
+        if carry and merged:
+            merged[-1] = (merged[-1][0], merged[-1][1] + " " + carry)
+        elif carry:
+            merged.append(("Introduction", carry))
+    else:
+        merged = sections
+    sections = merged
     seen, slugs, output = set(), set(), []
     for heading, body in sections:
         identity = " ".join(body.split())
