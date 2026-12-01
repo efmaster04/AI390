@@ -3,7 +3,6 @@ import json
 import sqlite3
 from types import SimpleNamespace
 
-import numpy as np
 import pytest
 
 from scripts import build_index as index_builder
@@ -23,6 +22,7 @@ class Models:
         self.stop_after = None
 
     def encode(self, texts, kind):
+        np = pytest.importorskip("numpy")
         if kind == "passage":
             if self.stop_after == len(self.batches):
                 raise RuntimeError("interrupted")
@@ -184,7 +184,10 @@ def test_external_provenance_and_changed_search_text(tmp_path):
     first = build_index(path, models=models, external_dir=root)
     assert first["documents"] == 33 and first["publishers"]["Sample"] == 2
     file = next(root.rglob("EX-SA-0001.md"))
-    file.write_text(file.read_text().replace('"title":"Sample Library"', '"title":"Kitaplık"'))
+    file.write_text(
+        file.read_text(encoding="utf-8").replace('"title":"Sample Library"', '"title":"Kitaplık"'),
+        encoding="utf-8",
+    )
     models.batches.clear()
     second = build_index(path, models=models, external_dir=root)
     assert second["corpus_sha256"] != first["corpus_sha256"]

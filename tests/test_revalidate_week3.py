@@ -8,7 +8,7 @@ from eval.revalidate_week3 import BASE, NOT_JUDGED, SOURCE, build, revalidate_ro
 from src.rag.answer import PREVIOUS_VALIDATOR_VERSION, VALIDATOR_VERSION
 from src.rag.corpus import ROOT
 
-CONFIG = json.loads((ROOT/"config/rag_answer.json").read_text())
+CONFIG = json.loads((ROOT/"config/rag_answer.json").read_text(encoding="utf-8"))
 
 
 @pytest.fixture(scope="module")

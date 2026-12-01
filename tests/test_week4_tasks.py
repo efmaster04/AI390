@@ -9,7 +9,7 @@ from src.tools.beldesk import build_registry
 from src.tools.lexical_retriever import LexicalRetriever
 
 
-TASKS = [json.loads(line) for line in (ROOT / "eval/testsets/week4_tasks.jsonl").read_text().splitlines()]
+TASKS = [json.loads(line) for line in (ROOT / "eval/testsets/week4_tasks.jsonl").read_text(encoding="utf-8").splitlines()]
 
 
 def test_balanced_unique_tasks():
