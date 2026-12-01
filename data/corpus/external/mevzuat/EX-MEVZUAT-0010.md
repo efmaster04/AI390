@@ -18,6 +18,38 @@ UMURU BELEDİYEYE MÜTEALLİK AHKÂMI CEZAİYE HAKKINDA 16 NİSAN 1340 TARİH VE
 
 (Mülga: 23/1/2008-5728/578 md.)
 
+## MADDE 4 {#madde-4}
+
+(Mülga: 23/1/2008-5728/578 md.)
+
+## MADDE 5 {#madde-5}
+
+(Mülga: 23/1/2008-5728/578 md.)
+
+## MADDE 6 {#madde-6}
+
+(Mülga: 23/1/2008-5728/578 md.)
+
+## MADDE 7 {#madde-7}
+
+(Mülga: 23/1/2008-5728/578 md.)
+
+## MADDE 8 {#madde-8}
+
+(Mülga: 23/1/2008-5728/578 md.)
+
+## MADDE 9 {#madde-9}
+
+(Mülga: 23/1/2008-5728/578 md.)
+
+## MADDE 10 {#madde-10}
+
+(Mülga: 23/1/2008-5728/578 md.)
+
+## EK MADDE 1 {#ek-madde-1}
+
+(Mülga: 23/1/2008-5728/578 md.)
+
 ## EK MADDE 2 {#ek-madde-2}
 
 (Ek: 5/12/1960 - 151/1 md.; Mülga: 23/1/2008-5728/578 md.)
@@ -32,4 +64,4 @@ Bu kanun 1 Eylül 1930 tarihinden muteberdir.
 
 ## MADDE 13 {#madde-13}
 
-Bu kanunun hükümlerini icraya Adliye ve Dahiliye Vekilleri memurdur. 486 SAYILI KANUNDA EK VE DEĞİŞİKLİK YAPAN MEVZUATIN YÜRÜRLÜKTEN KALDIRDIĞI KANUN VE HÜKÜMLERİ GÖSTERİR LİSTE Yürürlükten Kaldırılan Hüküm Yürürlükten Kaldıran Mevzuatın Tarihi Sayısı Maddesi 16/4/1924 tarih ve 486 sayılı kanunun 5,6,7 ve 8 inci maddeleri 15/5/1930 5/7/1934 tarih ve 2575 sayılı Kanunun 3 üncü maddesi 5/12/1960 5/12/1960 tarih ve 151 sayılı Kanunun ek 2 nci maddesinin ikinci fıkrası 21/11/1972 SAYILI KANUNA EK VE DEĞİŞİKLİK GETİREN MEVZUATIN YÜRÜRLÜĞE GİRİŞ TARİHİNİ GÖSTERİR LİSTE Kanun No. Farklı tarihte yürürlüğe giren maddeler Yürürlüğe giriş tarihi – 1/9/1930 – 15/7/1934 – 10/1/1940 – 12/12/1960 – 29/11/1972 Değiştiren Kanun No. 486 sayılı Kanunun değişen maddeleri Yürürlüğe giriş tarihi 1 ila 10, Ek Madde 1 ve 2 8/2/2008 [1] Bu Kanunun, 24/6/1995 tarih ve 552 sayılı Kanun Hükmünde Kararnameye aykırı hükümlerinin, yaş sebze ve meyveler konusuna münhasıran uygulanmayacağı anılan Kararname ile hükme bağlanmıştır.
+Bu kanunun hükümlerini icraya Adliye ve Dahiliye Vekilleri memurdur.
