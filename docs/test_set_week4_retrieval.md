@@ -1,6 +1,6 @@
 # Week 4 retrieval on real municipal documents
 
-This set measures whether Beldesk can find Turkish source passages in its external corpus for questions from residents and municipal staff. An AI author selected passages first, then wrote questions in everyday language. All 46 cases are drafts awaiting human review.
+This set measures whether Beldesk can find Turkish source passages in its external corpus for questions from residents and municipal staff. An AI author selected passages first, then wrote questions in everyday language. All 46 cases (40 answerable + 6 controls) were reviewed and approved by Tarık Edip Yenikomşu on 2026-12-01 (recorded in `data/corpus/review_log.jsonl` against the frozen `cases_sha256` `687708a61f47216c222ef75f148fd2af3cd7fb3db973fdcbc8533b70d3361199` so the evaluated file hash remains unchanged).
 
 | Gold source | Documents | Turkish questions | English questions | Answerable total |
 | --- | ---: | ---: | ---: | ---: |
