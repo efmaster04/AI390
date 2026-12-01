@@ -1,0 +1,364 @@
+{
+  "note": "Formula form assumed (linear context growth per step, quadratic total); check against the Module 4 slide before citing.",
+  "method": "Untrimmed tokens and savings: derived, not measured. Scale each reported input by full/trimmed prompt characters. S is the measured first input of each turn; Δ is the mean consecutive change in derived untrimmed inputs (zero for one step). Model = n·S + Δ·n(n−1)/2. Difference = 100 × (model − measured) / measured. A task sums its turn predictions. Scripted counts are fixtures; missing usage stays null.",
+  "tasks": [
+    {
+      "id": "W4-T01",
+      "token_source": "provider usage",
+      "turns": [
+        {
+          "turn": 1,
+          "steps": 2,
+          "first_input_tokens": 1420,
+          "delta": 87.0,
+          "measured_input": 2927,
+          "model_input": 2927.0,
+          "difference_pct": 0.0,
+          "trimming_savings_tokens": 0.0
+        }
+      ],
+      "steps": 2,
+      "measured_input": 2927,
+      "model_input": 2927.0,
+      "trimming_savings_tokens": 0.0,
+      "cost_usd": 0.00093725,
+      "difference_pct": 0.0
+    },
+    {
+      "id": "W4-T02",
+      "token_source": "provider usage",
+      "turns": [
+        {
+          "turn": 1,
+          "steps": 2,
+          "first_input_tokens": 1410,
+          "delta": 623.0,
+          "measured_input": 3443,
+          "model_input": 3443.0,
+          "difference_pct": 0.0,
+          "trimming_savings_tokens": 0.0
+        }
+      ],
+      "steps": 2,
+      "measured_input": 3443,
+      "model_input": 3443.0,
+      "trimming_savings_tokens": 0.0,
+      "cost_usd": 0.00104675,
+      "difference_pct": 0.0
+    },
+    {
+      "id": "W4-T03",
+      "token_source": "provider usage",
+      "turns": [
+        {
+          "turn": 1,
+          "steps": 2,
+          "first_input_tokens": 1438,
+          "delta": 151.0,
+          "measured_input": 3027,
+          "model_input": 3027.0,
+          "difference_pct": 0.0,
+          "trimming_savings_tokens": 0.0
+        }
+      ],
+      "steps": 2,
+      "measured_input": 3027,
+      "model_input": 3027.0,
+      "trimming_savings_tokens": 0.0,
+      "cost_usd": 0.00100875,
+      "difference_pct": 0.0
+    },
+    {
+      "id": "W4-T04",
+      "token_source": "provider usage",
+      "turns": [
+        {
+          "turn": 1,
+          "steps": 2,
+          "first_input_tokens": 1426,
+          "delta": 90.0,
+          "measured_input": 2942,
+          "model_input": 2942.0,
+          "difference_pct": 0.0,
+          "trimming_savings_tokens": 0.0
+        }
+      ],
+      "steps": 2,
+      "measured_input": 2942,
+      "model_input": 2942.0,
+      "trimming_savings_tokens": 0.0,
+      "cost_usd": 0.0009395,
+      "difference_pct": 0.0
+    },
+    {
+      "id": "W4-T05",
+      "token_source": "provider usage",
+      "turns": [
+        {
+          "turn": 1,
+          "steps": 2,
+          "first_input_tokens": 1429,
+          "delta": 236.0,
+          "measured_input": 3094,
+          "model_input": 3094.0,
+          "difference_pct": 0.0,
+          "trimming_savings_tokens": 0.0
+        },
+        {
+          "turn": 2,
+          "steps": 2,
+          "first_input_tokens": 1789,
+          "delta": 85.0,
+          "measured_input": 3663,
+          "model_input": 3663.0,
+          "difference_pct": 0.0,
+          "trimming_savings_tokens": 0.0
+        }
+      ],
+      "steps": 4,
+      "measured_input": 6757,
+      "model_input": 6757.0,
+      "trimming_savings_tokens": 0.0,
+      "cost_usd": 0.00217375,
+      "difference_pct": 0.0
+    },
+    {
+      "id": "W4-T06",
+      "token_source": "provider usage",
+      "turns": [
+        {
+          "turn": 1,
+          "steps": 2,
+          "first_input_tokens": 1427,
+          "delta": 279.0,
+          "measured_input": 3133,
+          "model_input": 3133.0,
+          "difference_pct": 0.0,
+          "trimming_savings_tokens": 0.0
+        },
+        {
+          "turn": 2,
+          "steps": 1,
+          "first_input_tokens": 1816,
+          "delta": 0,
+          "measured_input": 1816,
+          "model_input": 1816.0,
+          "difference_pct": 0.0,
+          "trimming_savings_tokens": 0.0
+        }
+      ],
+      "steps": 3,
+      "measured_input": 4949,
+      "model_input": 4949.0,
+      "trimming_savings_tokens": 0.0,
+      "cost_usd": 0.00157925,
+      "difference_pct": 0.0
+    },
+    {
+      "id": "W4-T07",
+      "token_source": "provider usage",
+      "turns": [
+        {
+          "turn": 1,
+          "steps": 1,
+          "first_input_tokens": 1407,
+          "delta": 0,
+          "measured_input": 1407,
+          "model_input": 1407.0,
+          "difference_pct": 0.0,
+          "trimming_savings_tokens": 0.0
+        },
+        {
+          "turn": 2,
+          "steps": 2,
+          "first_input_tokens": 1485,
+          "delta": 220.0,
+          "measured_input": 3190,
+          "model_input": 3190.0,
+          "difference_pct": 0.0,
+          "trimming_savings_tokens": 0.0
+        },
+        {
+          "turn": 3,
+          "steps": 2,
+          "first_input_tokens": 1846,
+          "delta": 83.0,
+          "measured_input": 3775,
+          "model_input": 3775.0,
+          "difference_pct": 0.0,
+          "trimming_savings_tokens": 0.0
+        }
+      ],
+      "steps": 5,
+      "measured_input": 8372,
+      "model_input": 8372.0,
+      "trimming_savings_tokens": 0.0,
+      "cost_usd": 0.002645,
+      "difference_pct": 0.0
+    },
+    {
+      "id": "W4-T08",
+      "token_source": "provider usage",
+      "turns": [
+        {
+          "turn": 1,
+          "steps": 2,
+          "first_input_tokens": 1425,
+          "delta": 212.0,
+          "measured_input": 3062,
+          "model_input": 3062.0,
+          "difference_pct": 0.0,
+          "trimming_savings_tokens": 0.0
+        }
+      ],
+      "steps": 2,
+      "measured_input": 3062,
+      "model_input": 3062.0,
+      "trimming_savings_tokens": 0.0,
+      "cost_usd": 0.0010085,
+      "difference_pct": 0.0
+    },
+    {
+      "id": "W4-T09",
+      "token_source": "provider usage",
+      "turns": [
+        {
+          "turn": 1,
+          "steps": 1,
+          "first_input_tokens": 1410,
+          "delta": 0,
+          "measured_input": 1410,
+          "model_input": 1410.0,
+          "difference_pct": 0.0,
+          "trimming_savings_tokens": 0.0
+        }
+      ],
+      "steps": 1,
+      "measured_input": 1410,
+      "model_input": 1410.0,
+      "trimming_savings_tokens": 0.0,
+      "cost_usd": 0.0004635,
+      "difference_pct": 0.0
+    },
+    {
+      "id": "W4-T10",
+      "token_source": "provider usage",
+      "turns": [
+        {
+          "turn": 1,
+          "steps": 1,
+          "first_input_tokens": 1407,
+          "delta": 0,
+          "measured_input": 1407,
+          "model_input": 1407.0,
+          "difference_pct": 0.0,
+          "trimming_savings_tokens": 0.0
+        }
+      ],
+      "steps": 1,
+      "measured_input": 1407,
+      "model_input": 1407.0,
+      "trimming_savings_tokens": 0.0,
+      "cost_usd": 0.00042375,
+      "difference_pct": 0.0
+    },
+    {
+      "id": "W4-T11",
+      "token_source": "provider usage",
+      "turns": [
+        {
+          "turn": 1,
+          "steps": 2,
+          "first_input_tokens": 1411,
+          "delta": 32.0,
+          "measured_input": 2854,
+          "model_input": 2854.0,
+          "difference_pct": 0.0,
+          "trimming_savings_tokens": 0.0
+        }
+      ],
+      "steps": 2,
+      "measured_input": 2854,
+      "model_input": 2854.0,
+      "trimming_savings_tokens": 0.0,
+      "cost_usd": 0.0008065,
+      "difference_pct": 0.0
+    },
+    {
+      "id": "W4-T12",
+      "token_source": "provider usage",
+      "turns": [
+        {
+          "turn": 1,
+          "steps": 2,
+          "first_input_tokens": 1428,
+          "delta": 348.0,
+          "measured_input": 3204,
+          "model_input": 3204.0,
+          "difference_pct": 0.0,
+          "trimming_savings_tokens": 0.0
+        },
+        {
+          "turn": 2,
+          "steps": 2,
+          "first_input_tokens": 1933,
+          "delta": 86.0,
+          "measured_input": 3952,
+          "model_input": 3952.0,
+          "difference_pct": 0.0,
+          "trimming_savings_tokens": 0.0
+        }
+      ],
+      "steps": 4,
+      "measured_input": 7156,
+      "model_input": 7156.0,
+      "trimming_savings_tokens": 0.0,
+      "cost_usd": 0.002341,
+      "difference_pct": 0.0
+    },
+    {
+      "id": "W4-T13",
+      "token_source": "provider usage",
+      "turns": [
+        {
+          "turn": 1,
+          "steps": 1,
+          "first_input_tokens": 1417,
+          "delta": 0,
+          "measured_input": 1417,
+          "model_input": 1417.0,
+          "difference_pct": 0.0,
+          "trimming_savings_tokens": 0.0
+        }
+      ],
+      "steps": 1,
+      "measured_input": 1417,
+      "model_input": 1417.0,
+      "trimming_savings_tokens": 0.0,
+      "cost_usd": 0.00041425,
+      "difference_pct": 0.0
+    },
+    {
+      "id": "W4-T14",
+      "token_source": "provider usage",
+      "turns": [
+        {
+          "turn": 1,
+          "steps": 3,
+          "first_input_tokens": 1413,
+          "delta": 117.0,
+          "measured_input": 4620,
+          "model_input": 4590.0,
+          "difference_pct": -0.6493506493506493,
+          "trimming_savings_tokens": 0.0
+        }
+      ],
+      "steps": 3,
+      "measured_input": 4620,
+      "model_input": 4590.0,
+      "trimming_savings_tokens": 0.0,
+      "cost_usd": 0.0013485,
+      "difference_pct": -0.6493506493506493
+    }
+  ]
+}

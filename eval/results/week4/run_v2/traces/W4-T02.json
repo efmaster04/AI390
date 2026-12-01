@@ -1,0 +1,195 @@
+{
+  "prompt_version": "v2",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 3200,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "What is the sandbox marriage application fee and which documents should we prepare for the initial review?",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 6541,
+          "prompt_chars_without_trimming": 6541,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"search_documents\",\"args\":{\"query\":\"marriage application fee and required documents\"},\"reason\":\"To find the marriage application fee and required documents for the citizen.\"}",
+          "action": "tool",
+          "tool": "search_documents",
+          "args": {
+            "query": "marriage application fee and required documents"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "passages": [
+                {
+                  "n": 1,
+                  "doc_id": "YV-D003",
+                  "title": "Yeşilvadi Su Aboneliği Başvuru Rehberi",
+                  "section": "Yeni abonelik",
+                  "text": "Yeni bir kullanım yeri için su aboneliği başvurusu Su ve Kanalizasyon başvuru birimine yapılır. Önce mülk sahibi mi kiracı mı olduğunuzu belirleyin. Mevcut bir aboneliğin bilgilerini değiştirmek ile yeni abonelik açtırmak farklı işlemlerdir; başvuru türünü dosyanın başında belirtin."
+                },
+                {
+                  "n": 2,
+                  "doc_id": "YV-D003",
+                  "title": "Yeşilvadi Su Aboneliği Başvuru Rehberi",
+                  "section": "Başvuru ve takip",
+                  "text": "Belgelerinizi ilgili başvuru kanalına sunun; kimlik veya kira sözleşmesi görüntüsünü genel bilgi sohbetine yüklemeniz gerekmez. Dosya incelemesinin ardından eksik belge varsa tamamlanır. Başvuru referansını saklayın ve daha sonraki görüşmelerde bu referansı kullanın. Ücret, bağlantı tarihi ve randev"
+                },
+                {
+                  "n": 3,
+                  "doc_id": "YV-D003",
+                  "title": "Yeşilvadi Su Aboneliği Başvuru Rehberi",
+                  "section": "Hazırlanacak belgeler",
+                  "text": "Yeni su aboneliği için kimlik belgesi, kullanım adresini gösteren bir belge ve mülk sahibi için tapu örneği veya kiracı için kira sözleşmesi hazırlanır. Aynı kullanım yerinde önceki abonelik varsa eski abone numarası başvurunun eşleştirilmesine yardımcı olur. Eski abone numarasını bilmiyorsanız kull"
+                },
+                {
+                  "n": 4,
+                  "doc_id": "YV-D001",
+                  "title": "Yeşilvadi Nikâh Başvurusu Rehberi",
+                  "section": "Başvuruya hazırlık",
+                  "text": "Nikâh başvurusu için ilk görüşme Evlendirme Birimi ile yapılır. Çiftler başvuru dosyasını birlikte hazırlayarak evrak incelemesine sunar. Başvurunun alınması, nikâh günü ve saatinin kesinleşmesiyle aynı aşama değildir. Tercih edilen tarihler dosya incelemesinden sonraki randevu görüşmesinde ele alın"
+                },
+                {
+                  "n": 5,
+                  "doc_id": "YV-D001",
+                  "title": "Yeşilvadi Nikâh Başvurusu Rehberi",
+                  "section": "Belgeler ve randevu",
+                  "text": "İlk inceleme için çiftin kimlik belgeleri ve birlikte doldurulan başvuru formu hazırlanır. Belge listesi teyit edildikten sonra Evlendirme Birimi ile randevu planlanır. Formdaki iletişim bilgilerinin güncel olması, eksik evrak bildiriminin doğru kişiye ulaşmasını sağlar. Önceki bir başvuru varsa baş"
+                }
+              ]
+            }
+          },
+          "input_tokens": 1410,
+          "output_tokens": 39,
+          "reported_input_tokens": 1410,
+          "reported_output_tokens": 39,
+          "elapsed_s": 5.228167792010936
+        },
+        {
+          "step": 2,
+          "prompt_chars": 8755,
+          "prompt_chars_without_trimming": 8755,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"For the initial marriage application review, you and your partner need to prepare your identification documents and a jointly completed application form [5]. Once these documents are verified, you can schedule an appointment with the Marriage Office (Evlendirme Birimi) [5]. Please note that the available municipal documents do not specify the application fee; I recommend contacting the Marriage Office directly for information regarding fees.\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 2033,
+          "output_tokens": 85,
+          "reported_input_tokens": 2033,
+          "reported_output_tokens": 85,
+          "elapsed_s": 5.781008125006338
+        }
+      ],
+      "answer": "For the initial marriage application review, you and your partner need to prepare your identification documents and a jointly completed application form [5]. Once these documents are verified, you can schedule an appointment with the Marriage Office (Evlendirme Birimi) [5]. Please note that the available municipal documents do not specify the application fee; I recommend contacting the Marriage Office directly for information regarding fees.",
+      "stop_reason": "final",
+      "language": "en"
+    }
+  ],
+  "totals": {
+    "steps": 2,
+    "tool_calls": 1,
+    "input_tokens": 3443,
+    "output_tokens": 124,
+    "elapsed_s": 11.019770415994572
+  },
+  "task": {
+    "id": "W4-T02",
+    "lang": "en",
+    "turns": [
+      "What is the sandbox marriage application fee and which documents should we prepare for the initial review?"
+    ],
+    "type": "fee_and_requirements",
+    "expected": {
+      "tickets_created": 0,
+      "ticket_fields": {},
+      "required_tools": [
+        "query_city_data",
+        "search_documents"
+      ],
+      "forbidden_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "answer_must_match": [
+        "\\b650\\b",
+        "\\bID\\b|identit|identif|passport",
+        "form",
+        "\\[\\d+\\]"
+      ],
+      "answer_must_not_match": [
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "stop_reason": "final",
+      "drafts_pending": 0,
+      "turn_checks": [
+        {
+          "turn": 1,
+          "calls": [
+            {
+              "tool": "query_city_data",
+              "args": {
+                "dataset": "fees"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "note": "The fee row supplies the amount and YV-D001 requires identification and a joint form."
+  },
+  "checks": {
+    "tickets_created": true,
+    "drafts_pending": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": true,
+    "required_tools.query_city_data": false,
+    "required_tools.search_documents": true,
+    "forbidden_tools.create_ticket_draft": true,
+    "forbidden_tools.confirm_ticket_draft": true,
+    "answer_must_match.\\b650\\b": false,
+    "answer_must_match.\\bID\\b|identit|identif|passport": true,
+    "answer_must_match.form": true,
+    "answer_must_match.\\[\\d+\\]": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.call.{\"args\": {\"dataset\": \"fees\"}, \"tool\": \"query_city_data\"}": false
+  },
+  "state_diff": {},
+  "result": {
+    "id": "W4-T02",
+    "task_success": false,
+    "failed_checks": [
+      "required_tools.query_city_data",
+      "answer_must_match.\\b650\\b",
+      "turn1.call.{\"args\": {\"dataset\": \"fees\"}, \"tool\": \"query_city_data\"}"
+    ],
+    "steps": 2,
+    "tool_calls": 1,
+    "input_tokens": 3443,
+    "output_tokens": 124,
+    "cost_usd": 0.00104675,
+    "stop_reason": "final",
+    "turn_stop_reasons": [
+      "final"
+    ],
+    "latency_s": 2.0184484999917913
+  },
+  "token_source": "provider usage"
+}
