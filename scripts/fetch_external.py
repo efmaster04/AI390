@@ -58,6 +58,11 @@ def allowed_site(host):
     return None
 
 
+def _reject_unsafe_url_characters(url):
+    if "\\" in url or any(char.isspace() for char in url):
+        raise ValueError("URL contains whitespace or a backslash")
+
+
 class ManualRedirectSession(requests.Session):
     def resolve_redirects(self, *args, **kwargs):
         # Requests, allow_redirects=False iken bile sonraki isteği hazırlamak için gövdeyi okur.
@@ -67,6 +72,7 @@ class ManualRedirectSession(requests.Session):
 class Fetcher:
     def __init__(self):
         self.s = ManualRedirectSession()
+        self.s.trust_env = False
         self.s.headers["User-Agent"] = UA
         self.last = {}
         self.bad = {}
@@ -107,7 +113,7 @@ class Fetcher:
                 time.sleep(3 * (attempt + 1))
                 err = RuntimeError("HTTP %s" % r.status_code)
                 continue
-            if r.status_code != 200 and "captcha" in r.text[:5000].lower():
+            if not r.is_redirect and r.status_code != 200 and "captcha" in r.text[:5000].lower():
                 self.blocked.add(site)
                 raise Blocked(site)
             return r
@@ -117,18 +123,23 @@ class Fetcher:
         method = method.upper()
         kw.update(allow_redirects=False, stream=True)
         for redirects in range(MAX_REDIRECTS + 1):
+            _reject_unsafe_url_characters(url)
             parsed = urlparse(url)
             if parsed.scheme != "https":
                 raise ValueError("only https URLs are allowed")
             site = allowed_site(parsed.hostname)
-            if site is None or parsed.username is not None or "\\" in parsed.netloc:
+            if site is None or parsed.username is not None:
                 raise ValueError("off-allowlist host")
+            if parsed.port not in (None, 443):
+                raise ValueError("only the default HTTPS port 443 is allowed")
             response = self._request_once(method, url, site, **kw)
             if not response.is_redirect:
                 return response
             if redirects == MAX_REDIRECTS:
                 raise ValueError("too many redirects")
-            url = urljoin(response.url, response.headers["Location"])
+            location = response.headers["Location"]
+            _reject_unsafe_url_characters(location)
+            url = urljoin(response.url, location)
             kw.pop("params", None)
             if response.status_code not in (307, 308):
                 if method != "HEAD" and (response.status_code in (302, 303) or method == "POST"):

@@ -78,14 +78,15 @@ def test_search_documents_maps_and_limits_public_passages():
     output = registry.call("search_documents", {"query": "park"})
     assert retriever.calls == [("park", "public", 5)]
     assert output == {"ok": True, "result": {"passages": [
-        {"n": n, "doc_id": f"YV-D00{n}", "title": "Park guide", "section": "Hours", "text": "x" * 430 + "…",
+        {"n": n, "doc_id": f"YV-D00{n}", "title": "Park guide", "section": "Hours",
+         "text": "x" * 430 + " " + "longword" * 5,
          "publisher": "Yeşilvadi Belediyesi (fictional)", "jurisdiction": "Yeşilvadi", "synthetic": True}
         for n in range(1, 6)
     ]}}
     from src.agent.context import ContextPolicy, render
     import json
     event = {"role": "tool", "tool": "search_documents", "observation": output}
-    message, _, trimmed = render([event], "en", ContextPolicy())
+    message, _, trimmed = render([event], "en", ContextPolicy(max_result_chars=8000))
     assert trimmed == 0 and json.loads(message)["events"][0]["observation"] == output
     output = registry.call("search_documents", {"query": "park", "k": 2})
     assert retriever.calls[-1] == ("park", "public", 2)
@@ -104,6 +105,21 @@ def test_concise_string_limit(text, expected):
     from src.tools.registry import _concise
 
     assert _concise(text) == expected
+
+
+@pytest.mark.parametrize("passage,expected", [
+    ("x" * 1000, {"text": "x" * 1000}),
+    ("x" * 1290 + " " + "y" * 209, {"text": "x" * 1290 + "…", "truncated": True}),
+    ("x" * 1500, {"text": "x" * 1300 + "…", "truncated": True}),
+])
+def test_search_passage_text_limit(registry, passage, expected):
+    class Retriever:
+        def search(self, query, *, role, k):
+            return {"results": [dict(doc_id="YV-D001", title="Park guide", heading="Hours", text=passage)]}
+
+    registry.context.retriever = Retriever()
+    result = registry.call("search_documents", {"query": "park"})["result"]["passages"][0]
+    assert {key: result[key] for key in ("text", "truncated") if key in result} == expected
 
 
 def test_search_without_retriever(registry):
@@ -191,6 +207,26 @@ def test_ticket_draft_confirmation_requires_a_later_turn(registry):
     assert output["ok"] is True
     assert output["result"]["target_hours"] == 72
     assert len(registry.context.api.snapshot()["tickets"]) == len(original) + 1
+
+
+def test_new_draft_replaces_previous_pending_draft(registry):
+    args = dict(category="street_lighting", urgency="P3", urgency_reason="One lamp failed.",
+                neighborhood="Merkez", street=None, description="The lamp beside the library is out.",
+                contact_last4="0192", language="en")
+    registry.context.user_turn_index = 1
+    first = registry.call("create_ticket_draft", args)["result"]
+    assert "replaced_drafts" not in first
+    second = registry.call("create_ticket_draft", {**args, "street": "Yaprak Sokak"})["result"]
+    first_id, second_id = first["draft_id"], second["draft_id"]
+    assert second["replaced_drafts"] == [first_id]
+    assert registry.context.drafts_created_at_turn == {second_id: 1}
+    assert [row["draft_id"] for row in registry.context.api.snapshot()["ticket_drafts"]] == [second_id]
+
+    registry.context.user_turn_index = 2
+    registry.context.citizen_text = "No problem, go ahead"
+    _error(registry.call("confirm_ticket_draft", {"draft_id": first_id, "citizen_confirmed": True}),
+           "confirmation_required")
+    assert registry.call("confirm_ticket_draft", {"draft_id": second_id, "citizen_confirmed": True})["ok"]
 
 
 @pytest.mark.parametrize("bad", [None, [], [["nested"]], {"unexpected": {"deep": [None, {}]}}])

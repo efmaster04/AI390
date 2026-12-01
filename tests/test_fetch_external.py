@@ -53,7 +53,6 @@ class FakeAdapter(requests.adapters.BaseAdapter):
 def fetch(monkeypatch):
     fetcher = fetch_external.Fetcher()
     adapter = FakeAdapter()
-    fetcher.s.trust_env = False
     for scheme in ("https://", "http://"):
         fetcher.s.mount(scheme, adapter)
     monkeypatch.setattr(fetch_external, "MIN_INTERVAL", 0)
@@ -75,7 +74,7 @@ def test_host_allowlist(fetch, host, allowed):
         assert fetcher.get(url).content == b"ok"
         assert len(adapter.requests) == 1
     else:
-        with pytest.raises(ValueError, match="off-allowlist host"):
+        with pytest.raises(ValueError, match="backslash" if "\\" in host else "off-allowlist host"):
             fetcher.get(url)
         assert not adapter.requests
 
@@ -83,6 +82,9 @@ def test_host_allowlist(fetch, host, allowed):
 @pytest.mark.parametrize("location,match", [
     ("//ibb.istanbul.evil.com/file", "off-allowlist host"),
     ("http://uploads.ibb.istanbul/file", "only https"),
+    ("https://uploads.ibb.istanbul:8443/file", "port 443"),
+    (" /file", "whitespace"),
+    ("/file\\name", "backslash"),
 ])
 def test_disallowed_redirect_is_never_requested(fetch, location, match):
     fetcher, adapter = fetch
@@ -97,6 +99,34 @@ def test_http_is_never_requested(fetch):
     with pytest.raises(ValueError, match="only https"):
         fetcher.get("http://iski.istanbul/file")
     assert not adapter.requests
+
+
+@pytest.mark.parametrize("url,match", [
+    ("https://ibb.istanbul:8443/file", "port 443"),
+    ("https://ibb.istanbul/a b", "whitespace"),
+    ("https://ibb.istanbul/a\\b", "backslash"),
+])
+def test_rejects_unsafe_initial_url(fetch, url, match):
+    fetcher, adapter = fetch
+    with pytest.raises(ValueError, match=match):
+        fetcher.get(url)
+    assert not adapter.requests
+
+
+def test_default_https_port_and_environment_disabled(fetch):
+    fetcher, adapter = fetch
+    assert fetcher.s.trust_env is False
+    adapter.replies.append(response())
+    assert fetcher.get("https://ibb.istanbul:443/file").content == b"ok"
+
+
+def test_captcha_text_ignores_redirect_body(fetch):
+    fetcher, adapter = fetch
+    adapter.replies.extend([response(302, "/file", (b"captcha",)), response()])
+    assert fetcher.get("https://ibb.istanbul/start").content == b"ok"
+    adapter.replies.append(response(400, chunks=(b"captcha",)))
+    with pytest.raises(fetch_external.Blocked):
+        fetcher.get("https://ibb.istanbul/file")
 
 
 def test_follows_five_redirects_and_rejects_a_sixth(fetch):

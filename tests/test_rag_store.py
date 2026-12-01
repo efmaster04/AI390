@@ -114,10 +114,10 @@ def test_resume_atomic_and_dense(database):
         assert db.execute("SELECT count(*) FROM embeddings WHERE length(vector)=4*dim").fetchone() == (92,)
 
 
-def test_rebuild_checkpoints_wal_and_keeps_audit_history(database, capsys):
+def test_rebuild_waits_for_open_wal_connection_and_keeps_audit_history(database):
     store = SqliteRetriever(database, caller="before-rebuild")
     wal = database.with_name(database.name + "-wal")
-    shm = database.with_name(database.name + "-shm")
+    pending = database.with_name(database.name + ".building")
     with closing(sqlite3.connect(database)) as old_db:
         assert old_db.execute("PRAGMA journal_mode=WAL").fetchone() == ("wal",)
         assert old_db.execute("SELECT count(*) FROM retrieval_log").fetchone() == (0,)
@@ -126,11 +126,17 @@ def test_rebuild_checkpoints_wal_and_keeps_audit_history(database, capsys):
         assert len(audit) == 1 and audit[0]["caller"] == "before-rebuild"
         assert wal.stat().st_size > 0
 
-        build_index(database, no_embed=True, external_dir=NO_EXTERNAL)
+        assert not old_db.in_transaction
+        published_inode = database.stat().st_ino
+        with pytest.raises(RuntimeError, match="index is in use; close readers and rerun"):
+            build_index(database, no_embed=True, external_dir=NO_EXTERNAL)
 
-        assert not wal.exists() and shm.stat().st_size > 0
-        assert f"leaving nonempty SQLite sidecar {shm}" in capsys.readouterr().err
+        assert pending.is_file() and database.stat().st_ino == published_inode
+        assert old_db.execute("PRAGMA integrity_check").fetchone() == ("ok",)
+        assert old_db.execute("SELECT caller FROM retrieval_log").fetchall() == [("before-rebuild",)]
 
+    build_index(database, no_embed=True, external_dir=NO_EXTERNAL)
+    assert not pending.exists() and database.stat().st_ino != published_inode
     with closing(sqlite3.connect(database)) as new_db:
         assert new_db.execute("PRAGMA journal_mode").fetchone() == ("delete",)
         assert new_db.execute("PRAGMA integrity_check").fetchone() == ("ok",)

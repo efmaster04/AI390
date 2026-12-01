@@ -81,7 +81,13 @@ def _query_city_data(args, context):
 
 def _create_ticket_draft(args, context):
     draft = context.api.create_draft(args)
+    replaced = list(context.drafts_created_at_turn)
+    for draft_id in replaced:
+        context.api.cancel_draft(draft_id)
+        del context.drafts_created_at_turn[draft_id]
     context.drafts_created_at_turn[draft["draft_id"]] = context.user_turn_index
+    if replaced:
+        draft["replaced_drafts"] = replaced
     return {
         **draft,
         "message": "Nothing has been submitted yet. Show the draft summary and ask the citizen to confirm.",
