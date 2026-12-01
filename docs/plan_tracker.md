@@ -36,13 +36,13 @@ Kural: kanıtı olmayan deliverable "yapılmadı" sayılır. Durum: ☐ yok · �
 - Ürün: ≥2 potansiyel müşteriyle konuş
 
 ## Hafta 4 — Araçlar ve agent loop (task success, steps, cost/task)
-- ☐ W4.1 ≥3 araç (doküman arama, veri sorgu, 1 yazma)
-- ☐ W4.2 Agent loop (adım/token/süre limiti, tekrar çağrı tespiti)
-- ☐ W4.3 Context yönetimi
-- ☐ W4.4 ≥10 çok adımlı görev + trace
-- ☐ W4.5 Cost per task vs context-growth formülü
-- ☐ W4.6 Tasarım notu (tek çağrı / workflow / agent)
-- ☐ W4.7 Yazma aksiyonu yalnız sahte API'de
+- ☑ W4.1 ≥3 araç (doküman arama, veri sorgu, 1 yazma) — `src/tools/beldesk.py`
+- ☑ W4.2 Agent loop (adım/token/süre limiti, tekrar çağrı tespiti) — `src/agent/loop.py`
+- ◐ W4.3 Context yönetimi — Kırpma için canlı kanıt yok. `src/agent/context.py`, `eval/results/week4/run_v2/cost_model.md`
+- ☑ W4.4 ≥10 çok adımlı görev + trace — `eval/testsets/week4_tasks.jsonl`, `eval/results/week4/run_v2/traces/W4-T05.json`
+- ◐ W4.5 Cost per task vs context-growth formülü — Formül biçimi ders slaydından teyit bekliyor. `eval/results/week4/run_v2/cost_model.md`
+- ☑ W4.6 Tasarım notu (tek çağrı / workflow / agent) — `docs/design_note_week4.md`
+- ☑ W4.7 Yazma aksiyonu yalnız sahte API'de — `sandbox/fake_api.py`
 - Her öğrenci: 1. akran değerlendirmesi (Ek B)
 
 ## Hafta 5 — MCP ve güvenlik (injection success rate)
