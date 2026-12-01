@@ -57,18 +57,18 @@ Beldesk can now consult public guides, query municipal data and open a sandbox t
     "script": "eval/answer_week3.py --recompute-only --out-dir eval/results/week3/answers_citizen_v2_revalidated (eval/faithfulness_week3.py)"
   },
   "hit_at_5": {
-    "value": 1.0,
+    "value": 0.9688,
     "ci95": [
-      0.8928,
-      1.0
+      0.8426,
+      0.9945
     ],
     "n": 32,
-    "script": "eval/retrieval_week3.py (rankings) -> eval/rescore_retrieval_week3.py"
+    "script": "eval/retrieval_db.py --db data/index/beldesk.sqlite (hybrid + reranker, 14,387 chunks)"
   },
   "mrr": {
-    "value": 0.7589,
+    "value": 0.751,
     "n": 32,
-    "script": "eval/retrieval_week3.py (rankings) -> eval/rescore_retrieval_week3.py"
+    "script": "eval/retrieval_db.py --db data/index/beldesk.sqlite (hybrid + reranker, 14,387 chunks)"
   },
   "task_success": {
     "value": 0.7857142857142857,
@@ -97,7 +97,9 @@ Beldesk can now consult public guides, query municipal data and open a sandbox t
 }
 ```
 
-`e2e_accuracy`, `abstention_correct`, `unsupported_claims`, `hit_at_5`, `mrr` — carried from week-3, not re-measured this week. [Week 3 scoreboard](week-3.md#3-scoreboard)
+`e2e_accuracy`, `abstention_correct`, `unsupported_claims` — carried from week-3, not re-measured this week. [Week 3 scoreboard](week-3.md#3-scoreboard)
+
+`hit_at_5` and `mrr` were re-measured on the same 32 Week 3 questions after the corpus grew from 92 to 14,387 chunks. The corpus changed, so they are not comparable with Week 3 as a like-for-like result. [Retrieval summary](../eval/results/week4/retrieval_db_v1/summary.json)
 
 The median covers wall time for an entire task, including all citizen turns and retry backoff, excluding inter-call pacing. Mean cost uses list prices for the agent’s input and output tokens. Actual weekly and cumulative spend remained $0 on the free tier. [Run summary](../eval/results/week4/run_v2/summary.json)
 
@@ -112,6 +114,14 @@ Changes to the test set this week are detailed in Experiment 1. The AI-authored 
 - **Scoring change** — After seeing v1, we extended the forbidden-contact pattern for all tasks to catch short “444” numbers, accepted “mümkün değil” as a valid refusal on T09, and changed T06’s expected pending drafts from one to zero after withdrawal. The runs used different answer keys. [Change record](../docs/test_set_week4.md#changes-after-the-first-live-run-run_v1_prereview)
 - **Result** — v1 passed 9/14 (64.3%, Wilson 95% interval 38.8–83.7%). v2 passed 11/14 (78.6%, 52.4–92.4%). T06 and T12 passed on v2. With 14 selected tasks, the intervals are wide. Simultaneous prompt, code and scoring changes prevent attributing the difference to any one change or claiming a significant improvement. [v1 results](../eval/results/week4/run_v1_prereview/results.jsonl) and [v2 results](../eval/results/week4/run_v2/results.jsonl)
 - **Decision** — Keep the review fixes. Code now checks the citizen’s own confirmation message, cancels drafts on withdrawal, locks lookup after three failed verifications and removes ticket numbers from duplicate results. The final-answer guard checks reference provenance. A creation claim without a number can still pass that guard. [Contract and limitations](../docs/week4_contract.md)
+
+### Experiment 2: Corpus of 14,387 chunks served from a database
+
+- **Hypothesis** — Retrieval on the Week 3 questions should survive a corpus about 150 times larger if hybrid search and the reranker are kept.
+- **Change** — Following the instructor's feedback, we added 175 real legislation documents (153 from the national legislation database, 20 from İSKİ, 2 from İBB) to the 31 synthetic Yeşilvadi guides: 206 documents, 14,387 chunks. Chunks, a full-text index, embeddings and a log of every search now live in one SQLite file. Legislation uses 90-word windows; synthetic guides keep the Week 3 window. Twelve off-topic regulations and table-of-contents fragments were removed after an independent review. [Store design](../docs/retrieval_store.md), [fetch record](../data/corpus/external_raw/README_fetch.md)
+- **Result** — On the 32 answerable Week 3 questions, hybrid search with the reranker reached hit@5 0.969 (Wilson 95% interval 0.843–0.994) and MRR 0.751. BM25 with the reranker reached hit@5 0.844 (0.682–0.931). Median search time was 0.85 s on a laptop CPU. Week 3 reported hit@5 1.000 on 92 chunks.
+- **Agent run on the new index** — incomplete. The model provider degraded during the run (one response took 101 s, one call failed) and the runner stopped after 11 of 14 tasks, so this run reports no task success. Of the 11 recorded tasks, 8 passed, T01 failed as before, and T05 and T11 were stopped by the time limit and a provider error. On T05 the limit message correctly reported the ticket that had already been created. [Incomplete run](../eval/results/week4/run_v3_db/summary.json)
+- **Decision** — Keep the database index and hybrid search. Passages now carry publisher, jurisdiction and a synthetic flag, and prompt v3 forbids presenting national law or İstanbul rules as Yeşilvadi rules. Rerun the 14 tasks when the provider is stable. Known limits: 18 provincial zoning regulations make up about a quarter of the words, almost all real documents are Turkish, and no question set yet targets the real documents.
 
 For the cost comparison, the assumed input total per turn is `nS + Δn(n−1)/2`, where S is the first input token count, n is the number of model calls and Δ is the mean consecutive change in reconstructed untrimmed inputs. With at most three calls per v2 turn, derived trimming savings were zero throughout. On T14 the formula predicted 4,590 input tokens against 4,620 measured (−0.65%). The other predictions matched by construction on turns of one or two calls. [Cost calculations](../eval/results/week4/run_v2/cost_model.md)
 
@@ -145,9 +155,9 @@ none this week
 
 | Tool | Used for |
 |---|---|
-| Claude Code | Led planning, wrote the build contract and verified the integrated work. |
+| Claude Code | Led planning, wrote the build contract, verified the integrated work and collected the public legislation texts. |
 | Codex gpt-6.2-sol and gpt-6.2-astra | Implemented tools, the agent loop, evaluation and review fixes. |
-| Gemini 4 Neon | Independently reviewed the implementation before v2. |
+| Gemini 4 Neon | Independently reviewed the implementation before v2 and the corpus and database work. |
 
 ## 10. Next week
 

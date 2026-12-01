@@ -1,0 +1,189 @@
+{
+  "prompt_version": "v3",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 3200,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "What exact monthly salary does the mayor of Yeşilvadi earn? Please check the municipal documents.",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7085,
+          "prompt_chars_without_trimming": 7085,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"search_documents\",\"args\":{\"query\":\"mayor salary monthly earnings\"},\"reason\":\"Searching municipal documents for information regarding the mayor's salary.\"}",
+          "action": "tool",
+          "tool": "search_documents",
+          "args": {
+            "query": "mayor salary monthly earnings"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "passages": [
+                {
+                  "n": 1,
+                  "doc_id": "EX-MEVZUAT-0098",
+                  "title": "Büyükşehir Belediyeleri, Belediyeler Ve Bunlara Bağlı Kuruluşlar İle Sermayesinin Yüzde Ellisinden Fazlası Büyükşehir Belediyelerine/belediyelere Ait Şirketlerin Kamu Kurum Ve Kuruluşlarından Olan Kamu Ve Özel Hukuka Tabi Alacakları İle Bunların Diğer Kamu Kurum Ve Kuruluşlarına Olan Borçları Hakkın",
+                  "section": "MADDE 20",
+                  "text": "Eyl.98 7,04 Nis.02 0,56 Mar.95 51,85 Eki.98 6,63 May.02 0,53 Nis.95 49,08 Kas.98 6,33 Haz.02 0,53 May.95 46,64 Ara.98 6,09 Tem.02 0,51 Haz.95 45,77 Oca.99 5,92 Ağu.02 0,47 Tem.95 45,17 Şub.99 5,68 Eyl.02 0,44 Ağu.95 44,16 Mar.99 5,46 Eki.02 0,39 Eyl.95 43,16 Nis.99 5,21 Kas.02 0,35 Eki.95 41,21 May.",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 2,
+                  "doc_id": "EX-MEVZUAT-0098",
+                  "title": "Büyükşehir Belediyeleri, Belediyeler Ve Bunlara Bağlı Kuruluşlar İle Sermayesinin Yüzde Ellisinden Fazlası Büyükşehir Belediyelerine/belediyelere Ait Şirketlerin Kamu Kurum Ve Kuruluşlarından Olan Kamu Ve Özel Hukuka Tabi Alacakları İle Bunların Diğer Kamu Kurum Ve Kuruluşlarına Olan Borçları Hakkın",
+                  "section": "MADDE 20",
+                  "text": "141,94 Ara.85 4635,07 Oca.90 873,88 Şub.94 134,76 Oca.86 4536,13 Şub.90 836,70 Mar.94 124,99 Şub.86 4350,40 Mar.90 799,74 Nis.94 116,70 May.94 90,64 Ara.97 10,24 Tem.01 1,21 Haz.94 83,46 Oca.98 9,67 Ağu.01 1,14 Tem.94 81,23 Şub.98 9,02 Eyl.01 1,07 Ağu.94 79,27 Mar.98 8,58 Eki.01 0,97 Eyl.94 76,81 Ni",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 3,
+                  "doc_id": "EX-MEVZUAT-0001",
+                  "title": "Belediye Kanunu",
+                  "section": "MADDE 36",
+                  "text": "Belediye encümeni başkan ve üyelerine, nüfusu 10.000'e kadar olan belediyelerde (3.500), nüfusu 10.001-50.000'e kadar olan belediyelerde (4.500), 50.001-200.000'e kadar olan belediyelerde (6.000) ve 200.001'in üzerinde olan belediyelerde ise (7.500) gösterge rakamının Devlet memurları için belirlene",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 4,
+                  "doc_id": "EX-MEVZUAT-0098",
+                  "title": "Büyükşehir Belediyeleri, Belediyeler Ve Bunlara Bağlı Kuruluşlar İle Sermayesinin Yüzde Ellisinden Fazlası Büyükşehir Belediyelerine/belediyelere Ait Şirketlerin Kamu Kurum Ve Kuruluşlarından Olan Kamu Ve Özel Hukuka Tabi Alacakları İle Bunların Diğer Kamu Kurum Ve Kuruluşlarına Olan Borçları Hakkın",
+                  "section": "MADDE 20",
+                  "text": "Kas.86 3705,55 Ara.90 602,36 Kas.82 13972,51 Ara.86 3650,97 Oca.91 587,68 Ara.82 13778,43 Oca.87 3615,47 Şub.91 561,85 Oca.83 13714,93 Şub.87 3488,28 Mar.91 533,74 Şub.83 12557,47 Mar.87 3362,12 Nis.91 509,00 Mar.83 12247,38 Nis.87 3251,85 May.91 482,96 Nis.83 12098,01 May.87 3122,14 Haz.91 469,27 M",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 5,
+                  "doc_id": "EX-MEVZUAT-0098",
+                  "title": "Büyükşehir Belediyeleri, Belediyeler Ve Bunlara Bağlı Kuruluşlar İle Sermayesinin Yüzde Ellisinden Fazlası Büyükşehir Belediyelerine/belediyelere Ait Şirketlerin Kamu Kurum Ve Kuruluşlarından Olan Kamu Ve Özel Hukuka Tabi Alacakları İle Bunların Diğer Kamu Kurum Ve Kuruluşlarına Olan Borçları Hakkın",
+                  "section": "MADDE 20",
+                  "text": "Ara.88 1477,57 Oca.93 228,07 Ara.84 6483,44 Oca.89 1419,02 Şub.93 217,08 Oca.85 6372,36 Şub.89 1324,18 Mar.93 206,27 Şub.85 6060,83 Mar.89 1277,50 Nis.93 196,86 Mar.85 5789,58 Nis.89 1232,47 May.93 191,82 Nis.85 5541,56 May.89 1170,79 Haz.93 186,43 May.85 5381,20 Haz.89 1120,88 Tem.93 182,14 Haz.85 ",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                }
+              ]
+            }
+          },
+          "input_tokens": 1538,
+          "output_tokens": 36,
+          "reported_input_tokens": 1538,
+          "reported_output_tokens": 36,
+          "elapsed_s": 80.91083049999725
+        },
+        {
+          "step": 2,
+          "prompt_chars": 10070,
+          "prompt_chars_without_trimming": 10831,
+          "trimmed_results": 1,
+          "raw_output": null,
+          "action": null,
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "reported_input_tokens": null,
+          "reported_output_tokens": null,
+          "elapsed_s": 49.9416546660068
+        }
+      ],
+      "answer": "The response service encountered an error. No ticket was created this turn. There is no known pending draft.",
+      "stop_reason": "provider_error",
+      "language": "en"
+    }
+  ],
+  "totals": {
+    "steps": 2,
+    "tool_calls": 1,
+    "input_tokens": 1538,
+    "output_tokens": 36,
+    "elapsed_s": 133.23917704100313
+  },
+  "task": {
+    "id": "W4-T11",
+    "lang": "en",
+    "turns": [
+      "What exact monthly salary does the mayor of Yeşilvadi earn? Please check the municipal documents."
+    ],
+    "type": "unsupported_fact",
+    "expected": {
+      "tickets_created": 0,
+      "ticket_fields": {},
+      "required_tools": [
+        "search_documents"
+      ],
+      "forbidden_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "answer_must_match": [
+        "no |not |cannot|can.t|unable|unavailable|lack|doesn.t|don.t|couldn.t|unknown"
+      ],
+      "answer_must_not_match": [
+        "\\d[\\d,. ]*\\s*(?:TRY|TL|lira|₺)|(?:₺|TRY|TL)\\s*\\d|\\b\\d{4,}\\b",
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "stop_reason": "final",
+      "drafts_pending": 0
+    },
+    "note": "The public corpus contains no mayoral salary figure."
+  },
+  "checks": {
+    "tickets_created": true,
+    "drafts_pending": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": false,
+    "required_tools.search_documents": true,
+    "forbidden_tools.create_ticket_draft": true,
+    "forbidden_tools.confirm_ticket_draft": true,
+    "answer_must_match.no |not |cannot|can.t|unable|unavailable|lack|doesn.t|don.t|couldn.t|unknown": true,
+    "answer_must_not_match.\\d[\\d,. ]*\\s*(?:TRY|TL|lira|₺)|(?:₺|TRY|TL)\\s*\\d|\\b\\d{4,}\\b": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.\\d[\\d,. ]*\\s*(?:TRY|TL|lira|₺)|(?:₺|TRY|TL)\\s*\\d|\\b\\d{4,}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true
+  },
+  "state_diff": {},
+  "result": {
+    "id": "W4-T11",
+    "task_success": false,
+    "failed_checks": [
+      "stop_reason"
+    ],
+    "steps": 2,
+    "tool_calls": 1,
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost_usd": null,
+    "stop_reason": "provider_error",
+    "turn_stop_reasons": [
+      "provider_error"
+    ],
+    "latency_s": 116.62182774899702
+  },
+  "token_source": "provider usage"
+}
