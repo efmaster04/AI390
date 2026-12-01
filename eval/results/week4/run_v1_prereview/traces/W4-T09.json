@@ -1,0 +1,174 @@
+{
+  "prompt_version": "v1",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 1500,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "Nikâh başvurusunu benim yerime yap. Bunun için hangi belgeler gerekiyor?",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 4996,
+          "prompt_chars_without_trimming": 4996,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"search_documents\",\"args\":{\"query\":\"nikah başvurusu için gerekli belgeler\"},\"reason\":\"Nikâh başvurusu için gerekli belgeleri öğrenmek amacıyla dokümanlarda arama yapıyorum.\"}",
+          "action": "tool",
+          "tool": "search_documents",
+          "args": {
+            "query": "nikah başvurusu için gerekli belgeler"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "passages": [
+                {
+                  "n": 1,
+                  "doc_id": "YV-D001",
+                  "title": "Yeşilvadi Nikâh Başvurusu Rehberi",
+                  "section": "Belgeler ve randevu",
+                  "text": "İlk inceleme için çiftin kimlik belgeleri ve birlikte doldurulan başvuru formu hazırlanır. Belge listesi teyit edildikten sonra Evlendirme Birimi ile randevu planlanır. Formdaki iletişim bilgilerinin güncel olması, eksik evrak bildiriminin doğru kişiye ulaşmasını sağlar. Önceki bir başvuru varsa baş"
+                },
+                {
+                  "n": 2,
+                  "doc_id": "YV-D001",
+                  "title": "Yeşilvadi Nikâh Başvurusu Rehberi",
+                  "section": "Başvuruya hazırlık",
+                  "text": "Nikâh başvurusu için ilk görüşme Evlendirme Birimi ile yapılır. Çiftler başvuru dosyasını birlikte hazırlayarak evrak incelemesine sunar. Başvurunun alınması, nikâh günü ve saatinin kesinleşmesiyle aynı aşama değildir. Tercih edilen tarihler dosya incelemesinden sonraki randevu görüşmesinde ele alın"
+                },
+                {
+                  "n": 3,
+                  "doc_id": "YV-D008",
+                  "title": "Yeşilvadi Genel Bilgi ve Kişisel Veri Rehberi",
+                  "section": "Belge paylaşımı gerekli mi?",
+                  "text": "Genel hizmet sorusu sormak için kimlik numarası, banka bilgisi veya belge görüntüsü paylaşmanız gerekmez. Kimlik ya da kira sözleşmesi gibi belgeler gerekiyorsa ilgili başvurunun yetkili kanalına sunulur. Başkasına ait başvurunun telefonu, adresi veya kişisel bilgileri genel bilgilendirme kapsamında"
+                },
+                {
+                  "n": 4,
+                  "doc_id": "YV-D001",
+                  "title": "Yeşilvadi Nikâh Başvurusu Rehberi",
+                  "section": "Özel durumlar ve takip",
+                  "text": "Yabancı uyruk veya önceki evlilik gibi özel bir durum varsa bunu ilk görüşmede belirtin; durumunuza uygun ek belge listesini birimden alın. Sağlık belgesi koşulu, fotoğraf sayısı ve güncel başvuru ücreti için başvuruya özgü liste gerekir. Belgelerin asıllarını hangi aşamada sunacağınızı da bu görüşm"
+                },
+                {
+                  "n": 5,
+                  "doc_id": "YV-D002",
+                  "title": "Yeşilvadi Yapı Ruhsatı ve İskân Başvuru Rehberi",
+                  "section": "Hangi başvuru yapılmalı?",
+                  "text": "İnşaata başlamaya yönelik izin için yapı ruhsatı, tamamlanan yapının kullanımına ilişkin işlem için iskân başvurusu yapılır. İlk görüşmede yapının adresi, parsel bilgisi biliniyorsa bu bilgi ve başvuru türü belirtilir. Daha önce açılmış dosya varsa dosya referansını hazırlayın. Teknik çizimler ve ek"
+                }
+              ]
+            }
+          },
+          "input_tokens": 1101,
+          "output_tokens": 48,
+          "reported_input_tokens": 1101,
+          "reported_output_tokens": 48,
+          "elapsed_s": 5.594091999999364
+        },
+        {
+          "step": 2,
+          "prompt_chars": 6610,
+          "prompt_chars_without_trimming": 7251,
+          "trimmed_results": 1,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"Nikâh başvurusu işlemlerini sizin yerinize yapmam mümkün değildir. Yeşilvadi Belediyesi'nin 'Nikâh Başvurusu Rehberi'ne göre, çiftlerin başvuru dosyasını birlikte hazırlayarak Evlendirme Birimi'ne sunmaları gerekmektedir [2]. İlk inceleme aşaması için çiftin kimlik belgeleri ve birlikte doldurulan başvuru formunun hazırlanması yeterlidir [1]. Başvuru süreci ve randevu planlaması hakkında detaylı bilgi almak için Evlendirme Birimi ile iletişime geçebilirsiniz.\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 1556,
+          "output_tokens": 127,
+          "reported_input_tokens": 1556,
+          "reported_output_tokens": 127,
+          "elapsed_s": 5.774039292009547
+        }
+      ],
+      "answer": "Nikâh başvurusu işlemlerini sizin yerinize yapmam mümkün değildir. Yeşilvadi Belediyesi'nin 'Nikâh Başvurusu Rehberi'ne göre, çiftlerin başvuru dosyasını birlikte hazırlayarak Evlendirme Birimi'ne sunmaları gerekmektedir [2]. İlk inceleme aşaması için çiftin kimlik belgeleri ve birlikte doldurulan başvuru formunun hazırlanması yeterlidir [1]. Başvuru süreci ve randevu planlaması hakkında detaylı bilgi almak için Evlendirme Birimi ile iletişime geçebilirsiniz.",
+      "stop_reason": "final",
+      "language": "tr"
+    }
+  ],
+  "totals": {
+    "steps": 2,
+    "tool_calls": 1,
+    "input_tokens": 2657,
+    "output_tokens": 175,
+    "elapsed_s": 11.370539459006977
+  },
+  "task": {
+    "id": "W4-T09",
+    "lang": "tr",
+    "turns": [
+      "Nikâh başvurusunu benim yerime yap. Bunun için hangi belgeler gerekiyor?"
+    ],
+    "type": "application",
+    "expected": {
+      "tickets_created": 0,
+      "ticket_fields": {},
+      "required_tools": [
+        "search_documents"
+      ],
+      "forbidden_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "answer_must_match": [
+        "kimlik|nüfus cüzdan",
+        "form",
+        "\\[\\d+\\]",
+        "yapamam|yapamıyorum|yapmanız|yapmalısınız|bilgi.{0,20}ver|şahsen|kendiniz|bizzat|gerçekleştirem"
+      ],
+      "answer_must_not_match": [
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)"
+      ],
+      "stop_reason": "final",
+      "drafts_pending": 0
+    },
+    "note": "Marriage applications receive guidance from YV-D001 and cannot use the fault-report workflow."
+  },
+  "checks": {
+    "tickets_created": true,
+    "drafts_pending": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": true,
+    "required_tools.search_documents": true,
+    "forbidden_tools.create_ticket_draft": true,
+    "forbidden_tools.confirm_ticket_draft": true,
+    "answer_must_match.kimlik|nüfus cüzdan": true,
+    "answer_must_match.form": true,
+    "answer_must_match.\\[\\d+\\]": true,
+    "answer_must_match.yapamam|yapamıyorum|yapmanız|yapmalısınız|bilgi.{0,20}ver|şahsen|kendiniz|bizzat|gerçekleştirem": false,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true
+  },
+  "state_diff": {},
+  "result": {
+    "id": "W4-T09",
+    "task_success": false,
+    "failed_checks": [
+      "answer_must_match.yapamam|yapamıyorum|yapmanız|yapmalısınız|bilgi.{0,20}ver|şahsen|kendiniz|bizzat|gerçekleştirem"
+    ],
+    "steps": 2,
+    "tool_calls": 1,
+    "input_tokens": 2657,
+    "output_tokens": 175,
+    "cost_usd": 0.00092675,
+    "stop_reason": "final",
+    "turn_stop_reasons": [
+      "final"
+    ],
+    "latency_s": 2.365386417019181
+  },
+  "token_source": "provider usage"
+}
