@@ -1,4 +1,4 @@
-"""Measure the Week 3 retrieval benchmark against a local SQLite index."""
+"""Measure a retrieval test set against a local SQLite index."""
 import argparse
 from collections import defaultdict
 import json
@@ -45,6 +45,7 @@ def configure_models(retriever, modes, rerank):
 def measure(retriever, cases, mode, k, rerank):
     rows, scores, latencies = [], [], []
     language_hits = defaultdict(list)
+    case_type_hits = defaultdict(list)
     response = retriever.search("su aboneliği", role="public", k=k, mode=mode, rerank=rerank)
     for case in cases:
         response = retriever.search(case["text"], role="public", k=k, mode=mode, rerank=rerank)
@@ -57,6 +58,8 @@ def measure(retriever, cases, mode, k, rerank):
             language = case.get("lang") or case.get("language")
             if language and k >= 5:
                 language_hits[language].append(score["hit"]["5"])
+            if k >= 5:
+                case_type_hits[case.get("case_type", "unspecified")].append(score["hit"]["5"])
         latencies.append(response["timings_s"]["total"])
         rows.append({
             "case_id": case["id"],
@@ -80,17 +83,20 @@ def measure(retriever, cases, mode, k, rerank):
         "mrr": {"value": mean(score["reciprocal_rank"] for score in scores), "n": n},
         "mean_latency_s": mean(latencies),
         "latency_p50_s": median(latencies),
+        **({"by_case_type": {kind: {"hit_at_5": mean(values), "n": len(values)}
+                             for kind, values in sorted(case_type_hits.items())}} if case_type_hits else {}),
         **({"by_language": {lang: {"hit_at_5": mean(values), "n": len(values)}
                             for lang, values in sorted(language_hits.items())}} if language_hits else {}),
     }
 
 
-def run(db_path, out_dir, *, modes=DEFAULT_MODES, rerank=True, k=10):
+def run(db_path, out_dir, *, modes=DEFAULT_MODES, rerank=True, k=10, cases_path=CASES, label=None):
     timestamp = utc_now()
     git = git_state()
-    cases_hash = digest(CASES.read_bytes())
-    cases = read_cases(CASES)
-    if digest(CASES.read_bytes()) != cases_hash:
+    cases_path = Path(cases_path)
+    cases_hash = digest(cases_path.read_bytes())
+    cases = read_cases(cases_path)
+    if digest(cases_path.read_bytes()) != cases_hash:
         raise ValueError("Test set changed while reading")
     n_answerable = sum(case["answerable"] for case in cases)
     if not n_answerable:
@@ -119,7 +125,9 @@ def run(db_path, out_dir, *, modes=DEFAULT_MODES, rerank=True, k=10):
         "timestamp_utc": timestamp,
         "git_commit": git["commit"],
         "git_dirty": git["dirty"],
+        "cases_path": str(cases_path),
         "cases_sha256": cases_hash,
+        "label": label if label is not None else cases_path.stem,
         "db_stats": stats,
         "k": k,
         "rerank_requested": rerank,
@@ -138,12 +146,15 @@ def main(argv=None):
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--db", type=Path, default=DEFAULT_DB)
     cli.add_argument("--out-dir", type=Path, required=True)
+    cli.add_argument("--cases", type=Path, default=CASES, help="Retrieval cases in JSONL format")
+    cli.add_argument("--label", help="Run label (defaults to the cases filename without extension)")
     cli.add_argument("--modes", type=parse_modes, default=DEFAULT_MODES)
     cli.add_argument("--rerank", action=argparse.BooleanOptionalAction, default=True)
     cli.add_argument("--k", type=int, default=10)
     args = cli.parse_args(argv)
     try:
-        run(args.db, args.out_dir, modes=args.modes, rerank=args.rerank, k=args.k)
+        run(args.db, args.out_dir, modes=args.modes, rerank=args.rerank, k=args.k,
+            cases_path=args.cases, label=args.label)
     except ValueError as exc:
         cli.error(str(exc))
 
