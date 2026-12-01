@@ -1,10 +1,12 @@
 from contextlib import closing
 import json
 import sqlite3
+from types import SimpleNamespace
 
 import numpy as np
 import pytest
 
+from scripts import build_index as index_builder
 from scripts.build_index import build_index
 from src.rag.chunking import Chunk, chunk_documents
 from src.rag.corpus import load_corpus
@@ -110,6 +112,59 @@ def test_resume_atomic_and_dense(database):
     assert all(-1.00001 <= r["dense_score"] <= 1.00001 for r in dense)
     with sqlite3.connect(database) as db:
         assert db.execute("SELECT count(*) FROM embeddings WHERE length(vector)=4*dim").fetchone() == (92,)
+
+
+def test_rebuild_checkpoints_wal_and_keeps_audit_history(database, capsys):
+    store = SqliteRetriever(database, caller="before-rebuild")
+    wal = database.with_name(database.name + "-wal")
+    shm = database.with_name(database.name + "-shm")
+    with closing(sqlite3.connect(database)) as old_db:
+        assert old_db.execute("PRAGMA journal_mode=WAL").fetchone() == ("wal",)
+        assert old_db.execute("SELECT count(*) FROM retrieval_log").fetchone() == (0,)
+        assert store.search("nikâh", mode="bm25")["results"]
+        audit = store.recent_searches()
+        assert len(audit) == 1 and audit[0]["caller"] == "before-rebuild"
+        assert wal.stat().st_size > 0
+
+        build_index(database, no_embed=True, external_dir=NO_EXTERNAL)
+
+        assert not wal.exists() and shm.stat().st_size > 0
+        assert f"leaving nonempty SQLite sidecar {shm}" in capsys.readouterr().err
+
+    with closing(sqlite3.connect(database)) as new_db:
+        assert new_db.execute("PRAGMA journal_mode").fetchone() == ("delete",)
+        assert new_db.execute("PRAGMA integrity_check").fetchone() == ("ok",)
+    rebuilt = SqliteRetriever(database, caller="after-rebuild")
+    assert rebuilt.recent_searches() == audit
+    assert rebuilt.search("park", mode="bm25")["results"]
+    assert [row["caller"] for row in rebuilt.recent_searches()] == ["after-rebuild", "before-rebuild"]
+
+
+@pytest.mark.parametrize("setting,value,key,expected", [
+    ("EXTERNAL_MAX_WORDS", 91, "external_max_words", "91"),
+    ("EXTERNAL_OVERLAP_WORDS", 16, "external_overlap_words", "16"),
+    ("HEURISTIC_MAX_CHARS", 1100, "fit_rule", "chars:1100"),
+    (None, None, "fit_rule", "tokenizer"),
+])
+def test_index_hash_includes_external_chunk_settings(database, monkeypatch, setting, value, key, expected):
+    with closing(sqlite3.connect(database)) as db:
+        original = dict(db.execute("SELECT key,value FROM meta"))
+    assert {name: original[name] for name in ("external_max_words", "external_overlap_words", "fit_rule")} == {
+        "external_max_words": "90", "external_overlap_words": "15", "fit_rule": "chars:1200",
+    }
+    models = None
+    if setting is None:
+        models = SimpleNamespace(encoder=SimpleNamespace(tokenizer=object()))
+    else:
+        monkeypatch.setattr(index_builder, setting, value)
+
+    stats = build_index(database, no_embed=True, external_dir=NO_EXTERNAL, models=models)
+
+    with closing(sqlite3.connect(database)) as db:
+        updated = dict(db.execute("SELECT key,value FROM meta"))
+    assert updated[key] == expected
+    assert stats["corpus_sha256"] == original["corpus_sha256"]
+    assert stats["index_sha256"] == updated["index_sha256"] != original["index_sha256"]
 
 
 def test_external_provenance_and_changed_search_text(tmp_path):

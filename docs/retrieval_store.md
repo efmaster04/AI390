@@ -19,6 +19,8 @@ Both builders accept `--db PATH`. The default index contains the 31 synthetic do
 | `retrieval_log` | UTC time, raw query, role, effective mode, requested k, reranking flag, ranked IDs and scores, timings and caller |
 | `meta` | Schema version, build time, chunk settings and counts, corpus and index hashes |
 
+The `index_sha256` hash includes the external chunk window, overlap and fitting rule, stored in `meta` as `external_max_words`, `external_overlap_words` and `fit_rule` (`tokenizer` or `chars:1200` with the default character cap).
+
 SQLite keeps the published index and audit history in one file. FTS5 supplies BM25 without a separate search service. BM25 uses at most 64 distinct quoted terms from the first 2,000 query characters. Access rules restrict candidates before ranking. FTS5 uses index-wide document frequencies. Dense retrieval scores authorized rows against a cached NumPy matrix using exact cosine similarity. At 10,000 chunks of 384 dimensions the matrix uses about 15 MiB, so a linear scan is practical. There is no approximate nearest-neighbor (ANN) index. CPU embedding during build and cross-encoder reranking at query time are the expected bottlenecks.
 
 Use `SqliteRetriever(path, models=..., caller=...).search(query, mode="auto")` to select hybrid when the indexed model revision and local models are available, or BM25 otherwise. Explicit hybrid and dense modes require both. Hybrid fuses ranked lists using the configured RRF constant. The tool always searches as public. Applications must authenticate staff independently. External documents retain their actual publisher and synthetic flag in raw search hits. The existing Week 3 `source_context` formatter hardcodes its synthetic flag.

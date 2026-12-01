@@ -48,8 +48,9 @@ def _concise(value):
         return {key: _concise(item) for key, item in value.items()}
     if isinstance(value, list):
         return [_concise(item) for item in value[:5]]
-    if isinstance(value, str):
-        return value[:300]
+    if isinstance(value, str) and len(value) > 450:
+        boundary = value.rfind(" ", 0, 450)
+        return value[:boundary if boundary != -1 else 450] + "…"
     return value
 
 

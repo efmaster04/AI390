@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import sqlite3
+import sys
 from tempfile import NamedTemporaryFile
 
 from src.rag.chunking import chunk_documents
@@ -29,7 +30,7 @@ CREATE TABLE meta(key TEXT PRIMARY KEY, value TEXT NOT NULL);
 """
 
 
-def populate(db, documents, chunks, config):
+def populate(db, documents, chunks, config, external_settings):
     db.executescript(SCHEMA)
     for d in documents:
         db.execute("INSERT INTO documents VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", (
@@ -46,7 +47,8 @@ def populate(db, documents, chunks, config):
     corpus = corpus_hash(documents)
     meta = dict(schema_version=1, built_at=utc_now(), documents=len(documents), chunks=len(chunks),
                 corpus_sha256=corpus, max_words=config["max_words"], overlap_words=config["overlap_words"],
-                index_sha256=digest(json.dumps([1, corpus, config], sort_keys=True)))
+                index_sha256=digest(json.dumps([1, corpus, config, external_settings], sort_keys=True)),
+                **external_settings)
     db.executemany("INSERT INTO meta VALUES(?,?)", meta.items())
     db.commit()
 
@@ -91,13 +93,21 @@ EXTERNAL_OVERLAP_WORDS = 15
 HEURISTIC_MAX_CHARS = 1200
 
 
-def too_long_rule(models, config):
-    """Token count when the embedding tokenizer is loaded, a character cap otherwise."""
+def _fit_rule(models, config):
     tokenizer = getattr(getattr(models, "encoder", None), "tokenizer", None)
     if tokenizer is None:
-        return lambda text: len(text) > HEURISTIC_MAX_CHARS
+        return f"chars:{HEURISTIC_MAX_CHARS}", lambda text: len(text) > HEURISTIC_MAX_CHARS
     limit = config["max_model_tokens"] - 4
-    return lambda text: len(tokenizer.encode("passage: " + text, add_special_tokens=True, truncation=False)) > limit
+
+    def too_long(text):
+        return len(tokenizer.encode("passage: " + text, add_special_tokens=True, truncation=False)) > limit
+
+    return "tokenizer", too_long
+
+
+def too_long_rule(models, config):
+    """Token count when the embedding tokenizer is loaded, a character cap otherwise."""
+    return _fit_rule(models, config)[1]
 
 
 def fit_chunks(chunks, too_long):
@@ -121,6 +131,11 @@ def fit_chunks(chunks, too_long):
     return output
 
 
+def checkpoint(db):
+    busy, _, _ = db.execute("PRAGMA wal_checkpoint(TRUNCATE)").fetchone()
+    if busy:
+        raise sqlite3.OperationalError("WAL checkpoint could not finish before index replacement")
+
 
 def build_index(db_path=DEFAULT_DB, *, no_embed=False, embed_batch=None, models=None, config_path=None,
                 corpus_dir=DEFAULT_CORPUS, external_dir=DEFAULT_EXTERNAL):
@@ -137,9 +152,12 @@ def build_index(db_path=DEFAULT_DB, *, no_embed=False, embed_batch=None, models=
     if models is None and not no_embed:
         from src.rag.models import LocalModels
         models = LocalModels(config)
+    fit_rule, too_long = _fit_rule(models, config)
+    external_settings = dict(external_max_words=EXTERNAL_MAX_WORDS,
+                             external_overlap_words=EXTERNAL_OVERLAP_WORDS, fit_rule=fit_rule)
     chunks = chunk_documents(synthetic, config["max_words"], config["overlap_words"])
     chunks += fit_chunks(chunk_documents(external, EXTERNAL_MAX_WORDS, EXTERNAL_OVERLAP_WORDS),
-                         too_long_rule(models, config))
+                         too_long)
     path.parent.mkdir(parents=True, exist_ok=True)
     pending = path.with_name(path.name + ".building")
     with index_lock(path, exclusive=True):
@@ -148,7 +166,7 @@ def build_index(db_path=DEFAULT_DB, *, no_embed=False, embed_batch=None, models=
         try:
             with closing(sqlite3.connect(temp)) as db:
                 db.execute("PRAGMA foreign_keys=ON")
-                populate(db, documents, chunks, config)
+                populate(db, documents, chunks, config, external_settings)
                 if not no_embed:
                     for previous in (pending, path):
                         if previous.exists():
@@ -162,16 +180,31 @@ def build_index(db_path=DEFAULT_DB, *, no_embed=False, embed_batch=None, models=
                 embed_missing(db, config, models, batch_size)
             if path.exists():
                 db.execute("ATTACH DATABASE ? AS published", (str(path),))
-                with db:
-                    db.execute("INSERT INTO retrieval_log SELECT * FROM published.retrieval_log")
+                try:
+                    with db:
+                        db.execute("INSERT INTO retrieval_log SELECT * FROM published.retrieval_log")
+                finally:
+                    db.execute("DETACH DATABASE published")
             stats = database_stats(db)
             stats["total_words"] = sum(len(p.text.split()) for d in documents for p in d.passages)
-        # Readers open the index in WAL mode. A stale -wal/-shm pair from the old file must not
-        # be replayed onto the new one, so remove both sides' journals before the swap.
-        for target in (pending, path):
-            for suffix in ("-wal", "-shm"):
-                Path(str(target) + suffix).unlink(missing_ok=True)
+            # Değişimden önce iki veritabanının WAL kayıtlarını kendi ana dosyalarına işle.
+            checkpoint(db)
+            if db.execute("PRAGMA journal_mode=DELETE").fetchone()[0] != "delete":
+                raise sqlite3.OperationalError("Could not switch the new index to DELETE journal mode")
+        if path.exists():
+            with closing(sqlite3.connect(path)) as db:
+                checkpoint(db)
         os.replace(pending, path)
+        for suffix in ("-wal", "-shm"):
+            sidecar = path.with_name(path.name + suffix)
+            try:
+                size = sidecar.stat().st_size
+            except FileNotFoundError:
+                continue
+            if size == 0:
+                sidecar.unlink(missing_ok=True)
+            else:
+                print(f"Warning: leaving nonempty SQLite sidecar {sidecar}", file=sys.stderr)
     return stats
 
 
