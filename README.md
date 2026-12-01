@@ -181,25 +181,34 @@ See [the technical guide](docs/retrieval_week3.md), [weekly report](reports/week
 
 ## Week 4: reproduce
 
-Run the offline agent, tool, sandbox and evaluation tests from the repository root:
+Run the offline tests from the repository root:
 
 ```sh
-python3 -m pytest -q tests/test_week4_*.py
+python3 -m pip install -r requirements.txt
+python3 -m pytest -q
 ```
 
-For a live Gemini run, set `GEMINI_API_KEY` in your environment and choose a new or empty output directory:
+Build the full SQLite index with the local embedding model, using Python 3.13
+and a SQLite build with FTS5. Set `GEMINI_API_KEY` in your environment for
+the live run. Choose an empty output directory.
 
 ```sh
-python3 -m eval.agent_tasks --provider gemini --model gemini-3.1-flash-lite --retrieval bm25 --out-dir eval/results/week4/run_local
+python3 -m pip install -r requirements-retrieval.lock.txt
+python3 -m scripts.build_index --embed-batch 32
+HF_HUB_OFFLINE=1 python3 -m eval.agent_tasks --provider gemini --model gemini-3.1-flash-lite --retrieval db --db data/index/beldesk.sqlite --sleep 2 --max-retries 3 --out-dir eval/results/week4/run_local
+python3 -m scripts.week4_cost_model --run eval/results/week4/run_local
 ```
 
-The run directory contains `summary.json`, per-task checks in `results.jsonl` and one JSON trace per task under `traces/`. To reproduce the cost model from the recorded v2 traces:
+The model weights download on first use. If the reranker is not cached yet,
+omit `HF_HUB_OFFLINE=1` for its first use. Check `mode_used`,
+`model_fallback_reason`, `chunk_count` and `corpus_sha256` in the run summary
+before comparing results. Model output and latency can vary between runs.
+The output directory contains the summary, per-task checks, step traces and
+the cost comparison. Add `--task-id W4-T05` and choose another output directory
+to demonstrate the sandbox draft and confirmation flow.
 
-```sh
-python3 -m scripts.week4_cost_model --run eval/results/week4/run_v2
-```
-
-The script writes `cost_model.json` and `cost_model.md` alongside the traces directory. See the [recorded v2 results](eval/results/week4/run_v2/) and [feature design decisions](docs/design_note_week4.md).
+See the [Week 4 report](reports/week-4.md), [task set](docs/test_set_week4.md)
+and [design note](docs/design_note_week4.md).
 
 ## Weekly submission
 

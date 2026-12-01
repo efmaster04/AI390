@@ -8,7 +8,7 @@ python3 -m scripts.build_index --embed-batch 32
 python3 -m eval.agent_tasks --provider dry --retrieval db --db data/index/beldesk.sqlite
 ```
 
-Both builders accept `--db PATH`. The default index contains the 31 synthetic documents (92 chunks). Add validated files under `data/corpus/external/<publisher-slug>/` and rebuild to grow towards 10,000 chunks. The word total counts source passages once, before overlapping windows.
+Both builders accept `--db PATH`. The current index combines 31 synthetic documents (92 chunks) and 175 external documents for 14,667 chunks. Validated external source files live under `data/corpus/external/<publisher-slug>/`. The word total counts source passages once, before overlapping windows.
 
 | Table | Contents |
 | --- | --- |
