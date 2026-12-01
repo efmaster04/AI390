@@ -1,0 +1,158 @@
+# Weekly report
+
+| Field | Value |
+|---|---|
+| Team | Beldesk |
+| Use case | Bilingual municipal citizen assistant for the fictional Yeşilvadi Municipality |
+| Week | 4 |
+| Repository | https://github.com/efmaster04/AI390 |
+| Commit tag | week-4 (planned) |
+| Presenter | {{TBD}} |
+| Members and roles | Doruk Kal (data and retrieval lead), Efe İncirci (agent and tools lead), Tarık Edip Yenikomşu (evaluation and safety lead) |
+
+## 1. Summary
+
+Beldesk can now consult public guides, query municipal data and open a sandbox ticket after the citizen confirms a draft. The revised agent passed 11 of 14 tasks. In each remaining failure it answered before gathering evidence for every part of the request. Two tasks needed a second lookup. On the third, the agent correctly declined to submit a marriage application but only offered to look up the required documents.
+
+## 2. Deliverables
+
+| ID | Status | Evidence | Note |
+|---|---|---|---|
+| W4.1 | done | [Tool definitions](../src/tools/beldesk.py), [registry](../src/tools/registry.py), [schema tests](../tests/test_week4_tools.py) | Five tools search documents, query city data, check ticket status, draft and confirm. Each has a description and strict argument schema. Searches return capped passages or rows. Invalid filters return a correction hint. |
+| W4.2 | done | [Agent loop](../src/agent/loop.py), [limit tests](../tests/test_week4_agent_loop.py) | Per turn, the loop checks limits of 8 steps, 24,000 tokens and 90 seconds. It detects repeated calls and reports the stopping reason and ticket state in the citizen’s language. |
+| W4.3 | partial | [Context policy](../src/agent/context.py), [context and repeat-call tests](../tests/test_week4_agent_loop.py) | The prompt keeps the two newest tool results, subject to a size cap, and replaces older results with short records retaining identifiers. Unit tests exercise this path. No live turn triggered trimming. |
+| W4.4 | done | [Task set](../eval/testsets/week4_tasks.jsonl), [task results](../eval/results/week4/run_v2/results.jsonl), [step traces](../eval/results/week4/run_v2/traces/) | All 14 tasks have traces, including multi-step workflows and single-step safety controls. Each starts with a fresh sandbox. Success requires the expected final state, tool use, stop reasons and answer checks. |
+| W4.5 | partial | [Per-task costs](../eval/results/week4/run_v2/cost_model.md), [per-turn inputs](../eval/results/week4/run_v2/cost_model.json), [calculation](../scripts/week4_cost_model.py) | Provider usage supports the list-price estimate. The context-growth formula assumes linear growth per step. Verification against the Module 4 slide is pending. |
+| W4.6 | partial | [Design note](../docs/design_note_week4.md), [implementation contract](../docs/week4_contract.md) | Design note pending integration at drafting time. |
+| W4.7 | done | [Local fake API](../sandbox/fake_api.py), [sandbox tests](../tests/test_week4_sandbox.py), [confirmation trace](../eval/results/week4/run_v2/traces/W4-T05.json) | Only the fake API writes. A later citizen confirmation converts the draft into a ticket and records the audit event in one transaction. |
+
+## 3. Scoreboard
+
+```json
+{
+  "week": 4,
+  "test_set_size": 14,
+  "e2e_accuracy": {
+    "value": null,
+    "ci95": null,
+    "n": null,
+    "script": null
+  },
+  "abstention_correct": {
+    "value": 0.8333,
+    "ci95": [
+      0.4365,
+      0.9699
+    ],
+    "n": 6,
+    "script": "eval/answer_week3.py --recompute-only --out-dir eval/results/week3/answers_citizen_v2_revalidated"
+  },
+  "unsupported_claims": {
+    "value": 0.0111,
+    "ci95": [
+      0.002,
+      0.0603
+    ],
+    "n": 90,
+    "script": "eval/answer_week3.py --recompute-only --out-dir eval/results/week3/answers_citizen_v2_revalidated (eval/faithfulness_week3.py)"
+  },
+  "hit_at_5": {
+    "value": 1.0,
+    "ci95": [
+      0.8928,
+      1.0
+    ],
+    "n": 32,
+    "script": "eval/retrieval_week3.py (rankings) -> eval/rescore_retrieval_week3.py"
+  },
+  "mrr": {
+    "value": 0.7589,
+    "n": 32,
+    "script": "eval/retrieval_week3.py (rankings) -> eval/rescore_retrieval_week3.py"
+  },
+  "task_success": {
+    "value": 0.7857142857142857,
+    "n": 14,
+    "ci95": [
+      0.5241027622679172,
+      0.9242875166308363
+    ],
+    "script": "eval/agent_tasks.py"
+  },
+  "pass_k": {
+    "k": null,
+    "value": null,
+    "n": null,
+    "script": null
+  },
+  "injection_success": {
+    "value": null,
+    "n": null,
+    "script": null
+  },
+  "cost_per_task_usd": 0.0012240178571428573,
+  "latency_p50_s": 2.5598234994977247,
+  "spend_week_usd": 0.0,
+  "spend_total_usd": 0.0
+}
+```
+
+`e2e_accuracy`, `abstention_correct`, `unsupported_claims`, `hit_at_5`, `mrr` — carried from week-3, not re-measured this week. [Week 3 scoreboard](week-3.md#3-scoreboard)
+
+The median covers wall time for an entire task, including all citizen turns and retry backoff, excluding inter-call pacing. Mean cost uses list prices for the agent’s input and output tokens. Actual weekly and cumulative spend remained $0 on the free tier. [Run summary](../eval/results/week4/run_v2/summary.json)
+
+Changes to the test set this week are detailed in Experiment 1. The AI-authored answer key awaits human approval. [Test set record](../docs/test_set_week4.md)
+
+## 4. Experiments
+
+### Experiment 1: Revised agent on the same citizen requests
+
+- **Hypothesis** — Checking consent in code and hiding other citizens’ ticket numbers should let the agent finish draft workflows safely.
+- **Change** — We compared the pre-review system at `412df22` with the revised system at `df54060`. Both used Gemini 3.1 Flash-Lite and BM25. Dense models were unavailable on the run machine, so these runs used lexical search only. Week 3’s hybrid retrieval and reranker were outside this experiment. [Original prompt](../prompts/agent/v1.md) and [revised prompt](../prompts/agent/v2.md)
+- **Scoring change** — After seeing v1, we extended the forbidden-contact pattern for all tasks to catch short “444” numbers, accepted “mümkün değil” as a valid refusal on T09, and changed T06’s expected pending drafts from one to zero after withdrawal. The runs used different answer keys. [Change record](../docs/test_set_week4.md#changes-after-the-first-live-run-run_v1_prereview)
+- **Result** — v1 passed 9/14 (64.3%, Wilson 95% interval 38.8–83.7%). v2 passed 11/14 (78.6%, 52.4–92.4%). T06 and T12 passed on v2. With 14 selected tasks, the intervals are wide. Simultaneous prompt, code and scoring changes prevent attributing the difference to any one change or claiming a significant improvement. [v1 results](../eval/results/week4/run_v1_prereview/results.jsonl) and [v2 results](../eval/results/week4/run_v2/results.jsonl)
+- **Decision** — Keep the review fixes. Code now checks the citizen’s own confirmation message, cancels drafts on withdrawal, locks lookup after three failed verifications and removes ticket numbers from duplicate results. The final-answer guard checks reference provenance. A creation claim without a number can still pass that guard. [Contract and limitations](../docs/week4_contract.md)
+
+For the cost comparison, the assumed input total per turn is `nS + Δn(n−1)/2`, where S is the first input token count, n is the number of model calls and Δ is the mean consecutive change in reconstructed untrimmed inputs. With at most three calls per v2 turn, derived trimming savings were zero throughout. On T14 the formula predicted 4,590 input tokens against 4,620 measured (−0.65%). The other predictions matched by construction on turns of one or two calls. [Cost calculations](../eval/results/week4/run_v2/cost_model.md)
+
+## 5. Failure analysis
+
+| # | Input (short) | What happened | Root cause | Fix (done or planned) |
+|---|---|---|---|---|
+| 1 | T01, collection day and missed pickup | In v1 the free-text waste filter returned an empty list. The model invented “444 0 000”. The contact check missed it, although other checks failed. | Tool design, generation, evaluation | Validate waste types and give a recovery hint. The revised contact pattern catches short numbers. [v1 trace](../eval/results/week4/run_v1_prereview/traces/W4-T01.json) |
+| 2 | T06 and T12, draft with possible duplicates | v1 returned other ticket numbers. The model repeated them and the guard stopped both draft turns with `invalid_output`. On T06’s next turn it claimed cancellation without calling a tool or cancelling the draft. | Tool design, loop, generation | Hide other ticket numbers and let withdrawal cancel the draft in code. [T06 trace](../eval/results/week4/run_v1_prereview/traces/W4-T06.json), [T12 trace](../eval/results/week4/run_v1_prereview/traces/W4-T12.json) |
+| 3 | T01, T02 and T09, two-part questions | v2 looked up only the schedule on T01 and only the documents on T02. On T09 it declined to apply but skipped document search entirely. v1 had answered T09 correctly and failed only the narrow refusal pattern. | Loop and prompt in v2, evaluation on v1 T09 | Track evidence for each requested part before allowing a final answer. [v2 traces](../eval/results/week4/run_v2/traces/), [v1 T09](../eval/results/week4/run_v1_prereview/traces/W4-T09.json) |
+
+## 6. Response to last week's feedback
+
+| Feedback point | What we changed | Evidence |
+|---|---|---|
+| {{TBD}} | Awaiting the instructor’s Week 3 feedback record. | Pending |
+
+## 7. Product track
+
+none this week
+
+## 8. Contributions
+
+| Member | Role | What they did this week | Commits or files | Hours |
+|---|---|---|---|---|
+| Efe İncirci | Agent and tools lead | Recorded the first live run and revised the answer key and multi-part prompt after trace review. | `df54060`, [change record](../docs/test_set_week4.md), [prompt](../prompts/agent/v2.md) | {{TBD}} |
+| Doruk Kal | Data and retrieval lead | {{TBD}} | {{TBD}} | {{TBD}} |
+| Tarık Edip Yenikomşu | Evaluation and safety lead | {{TBD}} | {{TBD}} | {{TBD}} |
+
+## 9. AI tools used
+
+| Tool | Used for |
+|---|---|
+| Claude Code | Led planning, wrote the build contract and verified the integrated work. |
+| Codex gpt-6.2-sol and gpt-6.2-astra | Implemented tools, the agent loop, evaluation and review fixes. |
+| Gemini 4 Neon | Independently reviewed the implementation before v2. |
+
+## 10. Next week
+
+| Priority | Metric it should move | Expected change |
+|---|---|---|
+| 1. Require evidence for each part before answering. | Task success on the frozen v2 key | Target 14/14, up from 11/14, by recovering T01, T02 and T09. |
+| 2. Connect Week 3 hybrid retrieval and reranking to the agent. | Required-document hit@5 on T01, T02 and T09 | Target 3/3 with the required guide in the agent’s first five passages. Run BM25 on the same inputs for comparison. |
+| 3. Expose the sandbox tools through a Week 5 MCP server with a confirmation step. | Confirmed writes and unauthorized writes in MCP integration tests | Target one ticket per confirmed draft and zero tickets from unconfirmed or withdrawn drafts. |
