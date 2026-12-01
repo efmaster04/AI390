@@ -38,7 +38,7 @@ def test_scripted_state_gates_cost_and_named_failures(tmp_path, monkeypatch):
     data = runner.run(args)
     assert data["complete"] and data["task_success"]["value"] == 2/3
     assert data["task_success"]["n"] == 3 and len(data["task_success"]["ci95"]) == 2
-    assert data["prompt_version"] == "v3" and len(data["testset_sha256"]) == 64
+    assert data["prompt_version"] == "v4" and len(data["testset_sha256"]) == 64
     assert data["mean_steps"] == 8/3 and data["mean_tool_calls"] == 4/3
     assert data["stop_reasons"] == {"final": 4}
     assert data["latency_p50_s"] >= 0 and data["input_tokens"] == 800 and data["output_tokens"] == 80
@@ -137,3 +137,26 @@ def test_db_eval_reports_model_loading_failure(tmp_path, monkeypatch):
     summary = json.loads((args.out_dir / "summary.json").read_text())
     assert summary["mode_used"] == "bm25"
     assert summary["model_fallback_reason"] == "Local embedding model unavailable (OSError)"
+
+
+def test_retry_backoff_respects_turn_budget(monkeypatch):
+    now = [10.0]
+    budgets = []
+
+    def sleep(seconds):
+        now[0] += seconds
+
+    class SlowFailure:
+        def generate_with_budget(self, seconds, *args, **kwargs):
+            budgets.append(seconds)
+            sleep(0.75)
+            raise runner.ProviderError("temporary", retryable=True)
+
+    monkeypatch.setattr(runner.time, "monotonic", lambda: now[0])
+    monkeypatch.setattr(runner.time, "sleep", sleep)
+    paced = runner.PacedProvider(SlowFailure(), interval=0, retries=5)
+    with pytest.raises(runner.TurnDeadlineExceeded):
+        paced.generate_with_budget(1.0)
+    assert budgets == [1.0]
+    assert now[0] == 11.0
+    assert not paced.exhausted

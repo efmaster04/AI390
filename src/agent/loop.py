@@ -16,6 +16,10 @@ ROOT = Path(__file__).resolve().parents[2]
 TICKET = re.compile(r"YV-[0-9]{4}-[0-9]{6}", re.I)
 
 
+class TurnDeadlineExceeded(Exception):
+    """No time remains for another provider operation."""
+
+
 @dataclass
 class AgentLimits:
     max_steps: int = 8
@@ -153,10 +157,14 @@ class AgentSession:
             call_started = self.clock()
             try:
                 remaining_tokens = limits.max_total_tokens - input_tokens - output_tokens
-                response = self.provider.generate(
-                    self.system, user, 0, min(limits.max_output_tokens, remaining_tokens),
-                    42, json_mode=True,
-                )
+                args = (self.system, user, 0, min(limits.max_output_tokens, remaining_tokens), 42)
+                budget = limits.max_seconds - (self.clock() - started)
+                if budget <= 0:
+                    raise TurnDeadlineExceeded
+                if hasattr(self.provider, "generate_with_budget"):
+                    response = self.provider.generate_with_budget(budget, *args, json_mode=True)
+                else:
+                    response = self.provider.generate(*args, json_mode=True)
                 raw = response["output"]
                 if not isinstance(raw, str):
                     raise ValueError("Expected provider output text")
@@ -168,8 +176,11 @@ class AgentSession:
                     usage["reported_" + key] = count
                     usage[key] = size // 4 if count is None else count
                 step.update(raw_output=raw, **usage)
+            except TurnDeadlineExceeded:
+                stop = "max_seconds"
+                break
             except Exception:
-                stop = "provider_error"
+                stop = resource_limit() or "provider_error"
                 break
             finally:
                 step["elapsed_s"] = self.clock() - call_started
