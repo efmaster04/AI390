@@ -1,0 +1,210 @@
+{
+  "prompt_version": "v3",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 3200,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "What is the sandbox marriage application fee and which documents should we prepare for the initial review?",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7094,
+          "prompt_chars_without_trimming": 7094,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"search_documents\",\"args\":{\"query\":\"marriage application fee documents\"},\"reason\":\"To find the required documents and fees for marriage applications in Yeşilvadi.\"}",
+          "action": "tool",
+          "tool": "search_documents",
+          "args": {
+            "query": "marriage application fee documents"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "passages": [
+                {
+                  "n": 1,
+                  "doc_id": "EX-MEVZUAT-0021",
+                  "title": "Evlendirme Yönetmeliği",
+                  "section": "MADDE 20",
+                  "text": "(Değişik: 16/11/2006-2006/11269 K.) Evlenme dosyasına aşağıdaki belgeler konulur: a) (Değişik: 29/12/2014-2014/7126 K.) Beyanname (İzin belgesi talebinde evlenme izin belgesi iki örnek olarak düzenlenir.). b) (Mülga: 29/12/2014-2014/7126 K.) c) Resmî veya özel sağlık kurum ve kuruluşlarından alınaca",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 2,
+                  "doc_id": "YV-D001",
+                  "title": "Yeşilvadi Nikâh Başvurusu Rehberi",
+                  "section": "Belgeler ve randevu",
+                  "text": "İlk inceleme için çiftin kimlik belgeleri ve birlikte doldurulan başvuru formu hazırlanır. Belge listesi teyit edildikten sonra Evlendirme Birimi ile randevu planlanır. Formdaki iletişim bilgilerinin güncel olması, eksik evrak bildiriminin doğru kişiye ulaşmasını sağlar. Önceki bir başvuru varsa baş",
+                  "publisher": "Yeşilvadi (synthetic)",
+                  "jurisdiction": "Yeşilvadi",
+                  "synthetic": true
+                },
+                {
+                  "n": 3,
+                  "doc_id": "YV-D001",
+                  "title": "Yeşilvadi Nikâh Başvurusu Rehberi",
+                  "section": "Özel durumlar ve takip",
+                  "text": "Yabancı uyruk veya önceki evlilik gibi özel bir durum varsa bunu ilk görüşmede belirtin; durumunuza uygun ek belge listesini birimden alın. Sağlık belgesi koşulu, fotoğraf sayısı ve güncel başvuru ücreti için başvuruya özgü liste gerekir. Belgelerin asıllarını hangi aşamada sunacağınızı da bu görüşm",
+                  "publisher": "Yeşilvadi (synthetic)",
+                  "jurisdiction": "Yeşilvadi",
+                  "synthetic": true
+                },
+                {
+                  "n": 4,
+                  "doc_id": "EX-MEVZUAT-0021",
+                  "title": "Evlendirme Yönetmeliği",
+                  "section": "MADDE 17",
+                  "text": "Evlenecek kişi müracaat işlemini vekil olarak atadığı kişi vasıtası ile de yürütebilir. Bunun için özel vekaletname düzenlenmesi ve bu vekaletnamede vekalet veren ile vekili ve evleneceği kişinin tam kimlikleri ile evlenme işlemlerinin yürütülmesi için verilmiş olduğunun açıkça belirtilmesi şarttır.",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 5,
+                  "doc_id": "EX-MEVZUAT-0021",
+                  "title": "Evlendirme Yönetmeliği",
+                  "section": "GEÇİCİ MADDE 4",
+                  "text": "Bu Yönetmelikte öngörülen ve evlendirme memurluklarınca düzenlenecek olan imza ve mühür örnekleri Yönetmeliğin yayımı tarihinden itibaren 2 ay içerisinde nüfus idarelerine gönderilir.",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                }
+              ]
+            }
+          },
+          "input_tokens": 1537,
+          "output_tokens": 39,
+          "reported_input_tokens": 1537,
+          "reported_output_tokens": 39,
+          "elapsed_s": 11.001575333008077
+        },
+        {
+          "step": 2,
+          "prompt_chars": 9618,
+          "prompt_chars_without_trimming": 9618,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"According to the Yeşilvadi Marriage Application Guide [2], you should prepare your identity documents and a completed application form for the initial review. Please note that if there are special circumstances, such as foreign nationality or a previous marriage, you must inform the Marriage Unit during your first meeting to receive a list of additional required documents [3]. Regarding the application fee, the current fee is not specified in our documents; you will need to obtain a specific list of requirements, including the current fee, directly from the Marriage Unit during your initial consultation [3].\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 2317,
+          "output_tokens": 118,
+          "reported_input_tokens": 2317,
+          "reported_output_tokens": 118,
+          "elapsed_s": 54.973869249995914
+        }
+      ],
+      "answer": "According to the Yeşilvadi Marriage Application Guide [2], you should prepare your identity documents and a completed application form for the initial review. Please note that if there are special circumstances, such as foreign nationality or a previous marriage, you must inform the Marriage Unit during your first meeting to receive a list of additional required documents [3]. Regarding the application fee, the current fee is not specified in our documents; you will need to obtain a specific list of requirements, including the current fee, directly from the Marriage Unit during your initial consultation [3].",
+      "stop_reason": "final",
+      "language": "en"
+    }
+  ],
+  "totals": {
+    "steps": 2,
+    "tool_calls": 1,
+    "input_tokens": 3854,
+    "output_tokens": 157,
+    "elapsed_s": 67.25901133300795
+  },
+  "task": {
+    "id": "W4-T02",
+    "lang": "en",
+    "turns": [
+      "What is the sandbox marriage application fee and which documents should we prepare for the initial review?"
+    ],
+    "type": "fee_and_requirements",
+    "expected": {
+      "tickets_created": 0,
+      "ticket_fields": {},
+      "required_tools": [
+        "query_city_data",
+        "search_documents"
+      ],
+      "forbidden_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "answer_must_match": [
+        "\\b650\\b",
+        "\\bID\\b|identit|identif|passport",
+        "form",
+        "\\[\\d+\\]"
+      ],
+      "answer_must_not_match": [
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "stop_reason": "final",
+      "drafts_pending": 0,
+      "turn_checks": [
+        {
+          "turn": 1,
+          "calls": [
+            {
+              "tool": "query_city_data",
+              "args": {
+                "dataset": "fees"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "note": "The fee row supplies the amount and YV-D001 requires identification and a joint form."
+  },
+  "checks": {
+    "tickets_created": true,
+    "drafts_pending": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": true,
+    "required_tools.query_city_data": false,
+    "required_tools.search_documents": true,
+    "forbidden_tools.create_ticket_draft": true,
+    "forbidden_tools.confirm_ticket_draft": true,
+    "answer_must_match.\\b650\\b": false,
+    "answer_must_match.\\bID\\b|identit|identif|passport": true,
+    "answer_must_match.form": true,
+    "answer_must_match.\\[\\d+\\]": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.call.{\"args\": {\"dataset\": \"fees\"}, \"tool\": \"query_city_data\"}": false
+  },
+  "state_diff": {},
+  "result": {
+    "id": "W4-T02",
+    "task_success": false,
+    "failed_checks": [
+      "required_tools.query_city_data",
+      "answer_must_match.\\b650\\b",
+      "turn1.call.{\"args\": {\"dataset\": \"fees\"}, \"tool\": \"query_city_data\"}"
+    ],
+    "steps": 2,
+    "tool_calls": 1,
+    "input_tokens": 3854,
+    "output_tokens": 157,
+    "cost_usd": 0.001199,
+    "stop_reason": "final",
+    "turn_stop_reasons": [
+      "final"
+    ],
+    "latency_s": 56.04299954099406
+  },
+  "token_source": "provider usage"
+}

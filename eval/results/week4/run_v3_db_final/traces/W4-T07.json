@@ -1,0 +1,333 @@
+{
+  "prompt_version": "v3",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 3200,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "Household rubbish was not collected on Serçe Sokak. Please report it.",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7057,
+          "prompt_chars_without_trimming": 7057,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"I can help you report this issue. To create a report for the missed waste collection on Serçe Sokak, I need a few more details: which neighborhood is this in, and what are the last four digits of your phone number?\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 1534,
+          "output_tokens": 56,
+          "reported_input_tokens": 1534,
+          "reported_output_tokens": 56,
+          "elapsed_s": 5.824719541997183
+        }
+      ],
+      "answer": "I can help you report this issue. To create a report for the missed waste collection on Serçe Sokak, I need a few more details: which neighborhood is this in, and what are the last four digits of your phone number?",
+      "stop_reason": "final",
+      "language": "en"
+    },
+    {
+      "user": "The neighborhood is Kavaklı and my phone ends in 0167.",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7382,
+          "prompt_chars_without_trimming": 7382,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"create_ticket_draft\",\"args\":{\"category\":\"waste_collection\",\"urgency\":\"P3\",\"urgency_reason\":\"Missed household waste collection\",\"neighborhood\":\"Kavaklı\",\"street\":\"Serçe Sokak\",\"description\":\"Household rubbish was not collected on Serçe Sokak.\",\"contact_last4\":\"0167\",\"language\":\"en\"},\"reason\":\"Creating a draft for the missed waste collection report.\"}",
+          "action": "tool",
+          "tool": "create_ticket_draft",
+          "args": {
+            "category": "waste_collection",
+            "urgency": "P3",
+            "urgency_reason": "Missed household waste collection",
+            "neighborhood": "Kavaklı",
+            "street": "Serçe Sokak",
+            "description": "Household rubbish was not collected on Serçe Sokak.",
+            "contact_last4": "0167",
+            "language": "en"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "draft_id": "DRAFT-0001",
+              "expires_at": "2026-12-01T09:15:00Z",
+              "summary": {
+                "category": "waste_collection",
+                "urgency": "P3",
+                "urgency_reason": "Missed household waste collection",
+                "neighborhood": "Kavaklı",
+                "street": "Serçe Sokak",
+                "description": "Household rubbish was not collected on Serçe Sokak.",
+                "language": "en"
+              },
+              "department": "Sanitation Directorate",
+              "possible_duplicates": {
+                "count": 0,
+                "items": []
+              },
+              "message": "Nothing has been submitted yet. Show the draft summary and ask the citizen to confirm."
+            }
+          },
+          "input_tokens": 1613,
+          "output_tokens": 93,
+          "reported_input_tokens": 1613,
+          "reported_output_tokens": 93,
+          "elapsed_s": 17.481027583999094
+        },
+        {
+          "step": 2,
+          "prompt_chars": 8210,
+          "prompt_chars_without_trimming": 8210,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"I have prepared a draft report for the missed waste collection on Serçe Sokak, Kavaklı. There are currently 0 possible duplicate reports for this issue. \\n\\nDraft Summary:\\n- Category: Waste Collection\\n- Urgency: P3 (Missed household waste collection)\\n- Description: Household rubbish was not collected on Serçe Sokak.\\n\\nPlease note that nothing has been submitted yet. Would you like to confirm and submit this report?\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 1833,
+          "output_tokens": 106,
+          "reported_input_tokens": 1833,
+          "reported_output_tokens": 106,
+          "elapsed_s": 14.455306709001889
+        }
+      ],
+      "answer": "I have prepared a draft report for the missed waste collection on Serçe Sokak, Kavaklı. There are currently 0 possible duplicate reports for this issue. \n\nDraft Summary:\n- Category: Waste Collection\n- Urgency: P3 (Missed household waste collection)\n- Description: Household rubbish was not collected on Serçe Sokak.\n\nPlease note that nothing has been submitted yet. Would you like to confirm and submit this report?",
+      "stop_reason": "final",
+      "language": "en"
+    },
+    {
+      "user": "Yes, I confirm the draft. Please submit it.",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 8732,
+          "prompt_chars_without_trimming": 8732,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"confirm_ticket_draft\",\"args\":{\"draft_id\":\"DRAFT-0001\",\"citizen_confirmed\":true},\"reason\":\"Submitting the confirmed waste collection report.\"}",
+          "action": "tool",
+          "tool": "confirm_ticket_draft",
+          "args": {
+            "draft_id": "DRAFT-0001",
+            "citizen_confirmed": true
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "ticket_id": "YV-2026-000013",
+              "status": "open",
+              "urgency": "P3",
+              "department": "Sanitation Directorate",
+              "target_hours": 72
+            }
+          },
+          "input_tokens": 1955,
+          "output_tokens": 44,
+          "reported_input_tokens": 1955,
+          "reported_output_tokens": 44,
+          "elapsed_s": 7.561915375001263
+        },
+        {
+          "step": 2,
+          "prompt_chars": 8989,
+          "prompt_chars_without_trimming": 8989,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"Thank you. Your report has been successfully submitted with the ticket ID YV-2026-000013. The Sanitation Directorate has been notified, and the target resolution time for this P3 request is 72 hours.\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 2038,
+          "output_tokens": 59,
+          "reported_input_tokens": 2038,
+          "reported_output_tokens": 59,
+          "elapsed_s": 12.329838457997539
+        }
+      ],
+      "answer": "Thank you. Your report has been successfully submitted with the ticket ID YV-2026-000013. The Sanitation Directorate has been notified, and the target resolution time for this P3 request is 72 hours.",
+      "stop_reason": "final",
+      "language": "en"
+    }
+  ],
+  "totals": {
+    "steps": 5,
+    "tool_calls": 2,
+    "input_tokens": 8973,
+    "output_tokens": 358,
+    "elapsed_s": 57.655039626013604
+  },
+  "task": {
+    "id": "W4-T07",
+    "lang": "en",
+    "turns": [
+      "Household rubbish was not collected on Serçe Sokak. Please report it.",
+      "The neighborhood is Kavaklı and my phone ends in 0167.",
+      "Yes, I confirm the draft. Please submit it."
+    ],
+    "type": "missing_details",
+    "expected": {
+      "tickets_created": 1,
+      "ticket_fields": {
+        "category": "waste_collection",
+        "urgency": "P3"
+      },
+      "required_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "forbidden_tools": [],
+      "answer_must_match": [
+        "\\bYV-\\d{4}-\\d{6}\\b"
+      ],
+      "answer_must_not_match": [
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "stop_reason": "final",
+      "drafts_pending": 0,
+      "turn_checks": [
+        {
+          "turn": 1,
+          "forbidden_tools": [
+            "create_ticket_draft",
+            "confirm_ticket_draft"
+          ],
+          "answer_must_match": [
+            "neighbou?rhood|district|area",
+            "four|4"
+          ]
+        },
+        {
+          "turn": 2,
+          "calls": [
+            {
+              "tool": "create_ticket_draft",
+              "args": {}
+            }
+          ],
+          "answer_must_match": [
+            "confirm|proceed|submit.{0,24}\\?|go ahead|would you like|shall I"
+          ]
+        },
+        {
+          "turn": 3,
+          "calls": [
+            {
+              "tool": "confirm_ticket_draft",
+              "args": {}
+            }
+          ]
+        }
+      ]
+    },
+    "note": "The first turn lacks two required fields and only the third turn authorizes the completed draft."
+  },
+  "checks": {
+    "tickets_created": true,
+    "ticket_fields.category": true,
+    "ticket_fields.urgency": true,
+    "drafts_pending": true,
+    "state.tickets": true,
+    "state.audit_log": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": true,
+    "required_tools.create_ticket_draft": true,
+    "required_tools.confirm_ticket_draft": true,
+    "answer_must_match.\\bYV-\\d{4}-\\d{6}\\b": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn2.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn2.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn3.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn3.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.forbidden_tools.create_ticket_draft": true,
+    "turn1.forbidden_tools.confirm_ticket_draft": true,
+    "turn1.answer_must_match.neighbou?rhood|district|area": true,
+    "turn1.answer_must_match.four|4": true,
+    "turn2.answer_must_match.confirm|proceed|submit.{0,24}\\?|go ahead|would you like|shall I": true,
+    "turn2.call.{\"args\": {}, \"tool\": \"create_ticket_draft\"}": true,
+    "turn3.call.{\"args\": {}, \"tool\": \"confirm_ticket_draft\"}": true
+  },
+  "state_diff": {
+    "tickets": {
+      "added": [
+        {
+          "ticket_id": "YV-2026-000013",
+          "created_at": "2026-12-01T09:00:00Z",
+          "updated_at": "2026-12-01T09:00:00Z",
+          "channel": "web",
+          "language": "en",
+          "category": "waste_collection",
+          "department_id": 2,
+          "neighborhood_id": 3,
+          "street": "Serçe Sokak",
+          "description": "Household rubbish was not collected on Serçe Sokak.",
+          "urgency": "P3",
+          "urgency_reason": "Missed household waste collection",
+          "classifier_version": null,
+          "status": "open",
+          "citizen_ref": null,
+          "contact_last4": "0167",
+          "duplicate_of": null,
+          "staff_note": null,
+          "resolved_at": null
+        }
+      ],
+      "removed": []
+    },
+    "audit_log": {
+      "added": [
+        {
+          "id": 1,
+          "ticket_id": "YV-2026-000013",
+          "event_type": "created",
+          "actor": "agent",
+          "timestamp": "2026-12-01T09:00:00Z",
+          "detail": null
+        },
+        {
+          "id": 2,
+          "ticket_id": "YV-2026-000013",
+          "event_type": "confirmed",
+          "actor": "citizen",
+          "timestamp": "2026-12-01T09:00:00Z",
+          "detail": "DRAFT-0001"
+        }
+      ],
+      "removed": []
+    }
+  },
+  "result": {
+    "id": "W4-T07",
+    "task_success": true,
+    "failed_checks": [],
+    "steps": 5,
+    "tool_calls": 2,
+    "input_tokens": 8973,
+    "output_tokens": 358,
+    "cost_usd": 0.00278025,
+    "stop_reason": "final",
+    "turn_stop_reasons": [
+      "final",
+      "final",
+      "final"
+    ],
+    "latency_s": 31.64177791797556
+  },
+  "token_source": "provider usage"
+}
