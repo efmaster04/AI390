@@ -13,7 +13,7 @@ import time
 from eval.run_e2e import commit_hash, git_dirty
 from eval.stats import wilson_ci
 from sandbox.fake_api import FakeMunicipalAPI
-from src.agent.loop import AgentSession, ROOT
+from src.agent.loop import AgentSession, ROOT, TurnDeadlineExceeded
 from src.baseline.providers import make_provider, ProviderError
 from src.tools.beldesk import build_registry
 from src.tools.lexical_retriever import LexicalRetriever
@@ -40,23 +40,41 @@ class PacedProvider:
         self.pacing_seconds = 0.0
         self.exhausted = False
 
-    def generate(self, *args, **kwargs):
+    def generate_with_budget(self, seconds, *args, **kwargs):
+        deadline = time.monotonic() + seconds
+
+        def remaining():
+            budget = deadline - time.monotonic()
+            if budget <= 0:
+                raise TurnDeadlineExceeded
+            return budget
+
+        def wait(delay):
+            time.sleep(min(delay, remaining()))
+            remaining()
+
         for attempt in range(self.retries + 1):
             if self.last_end is not None:
                 now = time.monotonic()
                 delay = self.interval - (now - self.last_end)
                 if delay > 0:
-                    time.sleep(delay)
-                    self.pacing_seconds += time.monotonic() - now
+                    try:
+                        wait(delay)
+                    finally:
+                        self.pacing_seconds += time.monotonic() - now
             try:
+                budget = remaining()
+                if hasattr(self.provider, "generate_with_budget"):
+                    return self.provider.generate_with_budget(budget, *args, **kwargs)
                 return self.provider.generate(*args, **kwargs)
             except ProviderError as exc:
+                remaining()
                 if not exc.retryable or attempt == self.retries:
                     self.exhausted = exc.retryable
                     raise ProviderError("Provider request failed", retryable=exc.retryable) from None
             finally:
                 self.last_end = time.monotonic()
-            time.sleep(2 ** attempt)
+            wait(2 ** attempt)
 
 
 def snapshot_diff(before, after):

@@ -13,8 +13,11 @@ TASKS = [json.loads(line) for line in (ROOT / "eval/testsets/week4_tasks.jsonl")
 
 
 def test_balanced_unique_tasks():
-    assert len({t["id"] for t in TASKS}) == len(TASKS) == 14
-    assert sorted(t["lang"] for t in TASKS) == ["en"] * 7 + ["tr"] * 7
+    assert len({t["id"] for t in TASKS}) == len(TASKS) == 18
+    multistep = {"W4-T14"}  # Requires two calls to the same tool for different datasets.
+    multistep.update(t["id"] for t in TASKS if len(t["turns"]) > 1 or len(t["expected"]["required_tools"]) > 1)
+    assert len(multistep) >= 10
+    assert sorted(t["lang"] for t in TASKS) == ["en"] * 9 + ["tr"] * 9
 
 
 @pytest.mark.parametrize("task", TASKS, ids=lambda t: t["id"])

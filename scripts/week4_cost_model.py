@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 
-from eval.agent_tasks import total, write_json
+from eval.agent_tasks import ROOT, total, write_json
 
 NOTE = "Formula form assumed (linear context growth per step, quadratic total); check against the Module 4 slide before citing."
 
@@ -30,6 +30,11 @@ def percent(actual, prediction):
 
 
 def build(run):
+    summary_path = run / "summary.json"
+    summary = json.loads(summary_path.read_text(encoding="utf-8")) if summary_path.exists() else {}
+    prices = json.loads((ROOT / "config/prices.json").read_text(encoding="utf-8"))
+    input_price = next((p["price_in_per_1m_usd"] for p in prices
+                        if p["provider"] == summary.get("provider") and p["model"] == summary.get("model")), None)
     rows = []
     for path in sorted((run / "traces").glob("*.json")):
         trace = json.loads(path.read_text(encoding="utf-8"))
@@ -37,22 +42,28 @@ def build(run):
                  for i, t in enumerate(trace["turns"], 1)]
         sums = {k: total([t[k] for t in turns]) for k in
                 ("steps", "measured_input", "model_input", "trimming_savings_tokens")}
+        measured_cost = trace["result"]["cost_usd"]
+        modeled_cost = None
+        if None not in (measured_cost, input_price, sums["measured_input"], sums["model_input"]):
+            # Keep the observed output usage fixed to isolate the cost of input context.
+            modeled_cost = measured_cost + (sums["model_input"] - sums["measured_input"]) * input_price / 1e6
         rows.append(dict(id=trace["task"]["id"], token_source=trace["token_source"],
-                         turns=turns, **sums, cost_usd=trace["result"]["cost_usd"],
+                         turns=turns, **sums, cost_usd=measured_cost, model_cost_usd=modeled_cost,
                          difference_pct=percent(sums["measured_input"], sums["model_input"])))
     method = ("Untrimmed tokens and savings: derived, not measured. Scale each reported input by "
               "full/trimmed prompt characters. S is the measured first input of each turn; Δ is the "
               "mean consecutive change in derived untrimmed inputs (zero for one step). "
               "Model = n·S + Δ·n(n−1)/2. Difference = 100 × (model − measured) / measured. "
-              "A task sums its turn predictions. Scripted counts are fixtures; missing usage stays null.")
+              "A task sums its turn predictions. Modeled USD retains observed output usage. "
+              "The growth estimate is fitted to each turn. Scripted counts are fixtures and missing usage stays null.")
     data = dict(note=NOTE, method=method, tasks=rows)
     write_json(run / "cost_model.json", data)
     lines = [NOTE, "", method, "",
-             "| Task | Token source | Steps | Reported input | Model input | Difference (%) | Saved tokens (derived) | List USD |",
-             "|---|---|---:|---:|---:|---:|---:|---:|"]
+             "| Task | Token source | Steps | Reported input | Model input | Difference (%) | Saved tokens (derived) | List USD | Modeled USD |",
+             "|---|---|---:|---:|---:|---:|---:|---:|---:|"]
     for row in rows:
         values = [row[k] for k in ("id", "token_source", "steps", "measured_input", "model_input",
-                                   "difference_pct", "trimming_savings_tokens", "cost_usd")]
+                                   "difference_pct", "trimming_savings_tokens", "cost_usd", "model_cost_usd")]
         lines.append("| " + " | ".join("—" if v is None else f"{v:.8g}" if isinstance(v, float)
                                        else str(v) for v in values) + " |")
     (run / "cost_model.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

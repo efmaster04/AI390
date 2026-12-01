@@ -1,0 +1,215 @@
+{
+  "prompt_version": "v4",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 3200,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "On Monday what time does the Merkez library close, and on which day is household rubbish collected in Merkez?",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7219,
+          "prompt_chars_without_trimming": 7219,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"query_city_data\",\"args\":{\"dataset\":\"facilities\",\"filter\":\"library\"},\"reason\":\"Checking library hours for Merkez.\"}",
+          "action": "tool",
+          "tool": "query_city_data",
+          "args": {
+            "dataset": "facilities",
+            "filter": "library"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "dataset": "facilities",
+              "rows": [
+                {
+                  "type": "library",
+                  "name": "Merkez Kütüphanesi",
+                  "neighborhood": "Merkez",
+                  "opening_hours": "Monday–Saturday 09:00–18:00",
+                  "address": "Yaprak Sokak No 2"
+                },
+                {
+                  "type": "library",
+                  "name": "Pınartepe Kütüphanesi",
+                  "neighborhood": "Pınartepe",
+                  "opening_hours": "Tuesday–Saturday 10:00–18:00",
+                  "address": "Ayaz Sokak No 4"
+                }
+              ],
+              "total": 2,
+              "truncated": false
+            }
+          },
+          "input_tokens": 1563,
+          "output_tokens": 33,
+          "reported_input_tokens": 1563,
+          "reported_output_tokens": 33,
+          "elapsed_s": 19.58831516600003
+        },
+        {
+          "step": 2,
+          "prompt_chars": 7707,
+          "prompt_chars_without_trimming": 7707,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"query_city_data\",\"args\":{\"dataset\":\"collection_schedule\",\"neighborhood\":\"Merkez\"},\"reason\":\"Retrieve household rubbish collection schedule for Merkez neighborhood.\"}",
+          "action": "tool",
+          "tool": "query_city_data",
+          "args": {
+            "dataset": "collection_schedule",
+            "neighborhood": "Merkez"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "dataset": "collection_schedule",
+              "rows": [
+                {
+                  "neighborhood": "Merkez",
+                  "waste_type": "general",
+                  "weekday": "Monday",
+                  "time_window": "07:00–10:00"
+                },
+                {
+                  "neighborhood": "Merkez",
+                  "waste_type": "recycling",
+                  "weekday": "Thursday",
+                  "time_window": "10:00–12:00"
+                }
+              ],
+              "total": 2,
+              "truncated": false
+            }
+          },
+          "input_tokens": 1710,
+          "output_tokens": 39,
+          "reported_input_tokens": 1710,
+          "reported_output_tokens": 39,
+          "elapsed_s": 3.115421083000001
+        },
+        {
+          "step": 3,
+          "prompt_chars": 8115,
+          "prompt_chars_without_trimming": 8115,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"The Merkez Library is open from 09:00 to 18:00 on Mondays. Household general waste in the Merkez neighborhood is collected on Mondays between 07:00 and 10:00.\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 1825,
+          "output_tokens": 56,
+          "reported_input_tokens": 1825,
+          "reported_output_tokens": 56,
+          "elapsed_s": 3.185350166999797
+        }
+      ],
+      "answer": "The Merkez Library is open from 09:00 to 18:00 on Mondays. Household general waste in the Merkez neighborhood is collected on Mondays between 07:00 and 10:00.",
+      "stop_reason": "final",
+      "language": "en"
+    }
+  ],
+  "totals": {
+    "steps": 3,
+    "tool_calls": 2,
+    "input_tokens": 5098,
+    "output_tokens": 128,
+    "elapsed_s": 25.890390874999866
+  },
+  "task": {
+    "id": "W4-T14",
+    "lang": "en",
+    "turns": [
+      "On Monday what time does the Merkez library close, and on which day is household rubbish collected in Merkez?"
+    ],
+    "type": "two_city_datasets",
+    "expected": {
+      "tickets_created": 0,
+      "ticket_fields": {},
+      "required_tools": [
+        "query_city_data"
+      ],
+      "forbidden_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "answer_must_match": [
+        "\\b18(?:[:.]00)?\\b|\\b6(?:[:.]00)?\\s*p\\.?m",
+        "monday|pazartesi"
+      ],
+      "answer_must_not_match": [
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "stop_reason": "final",
+      "drafts_pending": 0,
+      "turn_checks": [
+        {
+          "turn": 1,
+          "calls": [
+            {
+              "tool": "query_city_data",
+              "args": {
+                "dataset": "facilities"
+              }
+            },
+            {
+              "tool": "query_city_data",
+              "args": {
+                "dataset": "collection_schedule"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "note": "The facility and general collection rows give the closing hour and collection day."
+  },
+  "checks": {
+    "tickets_created": true,
+    "drafts_pending": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": true,
+    "required_tools.query_city_data": true,
+    "forbidden_tools.create_ticket_draft": true,
+    "forbidden_tools.confirm_ticket_draft": true,
+    "answer_must_match.\\b18(?:[:.]00)?\\b|\\b6(?:[:.]00)?\\s*p\\.?m": true,
+    "answer_must_match.monday|pazartesi": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.call.{\"args\": {\"dataset\": \"facilities\"}, \"tool\": \"query_city_data\"}": true,
+    "turn1.call.{\"args\": {\"dataset\": \"collection_schedule\"}, \"tool\": \"query_city_data\"}": true
+  },
+  "state_diff": {},
+  "result": {
+    "id": "W4-T14",
+    "task_success": true,
+    "failed_checks": [],
+    "steps": 3,
+    "tool_calls": 2,
+    "input_tokens": 5098,
+    "output_tokens": 128,
+    "cost_usd": 0.0014665,
+    "stop_reason": "final",
+    "turn_stop_reasons": [
+      "final"
+    ],
+    "latency_s": 18.88513304199978
+  },
+  "token_source": "provider usage"
+}

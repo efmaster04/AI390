@@ -1,0 +1,42 @@
+{
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "retrieval": "db",
+  "prompt_version": "v4",
+  "tasks_file": "/Users/doruk/Documents/Codex/2026-11-09/bur/work/AI390-week4-audit-20261201/eval/testsets/week4_tasks.jsonl",
+  "testset_sha256": "85f79fb72fc8e26c9e1afa83c1d41e6718715e444b0894ac839b7dab3d3fa3c0",
+  "git_commit": "c86e70c2a556bf78e494dd41d083c0a6b86b093d",
+  "git_dirty": false,
+  "git_dirty_note": "read before output creation",
+  "started_at": "2026-12-01T18:11:20.181065+00:00",
+  "tasks_selected": 18,
+  "cost_note": "list price, actual spend 0 on free tier",
+  "token_source": "provider usage",
+  "model_fallback_reason": null,
+  "mode_used": "hybrid",
+  "db_path": "/Users/doruk/Documents/Codex/2026-11-09/bur/work/AI390-week4-audit-20261201/data/index/beldesk.sqlite",
+  "chunk_count": 14667,
+  "corpus_sha256": "16ff05f99bd8b98171a73a75f937efe5fbfaa45b3d1aa1faec6bc56557f81b80",
+  "complete": true,
+  "tasks_recorded": 18,
+  "task_success": {
+    "value": 0.6666666666666666,
+    "n": 18,
+    "ci95": [
+      0.4374906934425036,
+      0.8372144563633714
+    ],
+    "script": "eval/agent_tasks.py"
+  },
+  "mean_steps": 2.611111111111111,
+  "mean_tool_calls": 1.2222222222222223,
+  "stop_reasons": {
+    "final": 25
+  },
+  "input_tokens": 85753,
+  "output_tokens": 3318,
+  "cost_per_task_usd": 0.0014675138888888889,
+  "latency_p50_s": 11.59352333400011,
+  "latency_note": "Task wall time excluding inter-call pacing; includes retry backoff.",
+  "ended_at": "2026-12-01T18:19:41.374255+00:00"
+}
