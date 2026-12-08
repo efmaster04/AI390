@@ -113,6 +113,38 @@ def test_stdio_discovery_and_validation(tmp_path):
     asyncio.run(scenario())
 
 
+def test_stdio_sqlite_search_keeps_source_labels_and_public_access(tmp_path):
+    from scripts.build_index import build_index
+    from src.rag.store import SqliteRetriever
+
+    db = tmp_path / "index.sqlite"
+    fixture = ROOT / "data/corpus/external/_sample"
+    build_index(db, no_embed=True, external_dir=fixture)
+    staff_query = "personel kuyruk"
+    store = SqliteRetriever(db, log=False)
+    staff_hits = store.search(staff_query, role="staff", k=5, mode="bm25")["results"]
+    assert any(p["doc_id"] == "YV-D031" for p in staff_hits)
+
+    async def scenario():
+        server = StdioServerParameters(command=sys.executable, cwd=ROOT,
+                                      args=["-B", "-m", "src.mcp_server", "--db", str(db)])
+        async with Client(server) as client:
+            async def search(query):
+                reply = await client.call_tool("search_documents", {"query": query, "k": 5})
+                return envelope(reply)["result"]["passages"]
+
+            guides = await search("nikâh başvurusu belgeler")
+            guide = next(p for p in guides if p["doc_id"] == "YV-D001")
+            assert guide["synthetic"] and guide["jurisdiction"] == "Yeşilvadi"
+            samples = await search("sample library reading desk")
+            sample = next(p for p in samples if p["doc_id"] == "EX-SA-0001")
+            assert not sample["synthetic"]
+            assert (sample["publisher"], sample["jurisdiction"]) == ("Sample", "Example Town")
+            assert all(p["doc_id"] != "YV-D031" for p in await search(staff_query))
+
+    asyncio.run(scenario())
+
+
 def test_foreign_replaced_and_unprompted_drafts():
     async def scenario():
         api = FakeMunicipalAPI()
