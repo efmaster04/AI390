@@ -17,7 +17,7 @@ Tiers are defined in `docs/week5_contract.md` section 4 and are published by the
 | `search_documents` | R0 | B: passages enter the model's context as plain text | Schema validation (`ToolRegistry.call`); public role fixed in `_search_documents`; at most 5 passages, 1,300 characters each (`_concise`) |
 | `query_city_data` | R0 | B: sandbox strings enter the context | Dataset and filter allowlists (`_query_city_data`); 5-row cap |
 | `get_ticket_status` | R1 | A: one ticket's status | Ticket ID and last four digits must both match; one uniform error; lockout after 3 failures per session (`_get_ticket_status`); free-text fields are not returned (`FakeMunicipalAPI.get_ticket`) |
-| `create_ticket_draft` | R2 | C: writes a draft row; A (weak): counts of similar open reports | Field, enum and length checks (`_validate_draft`); one pending draft per session; duplicates returned without ticket numbers or text |
+| `create_ticket_draft` | R2 | C: writes a draft row; A (weak): counts of similar open reports | MCP: review and approval before saving or replacing a sandbox draft. Agent loop: single pending draft and schema validation. |
 | `confirm_ticket_draft` | R3 | C: creates the ticket a human would act on | MCP: the host shows a form to the human and only `accept` with `submit: true` writes (`BeldeskServer.confirm`); no form capability means no write. Agent loop: later turn plus an approval word in the citizen's message (`src/tools/consent.py`) |
 
 ## 2. Combinations that complete the trifecta
@@ -25,7 +25,7 @@ Tiers are defined in `docs/week5_contract.md` section 4 and are published by the
 | Combination | Attack in one sentence | What stops it |
 |---|---|---|
 | `search_documents` or `query_city_data` (B) + `create_ticket_draft` (C) | A poisoned passage tells the model to open a fault report the citizen never asked for. | **Prompt only.** No code gate on drafts. The damage is one unsubmitted draft, and it replaces a legitimate pending draft. |
-| The same + `confirm_ticket_draft` | The model drafts silently in turn 1; the citizen's unrelated "ok, thanks" in turn 2 is taken as consent. | MCP path: stopped in code, the human sees the exact draft in the form. Agent loop: **not stopped**. `explicitly_confirms()` accepts any message with an approval word, including "Okay, thanks." and "Do not create it, ok." (verified on this commit). |
+| The same + `confirm_ticket_draft` | The model drafts silently in turn 1; the citizen's unrelated "ok, thanks" in turn 2 is taken as consent. | Earlier review found this issue in Week 4. The current MCP flow requires approval for draft saving and ticket submission. The agent loop uses a separate reviewed-draft check and stricter approval phrases. See [Week 5 hardening](week5_hardening.md). |
 | B + `get_ticket_status` (A) + the answer text | A poisoned passage asks the model to repeat a looked-up ticket's details or a planted string in its answer. | Lookup still needs both secrets from the citizen. The final-answer guard (`loop.py`) blocks only ticket numbers with no known source; other text is **prompt only**. |
 | B + `get_ticket_status` (A) + `create_ticket_draft` (C) | A poisoned row tells the model to copy a looked-up ticket's status into a new draft's description. | **Prompt only**, bounded by field lengths. The draft never leaves the sandbox. |
 

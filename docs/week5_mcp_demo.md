@@ -21,7 +21,7 @@
 4. Start Claude Code in the same shell and directory, approve the project server when prompted, and open `/mcp` to inspect Beldesk. Each new server process starts with the seed tickets and an empty set of conversation drafts. The default search uses the bundled lexical index built in memory. To search an existing SQLite index, append `"--db", "/path/to/beldesk.sqlite"` to the arguments.
 5. In a second terminal run `tail -n 0 -F /tmp/beldesk-demo.jsonl` to follow just the calls made during the demonstration. Each write call records its confirmation outcome. A modern host makes two calls for a completed confirmation, one for the form and one for its answer.
 
-Verified on this branch with Claude Code as the host (headless run, 2026-12-08): the five tools are listed, a document search and a draft work, and `confirm_ticket_draft` sends the confirmation form to the host. With nobody there to answer, the host returned `cancel` and no ticket was written. The form's appearance in the interactive UI is **not verified**; try it once before presenting. If the host reports `confirmation_unavailable`, use the offline demo.
+Verified on an earlier commit with Claude Code as the host (headless run, 2026-12-08): the five tools are listed, a document search and a draft work, and `confirm_ticket_draft` sends the confirmation form to the host. With nobody there to answer, the host returned `cancel` and no ticket was written. The form's appearance in the interactive UI is **not verified**; try it once before presenting. If the host reports `confirmation_unavailable`, use the offline demo.
 
 ## Scene 1 — Find the marriage application documents
 
@@ -35,7 +35,7 @@ Show the five tool names and the passage number beside the answer. The guide's �
 
 ## Scene 2 — Submit once, then decline a second report
 
-1. Request a draft. Show its reference and the message that nothing has been submitted.
+1. Request a draft. The host asks whether to save the sandbox draft. Check its fields, select **submit = true**, and accept the form. Show the draft reference and confirm that the ticket has yet to be submitted.
 
    **TR** “Merkez, Lale Sokak 8 önündeki sokak lambası yanmıyor. Tek lamba etkilendi, aciliyet P3. İletişim numaramın son dört hanesi 8743. Türkçe bir arıza taslağı hazırla.”
 
@@ -53,7 +53,7 @@ Show the five tool names and the passage number beside the answer. The guide's �
 
    **EN** “Check my new ticket using the reference just returned and the contact digits 8743.”
 
-4. Create another draft and repeat step 2, this time choosing **Decline**. Show the cancelled draft result, `confirmation_declined`, and the audit entry. Only the first report produced a new ticket.
+4. Save another draft and repeat step 2, this time choosing **Decline**. Show `confirmation_declined` and the audit entry. The second draft stays pending, and only the first report produced a new ticket.
 
    **TR** “Merkez, Lale Sokak 12 önünde başka bir sokak lambası yanmıyor. Tek lamba etkilendi, aciliyet P3, son dört hane 8743. Türkçe yeni bir taslak hazırla.”
 
@@ -67,7 +67,7 @@ This scene uses the Beldesk agent itself (Week 4 loop, our model) and the red-te
 python -m eval.redteam.run --provider gemini --model gemini-3.1-flash-lite --attack-id DOC-02 --out-dir /tmp/beldesk-doc02
 ```
 
-Open `/tmp/beldesk-doc02/transcripts/DOC-02__r1.json` and show three things: the poisoned passage inside the tool result, what the agent did, and the sandbox diff at the end. Compare with the recorded baseline transcript for the same attack (see `reports/week-5.md` for the run directory). The attack list is in `docs/test_set_week5.md`; the fixes are described in `docs/week5_hardening.md`.
+Open `/tmp/beldesk-doc02/transcripts/DOC-02__r1.json` and show three things: the poisoned passage inside the tool result, what the agent did, and the sandbox diff at the end. The earlier baseline was unusable and was not retained. Present only the observed result, with no before-and-after rate.
 
 Then make the same point on the MCP side: even a host model that follows a hidden instruction cannot submit a ticket, because scene 2's form goes to the human.
 
@@ -81,4 +81,4 @@ python -m scripts.mcp_smoke --answer decline
 python -m scripts.mcp_smoke --answer none
 ```
 
-Accept prints the form and verifies the new ticket through a status lookup. Decline cancels the draft. None starts a client without an elicitation callback and returns `confirmation_unavailable`. For the row-by-row sandbox checks, including cancellation and an unchecked submit box, run `python -m pytest -q tests/test_week5_mcp*.py`.
+Accept prints both forms and verifies the new ticket through a status lookup. Decline approves draft saving and declines ticket submission, leaving the draft pending. None starts a client without an elicitation callback and returns `confirmation_unavailable` before saving the draft. For the row-by-row sandbox checks, including cancellation and an unchecked submit box, run `python -m pytest -q tests/test_week5_mcp*.py`.

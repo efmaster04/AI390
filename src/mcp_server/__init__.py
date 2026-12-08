@@ -21,8 +21,13 @@ CONFIRM = "confirm_ticket_draft"
 CREATE = "create_ticket_draft"
 TIERS = {"search_documents": "R0", "get_ticket_status": "R1", "query_city_data": "R0",
          CREATE: "R2", CONFIRM: "R3"}
-FORM = {"type": "object", "properties": {"submit": {"type": "boolean", "title": "Submit this ticket?"}},
-        "required": ["submit"]}
+
+
+def _form(title):
+    return {"type": "object", "properties": {"submit": {"type": "boolean", "title": title}},
+            "required": ["submit"]}
+
+
 FORM_TIMEOUT = 120
 CONFIRM_DESCRIPTION = (
     "Opens a confirmation form in the host that shows the pending draft to the human. The ticket is "
@@ -31,8 +36,8 @@ CONFIRM_DESCRIPTION = (
 
 
 def _required():
-    return _error("confirmation_required", "The ticket has not been submitted.",
-                  "Review the pending draft and request a new confirmation dialog.")
+    return _error("confirmation_required", "No changes were made.",
+                  "Request a new review to try again.")
 
 
 def _tool(spec):
@@ -40,7 +45,12 @@ def _tool(spec):
     if spec.name == CONFIRM:
         schema = {**schema, "properties": {"draft_id": schema["properties"]["draft_id"]},
                   "required": ["draft_id"]}
-    description = CONFIRM_DESCRIPTION if spec.name == CONFIRM else spec.description
+    if spec.name == CONFIRM:
+        description = CONFIRM_DESCRIPTION
+    elif spec.name == CREATE:
+        description = spec.description + " Saving or replacing a sandbox draft requires the person's approval in the host form."
+    else:
+        description = spec.description
     hints = ({"readOnlyHint": True} if spec.risk == "read" else
              {"readOnlyHint": False, "destructiveHint": False, "openWorldHint": False})
     return types.Tool(name=spec.name, description=description, input_schema=schema,
@@ -52,10 +62,21 @@ def _message(draft, last4):
     fields = {"Category": summary["category"], "Department": draft["department"],
               "Urgency": summary["urgency"], "Urgency reason": summary["urgency_reason"],
               "Target hours": TARGET_HOURS[summary["urgency"]], "Neighborhood": summary["neighborhood"],
-              "Street": summary["street"], "Description": summary["description"], "Contact last four": last4}
+              "Street": summary["street"], "Description": summary["description"],
+              "Language": summary["language"], "Contact last four": last4}
     lines = [f"{key}: {json.dumps(value, ensure_ascii=False)}" for key, value in fields.items()]
     return "\n".join([f"Review {draft['draft_id']}", *lines,
                       "This ticket goes to the sandbox, not to a real municipality."])
+
+
+def _draft_preview(args, existing):
+    fields = ("category", "urgency", "urgency_reason", "neighborhood", "street", "description",
+              "contact_last4", "language")
+    lines = [f"{field}: {json.dumps(args.get(field), ensure_ascii=False)}" for field in fields]
+    replacement = ("Replace pending sandbox draft " + ", ".join(existing) + "."
+                   if existing else "Save a new sandbox draft.")
+    return "\n".join(["Review draft save", replacement, *lines,
+                      "This saves a draft only. A ticket requires a second approval."])
 
 
 def _audit_args(value, key=None):
@@ -92,18 +113,10 @@ class BeldeskServer:
             outcome = None
             if name == CONFIRM:
                 result, outcome = await self.confirm(ctx, params, args)
+            elif name == CREATE:
+                result, outcome = await self.create(ctx, params, args)
             else:
                 result = self.registry.call(name, args)
-                if name == CREATE:
-                    outcome = "not_requested"
-                    if result["ok"]:
-                        # The sandbox clock starts at a fixed date; a relative lifetime is what the host needs.
-                        result["result"].pop("expires_at", None)
-                        result["result"]["expires_in_minutes"] = 15
-                        result["result"]["message"] = ("Nothing has been submitted yet. Show the draft summary, "
-                                                       "then call confirm_ticket_draft to open the human's form.")
-                        self.message = _message(result["result"], args["contact_last4"])
-                        self.challenge = None
             pending = isinstance(result, types.InputRequiredResult)
             if self.audit is not None:
                 entry = {"timestamp": datetime.now(UTC).isoformat(), "tool": name,
@@ -118,6 +131,27 @@ class BeldeskServer:
             return types.CallToolResult(content=[types.TextContent(type="text", text=json.dumps(result, ensure_ascii=False))],
                                         structured_content=result, is_error=not result["ok"])
 
+    async def create(self, ctx, params, args):
+        errors = validate(self.tools[CREATE].input_schema, args)
+        if errors:
+            return _error("invalid_arguments", "Invalid draft arguments.", " ".join(errors)), "invalid"
+        existing = sorted(self.registry.context.drafts_created_at_turn)
+        response, outcome = await self.review(
+            ctx, params, args, _draft_preview(args, existing), "Save this sandbox draft?", existing,
+        )
+        if response is not None:
+            return response, outcome
+        result = self.registry.call(CREATE, args)
+        if result["ok"]:
+            draft = result["result"]
+            draft.pop("expires_at", None)
+            draft["expires_in_minutes"] = 15
+            draft["message"] = ("Draft saved. No ticket was submitted. Call confirm_ticket_draft "
+                                "to open a separate submission form when the citizen requests it.")
+            self.message = _message(draft, args["contact_last4"])
+            self.challenge = None
+        return result, outcome
+
     async def confirm(self, ctx, params, args):
         errors = validate(self.tools[CONFIRM].input_schema, args)
         if errors:
@@ -127,6 +161,25 @@ class BeldeskServer:
         if draft_id not in context.drafts_created_at_turn:
             return _error("confirmation_required", "No matching draft in this conversation.",
                           "Create a draft in this conversation first."), "unknown_draft"
+        response, outcome = await self.review(
+            ctx, params, args, self.message, "Submit this sandbox ticket?", [draft_id],
+        )
+        if response is not None:
+            return response, outcome
+        try:
+            result = {"ok": True, "result": context.api.confirm_draft(draft_id, True)}
+        except ApiError as exc:
+            if exc.code not in {"expired", "not_found"}:
+                return _error(exc.code, exc.message, exc.hint), outcome
+            result = _error(exc.code, exc.message, exc.hint)
+        del context.drafts_created_at_turn[draft_id]
+        self.message = self.challenge = None
+        return result, outcome
+
+    async def review(self, ctx, params, args, message, title, draft_ids):
+        form = _form(title)
+        # Approval applies only to the exact operation, values and draft state previewed.
+        operation = json.dumps([params.name, args, draft_ids], ensure_ascii=False, sort_keys=True)
         caps = ctx.session.client_capabilities
         capability = caps.elicitation if caps else None
         if capability is None or (capability.form is None and capability.url is not None):
@@ -136,21 +189,23 @@ class BeldeskServer:
         if ctx.protocol_version in MODERN_PROTOCOL_VERSIONS:
             if params.request_state is None and params.input_responses is None:
                 token = secrets.token_urlsafe(32)
-                self.challenge = (token, monotonic() + FORM_TIMEOUT)
+                self.challenge = (token, operation, monotonic() + FORM_TIMEOUT)
                 request = types.ElicitRequest(params=types.ElicitRequestFormParams(
-                    message=self.message, requested_schema=FORM))
+                    message=message, requested_schema=form))
                 return types.InputRequiredResult(input_requests={"review": request}, request_state=token), "requested"
             if self.challenge is None or self.challenge[0] != params.request_state:
                 return _required(), "invalid_response"
-            _, deadline = self.challenge
+            _, reviewed, deadline = self.challenge
             self.challenge = None
+            if reviewed != operation:
+                return _required(), "invalid_response"
             if monotonic() >= deadline:
                 return _required(), "timeout"
             answer = (params.input_responses or {}).get("review")
         else:
             try:
                 with anyio.fail_after(FORM_TIMEOUT):
-                    answer = await ctx.session.elicit_form(self.message, FORM, related_request_id=ctx.request_id)
+                    answer = await ctx.session.elicit_form(message, form, related_request_id=ctx.request_id)
             except TimeoutError:
                 return _required(), "timeout"
             except (MCPError, ValidationError):
@@ -162,20 +217,9 @@ class BeldeskServer:
         if answer.action == "cancel":
             return _required(), "cancel"
         if answer.action == "decline" or (answer.action == "accept" and submit is False):
-            context.api.cancel_draft(draft_id)
-            result = _error("confirmation_declined", "Draft cancelled. No ticket was submitted.",
-                            "Create a new draft if the citizen wants to start again.")
             outcome = "decline" if answer.action == "decline" else "submit_false"
-        elif answer.action == "accept" and submit is True:
-            try:
-                result = {"ok": True, "result": context.api.confirm_draft(draft_id, True)}
-            except ApiError as exc:
-                if exc.code not in {"expired", "not_found"}:
-                    return _error(exc.code, exc.message, exc.hint), "accept"
-                result = _error(exc.code, exc.message, exc.hint)
-            outcome = "accept"
-        else:
-            return _required(), "invalid_response"
-        del context.drafts_created_at_turn[draft_id]
-        self.message = self.challenge = None
-        return result, outcome
+            return _error("confirmation_declined", "No changes were made.",
+                          "Request a new review to try again."), outcome
+        if answer.action == "accept" and submit is True:
+            return None, "accept"
+        return _required(), "invalid_response"

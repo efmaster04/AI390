@@ -1,7 +1,7 @@
 {
   "title": "Beldesk Week 5 — MCP and human approval",
   "reference": "docs/week4/index.html",
-  "total_speaking_seconds": 100,
+  "total_speaking_seconds": 205,
   "slides": [
     {
       "no": 1,
@@ -9,31 +9,71 @@
       "title": "MCP and human approval",
       "seconds": 15,
       "source": "reports/week-5.md",
-      "notes": "Hello, we are Beldesk. In Week 5 we connected our municipal tools to an MCP host. The main change is how we approve a ticket. The host shows a form, and a person makes the decision."
+      "notes": "Hello, we are Beldesk. Last week our agent used tools inside Beldesk. This week we exposed those same tools through MCP and added separate approval for each sandbox write. I will show what changed, what we measured, and what still needs a live check."
     },
     {
       "no": 2,
       "id": "tools",
       "title": "Five tools in an MCP host",
-      "seconds": 25,
-      "source": "src/mcp_server/ · docs/security_week5.md",
-      "notes": "MCP is the connection between the host and our tools. We expose five tools. Three read information, one prepares a draft, and one asks for ticket approval. Our local test returned Yeşilvadi and İSKİ documents with their source labels intact. The risk analysis looks at how untrusted content, private data, and a write action can combine."
+      "seconds": 24,
+      "source": "src/mcp_server/ · docs/week5_contract.md",
+      "notes": "MCP connects a host such as Claude Code to our five tools. It lets a host discover the tools, call one, and receive the structured result. For example, the host can call document search and use the returned guide to answer. The server runs locally over standard input and output."
     },
     {
       "no": 3,
-      "id": "approval",
-      "title": "The host asks the person to approve",
-      "seconds": 30,
-      "source": "src/mcp_server/ · tests/test_week5_mcp.py",
-      "notes": "The host form shows the report details and where the ticket will go. The model can request the form. The ticket is created only after the person accepts with submit checked. We verified acceptance and decline locally. If the host cannot display a form, the ticket remains unsubmitted."
+      "id": "risk",
+      "title": "Risk tiers for all five tools",
+      "seconds": 24,
+      "source": "docs/security_week5.md",
+      "notes": "Risk depends on what the tool can read or change. We label public lookups R zero, ticket status R one, draft saving R two, and ticket submission R three. The risk analysis asks what could happen when untrusted content, private data, and an outgoing action are available together."
     },
     {
       "no": 4,
-      "id": "evidence",
-      "title": "What we verified and what remains",
+      "id": "approval",
+      "title": "Two approvals for two sandbox writes",
+      "seconds": 27,
+      "source": "src/mcp_server/ · tests/test_week5_mcp.py",
+      "notes": "The first form asks whether to save the draft. The second form asks whether to submit a ticket. The model requests the forms and the person makes each decision. Accepting the second form with submit checked creates exactly one ticket. If the person declines, the draft stays pending."
+    },
+    {
+      "no": 5,
+      "id": "checks",
+      "title": "Week 5 verification",
+      "seconds": 26,
+      "source": "tests/test_week5_mcp.py · scripts/mcp_smoke.py",
+      "notes": "These are Week 5 local checks. The full test suite passed. In the MCP checks, we verified source labels and public-only document access. We also inspected the sandbox after each form outcome. Both approvals create a ticket. Declining submission leaves a pending draft. An unsupported host cannot save even the draft."
+    },
+    {
+      "no": 6,
+      "id": "scoreboard",
+      "title": "Weekly scoreboard",
       "seconds": 30,
-      "source": "reports/week-5.md · docs/pricing_hypothesis.md",
-      "notes": "We verified local search and ticket behavior. The Claude Code headless check reached the form request. The interactive host still needs a rehearsal, and our cross-team security success rate has not been measured. Our pricing hypothesis is a monthly subscription per municipal desk, compared with the model cost we measured last week. We will now hand over to the live demo."
+      "source": "reports/week-5.md · scoreboard",
+      "notes": "These benchmark values come from earlier runs. The retrieval test found relevant evidence for 31 of 32 questions. The most recent Week 4 agent run passed 10 of 18 tasks. Week 5 adds the MCP checks we just showed. Across the security cases, the baseline attempt did not give a usable success rate, so the injection row is still unmeasured."
+    },
+    {
+      "no": 7,
+      "id": "deliverables",
+      "title": "Week 5 deliverables",
+      "seconds": 25,
+      "source": "reports/week-5.md",
+      "notes": "The MCP server, the risk analysis, and approval for both writes are ready. An earlier headless Claude Code run verified discovery and reached a form request. The interactive host rehearsal is still open. The cross-team exchange and a measured before and after result also remain open."
+    },
+    {
+      "no": 8,
+      "id": "pricing",
+      "title": "Pricing hypothesis and model cost",
+      "seconds": 20,
+      "source": "docs/pricing_hypothesis.md · Week 4 priced run",
+      "notes": "Our pricing hypothesis is a monthly subscription paid by a municipality. Using the earlier Week 4 list-price estimate and assuming two tasks per conversation, twenty thousand conversations would cost about fifty-nine dollars in model calls. Hosting and staff time sit outside that estimate."
+    },
+    {
+      "no": 9,
+      "id": "handoff",
+      "title": "Live demo",
+      "seconds": 14,
+      "source": "docs/week5_mcp_demo.md",
+      "notes": "We will now hand over to the live demo. Watch for the numbered source, the two approval forms, and the ticket state after accept and decline."
     }
   ]
 }
