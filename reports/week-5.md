@@ -140,7 +140,7 @@ Pricing hypothesis: the municipality pays a monthly subscription per citizen-ser
 | Member | Role | What they did this week | Commits or files | Hours |
 |---|---|---|---|---|
 | Efe İncirci | Agent and tools lead | Wrote the Week 5 contract, directed the AI-written MCP server, confirmation path, attack set and runner, ran the host test and verified the review findings. | branch `week5` | {{TBD}} |
-| Doruk Kal | Data and retrieval lead | {{TBD}} | {{TBD}} | {{TBD}} |
+| Doruk Kal | Data and retrieval lead | Used Codex to rebuild the local SQLite index and check retrieval through MCP. Verified source labels for public Yeşilvadi and İSKİ documents and checked one sandbox collection schedule lookup. | [MCP server](../src/mcp_server/__main__.py), [retrieval store](../docs/retrieval_store.md) | {{TBD}} |
 | Tarık Edip Yenikomşu | Evaluation and safety lead | {{TBD}} | {{TBD}} | {{TBD}} |
 
 ## 9. AI tools used
