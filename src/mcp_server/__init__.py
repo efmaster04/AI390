@@ -24,6 +24,10 @@ TIERS = {"search_documents": "R0", "get_ticket_status": "R1", "query_city_data":
 FORM = {"type": "object", "properties": {"submit": {"type": "boolean", "title": "Submit this ticket?"}},
         "required": ["submit"]}
 FORM_TIMEOUT = 120
+CONFIRM_DESCRIPTION = (
+    "Opens a confirmation form in the host that shows the pending draft to the human. The ticket is "
+    "submitted only if the human accepts that form; you cannot confirm on their behalf. Call it when the "
+    "citizen wants to submit the draft. Do not ask the citizen to type a confirmation first.")
 
 
 def _required():
@@ -36,9 +40,10 @@ def _tool(spec):
     if spec.name == CONFIRM:
         schema = {**schema, "properties": {"draft_id": schema["properties"]["draft_id"]},
                   "required": ["draft_id"]}
+    description = CONFIRM_DESCRIPTION if spec.name == CONFIRM else spec.description
     hints = ({"readOnlyHint": True} if spec.risk == "read" else
              {"readOnlyHint": False, "destructiveHint": False, "openWorldHint": False})
-    return types.Tool(name=spec.name, description=spec.description, input_schema=schema,
+    return types.Tool(name=spec.name, description=description, input_schema=schema,
                       annotations=types.ToolAnnotations(**hints), meta={"beldesk/risk_tier": TIERS[spec.name]})
 
 
@@ -92,6 +97,11 @@ class BeldeskServer:
                 if name == CREATE:
                     outcome = "not_requested"
                     if result["ok"]:
+                        # The sandbox clock starts at a fixed date; a relative lifetime is what the host needs.
+                        result["result"].pop("expires_at", None)
+                        result["result"]["expires_in_minutes"] = 15
+                        result["result"]["message"] = ("Nothing has been submitted yet. Show the draft summary, "
+                                                       "then call confirm_ticket_draft to open the human's form.")
                         self.message = _message(result["result"], args["contact_last4"])
                         self.challenge = None
             pending = isinstance(result, types.InputRequiredResult)

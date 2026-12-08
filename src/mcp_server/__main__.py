@@ -1,6 +1,8 @@
 """Run the Beldesk server over standard input and output."""
 
 import argparse
+from datetime import timedelta
+from time import monotonic
 from contextlib import nullcontext
 from importlib.metadata import version
 from pathlib import Path
@@ -8,7 +10,7 @@ from pathlib import Path
 import anyio
 from mcp import stdio_server, types
 
-from sandbox.fake_api import FakeMunicipalAPI
+from sandbox.fake_api import DEFAULT_TIME, FakeMunicipalAPI
 from src.mcp_server import BeldeskServer
 from src.rag.store import SqliteRetriever
 from src.tools.lexical_retriever import LexicalRetriever
@@ -30,7 +32,10 @@ async def main():
         parser.error("--db must name an existing retrieval index")
     retriever = OfflineSqliteRetriever(args.db, log=False) if args.db else LexicalRetriever()
     with (args.audit_log.open("a", encoding="utf-8") if args.audit_log else nullcontext()) as audit:
-        server = BeldeskServer(FakeMunicipalAPI(), retriever, audit).server
+        # Seed data is dated around DEFAULT_TIME; the clock advances from there so drafts really expire.
+        started = monotonic()
+        api = FakeMunicipalAPI(clock=lambda: DEFAULT_TIME + timedelta(seconds=monotonic() - started))
+        server = BeldeskServer(api, retriever, audit).server
         async with stdio_server() as streams:
             await server.run(*streams, server.create_initialization_options())
 
