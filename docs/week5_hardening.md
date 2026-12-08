@@ -1,0 +1,9 @@
+# Week 5 agent-loop hardening
+
+**Consent.** `src/tools/consent.py` checks the citizen's entire message against Turkish and English approval phrases. A standalone “ok” qualifies. An acknowledgement followed by thanks needs an explicit submission or approval phrase. Refusals, questions, hesitation and unrecognised text fail closed. A citizen using different wording may need to confirm again.
+
+**Draft review.** `AgentSession` in `src/agent/loop.py` owns the pending draft because it produces the citizen-visible answer. On a normal finish, it appends a review in the session language, using the sandbox summary, department, urgency target and contact suffix from the validated creation call. The trace records `shown_draft_id` only after the complete answer passes the guard. Replacement starts a fresh review. An interrupted or blocked review requires a fresh draft. The loop rejects confirmation before dispatch unless the same draft was shown. The tool still checks the citizen's current message. Draft creation itself remains possible, and returning the review cannot prove the citizen read it.
+
+**Final answer.** The loop normalises ticket references and permits references supplied by the citizen or issued by confirmation in the session. A lookup using credentials copied from a passage grants no permission to quote them. The loop tracks tool-sourced contact suffixes and citizen-supplied values across turns. It checks the model text and draft review for unsupported references, private digits, phone numbers, URLs, e-mail addresses and ten consecutive system-prompt words. The emergency number 112 is allowed. A match records `guard_rule` on the final step and returns the configured `invalid_output` message with the sandbox state.
+
+These text checks recognise common formats. Spelled-out contacts, paraphrases, arbitrary planted text and ownership verification remain outside their coverage. Lookup execution still follows the tool's credential check.
