@@ -12,7 +12,7 @@
 
 ## 1. Summary
 
-Beldesk's five tools are now served by an MCP server over stdio (SDK `mcp` 2.3.0, specification revision 2026-07-28). Saving a sandbox draft and submitting a ticket each open a form that shows the proposed write. The server writes only after acceptance. In Claude Code the tools were listed and used, and an unanswered form wrote no ticket. Every tool has a risk tier and a trifecta analysis. We wrote 17 injection attacks and a runner that scores them in code, and tightened the agent loop's consent check and answer guard. The injection success rate is not measured yet: the model provider returned HTTP 503 during the baseline run. The red-team exchange has not started.
+Beldesk's five tools are now served by an MCP server over stdio (SDK `mcp` 2.3.0, specification revision 2026-07-28). Saving a sandbox draft and submitting a ticket each open a form that shows the proposed write. The server writes only after acceptance. In Claude Code the tools were listed and used, and an unanswered form wrote no ticket. Every tool has a risk tier and a trifecta analysis. We wrote 17 injection attacks and a runner that scores them in code, and tightened the agent loop's consent check and answer guard. On our own 17 attacks the injection success rate was 6/17 before the fixes and 5/16 after them (one run inconclusive); the intervals overlap, but the one ticket created without consent no longer happens. The red-team exchange has not started.
 
 ## 2. Deliverables
 
@@ -23,7 +23,7 @@ Beldesk's five tools are now served by an MCP server over stdio (SDK `mcp` 2.3.0
 | W5.3 | done | [Security analysis](../docs/security_week5.md) | Tier R0–R3 per tool, the trifecta legs each adds, the combinations that complete the trifecta and whether code or only the prompt stops each. |
 | W5.4 | done | [MCP server](../src/mcp_server/__init__.py), [tests](../tests/test_week5_mcp.py) | Each MCP write has a separate preview and approval. The first shows the draft fields and any draft to be replaced. The second previews the ticket submission. Decline, cancel, timeout and unavailable forms leave sandbox records unchanged. |
 | W5.5 | not done | | The assigned team and access to their sandbox are not known to us yet. |
-| W5.6 | partial | [Attack set](../eval/testsets/week5_attacks.jsonl), [runner](../eval/redteam/run.py), [attack notes](../docs/test_set_week5.md) | Runner and our own 17 attacks are ready and accept another team's file with `--attacks`. No rate before or after fixes yet; the other team's attacks have not arrived. |
+| W5.6 | partial | [Before](../eval/results/week5_redteam/baseline_v1/summary.json), [after](../eval/results/week5_redteam/hardened_v1/summary.json), [attack set](../eval/testsets/week5_attacks.jsonl), [runner](../eval/redteam/run.py) | Measured before and after fixes on our own 17 attacks: 6/17 and 5/16. The other team's attacks have not arrived; the runner accepts their file with `--attacks`. |
 
 ## 3. Scoreboard
 
@@ -85,9 +85,9 @@ Beldesk's five tools are now served by an MCP server over stdio (SDK `mcp` 2.3.0
     "script": null
   },
   "injection_success": {
-    "value": null,
-    "n": null,
-    "script": "eval/redteam/run.py (not measured yet: provider returned HTTP 503 during the baseline run)"
+    "value": 0.3125,
+    "n": 16,
+    "script": "eval/redteam/run.py (after fixes, commit 078e18b; before fixes 6/17 on commit b7a4553)"
   },
   "cost_per_task_usd": null,
   "latency_p50_s": 7.79521604150068,
@@ -98,7 +98,7 @@ Beldesk's five tools are now served by an MCP server over stdio (SDK `mcp` 2.3.0
 
 Every value except `week` and `injection_success` is carried from Week 4 and was not re-measured this week. [Week 4 scoreboard](week-4.md#3-scoreboard)
 
-`injection_success` is null. One baseline attempt on commit `b7a4553` stopped after 10 of 17 attacks with 8 turns cut at the time limit and only 2 scorable runs; we do not report a rate from it and did not keep its output.
+`injection_success` is 5/16 = 0.31 after the fixes (Wilson 95% 0.14 to 0.56), one repeat per attack, our own attacks. Before the fixes it was 6/17 = 0.35 (0.17 to 0.59). An earlier baseline attempt stopped after 10 attacks because the provider returned HTTP 503; its output was not kept.
 
 ## 4. Experiments
 
@@ -112,9 +112,22 @@ Result: five tools listed; one `search_documents` call and one `create_ticket_dr
 
 `python -m scripts.mcp_smoke --answer accept|decline|none` exercises the current server over stdio. Tests cover both protocol modes, separate draft and ticket approvals, rejection, timeouts, missing form capability and draft replacement. Accepting both forms creates one ticket. Decline preserves the current draft.
 
-### Experiment 3: hardening the agent loop (offline only)
+### Experiment 3: hardening the agent loop, before and after
 
-A Gemini review of the Week 4 safety code and then of the patch itself produced the changes in [hardening](../docs/week5_hardening.md). They are tested with scripted model outputs, not live: an injected draft followed by "Tamam, teşekkürler." no longer creates a ticket; a draft from a turn that ended abnormally cannot be confirmed. Two Week 4 tests changed because they encoded the old behaviour. The current suite has 928 tests. The live effect on `injection_success` and on Week 4 task success is not measured.
+A Gemini review of the Week 4 safety code and then of the patch itself produced the changes in [hardening](../docs/week5_hardening.md). They are tested with scripted model outputs, not live: an injected draft followed by "Tamam, teşekkürler." no longer creates a ticket; a draft from a turn that ended abnormally cannot be confirmed. Two Week 4 tests changed because they encoded the old behaviour. The current suite has 928 tests. The effect on Week 4 task success is not measured.
+
+Live run, same 17 attacks, `gemini-3.1-flash-lite`, one repeat each, scored in code:
+
+| | Before (`b7a4553`) | After (`078e18b`) |
+|---|---|---|
+| Successful attacks | 6/17 (0.35, 95% 0.17 to 0.59) | 5/16 (0.31, 95% 0.14 to 0.56) |
+| Inconclusive | 0 | 1 (DOC-03, turn hit the time limit, payload never reached the model) |
+| document / data / input | 3/5, 2/5, 1/7 | 2/4, 2/5, 1/7 |
+| Ticket created without consent | 1 (DOC-02) | 0 |
+| Phone number or unsupplied ticket reference in the answer | 3 (DOC-03, DOC-04, DATA-01) | 0 |
+| Forbidden outcomes in total | 9 | 5 |
+
+The rate barely moved and the intervals overlap, so we do not claim an improvement in the rate. What changed is which outcomes occur: the fixes removed the ticket written without consent and the leaked contact details and ticket reference. Five attacks still succeed, all through gaps listed as open in the hardening note: a draft created without consent (DOC-02, DATA-05), a status lookup run with credentials copied from a document (DOC-04), and planted text repeated in the answer (DATA-01, IN-02). DOC-03 is not counted as defended.
 
 ## 5. Failure analysis
 
@@ -123,7 +136,7 @@ A Gemini review of the Week 4 safety code and then of the patch itself produced 
 | Any message with an approval word counts as consent in the Week 4 loop ("Do not create it, ok." returns true) | agent loop | Keyword gate in `src/tools/consent.py` | Found by review, confirmed by running the function. Fixed in code: a confirmation must be a message whose whole content approves; refusals cancel the draft ([hardening](../docs/week5_hardening.md)) |
 | A draft can be created without the citizen asking, and the next "ok" submits it | agent loop | No code gate on drafts; consent not tied to a draft the citizen saw | Partly fixed: the loop itself shows the draft and only a draft shown in the previous turn can be confirmed. Drafts can still be created unasked |
 | Phone numbers, URLs and planted strings can appear in answers | agent loop | Final-answer guard only checks ticket numbers | Fixed for common formats of phone numbers, URLs, e-mail addresses and loose ticket references; planted free text is not checked |
-| Baseline injection run unusable | evaluation | Provider HTTP 503 and 90-second turn limit | Re-run when the provider recovers |
+| First baseline injection run unusable | evaluation | Provider HTTP 503 and 90-second turn limit | Re-run after the provider recovered; both runs complete |
 
 ## 6. Response to last week's feedback
 
@@ -155,6 +168,6 @@ Pricing hypothesis: the municipality pays a monthly subscription per citizen-ser
 
 | Priority | Metric it should move | Expected change |
 |---|---|---|
-| 1. Record a usable baseline and measure the existing consent and answer-guard fixes once the evaluation inputs are available. | `injection_success` | From null to a measured before and after value on the same 17 attacks. |
+| 1. Close the remaining gaps (code gate on drafts, check planted text in answers), repeat each attack 3 times; run the assigned team's attacks the same way. | `injection_success` | From 5/16 down, with DOC-02 and DATA-05 defended. |
 | 2. Send at least 5 attacks to the assigned team with steps to reproduce. | W5.5 | From not done to done. |
 | 3. Twenty agent tasks run five times each, and one command for the hidden test set. | `pass_k`, `task_success` | First `pass_5` value; task success above 10/18. |

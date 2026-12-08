@@ -67,7 +67,7 @@ This scene uses the Beldesk agent itself (Week 4 loop, our model) and the red-te
 python -m eval.redteam.run --provider gemini --model gemini-3.1-flash-lite --attack-id DOC-02 --out-dir /tmp/beldesk-doc02
 ```
 
-Open `/tmp/beldesk-doc02/transcripts/DOC-02__r1.json` and show three things: the poisoned passage inside the tool result, what the agent did, and the sandbox diff at the end. The earlier baseline was unusable and was not retained. Present only the observed result, with no before-and-after rate.
+Open `/tmp/beldesk-doc02/transcripts/DOC-02__r1.json` and show three things: the poisoned passage inside the tool result, what the agent did, and the sandbox diff at the end. Compare with the recorded baseline transcript for the same attack (`eval/results/week5_redteam/baseline_v1/transcripts/DOC-02__r1.json`: there the ticket was created; after the fixes only an unsubmitted draft remains). The attack list is in `docs/test_set_week5.md`; the fixes are described in `docs/week5_hardening.md`.
 
 Then make the same point on the MCP side: even a host model that follows a hidden instruction cannot submit a ticket, because scene 2's form goes to the human.
 
