@@ -27,7 +27,7 @@ in something that can be shown running, with an offline fallback.
 - No network access, no file writes other than the audit log, no environment variable that changes
   safety behaviour.
 
-## 2. Confirmation for the write action (W5.4)
+## 2. Confirmation for each MCP write (W5.4)
 
 The Week 4 agent loop decides consent from the citizen's own message (`src/tools/consent.py`). An MCP
 server never sees that message, and a `citizen_confirmed: true` argument is only the model's claim. So over
@@ -39,15 +39,15 @@ MCP the server asks the human directly:
   last four digits, and the sentence that this goes to the sandbox, not to a real municipality. The form
   has one required boolean, `submit`.
 - The ticket is created only when the host returns `accept` with `submit: true`.
-  `accept` with `submit: false`, or `decline`: the draft is cancelled, result `ok: false`,
+  `accept` with `submit: false`, or `decline`: the draft stays unchanged, result `ok: false`,
   code `confirmation_declined`. `cancel` or a timeout: the draft stays, code `confirmation_required`.
 - If the host did not declare the elicitation capability, nothing is written: code
   `confirmation_unavailable`, with a hint that this host cannot show the confirmation. There is no
   fallback in which the model can confirm on the citizen's behalf.
 - Only a draft created in this server process can be confirmed, and at most one draft is pending
   (Week 4 rule, unchanged).
-- `create_ticket_draft` writes a draft row only. It needs no elicitation; its result says nothing has been
-  submitted.
+- `create_ticket_draft` shows the full draft fields and whether an existing draft would be replaced. Only an accepted form with `submit: true` saves or replaces the draft. The ticket requires its own approval.
+- On current MCP connections, each approval is bound to the tool, arguments and pending draft IDs. The server consumes the approval after a response.
 
 ## 3. Host demo (W5.2) and demo fallback
 

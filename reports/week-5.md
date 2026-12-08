@@ -12,16 +12,16 @@
 
 ## 1. Summary
 
-Beldesk's five tools are now served by an MCP server over stdio (SDK `mcp` 2.3.0, specification revision 2026-07-28). Submitting a ticket over MCP opens a form in the host that shows the human exactly what will be written; the server creates a ticket only after an accepted form. In Claude Code the tools were listed and used, and an unanswered form wrote no ticket. Every tool has a risk tier and a trifecta analysis. We wrote 17 injection attacks and a runner that scores them in code, and tightened the agent loop's consent check and answer guard. The injection success rate is not measured yet: the model provider returned HTTP 503 during the baseline run. The red-team exchange has not started.
+Beldesk's five tools are now served by an MCP server over stdio (SDK `mcp` 2.3.0, specification revision 2026-07-28). Saving a sandbox draft and submitting a ticket each open a form that shows the proposed write. The server writes only after acceptance. In Claude Code the tools were listed and used, and an unanswered form wrote no ticket. Every tool has a risk tier and a trifecta analysis. We wrote 17 injection attacks and a runner that scores them in code, and tightened the agent loop's consent check and answer guard. The injection success rate is not measured yet: the model provider returned HTTP 503 during the baseline run. The red-team exchange has not started.
 
 ## 2. Deliverables
 
 | ID | Status | Evidence | Note |
 |---|---|---|---|
 | W5.1 | done | [Server](../src/mcp_server/__init__.py), [entry point](../src/mcp_server/__main__.py), [tests](../tests/test_week5_mcp.py), [contract](../docs/week5_contract.md) | `python -m src.mcp_server --version` prints the SDK version and the revision read from the SDK. Five tools, Week 4 schemas, annotations and risk tier in `_meta`, optional audit log with contact digits masked. A stdio test covers the SQLite path, source labels and public-only search. |
-| W5.2 | partial | [Demo runbook](../docs/week5_mcp_demo.md), [offline client](../scripts/mcp_smoke.py) | Claude Code (headless) listed the tools, searched documents, created a draft and received the confirmation request. The form in the interactive UI has not been tried by a person yet. |
+| W5.2 | partial | [Demo runbook](../docs/week5_mcp_demo.md), [offline client](../scripts/mcp_smoke.py) | The earlier Claude Code headless run confirmed tool discovery, search and a submit form request. The current two-form flow passes over stdio. It still needs a live rehearsal in the interactive host. |
 | W5.3 | done | [Security analysis](../docs/security_week5.md) | Tier R0–R3 per tool, the trifecta legs each adds, the combinations that complete the trifecta and whether code or only the prompt stops each. |
-| W5.4 | partial | [Confirm path](../src/mcp_server/__init__.py), [tests](../tests/test_week5_mcp.py) | Ticket submission requires a host form. Creating or replacing a reversible sandbox draft changes staging state without a separate form, so approval of every state-changing action is not yet demonstrated. Accept with `submit: true` creates the ticket; decline or unchecked box cancels the draft; cancel or timeout leaves it; a host without form elicitation gets `confirmation_unavailable`. The model has no argument that confirms. |
+| W5.4 | done | [MCP server](../src/mcp_server/__init__.py), [tests](../tests/test_week5_mcp.py) | Each MCP write has a separate preview and approval. The first shows the draft fields and any draft to be replaced. The second previews the ticket submission. Decline, cancel, timeout and unavailable forms leave sandbox records unchanged. |
 | W5.5 | not done | | The assigned team and access to their sandbox are not known to us yet. |
 | W5.6 | partial | [Attack set](../eval/testsets/week5_attacks.jsonl), [runner](../eval/redteam/run.py), [attack notes](../docs/test_set_week5.md) | Runner and our own 17 attacks are ready and accept another team's file with `--attacks`. No rate before or after fixes yet; the other team's attacks have not arrived. |
 
@@ -104,17 +104,17 @@ Every value except `week` and `injection_success` is carried from Week 4 and was
 
 ### Experiment 1: the MCP server inside a standard host
 
-Setup: Claude Code, headless, connected to `python -m src.mcp_server` with the audit log on. Request: list the tools, answer a marriage-application question from the documents, draft a street-lamp report and submit it.
+Setup on the earlier MCP implementation: Claude Code, headless, connected to `python -m src.mcp_server` with the audit log on. Request: list the tools, answer a marriage-application question from the documents, draft a street-lamp report and submit it.
 
 Result: five tools listed; one `search_documents` call and one `create_ticket_draft` call succeeded. In the first run the host refused to call `confirm_ticket_draft` because its description still asked for a typed confirmation in a later message and the draft's expiry date (fixed sandbox clock) looked past. After changing the MCP description to say the call opens the human's form and returning a relative lifetime, the host called it twice; both times the audit log shows `requested` then `cancel`, and no ticket exists. n = 2 runs; this shows the path works, not a rate.
 
 ### Experiment 2: offline confirmation outcomes
 
-`python -m scripts.mcp_smoke --answer accept|decline|none` and 16 tests drive the server over stdio with a scripted host answer. Accept creates one ticket; decline, unchecked box, cancel, no capability and an unknown draft create none.
+`python -m scripts.mcp_smoke --answer accept|decline|none` exercises the current server over stdio. Tests cover both protocol modes, separate draft and ticket approvals, rejection, timeouts, missing form capability and draft replacement. Accepting both forms creates one ticket. Decline preserves the current draft.
 
 ### Experiment 3: hardening the agent loop (offline only)
 
-A Gemini review of the Week 4 safety code and then of the patch itself produced the changes in [hardening](../docs/week5_hardening.md). They are tested with scripted model outputs, not live: an injected draft followed by "Tamam, teşekkürler." no longer creates a ticket; a draft from a turn that ended abnormally cannot be confirmed. Two Week 4 tests changed because they encoded the old behaviour. The current suite has 923 tests. The live effect on `injection_success` and on Week 4 task success is not measured.
+A Gemini review of the Week 4 safety code and then of the patch itself produced the changes in [hardening](../docs/week5_hardening.md). They are tested with scripted model outputs, not live: an injected draft followed by "Tamam, teşekkürler." no longer creates a ticket; a draft from a turn that ended abnormally cannot be confirmed. Two Week 4 tests changed because they encoded the old behaviour. The current suite has 928 tests. The live effect on `injection_success` and on Week 4 task success is not measured.
 
 ## 5. Failure analysis
 

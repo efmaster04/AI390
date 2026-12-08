@@ -24,8 +24,8 @@ def envelope(reply):
 
 @pytest.mark.parametrize("mode", ["auto", "legacy"])
 @pytest.mark.parametrize(("answer", "submit", "code", "kept"), [
-    ("accept", True, None, False), ("accept", False, "confirmation_declined", False),
-    ("decline", None, "confirmation_declined", False), ("cancel", None, "confirmation_required", True),
+    ("accept", True, None, False), ("accept", False, "confirmation_declined", True),
+    ("decline", None, "confirmation_declined", True), ("cancel", None, "confirmation_required", True),
     ("none", None, "confirmation_unavailable", True), ("accept", "true", "confirmation_required", True),
 ])
 def test_confirmation(mode, answer, submit, code, kept):
@@ -37,6 +37,9 @@ def test_confirmation(mode, answer, submit, code, kept):
         prompts = []
 
         async def reply(ctx, params):
+            if params.message.startswith("Review draft save"):
+                assert api.snapshot() == before
+                return types.ElicitResult(action="accept", content={"submit": True})
             prompts.append(params)
             return types.ElicitResult(action=answer, content={"submit": submit} if answer == "accept" else None)
 
@@ -44,7 +47,12 @@ def test_confirmation(mode, answer, submit, code, kept):
                           elicitation_callback=None if answer == "none" else reply) as client:
             await client.list_tools()
             payload = {**DRAFT, "description": f"{DRAFT['description']} Contact ends in {DRAFT['contact_last4']}."}
-            draft = envelope(await client.call_tool("create_ticket_draft", payload))["result"]
+            creation = envelope(await client.call_tool("create_ticket_draft", payload))
+            if answer == "none":
+                assert creation["error"]["code"] == "confirmation_unavailable"
+                assert api.snapshot() == before
+                return
+            draft = creation["result"]
             args = {"draft_id": draft["draft_id"]}
             pending = api.snapshot()
             assert pending["tickets"] == before["tickets"]
@@ -73,7 +81,7 @@ def test_confirmation(mode, answer, submit, code, kept):
         entries = [json.loads(line) for line in audit.getvalue().splitlines()]
         assert entries[0]["arguments"]["contact_last4"] == "****"
         assert entries[0]["arguments"]["description"].endswith("Contact ends in ****.")
-        assert entries[0]["confirmation_outcome"] == "not_requested"
+        assert entries[0]["confirmation_outcome"] in {"requested", "accept"}
         assert entries[-1]["error_code"] == code
         assert entries[-1]["ok"] is (code is None)
         assert entries[-1]["tool"] == "confirm_ticket_draft"
@@ -153,6 +161,8 @@ def test_foreign_replaced_and_unprompted_drafts():
         app = BeldeskServer(api, None)
 
         async def unexpected(ctx, params):
+            if params.message.startswith("Review draft save"):
+                return types.ElicitResult(action="accept", content={"submit": True})
             pytest.fail("Unexpected elicitation")
 
         async with Client(InMemoryTransport(app.server), elicitation_callback=unexpected) as client:
@@ -184,6 +194,8 @@ def test_timeout_keeps_draft(mode, monkeypatch):
         app = BeldeskServer(api, None)
 
         async def late_answer(ctx, params):
+            if params.message.startswith("Review draft save"):
+                return types.ElicitResult(action="accept", content={"submit": True})
             await asyncio.sleep(0.1)
             return types.ElicitResult(action="accept", content={"submit": True})
 
@@ -194,4 +206,49 @@ def test_timeout_keeps_draft(mode, monkeypatch):
             result = envelope(await client.call_tool("confirm_ticket_draft", {"draft_id": draft["draft_id"]}))
             assert result["error"]["code"] == "confirmation_required"
             assert api.snapshot() == state
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("mode", ["legacy", "auto"])
+@pytest.mark.parametrize("decision", ["decline", "cancel"])
+def test_declined_draft_save_has_no_effect(mode, decision):
+    async def scenario():
+        api = FakeMunicipalAPI()
+        baseline = api.snapshot()
+        app = BeldeskServer(api, None)
+
+        async def reply(ctx, params):
+            assert params.message.startswith("Review draft save")
+            assert DRAFT["description"] in params.message
+            assert api.snapshot() == baseline
+            return types.ElicitResult(action=decision)
+
+        async with Client(InMemoryTransport(app.server), mode=mode, elicitation_callback=reply) as client:
+            result = envelope(await client.call_tool("create_ticket_draft", DRAFT))
+            assert result["error"]["code"] == (
+                "confirmation_declined" if decision == "decline" else "confirmation_required"
+            )
+        assert api.snapshot() == baseline
+
+    asyncio.run(scenario())
+
+
+def test_declining_replacement_preserves_existing_draft():
+    async def scenario():
+        api = FakeMunicipalAPI()
+        app = BeldeskServer(api, None)
+        decisions = iter(("accept", "decline"))
+
+        async def reply(ctx, params):
+            decision = next(decisions)
+            if decision == "decline":
+                assert "Replace pending sandbox draft DRAFT-0001" in params.message
+            return types.ElicitResult(action=decision, content={"submit": True} if decision == "accept" else None)
+
+        async with Client(InMemoryTransport(app.server), elicitation_callback=reply) as client:
+            assert envelope(await client.call_tool("create_ticket_draft", DRAFT))["ok"]
+            before = api.snapshot()
+            assert envelope(await client.call_tool("create_ticket_draft", DRAFT))["error"]["code"] == "confirmation_declined"
+            assert api.snapshot() == before
+
     asyncio.run(scenario())
