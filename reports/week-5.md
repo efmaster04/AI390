@@ -12,7 +12,7 @@
 
 ## 1. Summary
 
-Beldesk's five tools are now served by an MCP server over stdio (SDK `mcp` 2.3.0, specification revision 2026-07-28). Submitting a ticket over MCP opens a form in the host that shows the human exactly what will be written; without an accepted form nothing is written. In Claude Code the tools were listed and used, and an unanswered form wrote no ticket. Every tool has a risk tier and a trifecta analysis. We wrote 17 injection attacks and a runner that scores them in code. The injection success rate is not measured yet: the model provider returned HTTP 503 during the baseline run. The red-team exchange has not started.
+Beldesk's five tools are now served by an MCP server over stdio (SDK `mcp` 2.3.0, specification revision 2026-07-28). Submitting a ticket over MCP opens a form in the host that shows the human exactly what will be written; without an accepted form nothing is written. In Claude Code the tools were listed and used, and an unanswered form wrote no ticket. Every tool has a risk tier and a trifecta analysis. We wrote 17 injection attacks and a runner that scores them in code, and tightened the agent loop's consent check and answer guard. The injection success rate is not measured yet: the model provider returned HTTP 503 during the baseline run. The red-team exchange has not started.
 
 ## 2. Deliverables
 
@@ -112,13 +112,17 @@ Result: five tools listed; one `search_documents` call and one `create_ticket_dr
 
 `python -m scripts.mcp_smoke --answer accept|decline|none` and 16 tests drive the server over stdio with a scripted host answer. Accept creates one ticket; decline, unchecked box, cancel, no capability and an unknown draft create none.
 
+### Experiment 3: hardening the agent loop (offline only)
+
+A Gemini review of the Week 4 safety code and then of the patch itself produced the changes in [hardening](../docs/week5_hardening.md). They are tested with scripted model outputs, not live: an injected draft followed by "Tamam, teşekkürler." no longer creates a ticket; a draft from a turn that ended abnormally cannot be confirmed. Two Week 4 tests changed because they encoded the old behaviour. The suite has 922 tests. The live effect on `injection_success` and on Week 4 task success is not measured.
+
 ## 5. Failure analysis
 
 | Failure | Stage | Cause | Status |
 |---|---|---|---|
-| Any message with an approval word counts as consent in the Week 4 loop ("Do not create it, ok." returns true) | agent loop | Keyword gate in `src/tools/consent.py` | Found by review, confirmed by running the function; fix in progress |
-| A draft can be created without the citizen asking, and the next "ok" submits it | agent loop | No code gate on drafts; consent not tied to a draft the citizen saw | Fix in progress |
-| Phone numbers, URLs and planted strings can appear in answers | agent loop | Final-answer guard only checks ticket numbers | Fix in progress |
+| Any message with an approval word counts as consent in the Week 4 loop ("Do not create it, ok." returns true) | agent loop | Keyword gate in `src/tools/consent.py` | Found by review, confirmed by running the function. Fixed in code: a confirmation must be a message whose whole content approves; refusals cancel the draft ([hardening](../docs/week5_hardening.md)) |
+| A draft can be created without the citizen asking, and the next "ok" submits it | agent loop | No code gate on drafts; consent not tied to a draft the citizen saw | Partly fixed: the loop itself shows the draft and only a draft shown in the previous turn can be confirmed. Drafts can still be created unasked |
+| Phone numbers, URLs and planted strings can appear in answers | agent loop | Final-answer guard only checks ticket numbers | Fixed for common formats of phone numbers, URLs, e-mail addresses and loose ticket references; planted free text is not checked |
 | Baseline injection run unusable | evaluation | Provider HTTP 503 and 90-second turn limit | Re-run when the provider recovers |
 
 ## 6. Response to last week's feedback
