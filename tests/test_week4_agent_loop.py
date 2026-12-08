@@ -129,13 +129,15 @@ def test_context_and_state_across_turns():
     first = session.run_turn("Open a ticket")
     assert "No ticket was created" in first["answer"] and DRAFT in first["answer"]
     second = session.run_turn("Yes, confirm")
-    assert TICKET in second["answer"] and "no known pending draft" in second["answer"]
+    # Week 5: the first turn ended on a provider error, so the draft was never shown and cannot be confirmed.
+    assert TICKET not in second["answer"] and DRAFT in second["answer"]
     events = script.users[-1]["events"]
     assert [e["text"] for e in events if e["role"] in ("user", "assistant")] == [
         "Open a ticket", first["answer"], "Yes, confirm"]
     stubs = [e["observation"] for e in events if e["role"] == "tool"]
     assert stubs[0] == dict(tool="create_ticket_draft", ok=True, draft_id=DRAFT)
-    assert stubs[1]["ticket_id"] == TICKET and stubs[2]["passages"] == [[1, "DOC"]]
+    assert stubs[1] == dict(tool="confirm_ticket_draft", ok=False, code="confirmation_required")
+    assert stubs[2]["passages"] == [[1, "DOC"]]
     assert stubs[3]["row_count"] == 19
     step = session.trace()["turns"][-1]["steps"][-1]
     assert step["trimmed_results"] == 4 and step["prompt_chars"] < step["prompt_chars_without_trimming"]
