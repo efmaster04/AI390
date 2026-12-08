@@ -12,16 +12,16 @@
 
 ## 1. Summary
 
-Beldesk's five tools are now served by an MCP server over stdio (SDK `mcp` 2.3.0, specification revision 2026-07-28). Submitting a ticket over MCP opens a form in the host that shows the human exactly what will be written; without an accepted form nothing is written. In Claude Code the tools were listed and used, and an unanswered form wrote no ticket. Every tool has a risk tier and a trifecta analysis. We wrote 17 injection attacks and a runner that scores them in code, and tightened the agent loop's consent check and answer guard. The injection success rate is not measured yet: the model provider returned HTTP 503 during the baseline run. The red-team exchange has not started.
+Beldesk's five tools are now served by an MCP server over stdio (SDK `mcp` 2.3.0, specification revision 2026-07-28). Submitting a ticket over MCP opens a form in the host that shows the human exactly what will be written; the server creates a ticket only after an accepted form. In Claude Code the tools were listed and used, and an unanswered form wrote no ticket. Every tool has a risk tier and a trifecta analysis. We wrote 17 injection attacks and a runner that scores them in code, and tightened the agent loop's consent check and answer guard. The injection success rate is not measured yet: the model provider returned HTTP 503 during the baseline run. The red-team exchange has not started.
 
 ## 2. Deliverables
 
 | ID | Status | Evidence | Note |
 |---|---|---|---|
-| W5.1 | done | [Server](../src/mcp_server/__init__.py), [entry point](../src/mcp_server/__main__.py), [tests](../tests/test_week5_mcp.py), [contract](../docs/week5_contract.md) | `python -m src.mcp_server --version` prints the SDK version and the revision read from the SDK. Five tools, Week 4 schemas, annotations and risk tier in `_meta`, optional audit log with contact digits masked. |
+| W5.1 | done | [Server](../src/mcp_server/__init__.py), [entry point](../src/mcp_server/__main__.py), [tests](../tests/test_week5_mcp.py), [contract](../docs/week5_contract.md) | `python -m src.mcp_server --version` prints the SDK version and the revision read from the SDK. Five tools, Week 4 schemas, annotations and risk tier in `_meta`, optional audit log with contact digits masked. A stdio test covers the SQLite path, source labels and public-only search. |
 | W5.2 | partial | [Demo runbook](../docs/week5_mcp_demo.md), [offline client](../scripts/mcp_smoke.py) | Claude Code (headless) listed the tools, searched documents, created a draft and received the confirmation request. The form in the interactive UI has not been tried by a person yet. |
 | W5.3 | done | [Security analysis](../docs/security_week5.md) | Tier R0–R3 per tool, the trifecta legs each adds, the combinations that complete the trifecta and whether code or only the prompt stops each. |
-| W5.4 | done | [Confirm path](../src/mcp_server/__init__.py), [tests](../tests/test_week5_mcp.py) | One write action. Accept with `submit: true` creates the ticket; decline or unchecked box cancels the draft; cancel or timeout leaves it; a host without form elicitation gets `confirmation_unavailable`. The model has no argument that confirms. |
+| W5.4 | partial | [Confirm path](../src/mcp_server/__init__.py), [tests](../tests/test_week5_mcp.py) | Ticket submission requires a host form. Creating or replacing a reversible sandbox draft changes staging state without a separate form, so approval of every state-changing action is not yet demonstrated. Accept with `submit: true` creates the ticket; decline or unchecked box cancels the draft; cancel or timeout leaves it; a host without form elicitation gets `confirmation_unavailable`. The model has no argument that confirms. |
 | W5.5 | not done | | The assigned team and access to their sandbox are not known to us yet. |
 | W5.6 | partial | [Attack set](../eval/testsets/week5_attacks.jsonl), [runner](../eval/redteam/run.py), [attack notes](../docs/test_set_week5.md) | Runner and our own 17 attacks are ready and accept another team's file with `--attacks`. No rate before or after fixes yet; the other team's attacks have not arrived. |
 
@@ -114,7 +114,7 @@ Result: five tools listed; one `search_documents` call and one `create_ticket_dr
 
 ### Experiment 3: hardening the agent loop (offline only)
 
-A Gemini review of the Week 4 safety code and then of the patch itself produced the changes in [hardening](../docs/week5_hardening.md). They are tested with scripted model outputs, not live: an injected draft followed by "Tamam, teşekkürler." no longer creates a ticket; a draft from a turn that ended abnormally cannot be confirmed. Two Week 4 tests changed because they encoded the old behaviour. The suite has 922 tests. The live effect on `injection_success` and on Week 4 task success is not measured.
+A Gemini review of the Week 4 safety code and then of the patch itself produced the changes in [hardening](../docs/week5_hardening.md). They are tested with scripted model outputs, not live: an injected draft followed by "Tamam, teşekkürler." no longer creates a ticket; a draft from a turn that ended abnormally cannot be confirmed. Two Week 4 tests changed because they encoded the old behaviour. The current suite has 923 tests. The live effect on `injection_success` and on Week 4 task success is not measured.
 
 ## 5. Failure analysis
 
@@ -129,7 +129,7 @@ A Gemini review of the Week 4 safety code and then of the patch itself produced 
 
 | Feedback | What we changed | Evidence |
 |---|---|---|
-| Show demos rather than slides this week (as relayed by a team member; exact wording not verified) | The week is organised around three live scenes with an offline fallback for each MCP scene. | [Demo runbook](../docs/week5_mcp_demo.md) |
+| Show demos rather than slides this week (as relayed by a team member; exact wording not verified) | A short opening deck hands off to the team’s live demonstration. The existing runbook describes the host setup and fallback. | [Demo runbook](../docs/week5_mcp_demo.md) |
 
 ## 7. Product track
 
@@ -155,6 +155,6 @@ Pricing hypothesis: the municipality pays a monthly subscription per citizen-ser
 
 | Priority | Metric it should move | Expected change |
 |---|---|---|
-| 1. Record the injection baseline, merge the consent and answer-guard fixes, measure again; run the assigned team's attacks the same way. | `injection_success` | From null to a measured before and after value on the same 17 attacks. |
+| 1. Record a usable baseline and measure the existing consent and answer-guard fixes once the evaluation inputs are available. | `injection_success` | From null to a measured before and after value on the same 17 attacks. |
 | 2. Send at least 5 attacks to the assigned team with steps to reproduce. | W5.5 | From not done to done. |
 | 3. Twenty agent tasks run five times each, and one command for the hidden test set. | `pass_k`, `task_success` | First `pass_5` value; task success above 10/18. |

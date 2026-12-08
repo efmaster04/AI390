@@ -23,7 +23,7 @@ Instructor: Huseyin Ulusoy. Course reference: *Prompt Engineering Project Handbo
 | `tests/` | Offline tests |
 | `src/classifier/` | Week 2 schema-validated request classifier |
 | `src/rag/` | Week 3 local retrieval draft: chunking, BM25, embeddings, RRF and reranking |
-| `src/tools`, `src/agent`, `src/mcp_server` | Planned later stages |
+| `src/tools`, `src/agent`, `src/mcp_server` | Tool registry, agent loop, and stdio MCP server |
 | `data/corpus/` | 30 public synthetic guide drafts and one staff-only access-control fixture |
 | `data/structured`, `sandbox/` | SQL schema; structured seed data and sandbox implementation remain future work |
 | `docs/`, `reports/` | Plans, grading rules, and weekly reports |
@@ -32,6 +32,7 @@ Instructor: Huseyin Ulusoy. Course reference: *Prompt Engineering Project Handbo
 
 | Week | Open in the browser | File |
 |---|---|---|
+| Week 5 | Download and open locally | [`docs/week5/index.html`](docs/week5/index.html) |
 | Week 3 (current) | **[efmaster04.github.io/AI390](https://efmaster04.github.io/AI390/)** | [`docs/index.html`](docs/index.html) (same file as [`docs/week3/index.html`](docs/week3/index.html)) |
 | Week 2 | [efmaster04.github.io/AI390/week2](https://efmaster04.github.io/AI390/week2/) | [`docs/week2/index.html`](docs/week2/index.html) |
 | Week 1 | [efmaster04.github.io/AI390/week1](https://efmaster04.github.io/AI390/week1/) | [`docs/week1/index.html`](docs/week1/index.html) |
@@ -209,6 +210,18 @@ to demonstrate the sandbox draft and confirmation flow.
 
 See the [Week 4 report](reports/week-4.md), [task set](docs/test_set_week4.md)
 and [design note](docs/design_note_week4.md).
+
+## Week 5: MCP and security
+
+Install both dependency sets in the project’s Python 3.13 environment before running the full suite. To check the installed MCP SDK and protocol revision:
+
+```sh
+python3 -m pip install -r requirements.txt -r requirements-retrieval.lock.txt
+python3 -m src.mcp_server --version
+python3 -m pytest -q
+```
+
+See the [short presentation](docs/week5/index.html), [weekly report](reports/week-5.md), and [MCP host runbook](docs/week5_mcp_demo.md).
 
 ## Weekly submission
 
