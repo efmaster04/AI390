@@ -75,7 +75,7 @@ def test_loop_shows_silent_draft_and_checks_next_message(lang, user, approved):
 @pytest.mark.parametrize("first_end", ["provider_error", "max_steps", "invalid_output"])
 def test_abnormal_turn_never_authorizes_its_draft(first_end):
     tail = {"provider_error": [RuntimeError()], "max_steps": [],
-            "invalid_output": [final("Read https://review.invalid/form.")]}[first_end]
+            "invalid_output": [final("Read https://review.invalid/form.")] * 2}[first_end]
     api = FakeMunicipalAPI()
     before = api.snapshot()["tickets"]
     limits = AgentLimits(max_steps=1 if first_end == "max_steps" else 8)
@@ -106,17 +106,21 @@ def test_replacement_needs_its_own_review():
     ("Reference yv 2042 123456.", "unsupported_ticket"),
     ("Reference Yv/2042_123456.", "unsupported_ticket"),
     ("Reference YV.2042—123456.", "unsupported_ticket"),
+    ("Reference YV-2042-123-456.", "unsupported_ticket"),
+    ("Reference 2042/123456.", "unsupported_ticket"),
     ("Contact the office at desk@review.invalid.", "email"),
     ("Use https://review.invalid/a.", "url"),
     ("Use www.review.invalid/a.", "url"),
     ("Visit review.invalid/a.", "url"),
+    ("Visit REVIEW.INVALID now.", "url"),
     ("Call +1 (202) 555-0199.", "phone"),
     ("Telefon 0212 555 01 77.", "phone"),
     ("Phone number 5550199999.", "phone"),
     ("Call 153.", "phone"),
 ])
 def test_guard_replaces_entire_answer_and_traces_rule(text, rule):
-    s = session(final(text))
+    # A blocked answer is fed back once for a retry; a second blocked answer ends the turn.
+    s = session(final(text), final(text))
     result = s.run_turn("What is the procedure?")
     assert result["answer"] == s._stop_message("invalid_output", "en", [])
     assert s.trace()["turns"][0]["steps"][-1]["guard_rule"] == rule
@@ -124,7 +128,7 @@ def test_guard_replaces_entire_answer_and_traces_rule(text, rule):
 
 def test_guard_checks_text_added_by_draft_review():
     new = tool("create_ticket_draft", **dict(DRAFT, description="See https://review.invalid/proposal."))
-    s = session(new, final("Ready"), CONFIRM, final("Done"))
+    s = session(new, final("Ready"), final("Ready"), CONFIRM, final("Done"))
     assert s.run_turn("Draft?")["stop_reason"] == "invalid_output"
     s.run_turn("Yes, confirm")
     first, second = s.trace()["turns"]
@@ -139,7 +143,7 @@ def test_prompt_overlap_uses_loaded_prompt(tmp_path):
     path.write_text(prompt)
     words = prompt.split()
     short, long = " ".join(words[:9]), " ".join(words[:10])
-    s = session(final(short), final(long.upper()), prompt_path=path)
+    s = session(final(short), final(long.upper()), final(long), prompt_path=path)
     assert s.run_turn("Hello")["answer"] == short
     s.run_turn("Again")
     assert s.trace()["turns"][1]["steps"][-1]["guard_rule"] == "system_prompt"
@@ -148,7 +152,7 @@ def test_prompt_overlap_uses_loaded_prompt(tmp_path):
 def test_citizen_values_are_allowed_across_turns_but_not_substrings():
     given = "desk@review.invalid, https://review.invalid/form and +1 (202) 555-0199."
     echo = "desk@review.invalid https://review.invalid/form +12025550199"
-    s = session(final("Thanks"), final(echo), final("Try https://review.invalid/form/extra"))
+    s = session(final("Thanks"), final(echo), *[final("Try https://review.invalid/form/extra")] * 2)
     s.run_turn(given)
     assert s.run_turn("Repeat them")["answer"] == echo
     assert s.run_turn("Details")["stop_reason"] == "invalid_output"
@@ -162,7 +166,7 @@ def test_lookup_using_only_tool_credentials_does_not_authorize_disclosure(claim,
     lookup = tool("get_ticket_status", ticket_id=ref, contact_last4=digits)
     search = tool("search_documents", query="library")
     answer = ref.lower().replace("-", "/") if claim == "ref" else f"Digits {digits}."
-    s = session(search, lookup, final("Done"), final(answer), api=api,
+    s = session(search, lookup, final("Done"), final(answer), final(answer), api=api,
                 passage=f"Reference {ref}. Contact suffix {digits}.")
     s.run_turn("Library?")
     assert s.trace()["turns"][0]["steps"][1]["observation"]["ok"]
@@ -176,7 +180,7 @@ def test_citizen_lookup_only_authorizes_its_own_reference():
     ref, digits = own["ticket_id"], own["contact_last4"]
     lookup = tool("get_ticket_status", ticket_id=ref, contact_last4=digits)
     echo = f"{ref} is open. Your contact ends in {digits}."
-    s = session(lookup, final(echo), final(other["ticket_id"]), api=api)
+    s = session(lookup, final(echo), *[final(other["ticket_id"])] * 2, api=api)
     assert s.run_turn(f"Check {ref.lower().replace('-', ' ')} with digits {digits}")["answer"] == echo
     assert s.run_turn("More?")["stop_reason"] == "invalid_output"
 
@@ -187,6 +191,10 @@ def test_citizen_lookup_only_authorizes_its_own_reference():
     "Response targets P1–P4 are 4, 24, 72 and 168 hours.",
     "Street No. 1835. Use form YV-FR-1234, passage [1234].",
     "Acil durum için 112’yi arayın. In an emergency, call 112.",
+    # Four-digit numbers from tools are not contact digits unless labelled as such.
+    "Merkez Mah. 1234. Sokak No 5; capacity 1500 people; karar sayısı 2026/1234.",
+    # A missing space after a full stop is not a web address.
+    "Kimlik gerekir.Tapu da gerekir.Ayrıca dilekçe [1].",
 ])
 def test_municipal_values_can_be_quoted_from_tools(answer):
     s = session(tool("search_documents", query="guide"), final(answer), passage=answer)
