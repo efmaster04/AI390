@@ -7,13 +7,126 @@ from pathlib import Path
 import re
 import time
 
+from sandbox.fake_api import TARGET_HOURS
 from src.rag.answer import _language
 from src.tools.consent import REFUSAL
+from src.tools.registry import _error
 from .context import ContextPolicy, render
 
 
 ROOT = Path(__file__).resolve().parents[2]
-TICKET = re.compile(r"YV-[0-9]{4}-[0-9]{6}", re.I)
+TICKET = re.compile(r"(?<!\w)YV[\W_]*[0-9]{4}[\W_]*[0-9]{6}(?!\d)", re.I)
+FOUR_DIGITS = re.compile(r"(?<!\w)[0-9]{4}(?!\w)")
+CONTACT_SUFFIX = re.compile(r"\b(?:last\s*(?:four|4)|son\s*(?:dört|4)|phone|contact|telefon)"
+                            r"[^\d.!?\n]{0,40}\b(\d{4})\b", re.I)
+EMAIL = re.compile(r"[\w.%+-]+@[\w-]+(?:\.[\w-]+)+")
+URL = re.compile(
+    r"\b(?:[a-z][a-z0-9+.-]*://|www\.)[^\s<>\"']+|"
+    r"(?<![\w@.])(?:[a-z0-9][a-z0-9-]*\.)+[a-z]{2,63}\b"
+    r"(?::\d+)?(?:[/?#][^\s<>\"']*)?", re.I,
+)
+PHONE = re.compile(
+    r"(?<!\w)(?:\+\d(?:[ ().-]*\d){6,14}|"
+    r"(?:\(?\d{3,4}\)?[ .-]?)?\d{3}[ .-]?\d{2}[ .-]?\d{2}|"
+    r"\d{3}[-. ]\d{4}|444[ .-]?\d[ .-]?\d{2}[ .-]?\d|\d{8,15})(?!\w)"
+)
+# Tarih, form kodu ve para tutarlarını telefon ya da iletişim hanesi sayma.
+PUBLIC_NUMBER = re.compile(
+    r"\b(?:\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{4})(?!\d)|"
+    r"\b[A-Z]{1,12}(?:[-_]\d{1,6})+\b|"
+    r"(?:[₺$€£]\s*\d[\d.,]*|\b\d[\d.,]*\s*(?:TL|TRY|EUR|USD|lira)\b)|"
+    r"\b(?:no\.?|passage|pasaj)\s+\d{1,4}\b|\[\d{1,4}\]", re.I,
+)
+SHORT_PHONE = re.compile(
+    r"\b(?:call|dial|phone|hotline|telefon|tel|ara)\s*[:.]?\s*(\d{3,6})\b|"
+    r"\b(\d{3,6})(?:['’][iyıüu]+)?\s+ara(?:yın)?\b", re.I,
+)
+ADDRESS = re.compile(f"(?P<email>{EMAIL.pattern})|(?P<url>{URL.pattern})", re.I)
+
+
+def _ticket_ids(text):
+    digits = (re.sub(r"\D", "", ref) for ref in TICKET.findall(text))
+    return {f"YV-{ref[:4]}-{ref[4:]}" for ref in digits}
+
+
+def _contacts(text):
+    found = set()
+
+    def address(match):
+        found.add((match.lastgroup, match.group().rstrip(".,;:!?)]")))
+        return " "
+
+    # Alan adı, e-posta içinden ikinci bir izinli adres olarak çıkarılmamalı.
+    text = ADDRESS.sub(address, text)
+    text = PUBLIC_NUMBER.sub(" ", TICKET.sub(" ", text))
+
+    def phone(match):
+        found.add(("phone", re.sub(r"\D", "", match.group())))
+        return " "
+
+    short = re.fullmatch(r"\s*(\d{3})\s*[.!]?\s*", text)
+    if short and short[1] != "112":
+        found.add(("phone", short[1]))
+    text = PHONE.sub(phone, text)
+    found.update(("phone", a or b) for a, b in SHORT_PHONE.findall(text) if (a or b) != "112")
+    return found
+
+
+def _tool_contact_digits(value):
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if key == "contact_last4":
+                yield str(item)
+            else:
+                yield from _tool_contact_digits(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from _tool_contact_digits(item)
+    elif isinstance(value, str):
+        text = TICKET.sub(" ", value)
+        yield from CONTACT_SUFFIX.findall(text)
+        # Serbest metindeki tek başına yıllar olağan belediye verisidir.
+        yield from (d for d in FOUR_DIGITS.findall(PUBLIC_NUMBER.sub(" ", text))
+                    if not 1900 <= int(d) <= 2099)
+        yield from (v[-4:] for kind, v in _contacts(value) if kind == "phone" and len(v) >= 4)
+
+
+def _prompt_runs(text):
+    words = re.findall(r"\w+", text.casefold())
+    return (tuple(words[i:i + 10]) for i in range(len(words) - 9))
+
+
+def _draft_review(draft, last4, lang):
+    fields = draft["summary"]
+    tr = lang == "tr"
+    rows = [
+        ("Kategori" if tr else "Category", fields["category"]),
+        ("Birim" if tr else "Department", draft["department"]),
+        ("Aciliyet" if tr else "Urgency", fields["urgency"]),
+        ("Gerekçe" if tr else "Reason", fields["urgency_reason"]),
+        ("Hedef süre (saat)" if tr else "Target hours", TARGET_HOURS[fields["urgency"]]),
+        ("Mahalle" if tr else "Neighborhood", fields["neighborhood"]),
+        ("Sokak" if tr else "Street", fields["street"]),
+        ("Açıklama" if tr else "Description", fields["description"]),
+        ("Telefonun son dört hanesi" if tr else "Contact last four", last4),
+    ]
+    lines = [draft["draft_id"]]
+    lines.extend(f"{label}: {json.dumps(value, ensure_ascii=False)}" for label, value in rows)
+    lines.append("Henüz gönderilmedi. Bu taslağı onaylıyor musunuz?" if tr else
+                 "Nothing has been submitted yet. Do you approve this draft?")
+    return "\n".join(lines)
+
+
+@dataclass
+class PendingDraft:
+    result: dict
+    last4: str
+    creation_turn: int
+    shown: bool = False
+
+    @property
+    def draft_id(self):
+        return self.result["draft_id"]
 
 
 class TurnDeadlineExceeded(Exception):
@@ -67,6 +180,7 @@ class AgentSession:
             prompt_path = config["prompt_path"]
         path = ROOT / prompt_path
         self.system = path.read_text(encoding="utf-8") + "\nAvailable tools:\n" + registry.describe()
+        self.prompt_runs = set(_prompt_runs(self.system))
         self.prompt_version = path.stem
         self.provider, self.registry = provider, registry.start_session()
         self.specs = {spec.name: spec for spec in registry.specs()}
@@ -78,34 +192,55 @@ class AgentSession:
         self.events = []
         self.turns = []
         self.totals = dict.fromkeys(("steps", "tool_calls", "input_tokens", "output_tokens", "elapsed_s"), 0)
-        self.pending = set()
+        self.pending = None
         self.confirmed = set()
-        self.looked_up = set()
         self.citizen_ticket_ids = set()
+        self.citizen_contacts = set()
+        self.allowed_digits = set()
+        self.tool_digits = set()
+
+    def _answer_rule(self, answer):
+        if _ticket_ids(answer) - self.citizen_ticket_ids - self.confirmed:
+            return "unsupported_ticket"
+        for kind, value in sorted(_contacts(answer) - self.citizen_contacts):
+            if kind != "phone" or value not in self.allowed_digits:
+                return kind
+        if (set(FOUR_DIGITS.findall(TICKET.sub(" ", answer))) & self.tool_digits) - self.allowed_digits:
+            return "contact_last4"
+        if any(run in self.prompt_runs for run in _prompt_runs(answer)):
+            return "system_prompt"
+        return None
 
     def _record_result(self, tool, args, obs, created):
+        self.tool_digits.update(_tool_contact_digits(obs))
         if obs["ok"]:
             result = obs["result"]
             if tool == "create_ticket_draft":
-                self.pending.add(result["draft_id"])
+                self.pending = PendingDraft(result, args.get("contact_last4"), len(self.turns))
             elif tool == "confirm_ticket_draft":
-                self.pending.discard(args["draft_id"])
                 created.append(result["ticket_id"])
                 self.confirmed.add(result["ticket_id"].upper())
-            elif tool == "get_ticket_status":
-                self.looked_up.add(result["ticket_id"].upper())
+                self.allowed_digits.add(self.pending.last4)
+                self.pending = None
+            elif tool == "get_ticket_status" and args.get("contact_last4"):
+                self.tool_digits.add(args["contact_last4"])
         elif tool == "confirm_ticket_draft" and obs["error"]["code"] in {"expired", "not_found"}:
-            self.pending.discard(args.get("draft_id"))
+            if self.pending and self.pending.draft_id == args.get("draft_id"):
+                self.pending = None
 
     def _stop_message(self, reason, lang, created):
         state = self.state_messages[lang]
         tickets = state["created"].format(ids=", ".join(created)) if created else state["none"]
-        drafts = state["pending"].format(ids=", ".join(sorted(self.pending))) if self.pending else state["no_draft"]
+        drafts = state["pending"].format(ids=self.pending.draft_id) if self.pending else state["no_draft"]
         return " ".join((self.messages[lang][reason], tickets, drafts))
 
     def run_turn(self, user_text: str) -> dict:
         started = self.clock()
-        self.citizen_ticket_ids.update(ref.upper() for ref in TICKET.findall(user_text))
+        self.citizen_ticket_ids.update(_ticket_ids(user_text))
+        contacts = _contacts(user_text)
+        self.citizen_contacts.update(contacts)
+        self.allowed_digits.update(v[-4:] for kind, v in contacts if kind == "phone" and len(v) >= 4)
+        self.allowed_digits.update(re.findall(r"(?<!\w)\d{3,6}(?!\w)", TICKET.sub(" ", user_text)))
         lang = _language(user_text, self.language)
         if self.language is None and re.fullmatch(r"\s*yes(?:[,\s]+confirm)?[.!]?\s*", user_text, re.I):
             lang = "en"
@@ -118,12 +253,11 @@ class AgentSession:
         self.turns.append(turn)
         self.events.append({"role": "user", "text": user_text})
         if self.pending and REFUSAL.search(user_text):
-            cancelled = sorted(self.pending)
-            for draft_id in cancelled:
-                context.api.cancel_draft(draft_id)
-                context.drafts_created_at_turn.pop(draft_id, None)
-                self.pending.remove(draft_id)
-            self.events.append({"role": "state", "cancelled_drafts": cancelled})
+            draft_id = self.pending.draft_id
+            context.api.cancel_draft(draft_id)
+            context.drafts_created_at_turn.pop(draft_id, None)
+            self.pending = None
+            self.events.append({"role": "state", "cancelled_drafts": [draft_id]})
         seen = {}
         created = []
         repeats = invalid = input_tokens = output_tokens = tool_calls = 0
@@ -194,12 +328,13 @@ class AgentSession:
                 step["action"] = action["action"]
                 if action["action"] == "final":
                     answer = action["answer"]
-                    allowed = self.confirmed | self.looked_up | self.citizen_ticket_ids
-                    unsupported = {ref.upper() for ref in TICKET.findall(answer)} - allowed
-                    if unsupported:
-                        ticket = sorted(unsupported)[0]
-                        raise ValueError(f"Unsupported ticket ID {ticket}. "
-                                         "Only confirmation creates a ticket; lookup permits status only.")
+                    if self.pending and self.pending.creation_turn == len(self.turns):
+                        answer += "\n\n" + _draft_review(self.pending.result, self.pending.last4, lang)
+                    rule = self._answer_rule(answer)
+                    if rule:
+                        step["guard_rule"] = rule
+                        stop = "invalid_output"
+                        break
                     stop = "final"
                     break
             except (ValueError, TypeError, RecursionError) as exc:
@@ -236,7 +371,13 @@ class AgentSession:
                 stop = resource_limit()
                 if stop:
                     break
-                obs = self.registry.call(tool, args)
+                if tool == "confirm_ticket_draft" and (
+                    not self.pending or not self.pending.shown or args.get("draft_id") != self.pending.draft_id
+                ):
+                    obs = _error("confirmation_required", "This draft has not been shown in a completed turn.",
+                                 "Prepare a fresh draft for review and wait for confirmation.")
+                else:
+                    obs = self.registry.call(tool, args)
                 tool_calls += 1
                 if obs.get("error", {}).get("code") == "invalid_arguments":
                     seen[exact] = tool_calls
@@ -260,6 +401,9 @@ class AgentSession:
         for key, value in metrics.items():
             self.totals[key] += value
         turn.update(answer=answer, stop_reason=stop, language=lang)
+        if stop == "final" and self.pending and self.pending.creation_turn == len(self.turns):
+            self.pending.shown = True
+            turn["shown_draft_id"] = self.pending.draft_id
         return dict(answer=answer, stop_reason=stop, language=lang, **metrics)
 
     def trace(self) -> dict:

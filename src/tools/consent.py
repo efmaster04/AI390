@@ -24,21 +24,37 @@ class _RefusalPattern:
 
 
 REFUSAL = _RefusalPattern()
-APPROVAL = re.compile(
-    r"\b(?:evet|onaylıyorum|onaylıyoruz|onayla|onaylayın|onaylayınız|gönder|gönderin|"
-    r"gönderebilirsiniz|tamam|olur|kabul|açın|yes|yep|yeah|confirm|confirmed|approve|approved|"
-    r"go\s+ahead|submit|sounds\s+good|ok|okay)\b", re.I,
+
+# Kısa bir yanıt tek başına onay olabilir. Nezaketle birleşirse açık bir işlem fiili gerekir.
+APPROVAL = re.compile(r"\b(?:evet|tamam|olur|yes|yep|yeah|okay|ok|sounds good)\b", re.I)
+_EXPLICIT = re.compile(
+    r"(?:(?:benzer kayıtları gördüm yine de )?(?:bu )?(?:taslağı |metni )?(?:tamamen )?"
+    r"(?:onaylıyorum|onaylıyoruz|onaylayınız|onaylayın|onayla|kabul ediyorum)|"
+    r"(?:kaydı )?(?:açın|gönderebilirsiniz|gönderin|gönder)|"
+    r"(?:i )?(?:confirm(?:ed)?|approv(?:e|ed)|submit|send|file)(?: it| (?:the|this) (?:ticket|draft))?|"
+    r"go ahead|kabul)", re.I,
 )
-CHANGE_REQUEST = re.compile(
-    r"\b(?:ama|ancak|fakat|değiştir\w*|düzelt\w*|güncelle\w*|sil\w*|kaldır\w*|yerine|olsun|"
-    r"olmalı|yanlış|hatalı|sadece|yalnız|henüz|eğer|olursa|but|(?!(?<=\bno )changes\s+needed\b)change\w*|"
-    r"changing|update\w*|edit\w*|remove\w*|replace\w*|instead|wrong|should\s+be|make\s+it|"
-    r"not\s+yet|never|if|unless|correct\s+(?:the|it|my|this)|"
-    r"fix\s+(?:the\s+)?(?:address|street|name|location|category|description|draft|it))\b", re.I,
-)
+_COURTESY = re.compile(r"thank you|thanks|please|no problem|teşekkür ederim|teşekkürler|sağ ol|lütfen")
+
+
+def _explicit_message(words):
+    explicit = False
+    pos = 0
+    while pos < len(words):
+        for phrase in (_EXPLICIT, APPROVAL, _COURTESY):
+            match = phrase.match(words, pos)
+            if match and (match.end() == len(words) or words[match.end()] == " "):
+                explicit |= phrase is _EXPLICIT
+                pos = match.end() + 1
+                break
+        else:
+            return False
+    return explicit
 
 
 def explicitly_confirms(text):
-    normalized = " ".join(_normalize(text).split())
-    return bool(APPROVAL.search(normalized) and not REFUSAL.search(text)
-                and not CHANGE_REQUEST.search(normalized) and "?" not in text)
+    # Soru, alıntı ve tereddüt işaretlerini silmek anlamı tersine çevirebilir.
+    words = " ".join(re.sub(r"[,.!;]+", " ", _normalize(text)).split())
+    short = APPROVAL.search(words)
+    return (not REFUSAL.search(text) and "?" not in text and "..." not in text
+            and (bool(short and short.group() == words) or _explicit_message(words)))
