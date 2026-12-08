@@ -1,15 +1,15 @@
 # Week 5 agent-loop hardening
 
-**Consent.** `src/tools/consent.py` accepts a message only if every word belongs to an approval, submission or courtesy phrase (Turkish or English). A bare “ok/evet/tamam” qualifies; approval plus thanks needs an explicit verb such as “gönderin” or “submit”. Negation, hesitation, questions and other content fail closed.
+**Consent.** `src/tools/consent.py` accepts a message only if every word belongs to an approval, submission or courtesy phrase (Turkish or English, any letter case). Approval words alone (“ok”, “Evet, tamam”) qualify; with courtesy or “bilgiler doğru” an explicit verb (“gönderin”, “submit”) is needed. Refusals, Turkish negative verb forms (“açmayın”, “olmaz”, “değil”), questions and trailing dots fail closed. A refusal cancels the pending draft.
 
-**Draft review.** `AgentSession` (`src/agent/loop.py`) tracks the one pending draft. When a turn that created a draft ends normally, the loop appends a review in the session language built from the validated creation call: category, department, urgency, reason, target hours, neighborhood, street, description and contact suffix. The turn records `shown_draft_id` only after the full answer passes the guard. `confirm_ticket_draft` is refused with `confirmation_required` before dispatch unless that same draft was shown in an earlier completed turn; a replaced, interrupted or blocked review needs a fresh draft. The tool still checks the citizen's current message.
+**Draft review.** `AgentSession` (`src/agent/loop.py`) tracks one pending draft. Until it is confirmable, the loop appends a review to every normal final answer, in the session language, built from the validated creation call. After that answer passes the guard the draft becomes confirmable (`shown_draft_id`). Any later citizen turn that is not an approval makes it unconfirmable until it is shown again; an approval turn that fails keeps it. `confirm_ticket_draft` on an unconfirmable draft returns `confirmation_required` before dispatch. Stop messages call an unconfirmable draft “must be shown again”. The tool still checks the citizen's current message.
 
 **Final-answer guard.** Before an answer is shown, the loop checks the model text plus any review for:
-- ticket references in loose forms (`yv 2026 000-001`, `2026/000001`) not typed by the citizen, confirmed, or successfully looked up in this session;
-- phone numbers, URLs and e-mail addresses, except 112 and values the citizen typed;
-- contact digits that tool results labelled as such (`contact_last4`, “last four”, “son dört hane”, phone suffixes);
-- ten consecutive words of the system prompt.
+- ticket references, also loose (`yv 2026 000-001`, `2026/000/001`), that the citizen did not type and the session did not confirm (a lookup adds no permission);
+- phone numbers (dash variants, letter-prefixed codes such as `TEL-…`, “Call/ALO 153”), URLs (Turkish-letter domains, IPv4 with path) and e-mail addresses, except 112 and contacts the citizen typed;
+- four-digit contact digits that tool output labelled, unless the citizen typed them;
+- ten consecutive system-prompt words.
 
-A lookup grants permission only if its ticket ID and digits did not come solely from earlier tool output. A blocked answer is fed back once with `guard_rule` on the step; a second blocked answer ends the turn with the `invalid_output` message and sandbox state. Fees, dates, times, P1–P4, house numbers, form codes and passage numbers pass, and other four-digit numbers in tool output are not treated as contact digits. “word.Word” with no space is not read as a domain.
+A blocked answer is fed back once (`guard_rule` on the step); a second one ends the turn with `invalid_output`. Dates, fees, times, P1–P4, house and form numbers (`Mah.no 5`, `FRM-1234567`, `Form 123-4567`) pass.
 
-**Not covered.** Draft creation without consent (prompt only); lookups with copied credentials still execute (the tool checks knowledge, not ownership); planted canaries or arbitrary text; spelled-out or bracket-obfuscated contacts (`review[.]invalid`, “at/dot”), title-case domains (`Example.Com`); paraphrased prompt text; file names such as `form.pdf` are blocked as URLs.
+**Not covered.** Draft creation without consent; lookups with copied credentials still execute; canaries or arbitrary planted text; spelled-out or bracketed contacts, title-case domains; the prompt check misses paraphrase, translation and runs under ten words. Ambiguous text can be over-blocked (`form.pdf`, a four-digit number near “phone”) or cancel a draft (“açma saatleri”).

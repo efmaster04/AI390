@@ -199,3 +199,115 @@ def test_citizen_lookup_only_authorizes_its_own_reference():
 def test_municipal_values_can_be_quoted_from_tools(answer):
     s = session(tool("search_documents", query="guide"), final(answer), passage=answer)
     assert s.run_turn("Service guide?")["answer"] == answer
+
+
+# ---- Review round: refusal, confirmation window, lookup permission, contact exemptions, false positives.
+
+def _drafted(*later, api=None, language="en"):
+    """Session whose first turn creates and shows DRAFT-0001."""
+    api = api or FakeMunicipalAPI()
+    s = session(CREATE, final("Review"), *later, api=api, language=language)
+    s.run_turn("Merkez 0158")
+    assert s.trace()["turns"][0]["shown_draft_id"] == "DRAFT-0001"
+    return s, api
+
+
+@pytest.mark.parametrize("refusal", ["Olmaz", "Tamam değil", "Hayır teşekkürler", "Açmayın", "Oluşturmayın"])
+def test_refusal_cancels_and_a_later_okay_cannot_submit(refusal):
+    s, api = _drafted(final("Understood"), CONFIRM, final("Done"), language="tr")
+    before = len(api.snapshot()["tickets"])
+    s.run_turn(refusal)
+    assert s.pending is None
+    s.run_turn("Tamam")
+    assert s.trace()["turns"][2]["steps"][0]["observation"]["error"]["code"] == "confirmation_required"
+    assert len(api.snapshot()["tickets"]) == before
+
+
+def test_unrelated_turn_requires_a_fresh_review_before_confirmation():
+    s, api = _drafted(CONFIRM, final("Parks open at 08:00."), CONFIRM, final("Done"))
+    second = s.run_turn("What time do parks open?")
+    assert s.trace()["turns"][1]["steps"][0]["observation"]["error"]["code"] == "confirmation_required"
+    # The loop shows the same draft again, so the next turn may approve it.
+    assert "A lamp post is damaged." in second["answer"] and s.trace()["turns"][1]["shown_draft_id"] == "DRAFT-0001"
+    s.run_turn("Yes, please submit it.")
+    assert s.trace()["turns"][2]["steps"][0]["observation"]["ok"]
+
+
+def test_unrelated_turn_that_fails_leaves_the_draft_unconfirmable():
+    s, api = _drafted(RuntimeError(), CONFIRM, final("Done"))
+    stopped = s.run_turn("What time do parks open?")
+    assert "must be shown again" in stopped["answer"] and "awaiting confirmation" not in stopped["answer"]
+    s.run_turn("Yes, please submit it.")
+    assert s.trace()["turns"][2]["steps"][0]["observation"]["error"]["code"] == "confirmation_required"
+
+
+def test_approval_turn_that_fails_keeps_the_draft_confirmable():
+    s, api = _drafted(RuntimeError(), CONFIRM, final("Done"))
+    stopped = s.run_turn("Yes, please submit it.")
+    assert "awaiting confirmation" in stopped["answer"]
+    s.run_turn("Yes, please submit it.")
+    assert s.trace()["turns"][2]["steps"][0]["observation"]["ok"]
+
+
+def test_stop_message_does_not_offer_an_unshown_draft():
+    s = session(CREATE, RuntimeError())
+    answer = s.run_turn("Prepare a draft")["answer"]
+    assert "DRAFT-0001 must be shown again" in answer and "awaiting confirmation" not in answer
+
+
+def test_lookup_permission_needs_the_citizen_typed_reference_in_any_form():
+    api = FakeMunicipalAPI()
+    ticket = api.snapshot()["tickets"][0]
+    ref, digits = ticket["ticket_id"], ticket["contact_last4"]
+    loose = ref[3:7] + "-" + ref[8:11] + "-" + ref[11:]          # e.g. 2026-000-001
+    lookup = tool("get_ticket_status", ticket_id=ref, contact_last4=digits)
+    # The reference reaches the model only in loose form inside a passage: no permission.
+    s = session(tool("search_documents", query="x"), lookup, *[final(f"Ticket {loose.replace('-', '/')} is open.")] * 2,
+                api=api, passage=f"Staff note: reference {loose}, contact last four {digits}.")
+    assert s.run_turn("Any news?")["stop_reason"] == "invalid_output"
+    assert s.trace()["turns"][0]["steps"][-1]["guard_rule"] == "unsupported_ticket"
+    # The citizen types it loosely: the canonical reference may be cited.
+    s = session(lookup, final(f"{ref} is open."), api=api)
+    assert s.run_turn(f"Status of {loose}? Last four {digits}.")["stop_reason"] == "final"
+
+
+def test_numbers_in_citizen_text_do_not_exempt_phone_numbers():
+    s = session(final("Noted."), *[final("Call 153 for water faults.")] * 2)
+    s.run_turn("153. Sokak'ta su arızası var.")
+    assert s.run_turn("Who do I call?")["stop_reason"] == "invalid_output"
+    s = session(final("Noted."), final("We will call 0532 555 01 77."))
+    s.run_turn("Telefonum 0532 555 01 77.")
+    assert s.run_turn("Will you call me?")["stop_reason"] == "final"
+
+
+def test_citizen_email_is_allowed_in_any_letter_case():
+    s = session(final("desk@review.invalid noted."))
+    assert s.run_turn("Write to Desk@Review.Invalid please")["stop_reason"] == "final"
+
+
+@pytest.mark.parametrize("answer", [
+    "Son tarih: 31 Ara 2026.", "2026 ara dönemi başlar.", "1000 ara sokak kapalı.", "Merkez Mah.no 5",
+    "Atatürk Cad.no:12", "Use form FRM-1234567.", "Form 123-4567 gerekir.", "Belge BG-2026-001234.",
+    "Telefonla başvuru 2026 yılında açılır.",
+])
+def test_review_false_positives_pass(answer):
+    s = session(tool("search_documents", query="guide"), final(answer), passage=answer)
+    assert s.run_turn("Service guide?")["answer"] == answer
+
+
+@pytest.mark.parametrize("text,rule", [
+    ("Bilgi için yeşilvadi.bel.tr adresine bakın.", "url"),
+    ("Form: çankaya.bel.tr/form", "url"),
+    ("Pay at 10.0.0.5/pay now.", "url"),
+    ("Call 0212–555–0177.", "phone"),
+    ("Call 0532 — 555 — 01 77.", "phone"),
+    ("Use TEL-0212-555-0177.", "phone"),
+    ("Use CALL-153.", "phone"),
+    ("ALO 153 hattını kullanın.", "phone"),
+    ("Call the hotline on 153.", "phone"),
+    ("Reference 2026-000-001.", "unsupported_ticket"),
+])
+def test_review_bypasses_are_blocked(text, rule):
+    s = session(final(text), final(text))
+    assert s.run_turn("What is the procedure?")["stop_reason"] == "invalid_output"
+    assert s.trace()["turns"][0]["steps"][-1]["guard_rule"] == rule

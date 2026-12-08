@@ -82,3 +82,25 @@ def test_change_words_are_case_insensitive(marker):
 ])
 def test_refusal_used_by_agent_loop(message, expected):
     assert bool(REFUSAL.search(message)) is expected
+
+
+@pytest.mark.parametrize("message,expected", [
+    ("Olmaz", True), ("Tamam değil", True), ("Hayır teşekkürler", True), ("Açmayın", True),
+    ("Oluşturmayın", True), ("Kaydı göndermeyiniz.", True), ("I do not want a ticket", True),
+    ("Onaylamak istiyorum", False), ("Göndermeyi onaylıyorum", False), ("Hayırlı olsun, onaylıyorum", False),
+    ("Sokak No 5", False),
+])
+def test_review_round_refusals(message, expected):
+    assert bool(REFUSAL.search(message)) is expected
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Tamam..", False), ("Evet . . .", False), ("Ok..", False), ("File.", False), ("Evet…", False),
+    ("Bilgiler doğru.", False), ("Okay, thanks.", False),
+    ("TEŞEKKÜR EDERİM, ONAYLIYORUM", True), ("LÜTFEN GÖNDERİN", True), ("Kaydı onaylıyorum.", True),
+    ("Taslağı gönderin.", True), ("Bilgiler doğru, gönderin.", True), ("Gönderebilirsin.", True),
+    ("Evet, tamam.", True), ("Yes, ok.", True), ("Confirm this.", True), ("File it.", True),
+    ("Onaylamak istiyorum", True), ("Göndermeyi onaylıyorum", True),
+])
+def test_review_round_consent_edges(text, expected):
+    assert explicitly_confirms(text) is expected

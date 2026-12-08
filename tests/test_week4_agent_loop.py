@@ -186,15 +186,18 @@ def test_five_full_passages_fit_in_prompt(monkeypatch):
 
 @pytest.mark.parametrize("claim", [f"Ticket {TICKET.lower()} was created on Monday.", f"{TICKET} için yeni kayıt oluşturulmadı."])
 def test_lookup_can_cite_creation_date_or_negation(claim):
-    script = Script(tool("get_ticket_status"), final(claim), final(claim))
-    result = AgentSession(script, Registry(), language="en").run_turn("Status?")
+    # Week 5: a lookup permits citing only a reference the citizen typed, so the citizen supplies ID and digits.
+    script = Script(tool("get_ticket_status", ticket_id=TICKET, contact_last4="1234"), final(claim), final(claim))
+    result = AgentSession(script, Registry(), language="en").run_turn(f"Status of {TICKET}? Last four 1234.")
     assert result["stop_reason"] == "final" and result["answer"] == claim
 
 
 def test_lookup_can_cite_id_and_correct_an_invented_id():
-    script = Script(final("Ticket YV-2026-999999 was opened."), tool("get_ticket_status"),
+    script = Script(final("Ticket YV-2026-999999 was opened."),
+                    tool("get_ticket_status", ticket_id=TICKET, contact_last4="1234"),
                     final(f"Ticket {TICKET} is open."))
-    result = AgentSession(script, Registry(), language="en").run_turn("Check my ticket")
+    # Week 5: the citizen types the ID and digits (a lookup alone no longer permits citing the ID).
+    result = AgentSession(script, Registry(), language="en").run_turn(f"Check my ticket {TICKET}, last four 1234")
     assert result["stop_reason"] == "final" and result["answer"] == f"Ticket {TICKET} is open."
 
 

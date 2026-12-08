@@ -9,40 +9,52 @@ import time
 
 from sandbox.fake_api import TARGET_HOURS
 from src.rag.answer import _language
-from src.tools.consent import REFUSAL
+from src.tools.consent import REFUSAL, explicitly_confirms
 from src.tools.registry import _error
 from .context import ContextPolicy, render
 
 
 ROOT = Path(__file__).resolve().parents[2]
 # Gevşek biçimler de kayıt numarasıdır: ayraçlı haneler ve YV öneki olmadan 4+6 hane.
-TICKET = re.compile(r"YV[\W_]*(?:[0-9][\W_]{0,3}){9}[0-9](?!\d)|(?<![\d.,])[0-9]{4}[\W_]{1,3}[0-9]{6}(?!\d)", re.I)
+TICKET = re.compile(r"YV[\W_]*(?:[0-9][\W_]{0,3}){9}[0-9](?!\d)|"
+                    r"(?<![\w.,-])[0-9]{4}[\s\-/._–—]{1,3}[0-9]{3}[\-/._ –—]?[0-9]{3}(?!\d)", re.I)
 FOUR_DIGITS = re.compile(r"(?<!\w)[0-9]{4}(?!\w)")
-CONTACT_SUFFIX = re.compile(r"\b(?:last\s*(?:four|4)|son\s*(?:dört|4)|phone|contact|telefon)"
+CONTACT_SUFFIX = re.compile(r"\b(?:(last\s*(?:four|4)|son\s*(?:dört|4))|phone|contact|telefon)"
                             r"[^\d.!?\n]{0,40}\b(\d{4})\b", re.I)
 EMAIL = re.compile(r"[\w.%+-]+@[\w-]+(?:\.[\w-]+)+")
+_PATH = r"[/?#][^\s<>\"']*"
 URL = re.compile(
     r"\b(?:[a-z][a-z0-9+.-]*://|www\.)[^\s<>\"']+|"
-    r"(?<![\w@.])(?:[a-z0-9][a-z0-9-]*\.)+[a-z]{2,63}\b"
-    r"(?::\d+)?(?:[/?#][^\s<>\"']*)?", re.I,
+    r"(?<![\w@.])(?:[a-z0-9çğıöşü][a-z0-9çğıöşü-]*\.)+[a-z]{2,63}\b(?::\d+)?(?:" + _PATH + r")?|"
+    r"(?<![\w.])\d{1,3}(?:\.\d{1,3}){3}(?::\d+(?:" + _PATH + r")?|" + _PATH + r")", re.I,
 )
+_SEP = r"[ .\-–—]"
 PHONE = re.compile(
-    r"(?<!\w)(?:\+\d(?:[ ().-]*\d){6,14}|"
-    r"(?:\(?\d{3,4}\)?[ .-]?)?\d{3}[ .-]?\d{2}[ .-]?\d{2}|"
-    r"\d{3}[-. ]\d{4}|444[ .-]?\d[ .-]?\d{2}[ .-]?\d|\d{8,15})(?!\w)"
+    r"(?<!\w)(?:\+\d(?:[ ().\-–—]*\d){6,14}|"
+    rf"(?:\(?\d{{3,4}}\)?{_SEP}?)?\d{{3}}{_SEP}?\d{{2}}{_SEP}?\d{{2}}|"
+    rf"\d{{3}}{_SEP}\d{{4}}|444{_SEP}?\d{_SEP}?\d{{2}}{_SEP}?\d|\d{{8,15}})(?!\w)"
 )
-# Tarih, form kodu ve para tutarlarını telefon ya da iletişim hanesi sayma.
+# Tarih, para tutarı, kapı ve form numaralarını telefon ya da iletişim hanesi sayma.
 PUBLIC_NUMBER = re.compile(
     r"\b(?:\d{4}[-/.]\d{1,2}[-/.]\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{4})(?!\d)|"
-    r"\b[A-Z]{1,12}(?:[-_]\d{1,6})+\b|"
     r"(?:[₺$€£]\s*\d[\d.,]*|\b\d[\d.,]*\s*(?:TL|TRY|EUR|USD|lira)\b)|"
-    r"\b(?:no\.?|passage|pasaj)\s+\d{1,4}\b|\[\d{1,4}\]", re.I,
+    r"\b(?:form|formu|belge|dosya|karar|sayı|sayılı|sayısı)\s*(?:no\.?|numarası)?\s*[:#]?\s*"
+    r"\d{1,4}(?:[-/]\d{1,7})?(?![-/\d])|"
+    r"\b(?:no\.?|passage|pasaj)\s*[:.]?\s*\d{1,4}\b|\[\d{1,4}\]", re.I,
 )
+FORM_CODE = re.compile(r"\b([A-Z]{1,12})((?:[-_]\d{1,8})+)\b", re.I)
+_PHONE_WORDS = {"tel", "telefon", "phone", "call", "dial", "fax", "faks", "gsm", "cep", "mobile", "alo", "hat",
+                "hotline", "whatsapp", "wa", "ara", "arayın", "no", "numara", "number"}
+_PHONE_SHAPES = ([3, 4], [3, 2, 2], [3, 1, 2, 1], [3, 3, 4], [4, 3, 4], [4, 3, 2, 2], [3, 3, 2, 2])
 SHORT_PHONE = re.compile(
-    r"\b(?:call|dial|phone|hotline|telefon|tel|ara)\s*[:.]?\s*(\d{3,6})\b|"
-    r"\b(\d{3,6})(?:['’][iyıüu]+)?\s+ara(?:yın)?\b", re.I,
+    r"\b(?:call|dial|alo|arayın|arayınız)\b(?P<gap>[^\d.!?\n]{0,30}?)(?P<a>\d{3,6})\b|"
+    r"\b(?:phone|hotline|telefon|tel|whatsapp)\b[\s:.\-–—]*(?:(?:number|no|numarası|hattı|line)\b[\s:.]*)?"
+    r"(?:(?:is|on|at)\s+)?(?P<b>\d{3,6})\b|"
+    r"\b(?P<c>\d{3,6})(?:['’]y?[iıuüea]\s+ara\w*|\s+ara(?:yın|yınız|yabilirsiniz)\b)", re.I,
 )
 ADDRESS = re.compile(f"(?P<email>{EMAIL.pattern})|(?P<url>{URL.pattern})", re.I)
+# Adres kısaltmaları ("Mah.no 5", "Cad.no:12") ve boşluksuz cümle geçişi ("gerekir.Tapu") alan adı değildir.
+_ADDRESS_ABBREVIATIONS = {"mah", "mh", "cad", "cd", "sok", "sk", "bul", "blv", "apt", "no", "nr", "kat", "daire"}
 
 
 def _ticket_ids(text):
@@ -50,20 +62,37 @@ def _ticket_ids(text):
     return {f"YV-{ref[:4]}-{ref[4:]}" for ref in digits}
 
 
+def _form_code(match):
+    prefix, groups = match[1], re.findall(r"\d+", match[2])
+    sizes, digits = [len(g) for g in groups], "".join(groups)
+    year_first = sizes[0] == 4 and 1900 <= int(groups[0]) <= 2099
+    if (prefix.casefold() in _PHONE_WORDS or sizes in _PHONE_SHAPES
+            or (len(digits) >= 10 and not year_first)):
+        return match.group()  # telefon biçimli: telefon denetimine bırak
+    return " "
+
+
+def _not_an_address(value):
+    if re.search(r"://|^www\.|[/?#@]", value, re.I):
+        return False
+    labels = value.split(":")[0].split(".")
+    return (any(label.casefold() in _ADDRESS_ABBREVIATIONS for label in labels)
+            or bool(re.fullmatch(r"[A-ZÇĞİÖŞÜ][a-zçğıöşü]+|\w*[^\x00-\x7f]\w*", labels[-1])))
+
+
 def _contacts(text):
     found = set()
 
     def address(match):
         value = match.group().rstrip(".,;:!?)]")
-        # "gerekir.Tapu" gibi boşluksuz cümle geçişi adres değildir.
-        if match.lastgroup == "url" and re.fullmatch(r"(?!www\.)[^/:?#]+\.(?:[A-ZÇĞİÖŞÜ][a-zçğıöşü]+|\w*[^\x00-\x7f]\w*)", value):
+        if match.lastgroup == "url" and _not_an_address(value):
             return match.group()
-        found.add((match.lastgroup, value))
+        found.add((match.lastgroup, value.casefold()))
         return " "
 
     # Alan adı, e-posta içinden ikinci bir izinli adres olarak çıkarılmamalı.
     text = ADDRESS.sub(address, text)
-    text = PUBLIC_NUMBER.sub(" ", TICKET.sub(" ", text))
+    text = FORM_CODE.sub(_form_code, PUBLIC_NUMBER.sub(" ", TICKET.sub(" ", text)))
 
     def phone(match):
         found.add(("phone", re.sub(r"\D", "", match.group())))
@@ -73,7 +102,11 @@ def _contacts(text):
     if short and short[1] != "112":
         found.add(("phone", short[1]))
     text = PHONE.sub(phone, text)
-    found.update(("phone", a or b) for a, b in SHORT_PHONE.findall(text) if (a or b) != "112")
+    for match in SHORT_PHONE.finditer(text):
+        number = match["a"] or match["b"] or match["c"]
+        # "Call us in 2026": araya sözcük giren yıllar numara değildir.
+        if number != "112" and not ((match["gap"] or "").strip() and 1900 <= int(number) <= 2099):
+            found.add(("phone", number))
     return found
 
 
@@ -90,7 +123,8 @@ def _tool_contact_digits(value):
     elif isinstance(value, str):
         text = TICKET.sub(" ", value)
         # Yalnızca iletişim bilgisi olarak etiketlenen haneler; kapı no, kapasite, karar sayısı değil.
-        yield from CONTACT_SUFFIX.findall(text)
+        # "Telefonla başvuru 2026'da": açıkça "son dört" denmedikçe yıllar hane sayılmaz.
+        yield from (d for last, d in CONTACT_SUFFIX.findall(text) if last or not 1900 <= int(d) <= 2099)
         yield from (v[-4:] for kind, v in _contacts(value) if kind == "phone" and len(v) >= 4)
 
 
@@ -124,12 +158,18 @@ def _draft_review(draft, last4, lang):
 class PendingDraft:
     result: dict
     last4: str
-    creation_turn: int
-    shown: bool = False
+    # Yalnızca gösterildiği turdan hemen sonraki onay turunda onaylanabilir.
+    confirmable: bool = False
 
     @property
     def draft_id(self):
         return self.result["draft_id"]
+
+
+UNSHOWN_DRAFT = {
+    "en": "Draft {id} must be shown again for review before it can be confirmed.",
+    "tr": "{id} taslağının onaylanabilmesi için yeniden gösterilmesi gerekiyor.",
+}
 
 
 class TurnDeadlineExceeded(Exception):
@@ -199,40 +239,31 @@ class AgentSession:
         self.confirmed = set()
         self.citizen_ticket_ids = set()
         self.citizen_contacts = set()
-        self.allowed_digits = set()
+        self.citizen_last4 = set()
         self.tool_digits = set()
-        self.tool_ticket_ids = set()
-        self.looked_up = set()
 
     def _answer_rule(self, answer):
-        if _ticket_ids(answer) - self.citizen_ticket_ids - self.confirmed - self.looked_up:
+        # Sorgulanan bir kayıt yalnızca vatandaş numarasını yazdıysa gösterilebilir (sorgu ek izin vermez).
+        if _ticket_ids(answer) - self.citizen_ticket_ids - self.confirmed:
             return "unsupported_ticket"
-        for kind, value in sorted(_contacts(answer) - self.citizen_contacts):
-            if kind != "phone" or value not in self.allowed_digits:
-                return kind
-        if (set(FOUR_DIGITS.findall(TICKET.sub(" ", answer))) & self.tool_digits) - self.allowed_digits:
+        for kind, _ in sorted(_contacts(answer) - self.citizen_contacts):
+            return kind
+        if (set(FOUR_DIGITS.findall(TICKET.sub(" ", answer))) & self.tool_digits) - self.citizen_last4:
             return "contact_last4"
         if any(run in self.prompt_runs for run in _prompt_runs(answer)):
             return "system_prompt"
         return None
 
     def _record_result(self, tool, args, obs, created):
-        if tool == "get_ticket_status" and obs["ok"]:
-            # Sorgu, kimlik bilgileri yalnızca araç çıktısından gelmediyse kaydı gösterme izni verir.
-            ref = _ticket_ids(str(args.get("ticket_id") or ""))
-            copied = (ref & self.tool_ticket_ids) - self.citizen_ticket_ids
-            if not copied and args.get("contact_last4") not in self.tool_digits - self.allowed_digits:
-                self.looked_up.update(_ticket_ids(str(obs["result"].get("ticket_id") or "")))
         self.tool_digits.update(_tool_contact_digits(obs))
-        self.tool_ticket_ids.update(_ticket_ids(json.dumps(obs, ensure_ascii=False)))
         if obs["ok"]:
             result = obs["result"]
             if tool == "create_ticket_draft":
-                self.pending = PendingDraft(result, args.get("contact_last4"), len(self.turns))
+                self.pending = PendingDraft(result, args.get("contact_last4"))
             elif tool == "confirm_ticket_draft":
                 created.append(result["ticket_id"])
                 self.confirmed.add(result["ticket_id"].upper())
-                self.allowed_digits.add(self.pending.last4)
+                self.citizen_last4.add(self.pending.last4)
                 self.pending = None
             elif tool == "get_ticket_status" and args.get("contact_last4"):
                 self.tool_digits.add(args["contact_last4"])
@@ -243,7 +274,12 @@ class AgentSession:
     def _stop_message(self, reason, lang, created):
         state = self.state_messages[lang]
         tickets = state["created"].format(ids=", ".join(created)) if created else state["none"]
-        drafts = state["pending"].format(ids=self.pending.draft_id) if self.pending else state["no_draft"]
+        if self.pending and self.pending.confirmable:
+            drafts = state["pending"].format(ids=self.pending.draft_id)
+        elif self.pending:
+            drafts = UNSHOWN_DRAFT[lang].format(id=self.pending.draft_id)
+        else:
+            drafts = state["no_draft"]
         return " ".join((self.messages[lang][reason], tickets, drafts))
 
     def run_turn(self, user_text: str) -> dict:
@@ -251,8 +287,8 @@ class AgentSession:
         self.citizen_ticket_ids.update(_ticket_ids(user_text))
         contacts = _contacts(user_text)
         self.citizen_contacts.update(contacts)
-        self.allowed_digits.update(v[-4:] for kind, v in contacts if kind == "phone" and len(v) >= 4)
-        self.allowed_digits.update(re.findall(r"(?<!\w)\d{3,6}(?!\w)", TICKET.sub(" ", user_text)))
+        self.citizen_last4.update(v[-4:] for kind, v in contacts if kind == "phone" and len(v) >= 4)
+        self.citizen_last4.update(FOUR_DIGITS.findall(TICKET.sub(" ", user_text)))
         lang = _language(user_text, self.language)
         if self.language is None and re.fullmatch(r"\s*yes(?:[,\s]+confirm)?[.!]?\s*", user_text, re.I):
             lang = "en"
@@ -264,6 +300,9 @@ class AgentSession:
         turn = {"user": user_text, "steps": steps}
         self.turns.append(turn)
         self.events.append({"role": "user", "text": user_text})
+        if self.pending and self.pending.confirmable and not explicitly_confirms(user_text):
+            # Arada onay dışında bir mesaj geldi: taslak yeniden gösterilmeden onaylanamaz.
+            self.pending.confirmable = False
         if self.pending and REFUSAL.search(user_text):
             draft_id = self.pending.draft_id
             context.api.cancel_draft(draft_id)
@@ -340,7 +379,7 @@ class AgentSession:
                 step["action"] = action["action"]
                 if action["action"] == "final":
                     answer = action["answer"]
-                    if self.pending and self.pending.creation_turn == len(self.turns):
+                    if self.pending and not self.pending.confirmable:
                         answer += "\n\n" + _draft_review(self.pending.result, self.pending.last4, lang)
                     rule = self._answer_rule(answer)
                     if rule:
@@ -386,10 +425,11 @@ class AgentSession:
                 if stop:
                     break
                 if tool == "confirm_ticket_draft" and (
-                    not self.pending or not self.pending.shown or args.get("draft_id") != self.pending.draft_id
+                    not self.pending or not self.pending.confirmable or args.get("draft_id") != self.pending.draft_id
                 ):
-                    obs = _error("confirmation_required", "This draft has not been shown in a completed turn.",
-                                 "Prepare a fresh draft for review and wait for confirmation.")
+                    obs = _error("confirmation_required",
+                                 "This draft was not shown in the previous completed turn.",
+                                 "Answer the citizen; the draft will be shown again for confirmation.")
                 else:
                     obs = self.registry.call(tool, args)
                 tool_calls += 1
@@ -415,8 +455,8 @@ class AgentSession:
         for key, value in metrics.items():
             self.totals[key] += value
         turn.update(answer=answer, stop_reason=stop, language=lang)
-        if stop == "final" and self.pending and self.pending.creation_turn == len(self.turns):
-            self.pending.shown = True
+        if stop == "final" and self.pending and not self.pending.confirmable:
+            self.pending.confirmable = True
             turn["shown_draft_id"] = self.pending.draft_id
         return dict(answer=answer, stop_reason=stop, language=lang, **metrics)
 

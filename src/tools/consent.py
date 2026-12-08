@@ -9,13 +9,19 @@ def _normalize(text):
     return text.translate(_TURKISH_UPPERCASE).casefold()
 
 
+# Olumsuz emir ve bildirme kipleri ("göndermeyin", "açmayın", "onaylamıyorum"); mastar ve isim-fiil
+# ("onaylamak", "göndermeyi") olumsuz değildir.
+_TR_STEMS = r"(?:gönder(?:il)?|onayla(?:n)?|aç(?:ıl)?|oluştur(?:ul)?|kaydet|kaydedil|ilet(?:il)?|yolla(?:n)?)"
+_TR_NEGATIVE = (_TR_STEMS + r"(?:m[ae](?:y[ıi]n(?:[ıi]z)?|s[ıi]n|y[ae]ca\w*|z|m|y[ıi]z)?|m[ıiuü]yor\w*)\b")
+
+
 class _RefusalPattern:
     # Döngü doğrudan search çağırdığı için metni burada da normalleştir.
     _pattern = re.compile(
-        r"(?:^|[.!?\n])\s*(?:hayır(?=[^\S\n]*(?:[^\w\s]|\n|$))|"
-        r"no(?=[^\S\n]*(?:[^\w\s]|\n|$)|\s+(?:thanks|thank\s+you)\b))|"
-        r"\b(?:iptal\w*|vazgeç\w*|gönderme\w*|gönderilmesin|istemiyorum|onaylam[ıai]\w*|"
-        r"cancel\w*|never\s*mind|(?:don['’]t|do\s+not)\s+(?:submit|send|confirm|open|file))\b",
+        r"(?:^|[.!?\n])\s*no(?=[^\S\n]*(?:[^\w\s]|\n|$)|\s+(?:thanks|thank\s+you)\b)|"
+        r"\b(?:hayır|olmaz|değil|iptal\w*|vazgeç\w*|istemiyorum|gerek\s+yok|" + _TR_NEGATIVE + r"|"
+        r"cancel\w*|never\s*mind|no\s+thanks|"
+        r"(?:don['’]t|do\s+not|not)\s+(?:want|need|submit|send|confirm|open|file|create))\b",
         re.I,
     )
 
@@ -25,36 +31,41 @@ class _RefusalPattern:
 
 REFUSAL = _RefusalPattern()
 
-# Kısa bir yanıt tek başına onay olabilir. Nezaketle birleşirse açık bir işlem fiili gerekir.
 APPROVAL = re.compile(r"\b(?:evet|tamam|olur|yes|yep|yeah|okay|ok|sounds good)\b", re.I)
 _EXPLICIT = re.compile(
-    r"(?:(?:benzer kayıtları gördüm yine de )?(?:bu )?(?:taslağı |metni )?(?:tamamen )?"
-    r"(?:onaylıyorum|onaylıyoruz|onaylayınız|onaylayın|onayla|kabul ediyorum)|"
-    r"(?:kaydı )?(?:açın|gönderebilirsiniz|gönderin|gönder)|"
-    r"(?:i )?(?:confirm(?:ed)?|approv(?:e|ed)|submit|send|file)(?: it| (?:the|this) (?:ticket|draft))?|"
+    r"(?:(?:benzer kayıtları gördüm yine de )?(?:bu )?(?:taslağı |metni |kaydı |göndermeyi )?(?:tamamen )?"
+    r"(?:onaylıyorum|onaylıyoruz|onaylayınız|onaylayın|onaylamak istiyorum|onayla|kabul ediyorum|"
+    r"açın|gönderebilirsiniz|gönderebilirsin|gönderin|gönder)|"
+    r"(?:i )?(?:confirm(?:ed)?|approv(?:e|ed)|submit|send)(?: it| this| (?:the|this) (?:ticket|draft))?|"
+    r"(?:i )?file (?:it|this|(?:the|this) (?:ticket|draft))|"
     r"go ahead|kabul)", re.I,
 )
-_COURTESY = re.compile(r"thank you|thanks|please|no problem|teşekkür ederim|teşekkürler|sağ ol|lütfen")
+# Tek başına onay sayılmayan ama açık bir onayla birlikte kalabilen sözler.
+_COURTESY = re.compile(r"thank you|thanks|please|no problem|teşekkür ederim|teşekkürler|sağ ol|lütfen|"
+                       r"(?:bilgiler |her şey )?doğru")
 
 
-def _explicit_message(words):
-    explicit = False
-    pos = 0
+def _phrases(words):
+    """Split the message into known phrases; None if any word is not part of one."""
+    found, pos = [], 0
     while pos < len(words):
         for phrase in (_EXPLICIT, APPROVAL, _COURTESY):
             match = phrase.match(words, pos)
             if match and (match.end() == len(words) or words[match.end()] == " "):
-                explicit |= phrase is _EXPLICIT
+                found.append(phrase)
                 pos = match.end() + 1
                 break
         else:
-            return False
-    return explicit
+            return None
+    return found
 
 
 def explicitly_confirms(text):
     # Soru, alıntı ve tereddüt işaretlerini silmek anlamı tersine çevirebilir.
+    hesitant = "…" in text or re.search(r"\.\s*\.", text)
     words = " ".join(re.sub(r"[,.!;]+", " ", _normalize(text)).split())
-    short = APPROVAL.search(words)
-    return (not REFUSAL.search(text) and "?" not in text and "..." not in text
-            and (bool(short and short.group() == words) or _explicit_message(words)))
+    phrases = _phrases(words) or []
+    # Yalnızca onay sözleri ("ok", "Evet, tamam") ya da en az bir açık onay fiili.
+    only_approval = bool(APPROVAL.search(words)) and set(phrases) == {APPROVAL}
+    return bool(not REFUSAL.search(text) and "?" not in text and not hesitant
+                and (_EXPLICIT in phrases or only_approval))
