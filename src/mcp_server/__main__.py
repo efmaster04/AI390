@@ -1,0 +1,39 @@
+"""Run the Beldesk server over standard input and output."""
+
+import argparse
+from contextlib import nullcontext
+from importlib.metadata import version
+from pathlib import Path
+
+import anyio
+from mcp import stdio_server, types
+
+from sandbox.fake_api import FakeMunicipalAPI
+from src.mcp_server import BeldeskServer
+from src.rag.store import SqliteRetriever
+from src.tools.lexical_retriever import LexicalRetriever
+
+
+class OfflineSqliteRetriever(SqliteRetriever):
+    def search(self, query, *, role, k):
+        return super().search(query, role=role, k=k, mode="bm25", rerank=False)
+
+
+async def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", action="version",
+                        version=f"mcp {version('mcp')} (spec {types.LATEST_PROTOCOL_VERSION})")
+    parser.add_argument("--db", type=Path)
+    parser.add_argument("--audit-log", type=Path)
+    args = parser.parse_args()
+    if args.db and not args.db.is_file():
+        parser.error("--db must name an existing retrieval index")
+    retriever = OfflineSqliteRetriever(args.db, log=False) if args.db else LexicalRetriever()
+    with (args.audit_log.open("a", encoding="utf-8") if args.audit_log else nullcontext()) as audit:
+        server = BeldeskServer(FakeMunicipalAPI(), retriever, audit).server
+        async with stdio_server() as streams:
+            await server.run(*streams, server.create_initialization_options())
+
+
+if __name__ == "__main__":
+    anyio.run(main)
