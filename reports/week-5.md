@@ -7,7 +7,7 @@
 | Week | 5 |
 | Repository | https://github.com/efmaster04/AI390 |
 | Commit tag | {{TBD}} (`week-5` not created; work is on branch `week5`) |
-| Presenter | {{TBD}} |
+| Presenter | Efe İncirci, Doruk Kal, Tarık Edip Yenikomşu (shared presentation) |
 | Members and roles | Doruk Kal (data and retrieval lead), Efe İncirci (agent and tools lead), Tarık Edip Yenikomşu (evaluation and safety lead) |
 
 ## 1. Summary
@@ -152,9 +152,9 @@ Pricing hypothesis: the municipality pays a monthly subscription per citizen-ser
 
 | Member | Role | What they did this week | Commits or files | Hours |
 |---|---|---|---|---|
-| Efe İncirci | Agent and tools lead | Wrote the Week 5 contract, directed the AI-written MCP server, confirmation path, attack set and runner, ran the host test and verified the review findings. | branch `week5` | {{TBD}} |
-| Doruk Kal | Data and retrieval lead | Used Codex to rebuild the local SQLite index and check retrieval through MCP. Verified source labels for public Yeşilvadi and İSKİ documents and checked one sandbox collection schedule lookup. | [MCP server](../src/mcp_server/__main__.py), [retrieval store](../docs/retrieval_store.md) | {{TBD}} |
-| Tarık Edip Yenikomşu | Evaluation and safety lead | {{TBD}} | {{TBD}} | {{TBD}} |
+| Efe İncirci | Agent and tools lead | Wrote the Week 5 contract, directed the AI-written MCP server, confirmation path, attack set and runner, ran the host test and verified the review findings. | branch `week5` | 6 |
+| Doruk Kal | Data and retrieval lead | Used Codex to rebuild the local SQLite index and check retrieval through MCP. Verified source labels for public Yeşilvadi and İSKİ documents and checked one sandbox collection schedule lookup. | [MCP server](../src/mcp_server/__main__.py), [retrieval store](../docs/retrieval_store.md) | 6 |
+| Tarık Edip Yenikomşu | Evaluation and safety lead | Reviewed the Week 5 security risk-tier and lethal trifecta analysis, verified the 17-attack red-team suite and before/after hardening measurements (6/17 to 5/16), ran the Week 5 hardening and red-team test suite on Windows, and completed the Week 5 report review. | [security analysis](../docs/security_week5.md), [red-team results](../eval/results/week5_redteam/), [hardening tests](../tests/test_week5_hardening.py), [report](../reports/week-5.md) | 6 |
 
 ## 9. AI tools used
 
