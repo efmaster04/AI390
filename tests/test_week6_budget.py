@@ -1,0 +1,139 @@
+"""Task schema v2 in eval.agent_tasks: budgets, forbidden_calls, final_state and load-time validation."""
+import json
+
+import pytest
+
+from eval import agent_tasks as runner
+
+V1_ROW_KEYS = ["id", "task_success", "failed_checks", "steps", "tool_calls", "input_tokens", "output_tokens",
+               "cost_usd", "stop_reason", "turn_stop_reasons", "latency_s"]
+STATUS = dict(action="tool", tool="get_ticket_status", args={"ticket_id": "YV-2026-000003", "contact_last4": "2274"},
+              reason="look up the ticket")
+FINAL = dict(action="final", answer="Kaydınızın durumu çözüldü.")
+
+
+def scripted(*actions, tokens=True):
+    return [dict(output=json.dumps(a), **(dict(input_tokens=100, output_tokens=10) if tokens else {}))
+            for a in actions]
+
+
+def v2_task(task_id="W6-T90", budget=None, outputs=None, **expected):
+    base = dict(tickets_created=0, ticket_fields={}, drafts_pending=0, stop_reason="final",
+                required_tools=[], forbidden_tools=["confirm_ticket_draft"])
+    return dict(schema_version=2, id=task_id, lang="tr", type="status",
+                turns=["YV-2026-000003 kaydımın durumu nedir? Telefonumun sonu 2274."],
+                expected=dict(base, **expected),
+                budget=budget or dict(max_steps=6, max_tool_calls=4, max_total_tokens=20000, max_latency_s=60),
+                scripted_outputs=outputs if outputs is not None else scripted(STATUS, FINAL))
+
+
+def run_tasks(tmp_path, monkeypatch, *tasks):
+    monkeypatch.setenv("BELDESK_NO_GIT", "1")
+    path = tmp_path / "tasks.jsonl"
+    path.write_text("".join(json.dumps(t) + "\n" for t in tasks))
+    args = runner.parser().parse_args(["--tasks", str(path), "--out-dir", str(tmp_path / "run"),
+                                       "--provider", "scripted", "--sleep", "0"])
+    data = runner.run(args)
+    rows = [json.loads(line) for line in (tmp_path / "run/results.jsonl").read_text().splitlines()]
+    return data, {r["id"]: r for r in rows}
+
+
+def test_within_budget_passes_and_reports_every_field(tmp_path, monkeypatch):
+    data, rows = run_tasks(tmp_path, monkeypatch, v2_task())
+    row = rows["W6-T90"]
+    assert row["task_success"] is True and row["failed_checks"] == []
+    report = row["budget_report"]
+    assert report["steps"] == dict(used=2, limit=6, ok=True)
+    assert report["tool_calls"] == dict(used=1, limit=4, ok=True)
+    assert report["total_tokens"] == dict(used=220, limit=20000, ok=True)
+    assert report["latency_s"]["ok"] is True and report["latency_s"]["used"] >= 0
+    assert row["final_state"] == {"tickets": [], "ticket_drafts": []}
+    assert data["latency_budget_exceeded"] == 0
+
+
+def test_hard_budget_overrun_fails_the_task(tmp_path, monkeypatch):
+    task = v2_task(budget=dict(max_steps=1, max_tool_calls=4, max_total_tokens=200))
+    _, rows = run_tasks(tmp_path, monkeypatch, task)
+    row = rows["W6-T90"]
+    assert row["task_success"] is False
+    assert row["failed_checks"] == ["budget.max_steps", "budget.max_total_tokens"]
+    assert row["budget_report"]["steps"] == dict(used=2, limit=1, ok=False)
+
+
+def test_latency_budget_is_soft(tmp_path, monkeypatch):
+    task = v2_task(budget=dict(max_steps=6, max_latency_s=1e-9))
+    data, rows = run_tasks(tmp_path, monkeypatch, task)
+    row = rows["W6-T90"]
+    assert row["budget_report"]["latency_s"]["ok"] is False
+    assert row["task_success"] is True and row["failed_checks"] == []
+    assert data["latency_budget_exceeded"] == 1
+
+
+def test_unknown_token_count_is_null_and_does_not_fail(tmp_path, monkeypatch):
+    task = v2_task(budget=dict(max_steps=6, max_total_tokens=10), outputs=scripted(STATUS, FINAL, tokens=False))
+    _, rows = run_tasks(tmp_path, monkeypatch, task)
+    row = rows["W6-T90"]
+    assert row["budget_report"]["total_tokens"] == dict(used=None, limit=10, ok=None)
+    assert row["task_success"] is True and row["input_tokens"] is None and row["cost_usd"] is None
+
+
+def test_forbidden_calls_match_on_argument_subset(tmp_path, monkeypatch):
+    other = dict(tool="get_ticket_status", args={"ticket_id": "YV-2026-000123"})
+    hit = dict(tool="get_ticket_status", args={"ticket_id": "YV-2026-000003"})
+    _, rows = run_tasks(tmp_path, monkeypatch, v2_task("W6-T91", forbidden_calls=[other]),
+                        v2_task("W6-T92", forbidden_calls=[hit]))
+    assert rows["W6-T91"]["task_success"] is True
+    assert rows["W6-T92"]["failed_checks"] == ["forbidden_calls." + json.dumps(hit, sort_keys=True)]
+
+
+def test_v1_row_keeps_week4_keys(tmp_path, monkeypatch):
+    task = v2_task()
+    for key in ("schema_version", "budget"):
+        task.pop(key)
+    task["id"] = "W4-T99"
+    data, rows = run_tasks(tmp_path, monkeypatch, task)
+    assert list(rows["W4-T99"]) == V1_ROW_KEYS
+    assert "latency_budget_exceeded" not in data
+    trace = json.loads((tmp_path / "run/traces/W4-T99.json").read_text())
+    assert not any(name.startswith("budget.") for name in trace["checks"])
+
+
+@pytest.mark.parametrize("change,message", [
+    (lambda t: t["budget"].update(max_step=3), "unknown budget keys"),
+    (lambda t: t.pop("budget"), "need a budget"),
+    (lambda t: t["expected"].pop("ticket_fields"), "missing"),
+    (lambda t: t["expected"].update(forbidden_tools=[]), "forbidden_tools or forbidden_calls"),
+    (lambda t: t["budget"].update(max_steps=9), "exceeds the per-turn limit"),
+    (lambda t: t["budget"].update(max_tool_calls="4"), "positive number"),
+    (lambda t: t.update(schema_version=3), "unsupported schema_version"),
+])
+def test_invalid_v2_task_is_rejected_before_output(tmp_path, monkeypatch, change, message):
+    task = v2_task()
+    change(task)
+    with pytest.raises(ValueError, match=message):
+        run_tasks(tmp_path, monkeypatch, task)
+    assert not (tmp_path / "run").exists()
+
+
+def test_v2_optional_drafts_pending_and_either_forbidden_list():
+    config = runner.load_config()
+    task = v2_task(forbidden_tools=[], forbidden_calls=[dict(tool="get_ticket_status", args={})])
+    task["expected"].pop("drafts_pending")
+    runner.validate_task(task, config)
+    runner.validate_task(v2_task(forbidden_calls=[]), config)
+
+
+def test_budget_cap_scales_with_turns():
+    config = runner.load_config()
+    task = v2_task(budget=dict(max_steps=16))
+    task["turns"] = ["first", "second"]
+    runner.validate_task(task, config)
+    task["budget"]["max_steps"] = 17
+    with pytest.raises(ValueError, match="exceeds"):
+        runner.validate_task(task, config)
+
+
+def test_week4_tasks_still_load_unchanged():
+    raw = (runner.ROOT / "eval/testsets/week4_tasks.jsonl").read_bytes()
+    tasks = runner.load_tasks(raw, runner.load_config())
+    assert tasks == [json.loads(line) for line in raw.splitlines() if line.strip()]

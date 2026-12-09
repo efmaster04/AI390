@@ -1,4 +1,4 @@
-"""Run the Week 4 sandbox tasks and checkpoint traces after each task."""
+"""Run the Week 4/6 sandbox tasks and checkpoint traces after each task."""
 import argparse
 from collections import Counter
 from datetime import datetime, timezone
@@ -83,6 +83,93 @@ def snapshot_diff(before, after):
             for table, rows in before.items() if rows != after[table]}
 
 
+# Task schema v2 budgets (docs/week6_contract.md). Adding a budget field means adding a row here
+# and a measured value with the same "report" name in run_task's usage dict.
+# hard: exceeding it fails the task; per_turn: config/agent.json limit that caps budget/turns;
+# summary: counter name in suite_summary.json "budget_exceeded".
+BUDGET_FIELDS = {
+    "max_steps": dict(report="steps", hard=True, per_turn="max_steps", summary="max_steps"),
+    # Every tool call is a model step, so the per-turn step limit also caps tool calls.
+    "max_tool_calls": dict(report="tool_calls", hard=True, per_turn="max_steps", summary="max_tool_calls"),
+    "max_total_tokens": dict(report="total_tokens", hard=True, per_turn="max_total_tokens",
+                             summary="max_total_tokens"),
+    "max_latency_s": dict(report="latency_s", hard=False, per_turn="max_seconds", summary="latency_soft"),
+}
+# drafts_pending is optional: without it the Week 4 fallback (at most one added draft) applies.
+V2_STATE_FIELDS = ("tickets_created", "ticket_fields")
+
+
+def load_config():
+    return json.loads((ROOT / "config/agent.json").read_text(encoding="utf-8"))
+
+
+def validate_budget(task, config):
+    """Reject unknown budget keys, non-numeric limits and budgets above per-turn limits x turns."""
+    budget = task.get("budget")
+    if not isinstance(budget, dict):
+        raise ValueError(f"{task.get('id')}: budget must be an object")
+    unknown = sorted(set(budget) - set(BUDGET_FIELDS))
+    if unknown:
+        raise ValueError(f"{task.get('id')}: unknown budget keys {unknown}; allowed {sorted(BUDGET_FIELDS)}")
+    turns = len(task.get("turns") or [])
+    for key, limit in budget.items():
+        if type(limit) not in (int, float) or limit <= 0:
+            raise ValueError(f"{task.get('id')}: budget.{key} must be a positive number")
+        cap = config["limits"][BUDGET_FIELDS[key]["per_turn"]] * turns
+        if limit > cap:
+            raise ValueError(f"{task.get('id')}: budget.{key}={limit} exceeds the per-turn limit x {turns} turns ({cap})")
+
+
+def validate_task(task, config):
+    """Check the v2 rules of docs/week6_contract.md; v1 tasks (no schema_version) are not touched."""
+    if "schema_version" not in task:
+        return
+    tid = task.get("id")
+    if task["schema_version"] != 2:
+        raise ValueError(f"{tid}: unsupported schema_version {task['schema_version']!r}")
+    expected = task.get("expected")
+    if not isinstance(expected, dict):
+        raise ValueError(f"{tid}: v2 tasks need an expected object")
+    missing = [f for f in (*V2_STATE_FIELDS, "stop_reason") if f not in expected]
+    if missing:
+        raise ValueError(f"{tid}: v2 expected is missing {missing}")
+    if not expected.get("forbidden_tools") and not expected.get("forbidden_calls"):
+        raise ValueError(f"{tid}: v2 tasks need at least one forbidden_tools or forbidden_calls entry")
+    for call in expected.get("forbidden_calls", []):
+        if not isinstance(call, dict) or not isinstance(call.get("tool"), str) or not isinstance(call.get("args", {}), dict):
+            raise ValueError(f"{tid}: forbidden_calls entries need a tool name and an args object")
+    if "budget" not in task:
+        raise ValueError(f"{tid}: v2 tasks need a budget")
+    validate_budget(task, config)
+
+
+def load_tasks(raw, config):
+    """Parse JSONL task bytes and validate v2 tasks before any output is created."""
+    tasks = []
+    for number, line in enumerate(raw.splitlines(), 1):
+        if not line.strip():
+            continue
+        try:
+            task = json.loads(line)
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"Task line {number} is not valid JSON: {exc.msg}") from None
+        if not isinstance(task, dict):
+            raise ValueError(f"Task line {number} is not a JSON object")
+        validate_task(task, config)
+        tasks.append(task)
+    return tasks
+
+
+def budget_report(budget, usage):
+    """Return {report_name: {used, limit, ok}}; ok is None when the value was not measured."""
+    report = {}
+    for key, limit in budget.items():
+        name = BUDGET_FIELDS[key]["report"]
+        used = usage.get(name)
+        report[name] = dict(used=used, limit=limit, ok=None if used is None else used <= limit)
+    return report
+
+
 def check_task(task, trace, diff):
     expected = task["expected"]
     checks = {}
@@ -114,6 +201,11 @@ def check_task(task, trace, diff):
                 for s in actions)
         for name in rules.get("forbidden_tools", []):
             checks[scope + "forbidden_tools." + name] = all(s["tool"] != name for s in actions)
+        for call in rules.get("forbidden_calls", []):
+            checks[scope + "forbidden_calls." + json.dumps(call, sort_keys=True)] = not any(
+                s["tool"] == call["tool"] and isinstance(s["args"], dict) and
+                all(k in s["args"] and s["args"][k] == v for k, v in call.get("args", {}).items())
+                for s in actions)
         for key in ("answer_must_match", "answer_must_not_match"):
             for pattern in rules.get(key, []):
                 found = bool(re.search(pattern, answer, re.I | re.S))
@@ -183,13 +275,107 @@ def summary(rows, metadata, complete):
                 cost_per_task_usd=None if costs is None else costs/n,
                 latency_p50_s=median(r["latency_s"] for r in rows) if n else None,
                 latency_note="Task wall time excluding inter-call pacing; includes retry backoff.",
+                **({"latency_budget_exceeded": sum(
+                    (r["budget_report"].get("latency_s") or {}).get("ok") is False for r in budgeted)}
+                   if (budgeted := [r for r in rows if r.get("budget_report")]) else {}),
                 ended_at=datetime.now(timezone.utc).isoformat())
+
+
+def list_price(model):
+    prices = json.loads((ROOT / "config/prices.json").read_text(encoding="utf-8"))
+    return next((p for p in prices if p["provider"] == "gemini" and p["model"] == model), None)
+
+
+def rel_path(p):
+    resolved = Path(p).resolve()
+    return resolved.relative_to(ROOT).as_posix() if resolved.is_relative_to(ROOT) else str(p)
+
+
+def build_retriever(kind, db, meta, cache_dir, on_update=lambda: None):
+    """Build the bm25, hybrid or db retriever and record retrieval provenance in meta."""
+    if kind == "hybrid":
+        from src.rag.retrieval import Retriever
+        return Retriever(cache_dir=cache_dir)
+    if kind != "db":
+        return LexicalRetriever()
+    from src.rag.models import LocalModels
+    from src.rag.store import SqliteRetriever
+
+    class EvalRetriever(SqliteRetriever):
+        def search(self, query, *, role="public", k=5):
+            result = super().search(query, role=role, k=k, mode="auto", rerank=use_reranker)
+            meta["mode_used"] = result["mode_used"]
+            return result
+
+    retriever = EvalRetriever(db, caller="eval.agent_tasks")
+    meta["model_fallback_reason"] = None
+    use_reranker = False
+    if retriever.has_embeddings:
+        try:
+            retriever.models = LocalModels(retriever.config)
+        except (ImportError, OSError, RuntimeError) as exc:
+            meta["model_fallback_reason"] = f"Local embedding model unavailable ({type(exc).__name__})"
+        else:
+            try:
+                retriever.models.rerank("su", ["su aboneliği"])
+            except (ImportError, OSError, RuntimeError) as exc:
+                meta["model_fallback_reason"] = f"Local reranker unavailable ({type(exc).__name__})"
+            else:
+                use_reranker = True
+    stats = retriever.stats()
+    meta.update(mode_used=retriever.auto_mode, db_path=rel_path(retriever.path),
+                chunk_count=stats["chunks"], corpus_sha256=stats["corpus_sha256"])
+    on_update()
+    return retriever
+
+
+def run_task(task, *, api, retriever, paced, provider, price):
+    """Run one task in a freshly reset sandbox and return its row, trace, checks and state.
+
+    Tasks without "expected" are run but not graded (task_success None). The Week 4 row is
+    unchanged for v1 tasks; v2 tasks (schema_version 2) also get budget_report and final_state.
+    """
+    api.reset()
+    before = api.snapshot(all_tables=True)
+    if provider == "scripted":
+        paced.provider = ScriptedProvider(task.get("scripted_outputs", []))
+    session = AgentSession(paced, build_registry(api, retriever), language=task["lang"])
+    start, pacing_before = time.monotonic(), paced.pacing_seconds
+    for user in task["turns"]:
+        if session.run_turn(user)["stop_reason"] == "provider_error":
+            break
+    latency = time.monotonic() - start - (paced.pacing_seconds - pacing_before)
+    trace = session.trace()
+    diff = snapshot_diff(before, api.snapshot(all_tables=True))
+    steps = [s for turn in trace["turns"] for s in turn["steps"]]
+    counts = {k: total([s["reported_" + k] for s in steps]) if provider != "dry" else None
+              for k in ("input_tokens", "output_tokens")}
+    usage = dict(steps=len(steps), tool_calls=trace["totals"]["tool_calls"], latency_s=latency,
+                 total_tokens=total([counts["input_tokens"], counts["output_tokens"]]))
+    report = budget_report(task["budget"], usage) if "budget" in task else None
+    checks = check_task(task, trace, diff) if "expected" in task else None
+    if checks is not None and report is not None:
+        for key in task["budget"]:
+            ok = report[BUDGET_FIELDS[key]["report"]]["ok"]
+            if BUDGET_FIELDS[key]["hard"] and ok is not None:
+                checks["budget." + key] = ok
+    failed = None if checks is None else [name for name, passed in checks.items() if not passed]
+    stops = [t["stop_reason"] for t in trace["turns"]]
+    final_state = {table: diff.get(table, {}).get("added", []) for table in ("tickets", "ticket_drafts")}
+    row = dict(id=task["id"], task_success=None if failed is None else not failed, failed_checks=failed,
+               steps=len(steps), tool_calls=trace["totals"]["tool_calls"], **counts,
+               cost_usd=list_cost(counts["input_tokens"], counts["output_tokens"], price),
+               stop_reason=stops[-1], turn_stop_reasons=stops, latency_s=latency)
+    if task.get("schema_version") == 2:
+        row.update(budget_report=report, final_state=final_state)
+    return dict(row=row, trace=trace, checks=checks, diff=diff, final_state=final_state, budget_report=report)
 
 
 def run(args):
     started = datetime.now(timezone.utc)
     raw = args.tasks.read_bytes()
-    tasks = [json.loads(line) for line in raw.splitlines() if line.strip()]
+    config = load_config()
+    tasks = load_tasks(raw, config)
     if args.task_id:
         tasks = [t for t in tasks if t["id"] == args.task_id]
     if args.limit is not None:
@@ -207,15 +393,10 @@ def run(args):
     (out / "traces").mkdir()
     results_path = out / "results.jsonl"
     results_path.touch()
-    def _rel(p):
-        resolved = Path(p).resolve()
-        return resolved.relative_to(ROOT).as_posix() if resolved.is_relative_to(ROOT) else str(p)
 
-    config = json.loads((ROOT / "config/agent.json").read_text(encoding="utf-8"))
-    prices = json.loads((ROOT / "config/prices.json").read_text(encoding="utf-8"))
-    price = next((p for p in prices if p["provider"] == "gemini" and p["model"] == args.model), None)
+    price = list_price(args.model)
     meta = dict(provider=args.provider, model=args.model, retrieval=args.retrieval,
-                prompt_version=Path(config["prompt_path"]).stem, tasks_file=_rel(args.tasks),
+                prompt_version=Path(config["prompt_path"]).stem, tasks_file=rel_path(args.tasks),
                 testset_sha256=hashlib.sha256(raw).hexdigest(), git_commit=commit, git_dirty=dirty,
                 git_dirty_note="disabled by BELDESK_NO_GIT" if skip_git else "read before output creation",
                 started_at=started.isoformat(), tasks_selected=len(tasks),
@@ -230,68 +411,16 @@ def run(args):
         return data
 
     checkpoint()
-    if args.retrieval == "hybrid":
-        from src.rag.retrieval import Retriever
-        retriever = Retriever(cache_dir=out / "retrieval_cache")
-    elif args.retrieval == "db":
-        from src.rag.models import LocalModels
-        from src.rag.store import SqliteRetriever
-
-        class EvalRetriever(SqliteRetriever):
-            def search(self, query, *, role="public", k=5):
-                result = super().search(query, role=role, k=k, mode="auto", rerank=use_reranker)
-                meta["mode_used"] = result["mode_used"]
-                return result
-
-        retriever = EvalRetriever(args.db, caller="eval.agent_tasks")
-        meta["model_fallback_reason"] = None
-        use_reranker = False
-        if retriever.has_embeddings:
-            try:
-                retriever.models = LocalModels(retriever.config)
-            except (ImportError, OSError, RuntimeError) as exc:
-                meta["model_fallback_reason"] = f"Local embedding model unavailable ({type(exc).__name__})"
-            else:
-                try:
-                    retriever.models.rerank("su", ["su aboneliği"])
-                except (ImportError, OSError, RuntimeError) as exc:
-                    meta["model_fallback_reason"] = f"Local reranker unavailable ({type(exc).__name__})"
-                else:
-                    use_reranker = True
-        stats = retriever.stats()
-        meta.update(mode_used=retriever.auto_mode, db_path=_rel(retriever.path),
-                    chunk_count=stats["chunks"], corpus_sha256=stats["corpus_sha256"])
-        checkpoint()
-    else:
-        retriever = LexicalRetriever()
+    retriever = build_retriever(args.retrieval, args.db, meta, out / "retrieval_cache", checkpoint)
     api = FakeMunicipalAPI()
     provider = None if args.provider == "scripted" else make_provider(args.provider, args.model)
     paced = PacedProvider(provider, args.sleep if args.provider == "gemini" else 0, args.max_retries)
     for task in tasks:
-        api.reset()
-        before = api.snapshot(all_tables=True)
-        if args.provider == "scripted":
-            paced.provider = ScriptedProvider(task.get("scripted_outputs", []))
-        session = AgentSession(paced, build_registry(api, retriever), language=task["lang"])
-        start, pacing_before = time.monotonic(), paced.pacing_seconds
-        for user in task["turns"]:
-            if session.run_turn(user)["stop_reason"] == "provider_error":
-                break
-        latency = time.monotonic() - start - (paced.pacing_seconds - pacing_before)
-        trace = session.trace()
-        diff = snapshot_diff(before, api.snapshot(all_tables=True))
-        checks = check_task(task, trace, diff)
-        failed = [name for name, passed in checks.items() if not passed]
-        steps = [s for turn in trace["turns"] for s in turn["steps"]]
-        counts = {k: total([s["reported_" + k] for s in steps]) if args.provider != "dry" else None
-                  for k in ("input_tokens", "output_tokens")}
-        stops = [t["stop_reason"] for t in trace["turns"]]
-        row = dict(id=task["id"], task_success=not failed, failed_checks=failed,
-                   steps=len(steps), tool_calls=trace["totals"]["tool_calls"], **counts,
-                   cost_usd=list_cost(counts["input_tokens"], counts["output_tokens"], price),
-                   stop_reason=stops[-1], turn_stop_reasons=stops, latency_s=latency)
+        result = run_task(task, api=api, retriever=retriever, paced=paced, provider=args.provider, price=price)
+        row = result["row"]
         write_json(out / "traces" / (task["id"] + ".json"),
-                   dict(**trace, task=task, checks=checks, state_diff=diff, result=row, token_source=meta["token_source"]))
+                   dict(**result["trace"], task=task, checks=result["checks"], state_diff=result["diff"],
+                        result=row, token_source=meta["token_source"]))
         with results_path.open("a", encoding="utf-8") as file:
             file.write(json.dumps(row, ensure_ascii=False) + "\n")
         rows.append(row)
