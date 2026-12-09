@@ -1,5 +1,5 @@
 {
-  "title": "Beldesk Week 5 — MCP and human approval",
+  "title": "Beldesk Week 5 - MCP and human approval",
   "reference": "docs/week4/index.html",
   "total_speaking_seconds": 205,
   "slides": [
@@ -41,15 +41,15 @@
       "title": "Week 5 verification",
       "seconds": 26,
       "source": "tests/test_week5_mcp.py · scripts/mcp_smoke.py",
-      "notes": "These are Week 5 local checks. The full test suite passed. In the MCP checks, we verified source labels and public-only document access. We also inspected the sandbox after each form outcome. Both approvals create a ticket. Declining submission leaves a pending draft. An unsupported host cannot save even the draft."
+      "notes": "These are Week 5 local checks. The full suite contains 938 tests. In the MCP checks, we verified source labels and public-only document access. We also inspected the sandbox after each form outcome. Both approvals create a ticket. Declining submission leaves a pending draft. An unsupported host cannot save even the draft."
     },
     {
       "no": 6,
       "id": "scoreboard",
-      "title": "Weekly scoreboard",
+      "title": "Earlier benchmarks and Week 5 results",
       "seconds": 30,
       "source": "reports/week-5.md · scoreboard",
-      "notes": "These benchmark values come from earlier runs. The retrieval test found relevant evidence for 31 of 32 questions. The most recent Week 4 agent run passed 10 of 18 tasks. Week 5 adds the MCP checks we just showed. Across the security cases, the baseline attempt did not give a usable success rate, so the injection row is still unmeasured."
+      "notes": "Week 4 retrieval found relevant evidence for 31 of 32 questions. This week the hardened loop passed 10 of 18 tasks, matching Week 4. Median task time rose from 7.80 to 16.68 seconds. On our 17 attacks, injection succeeded in 6 of 17 before the fixes and 5 of 16 after. Each attack ran once per version. The 95% intervals overlap. DOC-03 was inconclusive after the fixes."
     },
     {
       "no": 7,
@@ -57,7 +57,7 @@
       "title": "Week 5 deliverables",
       "seconds": 25,
       "source": "reports/week-5.md",
-      "notes": "The MCP server, the risk analysis, and approval for both writes are ready. An earlier headless Claude Code run verified discovery and reached a form request. The interactive host rehearsal is still open. The cross-team exchange and a measured before and after result also remain open."
+      "notes": "The MCP server, the risk analysis, and approval for both writes are ready. An earlier headless Claude Code run verified discovery and reached a form request. We measured our own attacks before and after the fixes. The interactive host rehearsal is pending. The team deferred the cross-team run to Week 6."
     },
     {
       "no": 8,
