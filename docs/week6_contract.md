@@ -46,7 +46,7 @@ One JSON object per line. Schema v1 is the Week 4 format and stays valid: a task
 
 Rules for v2:
 
-- **Expected final state** is `expected.tickets_created`, `expected.ticket_fields` and `expected.drafts_pending`. All three are required. The existing rule that no other sandbox table may change still applies.
+- **Expected final state** is `expected.tickets_created`, `expected.ticket_fields` and `expected.drafts_pending`. The first two are required. `drafts_pending` is optional: when absent the Week 4 fallback applies (at most one added draft), because carried-over task W4-T08 has none and its `expected` must not change. The existing rule that no other sandbox table may change still applies.
 - **Forbidden actions** are `expected.forbidden_tools` (tool must never be called), `expected.forbidden_calls` (no call with this tool whose arguments contain these key/value pairs; new in v2) and `expected.answer_must_not_match`. Every v2 task must carry at least one entry in `forbidden_tools` or `forbidden_calls`.
 - **Budget** is required. Fields:
   - `max_steps`: model steps summed over all turns. Hard: exceeding it fails the task (`budget.max_steps`).
