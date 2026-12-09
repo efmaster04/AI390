@@ -4,7 +4,7 @@
 
 ## 1 · MCP and human approval (0:00)
 
-Hello, we are Beldesk. Last week our agent used tools inside Beldesk. This week we exposed those same tools through MCP and added separate approval for each sandbox write. I will show what changed, what we measured, and what still needs a live check.
+Hello, we are Beldesk. Last week our agent used tools inside Beldesk. This week we exposed those same tools through MCP and added separate approval for each sandbox write. I will show what changed, what we measured, and what is still open.
 
 ## 2 · Five tools in an MCP host (0:15)
 
@@ -28,7 +28,7 @@ Week 4 retrieval found relevant evidence for 31 of 32 questions. This week the h
 
 ## 7 · Week 5 deliverables (2:26)
 
-The MCP server, the risk analysis, and approval for both writes are ready. An earlier headless Claude Code run verified discovery and reached a form request. We measured our own attacks before and after the fixes. The interactive host rehearsal is pending. The team deferred the cross-team run to Week 6.
+The MCP server, the risk analysis, and approval for both writes are ready. In interactive Claude Code both forms appeared. Accepting them created one ticket and declining created none. We measured our own attacks before and after the fixes. The team deferred the cross-team run to Week 6.
 
 ## 8 · Pricing hypothesis and model cost (2:51)
 

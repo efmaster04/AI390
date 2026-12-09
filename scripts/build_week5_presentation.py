@@ -47,7 +47,7 @@ def load_slides():
     statuses = dict(re.findall(r"^\| (W5\.[1-6]) \| (done|partial|not done) \|", report, re.M))
     deliverables = [
         ("W5.1 · MCP server", "Five tools, pinned SDK and protocol revision"),
-        ("W5.2 · Standard host", "Earlier headless check; interactive rehearsal pending"),
+        ("W5.2 · Standard host", "Both forms shown in interactive Claude Code; accept and decline checked"),
         ("W5.3 · Tool risks", "Risk tiers and combinations documented"),
         ("W5.4 · Write approval", "Separate approval for draft save and ticket submission"),
         ("W5.5 · Cross-team exchange", "Deferred to Week 6. Sandbox access pending."),
@@ -58,7 +58,7 @@ def load_slides():
         ("cover", TITLE, "Opening", 15, report_path, [],
          "Hello, we are Beldesk. Last week our agent used tools inside Beldesk. This week we exposed those "
          "same tools through MCP and added separate approval for each sandbox write. I will show what changed, "
-         "what we measured, and what still needs a live check."),
+         "what we measured, and what is still open."),
         ("tools", "Five tools in an MCP host", "MCP server", 24, "src/mcp_server/ · docs/week5_contract.md", [
             ("Read municipal information", "Search documents, query a city table, or check a verified ticket.", "teal"),
             ("Prepare and submit", "Save a sandbox draft, then submit it with separate approval.", "sun"),
@@ -100,9 +100,9 @@ def load_slides():
          "Each attack ran once per version. The 95% intervals overlap. DOC-03 was inconclusive after the fixes."),
         ("deliverables", "Week 5 deliverables", "Progress", 25, report_path, [
             (label, statuses[label.split()[0]].capitalize(), detail) for label, detail in deliverables
-         ], "The MCP server, the risk analysis, and approval for both writes are ready. An earlier headless "
-            "Claude Code run verified discovery and reached a form request. We measured our own attacks before and after the fixes. "
-            "The interactive host rehearsal is pending. The team deferred the cross-team run to Week 6."),
+         ], "The MCP server, the risk analysis, and approval for both writes are ready. In interactive Claude Code "
+            "both forms appeared. Accepting them created one ticket and declining created none. "
+            "We measured our own attacks before and after the fixes. The team deferred the cross-team run to Week 6."),
         ("pricing", "Pricing hypothesis and model cost", "Product track", 20,
          "docs/pricing_hypothesis.md · Week 4 priced run", [
             ("Subscription", "$400 per desk / month", "Hypothesis · 20,000 conversations included"),

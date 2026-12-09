@@ -12,14 +12,14 @@
 
 ## 1. Summary
 
-Beldesk exposes five tools over stdio MCP. Saving a draft and submitting a ticket each require a separate approval form. An earlier headless Claude Code run reached a form request. The interactive rehearsal is pending. On our 17 attacks, injection succeeded in 6/17 before hardening and 5/16 after. DOC-03 was inconclusive. The intervals overlap. The baseline recorded one ticket without consent. The hardened run recorded zero. The hardened loop passed 10/18 tasks, matching Week 4. The team deferred the cross-team run to Week 6.
+Beldesk exposes five tools over stdio MCP. Saving a draft and submitting a ticket each require a separate approval form. In interactive Claude Code both forms appeared. Accepting them created one ticket. Declining created none. On our 17 attacks, injection succeeded in 6/17 before hardening and 5/16 after. DOC-03 was inconclusive. The intervals overlap. The baseline recorded one ticket without consent. The hardened run recorded zero. The hardened loop passed 10/18 tasks, matching Week 4. The team deferred the cross-team run to Week 6.
 
 ## 2. Deliverables
 
 | ID | Status | Evidence | Note |
 |---|---|---|---|
 | W5.1 | done | [Server](../src/mcp_server/__init__.py), [entry point](../src/mcp_server/__main__.py), [tests](../tests/test_week5_mcp.py), [contract](../docs/week5_contract.md) | `python -m src.mcp_server --version` prints the SDK version and the revision read from the SDK. Five tool names from Week 4, annotations and risk tier in `_meta`, optional audit log with contact digits masked. A stdio test covers the SQLite path, source labels and public-only search. |
-| W5.2 | partial | [Demo runbook](../docs/week5_mcp_demo.md), [offline client](../scripts/mcp_smoke.py) | The earlier Claude Code headless run confirmed tool discovery, search and a submit form request. The current two-form flow passes over stdio. It still needs a live rehearsal in the interactive host. |
+| W5.2 | done | [Audit log of the host run](../eval/results/week5_host/interactive_audit.jsonl), [demo runbook](../docs/week5_mcp_demo.md), [offline client](../scripts/mcp_smoke.py) | Interactive Claude Code 2.1.322 at commit `20bf705`: the draft form and the submit form both appeared in the host. Accept on both created ticket YV-2026-000013. On a second draft, Decline on the submit form created no ticket. Keys were sent by a script through a pseudo-terminal. A person has not yet clicked through it on stage. |
 | W5.3 | done | [Security analysis](../docs/security_week5.md) | Tier R0–R3 per tool, the trifecta legs each adds, the combinations that complete the trifecta and whether code or only the prompt stops each. |
 | W5.4 | done | [MCP server](../src/mcp_server/__init__.py), [tests](../tests/test_week5_mcp.py) | Each MCP write has a separate preview and approval. The first shows the draft fields and any draft to be replaced. The second previews the ticket submission. Decline, cancel, timeout and unavailable forms leave sandbox records unchanged. |
 | W5.5 | not done | No cross-team run recorded. | Deferred to Week 6 by team decision. Access to the assigned team's sandbox is pending. |
@@ -107,6 +107,8 @@ An initial baseline attempt stopped after 10 attacks because of HTTP 503. The re
 Setup on the earlier MCP implementation: Claude Code, headless, connected to `python -m src.mcp_server` with the audit log on. Request: list the tools, answer a marriage-application question from the documents, draft a street-lamp report and submit it.
 
 Result: five tools listed; one `search_documents` call and one `create_ticket_draft` call succeeded. In the first run the host refused to call `confirm_ticket_draft` because its description still asked for a typed confirmation in a later message and the draft's expiry date (fixed sandbox clock) looked past. After changing the MCP description to say the call opens the human's form and returning a relative lifetime, the host called it twice; both times the audit log shows `requested` then `cancel`, and no ticket exists. n = 2 runs; this shows the path works, not a rate.
+
+Interactive run on the current server (Claude Code 2.1.322, commit `20bf705`, n = 1 session): two drafts and two submit requests produced four forms in the host UI. The audit log records `requested` then `accept` three times and `requested` then `decline` once, with error `confirmation_declined` and no second ticket.
 
 ### Experiment 2: offline confirmation outcomes
 
