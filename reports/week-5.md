@@ -6,7 +6,7 @@
 | Use case | Bilingual municipal citizen assistant for the fictional Yeşilvadi Municipality |
 | Week | 5 |
 | Repository | https://github.com/efmaster04/AI390 |
-| Commit tag | Pending. The work is on branch week5. |
+| Commit tag | `week-5` (branch `week5`) |
 | Presenter | Efe İncirci, Doruk Kal, Tarık Edip Yenikomşu (shared presentation) |
 | Members and roles | Doruk Kal (data and retrieval lead), Efe İncirci (agent and tools lead), Tarık Edip Yenikomşu (evaluation and safety lead) |
 
