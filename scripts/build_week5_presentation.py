@@ -15,7 +15,7 @@ def load_slides():
     report_path = "reports/week-5.md"
     report = (ROOT / report_path).read_text(encoding="utf-8")
     board = json.loads(report.split("```json\n", 1)[1].split("\n```", 1)[0])
-    tests = int(re.search(r"The current suite has (\d+) tests", report)[1])
+    tests = int(re.search(r"Test collection found (\d+) tests", report)[1])
     cost_path = "eval/results/week4/run_v4_db/summary.json"
     cost = json.loads((ROOT / cost_path).read_text(encoding="utf-8"))["cost_per_task_usd"]
 
@@ -27,19 +27,19 @@ def load_slides():
     task_n = task["n"]
     task_passed = round(task["value"] * task_n)
     low, high = task["ci95"]
-    missing = "Unmeasured"
+    missing = "No recorded value"
     metrics = [
         ("Test set size", f'{board["test_set_size"]} tasks', "Week 4 agent set"),
-        ("End-to-end accuracy", "—", missing),
+        ("End-to-end accuracy", "-", missing),
         ("Correct abstention", rate("abstention_correct"), "Week 3 controls"),
         ("Unsupported claims", rate("unsupported_claims"), "Week 3 claim checks"),
         ("Hit@5", rate("hit_at_5"), "Week 4 retrieval on Week 3 questions"),
         ("MRR", f'{board["mrr"]["value"]:.3f} · n={board["mrr"]["n"]}', "Same retrieval set as Hit@5"),
-        ("Agent task success", f"{task_passed}/{task_n} · 95% CI {low:.0%}–{high:.0%}", "Week 4 live run"),
-        ("Pass@k", "—", missing),
-        ("Injection success", "—", "No usable Week 5 measurement"),
-        ("Cost per task", "—", "Week 4 final run lacked complete usage"),
-        ("Median task time", f'{board["latency_p50_s"]:.1f} s', "Week 4 live run"),
+        ("Agent task success", f"{task_passed}/{task_n} · 95% CI {low:.0%}–{high:.0%}", "Week 5 hardened loop"),
+        ("Pass@k", "-", missing),
+        ("Injection success", "Before 6/17 · After 5/16", "35% (95% CI 17–59%) to 31% (14–56%). DOC-03 inconclusive."),
+        ("Cost per task", "-", "Week 4 final run lacked complete usage"),
+        ("Median task time", f'{board["latency_p50_s"]:.1f} s', "Week 5 hardened loop"),
         ("Weekly spend", f'${board["spend_week_usd"]:.2f}', "Carried from Week 4 report"),
         ("Cumulative spend", f'${board["spend_total_usd"]:.2f}', "Carried from Week 4 report"),
     ]
@@ -50,8 +50,8 @@ def load_slides():
         ("W5.2 · Standard host", "Earlier headless check; interactive rehearsal pending"),
         ("W5.3 · Tool risks", "Risk tiers and combinations documented"),
         ("W5.4 · Write approval", "Separate approval for draft save and ticket submission"),
-        ("W5.5 · Cross-team exchange", "No recorded exchange yet"),
-        ("W5.6 · Defense measurement", "No cross-team before/after rate"),
+        ("W5.5 · Cross-team exchange", "Deferred to Week 6. Sandbox access pending."),
+        ("W5.6 · Defense measurement", "Own set: 6/17 before, 5/16 after. Other team pending."),
     ]
 
     return [
@@ -84,26 +84,25 @@ def load_slides():
             "with submit checked creates exactly one ticket. If the person declines, the draft stays pending."),
         ("checks", "Week 5 verification", "Measured this week", 26,
          "tests/test_week5_mcp.py · scripts/mcp_smoke.py", [
-            ("Full test suite", f"{tests} passed", "Local automated tests"),
+            ("Full test suite", f"{tests} collected", "Local automated tests"),
             ("Accept both forms", "1 new ticket", "Sandbox state checked"),
             ("Decline submission", "0 new tickets", "Draft remains pending"),
             ("Host has no form support", "0 new drafts or tickets", "Write blocked"),
-         ], "These are Week 5 local checks. The full test suite passed. In the MCP checks, we verified source "
+         ], "These are Week 5 local checks. The full suite contains 938 tests. In the MCP checks, we verified source "
             "labels and public-only document access. We also inspected the sandbox after each form outcome. "
             "Both approvals create a ticket. Declining submission leaves a pending draft. An unsupported host "
             "cannot save even the draft."),
-        ("scoreboard", "Weekly scoreboard", "Carried forward", 30,
+        ("scoreboard", "Earlier benchmarks and Week 5 results", "Scoreboard", 30,
          "reports/week-5.md · scoreboard", metrics,
-         f"These benchmark values come from earlier runs. The retrieval test found relevant evidence for "
-         f"{round(board['hit_at_5']['value'] * board['hit_at_5']['n'])} of {board['hit_at_5']['n']} questions. "
-         f"The most recent Week 4 agent run passed {task_passed} of {task_n} tasks. Week 5 adds the MCP checks "
-         "we just showed. Across the security cases, the baseline attempt did not give a usable success rate, "
-         "so the injection row is still unmeasured."),
+         f"Week 4 retrieval found relevant evidence for 31 of 32 questions. This week the hardened loop "
+         f"passed {task_passed} of {task_n} tasks, matching Week 4. Median task time rose from 7.80 to 16.68 seconds. "
+         "On our 17 attacks, injection succeeded in 6 of 17 before the fixes and 5 of 16 after. "
+         "Each attack ran once per version. The 95% intervals overlap. DOC-03 was inconclusive after the fixes."),
         ("deliverables", "Week 5 deliverables", "Progress", 25, report_path, [
             (label, statuses[label.split()[0]].capitalize(), detail) for label, detail in deliverables
          ], "The MCP server, the risk analysis, and approval for both writes are ready. An earlier headless "
-            "Claude Code run verified discovery and reached a form request. The interactive host rehearsal "
-            "is still open. The cross-team exchange and a measured before and after result also remain open."),
+            "Claude Code run verified discovery and reached a form request. We measured our own attacks before and after the fixes. "
+            "The interactive host rehearsal is pending. The team deferred the cross-team run to Week 6."),
         ("pricing", "Pricing hypothesis and model cost", "Product track", 20,
          "docs/pricing_hypothesis.md · Week 4 priced run", [
             ("Subscription", "$400 per desk / month", "Hypothesis · 20,000 conversations included"),
@@ -174,7 +173,7 @@ def build():
     end = old.index('</div></div><div data-composition-file=', start)
     cover = (old[start:end]
              .replace("WEEK 04", "WEEK 05").replace("01 / 18", f"01 / {len(slides):02d}")
-             .replace("Week 4 —", "Week 5 —").replace("From answering to acting", TITLE)
+             .replace("Week 4 —", "Week 5 -").replace("From answering to acting", TITLE)
              .replace("Case file / 04", "Case file / 05")
              .replace("Tools and the agent loop · corpus 92 → 14,558 chunks in SQLite",
                       "Five tools · sandbox ticket approval · live demo")
@@ -243,10 +242,10 @@ def build():
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "index.html").write_text(output, encoding="utf-8")
     (OUT / "deck_manifest.json").write_text(json.dumps(
-        {"title": f"Beldesk Week 5 — {TITLE}", "reference": "docs/week4/index.html",
+        {"title": f"Beldesk Week 5 - {TITLE}", "reference": "docs/week4/index.html",
          "total_speaking_seconds": clock, "slides": manifest}, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8")
-    notes = [f"# Beldesk Week 5 — {TITLE}", "",
+    notes = [f"# Beldesk Week 5 - {TITLE}", "",
              f"{len(slides)} slides, {clock // 60}:{clock % 60:02d} before the demo. Use the right arrow to advance.", ""]
     elapsed = 0
     for s in manifest:

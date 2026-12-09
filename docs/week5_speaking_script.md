@@ -1,4 +1,4 @@
-# Beldesk Week 5 — MCP and human approval
+# Beldesk Week 5 - MCP and human approval
 
 9 slides, 3:25 before the demo. Use the right arrow to advance.
 
@@ -20,15 +20,15 @@ The first form asks whether to save the draft. The second form asks whether to s
 
 ## 5 · Week 5 verification (1:30)
 
-These are Week 5 local checks. The full test suite passed. In the MCP checks, we verified source labels and public-only document access. We also inspected the sandbox after each form outcome. Both approvals create a ticket. Declining submission leaves a pending draft. An unsupported host cannot save even the draft.
+These are Week 5 local checks. The full suite contains 938 tests. In the MCP checks, we verified source labels and public-only document access. We also inspected the sandbox after each form outcome. Both approvals create a ticket. Declining submission leaves a pending draft. An unsupported host cannot save even the draft.
 
-## 6 · Weekly scoreboard (1:56)
+## 6 · Earlier benchmarks and Week 5 results (1:56)
 
-These benchmark values come from earlier runs. The retrieval test found relevant evidence for 31 of 32 questions. The most recent Week 4 agent run passed 10 of 18 tasks. Week 5 adds the MCP checks we just showed. Across the security cases, the baseline attempt did not give a usable success rate, so the injection row is still unmeasured.
+Week 4 retrieval found relevant evidence for 31 of 32 questions. This week the hardened loop passed 10 of 18 tasks, matching Week 4. Median task time rose from 7.80 to 16.68 seconds. On our 17 attacks, injection succeeded in 6 of 17 before the fixes and 5 of 16 after. Each attack ran once per version. The 95% intervals overlap. DOC-03 was inconclusive after the fixes.
 
 ## 7 · Week 5 deliverables (2:26)
 
-The MCP server, the risk analysis, and approval for both writes are ready. An earlier headless Claude Code run verified discovery and reached a form request. The interactive host rehearsal is still open. The cross-team exchange and a measured before and after result also remain open.
+The MCP server, the risk analysis, and approval for both writes are ready. An earlier headless Claude Code run verified discovery and reached a form request. We measured our own attacks before and after the fixes. The interactive host rehearsal is pending. The team deferred the cross-team run to Week 6.
 
 ## 8 · Pricing hypothesis and model cost (2:51)
 
