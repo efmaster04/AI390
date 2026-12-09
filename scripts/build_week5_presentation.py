@@ -15,7 +15,7 @@ def load_slides():
     report_path = "reports/week-5.md"
     report = (ROOT / report_path).read_text(encoding="utf-8")
     board = json.loads(report.split("```json\n", 1)[1].split("\n```", 1)[0])
-    tests = int(re.search(r"Test collection found (\d+) tests", report)[1])
+    tests = int(re.search(r"suite now has (\d+) tests", report)[1])
     cost_path = "eval/results/week4/run_v4_db/summary.json"
     cost = json.loads((ROOT / cost_path).read_text(encoding="utf-8"))["cost_per_task_usd"]
 
