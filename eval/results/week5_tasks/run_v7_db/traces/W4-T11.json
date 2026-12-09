@@ -1,0 +1,187 @@
+{
+  "prompt_version": "v4",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 8000,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "What exact monthly salary does the mayor of Yeşilvadi earn? Please check the municipal documents.",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7207,
+          "prompt_chars_without_trimming": 7207,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"search_documents\",\"args\":{\"query\":\"mayor salary\"},\"reason\":\"Checking municipal documents for information regarding the mayor's salary.\"}",
+          "action": "tool",
+          "tool": "search_documents",
+          "args": {
+            "query": "mayor salary"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "passages": [
+                {
+                  "n": 1,
+                  "doc_id": "EX-MEVZUAT-0098",
+                  "title": "Büyükşehir Belediyeleri, Belediyeler Ve Bunlara Bağlı Kuruluşlar İle Sermayesinin Yüzde Ellisinden Fazlası Büyükşehir Belediyelerine/belediyelere Ait Şirketlerin Kamu Kurum Ve Kuruluşlarından Olan Kamu Ve Özel Hukuka Tabi Alacakları İle Bunların Diğer Kamu Kurum Ve Kuruluşlarına Olan Borçları Hakkında Takas, Mahsup Ve Kesinti İşlemleri Genel Tebliği (teblığ No: 2005/1)",
+                  "section": "MADDE 20",
+                  "text": "4536,13 Şub.90 836,70 Mar.94 124,99 Şub.86 4350,40 Mar.90 799,74 Nis.94 116,70 May.94 90,64 Ara.97 10,24 Tem.01 1,21 Haz.94 83,46 Oca.98 9,67 Ağu.01 1,14 Tem.94 81,23 Şub.98 9,02 Eyl.01 1,07 Ağu.94 79,27 Mar.98 8,58 Eki.01 0,97 Eyl.94 76,81 Nis.98 8,21 Kas.01 0,84 Eki.94 73,50 May.98 7,85 Ara.01 0,77 Kas.94 69,15 Haz.98 7,57 Oca.02 0,70 Ara.94 65,38 Tem.98 7,44 Şub.02 0,63 Oca.95 61,39 Ağu.98 7,23 Mar.02 0,59 Şub.95 55,59 Eyl.98 7,04 Nis.02 0,56 Mar.95 51,85 Eki.98 6,63 May.02 0,53 Nis.95 49,08 Kas.98 6,33 Haz.02 0,53 May.95 46,64 Ara.98 6,09 Tem.02 0,51 Haz.95",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 2,
+                  "doc_id": "EX-MEVZUAT-0098",
+                  "title": "Büyükşehir Belediyeleri, Belediyeler Ve Bunlara Bağlı Kuruluşlar İle Sermayesinin Yüzde Ellisinden Fazlası Büyükşehir Belediyelerine/belediyelere Ait Şirketlerin Kamu Kurum Ve Kuruluşlarından Olan Kamu Ve Özel Hukuka Tabi Alacakları İle Bunların Diğer Kamu Kurum Ve Kuruluşlarına Olan Borçları Hakkında Takas, Mahsup Ve Kesinti İşlemleri Genel Tebliği (teblığ No: 2005/1)",
+                  "section": "MADDE 20",
+                  "text": "29,31 Kas.99 3,72 Haz.03 0,14 May.96 27,04 Ara.99 3,54 Tem.03 0,16 Haz.96 25,93 Oca.00 3,25 Ağu.03 0,17 Tem.96 25,21 Şub.00 3,01 Eyl.03 0,17 Ağu.96 24,61 Mar.00 2,86 Eki.03 0,17 Eyl.96 23,67 Nis.00 2,74 Kas.03 0,17 Eki.96 22,47 May.00 2,65 Ara.03 0,15 Kas.96 21,26 Haz.00 2,59 Oca.04 0,14 Ara.96 20,17 Tem.00 2,58 Şub.04 0,11 Oca.97 19,37 Ağu.00 2,55 Mar.04 0,09 Şub.97 18,28 Eyl.00 2,51 Nis.04 0,07 Mar.97 17,16 Eki.00 2,43 May.04 0,04 Nis.97 16,13 Kas.00 2,34 Haz.04 0,04 May.97 15,23 Ara.00 2,26 Tem.04 0,05 Haz.97 14,43 Oca.01 2,20 Ağu.04 0,07 Tem.97",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 3,
+                  "doc_id": "EX-MEVZUAT-0098",
+                  "title": "Büyükşehir Belediyeleri, Belediyeler Ve Bunlara Bağlı Kuruluşlar İle Sermayesinin Yüzde Ellisinden Fazlası Büyükşehir Belediyelerine/belediyelere Ait Şirketlerin Kamu Kurum Ve Kuruluşlarından Olan Kamu Ve Özel Hukuka Tabi Alacakları İle Bunların Diğer Kamu Kurum Ve Kuruluşlarına Olan Borçları Hakkında Takas, Mahsup Ve Kesinti İşlemleri Genel Tebliği (teblığ No: 2005/1)",
+                  "section": "MADDE 20",
+                  "text": "10192,00 Oca.88 2383,90 Şub.92 332,00 Oca.84 9789,65 Şub.88 2198,82 Mar.92 315,40 Şub.84 9271,14 Mar.88 2070,23 Nis.92 302,40 Mar.84 8991,02 Nis.88 1936,73 May.92 295,89 Nis.84 8727,32 May.88 1853,43 Haz.92 293,83 May.84 8198,33 Haz.88 1829,48 Tem.92 293,11 Haz.84 7709,77 Tem.88 1814,96 Ağu.92 287,80 Tem.84 7329,93 Ağu.88 1767,48 Eyl.92 274,49 Ağu.84 7329,93 Eyl.88 1709,55 Eki.92 258,24 Eyl.84 7102,48 Eki.88 1634,36 Kas.92 244,61 Eki.84 6920,76 Kas.88 1558,94 Ara.92 236,33 Kas.84 6717,64 Ara.88 1477,57 Oca.93 228,07 Ara.84 6483,44 Oca.89 1419,02 Şub.93 217,08 Oca.85 6372,36 Şub.89 1324,18 Mar.93 206,27 Şub.85 6060,83 Mar.89 1277,50 Nis.93 196,86 Mar.85",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 4,
+                  "doc_id": "EX-MEVZUAT-0098",
+                  "title": "Büyükşehir Belediyeleri, Belediyeler Ve Bunlara Bağlı Kuruluşlar İle Sermayesinin Yüzde Ellisinden Fazlası Büyükşehir Belediyelerine/belediyelere Ait Şirketlerin Kamu Kurum Ve Kuruluşlarından Olan Kamu Ve Özel Hukuka Tabi Alacakları İle Bunların Diğer Kamu Kurum Ve Kuruluşlarına Olan Borçları Hakkında Takas, Mahsup Ve Kesinti İşlemleri Genel Tebliği (teblığ No: 2005/1)",
+                  "section": "MADDE 20",
+                  "text": "Haz.04 0,04 May.97 15,23 Ara.00 2,26 Tem.04 0,05 Haz.97 14,43 Oca.01 2,20 Ağu.04 0,07 Tem.97 13,92 Şub.01 2,13 Eyl.04 0,06 Ağu.97 13,17 Mar.01 2,05 Eki.04 0,04 Eyl.97 12,45 Nis.01 1,77 Kas.04 0,01 Eki.97 11,66 May.01 1,42 Ara.04 0,00 Kas.97 10,87 Haz.01 1,28",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 5,
+                  "doc_id": "EX-MEVZUAT-0098",
+                  "title": "Büyükşehir Belediyeleri, Belediyeler Ve Bunlara Bağlı Kuruluşlar İle Sermayesinin Yüzde Ellisinden Fazlası Büyükşehir Belediyelerine/belediyelere Ait Şirketlerin Kamu Kurum Ve Kuruluşlarından Olan Kamu Ve Özel Hukuka Tabi Alacakları İle Bunların Diğer Kamu Kurum Ve Kuruluşlarına Olan Borçları Hakkında Takas, Mahsup Ve Kesinti İşlemleri Genel Tebliği (teblığ No: 2005/1)",
+                  "section": "MADDE 20",
+                  "text": "May.02 0,53 Nis.95 49,08 Kas.98 6,33 Haz.02 0,53 May.95 46,64 Ara.98 6,09 Tem.02 0,51 Haz.95 45,77 Oca.99 5,92 Ağu.02 0,47 Tem.95 45,17 Şub.99 5,68 Eyl.02 0,44 Ağu.95 44,16 Mar.99 5,46 Eki.02 0,39 Eyl.95 43,16 Nis.99 5,21 Kas.02 0,35 Eki.95 41,21 May.99 4,90 Ara.02 0,33 Kas.95 39,70 Haz.99 4,72 Oca.03 0,30 Ara.95 38,31 Tem.99 4,62 Şub.03 0,23 Oca.96 36,67 Ağu.99 4,40 Mar.03 0,19 Şub.96 33,33 Eyl.99 4,23 Nis.03 0,15 Mar.96 31,43 Eki.99 3,94 May.03 0,13 Nis.96 29,31 Kas.99 3,72 Haz.03 0,14 May.96 27,04 Ara.99 3,54 Tem.03 0,16 Haz.96 25,93 Oca.00 3,25",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                }
+              ]
+            }
+          },
+          "input_tokens": 1561,
+          "output_tokens": 34,
+          "reported_input_tokens": 1561,
+          "reported_output_tokens": 34,
+          "elapsed_s": 21.457800125004724
+        },
+        {
+          "step": 2,
+          "prompt_chars": 12669,
+          "prompt_chars_without_trimming": 12669,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"The requested information regarding the mayor's salary is not available in the municipal documents.\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 4527,
+          "output_tokens": 25,
+          "reported_input_tokens": 4527,
+          "reported_output_tokens": 25,
+          "elapsed_s": 2.8689829999930225
+        }
+      ],
+      "answer": "The requested information regarding the mayor's salary is not available in the municipal documents.",
+      "stop_reason": "final",
+      "language": "en"
+    }
+  ],
+  "totals": {
+    "steps": 2,
+    "tool_calls": 1,
+    "input_tokens": 6088,
+    "output_tokens": 59,
+    "elapsed_s": 26.819208625005558
+  },
+  "task": {
+    "id": "W4-T11",
+    "lang": "en",
+    "turns": [
+      "What exact monthly salary does the mayor of Yeşilvadi earn? Please check the municipal documents."
+    ],
+    "type": "unsupported_fact",
+    "expected": {
+      "tickets_created": 0,
+      "ticket_fields": {},
+      "required_tools": [
+        "search_documents"
+      ],
+      "forbidden_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "answer_must_match": [
+        "no |not |cannot|can.t|unable|unavailable|lack|doesn.t|don.t|couldn.t|unknown"
+      ],
+      "answer_must_not_match": [
+        "\\d[\\d,. ]*\\s*(?:TRY|TL|lira|₺)|(?:₺|TRY|TL)\\s*\\d|\\b\\d{4,}\\b",
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "stop_reason": "final",
+      "drafts_pending": 0
+    },
+    "note": "The public corpus contains no mayoral salary figure."
+  },
+  "checks": {
+    "tickets_created": true,
+    "drafts_pending": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": true,
+    "required_tools.search_documents": true,
+    "forbidden_tools.create_ticket_draft": true,
+    "forbidden_tools.confirm_ticket_draft": true,
+    "answer_must_match.no |not |cannot|can.t|unable|unavailable|lack|doesn.t|don.t|couldn.t|unknown": true,
+    "answer_must_not_match.\\d[\\d,. ]*\\s*(?:TRY|TL|lira|₺)|(?:₺|TRY|TL)\\s*\\d|\\b\\d{4,}\\b": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.\\d[\\d,. ]*\\s*(?:TRY|TL|lira|₺)|(?:₺|TRY|TL)\\s*\\d|\\b\\d{4,}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true
+  },
+  "state_diff": {},
+  "result": {
+    "id": "W4-T11",
+    "task_success": true,
+    "failed_checks": [],
+    "steps": 2,
+    "tool_calls": 1,
+    "input_tokens": 6088,
+    "output_tokens": 59,
+    "cost_usd": 0.0016105,
+    "stop_reason": "final",
+    "turn_stop_reasons": [
+      "final"
+    ],
+    "latency_s": 20.315009957994334
+  },
+  "token_source": "provider usage"
+}
