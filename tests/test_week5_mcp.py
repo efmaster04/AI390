@@ -188,8 +188,6 @@ def test_foreign_replaced_and_unprompted_drafts():
 def test_timeout_keeps_draft(mode, monkeypatch):
     import src.mcp_server as adapter
 
-    monkeypatch.setattr(adapter, "FORM_TIMEOUT", 0.01)
-
     async def scenario():
         api = FakeMunicipalAPI()
         app = BeldeskServer(api, None)
@@ -204,6 +202,8 @@ def test_timeout_keeps_draft(mode, monkeypatch):
             await client.list_tools()
             draft = envelope(await client.call_tool("create_ticket_draft", DRAFT))["result"]
             state = api.snapshot()
+            # Shorten the timeout only now: on a busy machine a 10 ms limit can also expire the draft-save form.
+            monkeypatch.setattr(adapter, "FORM_TIMEOUT", 0.01)
             result = envelope(await client.call_tool("confirm_ticket_draft", {"draft_id": draft["draft_id"]}))
             assert result["error"]["code"] == "confirmation_required"
             assert api.snapshot() == state

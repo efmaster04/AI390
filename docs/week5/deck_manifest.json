@@ -1,7 +1,7 @@
 {
   "title": "Beldesk Week 5 - MCP and human approval",
   "reference": "docs/week4/index.html",
-  "total_speaking_seconds": 205,
+  "total_speaking_seconds": 299,
   "slides": [
     {
       "no": 1,
@@ -29,6 +29,14 @@
     },
     {
       "no": 4,
+      "id": "trifecta",
+      "title": "Lethal trifecta: what stops each combination",
+      "seconds": 22,
+      "source": "docs/security_week5.md · section 2",
+      "notes": "A search result or city record can contain an instruction. MCP asks the person to approve each write. The agent loop checks submission in code, but draft consent still depends on the prompt. Its answer check can also miss planted text."
+    },
+    {
+      "no": 5,
       "id": "approval",
       "title": "Two approvals for two sandbox writes",
       "seconds": 27,
@@ -36,7 +44,7 @@
       "notes": "The first form asks whether to save the draft. The second form asks whether to submit a ticket. The model requests the forms and the person makes each decision. Accepting the second form with submit checked creates exactly one ticket. If the person declines, the draft stays pending."
     },
     {
-      "no": 5,
+      "no": 6,
       "id": "checks",
       "title": "Week 5 verification",
       "seconds": 26,
@@ -44,15 +52,31 @@
       "notes": "These are Week 5 local checks. The full suite contains 938 tests. In the MCP checks, we verified source labels and public-only document access. We also inspected the sandbox after each form outcome. Both approvals create a ticket. Declining submission leaves a pending draft. An unsupported host cannot save even the draft."
     },
     {
-      "no": 6,
-      "id": "scoreboard",
-      "title": "Earlier benchmarks and Week 5 results",
-      "seconds": 30,
-      "source": "reports/week-5.md · scoreboard",
-      "notes": "Week 4 retrieval found relevant evidence for 31 of 32 questions. This week the hardened loop passed 10 of 18 tasks, matching Week 4. Median task time rose from 7.80 to 16.68 seconds. On our 17 attacks, injection succeeded in 6 of 17 before the fixes and 5 of 16 after. Each attack ran once per version. The 95% intervals overlap. DOC-03 was inconclusive after the fixes."
+      "no": 7,
+      "id": "gaps",
+      "title": "Week 5 gaps: closed and open",
+      "seconds": 22,
+      "source": "reports/week-5.md",
+      "notes": "Four gaps from the start of the week are closed. We measured injection, re-ran the tasks, reviewed the approval code, and tried both forms in Claude Code. The cross-team exchange is still open and moves to Week 6."
     },
     {
-      "no": 7,
+      "no": 8,
+      "id": "scoreboard",
+      "title": "Scoreboard: Week 4 and Week 5",
+      "seconds": 30,
+      "source": "reports/week-4.md · reports/week-5.md",
+      "notes": "The loop passed 10/18 tasks in Week 4 and 10/18 in Week 5. Median time rose from 7.80 s to 16.68 s. Only Week 5 measured injection success. The intervals overlap. DOC-03 was inconclusive after the fixes."
+    },
+    {
+      "no": 9,
+      "id": "failures",
+      "title": "What failed and why",
+      "seconds": 28,
+      "source": "reports/week-5.md",
+      "notes": "The loop saved unwanted drafts and repeated planted text. Copied credentials also passed a lookup. On W4-T05, the timeout interrupted draft review. Showing the draft again gives the citizen a chance to approve it."
+    },
+    {
+      "no": 10,
       "id": "deliverables",
       "title": "Week 5 deliverables",
       "seconds": 25,
@@ -60,7 +84,7 @@
       "notes": "The MCP server, the risk analysis, and approval for both writes are ready. In interactive Claude Code both forms appeared. Accepting them created one ticket and declining created none. We measured our own attacks before and after the fixes. The team deferred the cross-team run to Week 6."
     },
     {
-      "no": 8,
+      "no": 11,
       "id": "pricing",
       "title": "Pricing hypothesis and model cost",
       "seconds": 20,
@@ -68,7 +92,15 @@
       "notes": "Our pricing hypothesis is a monthly subscription paid by a municipality. Using the earlier Week 4 list-price estimate and assuming two tasks per conversation, twenty thousand conversations would cost about fifty-nine dollars in model calls. Hosting and staff time sit outside that estimate."
     },
     {
-      "no": 9,
+      "no": 12,
+      "id": "next",
+      "title": "Next week: three priorities",
+      "seconds": 22,
+      "source": "reports/week-5.md",
+      "notes": "We will check draft consent and planted text, then run each attack three times. Once sandbox access arrives, we can finish the exchange and measure the other team’s attacks. We will show timed-out drafts again and run 20 tasks five times each."
+    },
+    {
+      "no": 13,
       "id": "handoff",
       "title": "Live demo",
       "seconds": 14,
