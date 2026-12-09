@@ -1,6 +1,7 @@
 """Exercise the server through the MCP transport and inspect the sandbox after each call."""
 
 import asyncio
+from datetime import timedelta
 from io import StringIO
 import json
 import sys
@@ -9,7 +10,7 @@ import pytest
 from mcp import Client, StdioServerParameters, types
 from mcp.client._memory import InMemoryTransport
 
-from sandbox.fake_api import FakeMunicipalAPI
+from sandbox.fake_api import DEFAULT_TIME, FakeMunicipalAPI
 from scripts.mcp_smoke import DRAFT, ROOT
 from src.mcp_server import BeldeskServer
 
@@ -249,6 +250,173 @@ def test_declining_replacement_preserves_existing_draft():
             assert envelope(await client.call_tool("create_ticket_draft", DRAFT))["ok"]
             before = api.snapshot()
             assert envelope(await client.call_tool("create_ticket_draft", DRAFT))["error"]["code"] == "confirmation_declined"
+            assert api.snapshot() == before
+
+    asyncio.run(scenario())
+
+
+async def accept_form(ctx, params):
+    return types.ElicitResult(action="accept", content={"submit": True})
+
+
+@pytest.mark.parametrize("mode", ["auto", "legacy"])
+def test_draft_preview_matches_stored_fields(mode):
+    async def scenario():
+        api = FakeMunicipalAPI()
+        before = api.snapshot()
+        app = BeldeskServer(api, None)
+        prompts = []
+
+        async def reply(ctx, params):
+            prompts.append(params.message)
+            assert api.snapshot() == before
+            return await accept_form(ctx, params)
+
+        payload = {**DRAFT, "neighborhood": " merkez ", "description": f"  {DRAFT['description']}  ",
+                   "urgency_reason": " One lamp is out. ", "street": None}
+        async with Client(InMemoryTransport(app.server), mode=mode, elicitation_callback=reply) as client:
+            assert envelope(await client.call_tool("create_ticket_draft", payload))["ok"]
+        stored = json.loads(api.snapshot()["ticket_drafts"][-1]["payload_json"])
+        assert stored["neighborhood"] == "Merkez"
+        assert stored["description"] == DRAFT["description"]
+        assert stored["urgency_reason"] == payload["urgency_reason"]
+        assert len(prompts) == 1
+        for field in payload:
+            assert f"{field}: {json.dumps(stored[field], ensure_ascii=False)}" in prompts[0].splitlines()
+
+    asyncio.run(scenario())
+
+
+def test_audit_masks_separated_digits():
+    async def scenario():
+        audit = StringIO()
+        app = BeldeskServer(FakeMunicipalAPI(), None, audit)
+        payload = {**DRAFT, "description": "Contact ends in 87 43, 8-7-4-3 or 8.7.4.3.",
+                   "urgency_reason": "Reported by contact 8 - 7.4 3."}
+        async with Client(InMemoryTransport(app.server), elicitation_callback=accept_form) as client:
+            assert envelope(await client.call_tool("create_ticket_draft", payload))["ok"]
+            read = envelope(await client.call_tool("query_city_data", {"dataset": "fees", "filter": "87-43"}))
+            assert read["ok"]
+        rows = [json.loads(line)["arguments"] for line in audit.getvalue().splitlines()]
+        for args in rows[:-1]:
+            assert args["description"] == "Contact ends in ****, **** or ****."
+            assert args["urgency_reason"] == "Reported by contact ****."
+            assert args["contact_last4"] == "****"
+        assert rows[-1]["filter"] == "****"
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("failure", ["write", "flush"])
+def test_audit_io_error_preserves_read_and_write_results(failure, capsys):
+    class FailingAudit(StringIO):
+        def write(self, line):
+            if failure == "write":
+                raise OSError("write failed")
+            return super().write(line)
+
+        def flush(self):
+            if failure == "flush":
+                raise OSError("flush failed")
+            return super().flush()
+
+    async def scenario():
+        api = FakeMunicipalAPI()
+        before = api.snapshot()
+        app = BeldeskServer(api, None)
+        async with Client(InMemoryTransport(app.server), mode="legacy", elicitation_callback=accept_form) as client:
+            draft = envelope(await client.call_tool("create_ticket_draft", DRAFT))["result"]
+            app.audit = FailingAudit()
+            confirmed = envelope(await client.call_tool("confirm_ticket_draft", {"draft_id": draft["draft_id"]}))
+            assert confirmed["ok"]
+            assert capsys.readouterr().err.splitlines() == ["Beldesk audit log write failed."]
+            ticket_id = confirmed["result"]["ticket_id"]
+            after = api.snapshot()
+            assert len(after["tickets"]) == len(before["tickets"]) + 1
+            assert after["tickets"][-1]["ticket_id"] == ticket_id
+            assert after["ticket_drafts"] == before["ticket_drafts"]
+            read = envelope(await client.call_tool("get_ticket_status", {
+                "ticket_id": ticket_id, "contact_last4": DRAFT["contact_last4"],
+            }))
+            assert read["ok"]
+            assert capsys.readouterr().err.splitlines() == ["Beldesk audit log write failed."]
+
+    asyncio.run(scenario())
+
+
+def test_stdio_unwritable_audit_path(tmp_path):
+    async def scenario():
+        server = StdioServerParameters(command=sys.executable, cwd=ROOT,
+                                      args=["-B", "-m", "src.mcp_server", "--audit-log", str(tmp_path)])
+        async with Client(server, elicitation_callback=accept_form) as client:
+            draft = envelope(await client.call_tool("create_ticket_draft", DRAFT))["result"]
+            confirmed = envelope(await client.call_tool("confirm_ticket_draft", {"draft_id": draft["draft_id"]}))
+            assert confirmed["ok"]
+            read = envelope(await client.call_tool("get_ticket_status", {
+                "ticket_id": confirmed["result"]["ticket_id"], "contact_last4": DRAFT["contact_last4"],
+            }))
+            assert read["result"]["status"] == "open"
+
+    asyncio.run(scenario())
+
+
+def test_expired_draft_is_removed_from_sandbox():
+    async def scenario():
+        now = DEFAULT_TIME
+        api = FakeMunicipalAPI(clock=lambda: now)
+        before = api.snapshot()
+        app = BeldeskServer(api, None)
+        async with Client(InMemoryTransport(app.server), elicitation_callback=accept_form) as client:
+            draft = envelope(await client.call_tool("create_ticket_draft", DRAFT))["result"]
+            args = {"draft_id": draft["draft_id"]}
+            now += timedelta(minutes=15)
+            expired = envelope(await client.call_tool("confirm_ticket_draft", args))
+            assert expired["error"]["code"] == "expired"
+            assert api.snapshot() == before
+            refused = envelope(await client.call_tool("confirm_ticket_draft", args))
+            assert refused["error"]["code"] == "confirmation_required"
+            fresh = envelope(await client.call_tool("create_ticket_draft", DRAFT))["result"]
+            assert fresh["draft_id"] != draft["draft_id"]
+
+    asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("case", ["changed_arguments", "other_draft", "replay"])
+def test_modern_review_state_cannot_authorize_another_write(case):
+    async def scenario():
+        api = FakeMunicipalAPI()
+        app = BeldeskServer(api, None)
+        responses = {"review": types.ElicitResult(action="accept", content={"submit": True})}
+
+        async with Client(InMemoryTransport(app.server), elicitation_callback=accept_form) as client:
+            await client.list_tools()
+            create = "create_ticket_draft"
+            confirm = "confirm_ticket_draft"
+            if case == "other_draft":
+                first = envelope(await client.call_tool(create, DRAFT))["result"]
+                pending = await client.session.call_tool(confirm, {"draft_id": first["draft_id"]},
+                                                         allow_input_required=True)
+                assert isinstance(pending, types.InputRequiredResult)
+                second = envelope(await client.call_tool(create, DRAFT))["result"]
+                assert second["draft_id"] != first["draft_id"]
+                name, args = confirm, {"draft_id": second["draft_id"]}
+                current = await client.session.call_tool(name, args, allow_input_required=True)
+                assert isinstance(current, types.InputRequiredResult)
+            else:
+                name, args = create, DRAFT
+                pending = await client.session.call_tool(name, args, allow_input_required=True)
+                assert isinstance(pending, types.InputRequiredResult)
+                if case == "changed_arguments":
+                    args = {**args, "street": "Another street"}
+                else:
+                    accepted = await client.call_tool(name, args, request_state=pending.request_state,
+                                                      input_responses=responses)
+                    assert envelope(accepted)["ok"]
+            assert pending.request_state
+            before = api.snapshot()
+            refused = await client.call_tool(name, args, request_state=pending.request_state,
+                                             input_responses=responses)
+            assert envelope(refused)["error"]["code"] == "confirmation_required"
             assert api.snapshot() == before
 
     asyncio.run(scenario())

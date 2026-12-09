@@ -3,6 +3,7 @@
 import json
 import re
 import secrets
+import sys
 from datetime import UTC, datetime
 from time import monotonic
 
@@ -12,7 +13,7 @@ from mcp.server import Server
 from mcp.types.version import MODERN_PROTOCOL_VERSIONS
 from pydantic import ValidationError
 
-from sandbox.fake_api import ApiError, TARGET_HOURS
+from sandbox.fake_api import ApiError, DRAFT_FIELDS, TARGET_HOURS
 from src.tools.beldesk import build_registry
 from src.tools.registry import _error
 from src.tools.schema import validate
@@ -69,10 +70,16 @@ def _message(draft, last4):
                       "This ticket goes to the sandbox, not to a real municipality."])
 
 
-def _draft_preview(args, existing):
-    fields = ("category", "urgency", "urgency_reason", "neighborhood", "street", "description",
-              "contact_last4", "language")
-    lines = [f"{field}: {json.dumps(args.get(field), ensure_ascii=False)}" for field in fields]
+def _draft_preview(api, args, existing):
+    neighborhood = args["neighborhood"].strip()
+    # Sandbox ile aynı mahalle eşleştirmesini salt okunur sorguda kullan.
+    match = api._db.execute(
+        "SELECT name FROM neighborhoods WHERE fold_neighborhood(name) = fold_neighborhood(?)",
+        (neighborhood,),
+    ).fetchone()
+    fields = {**args, "neighborhood": match["name"] if match else neighborhood,
+              "description": args["description"].strip()}
+    lines = [f"{field}: {json.dumps(fields[field], ensure_ascii=False)}" for field in DRAFT_FIELDS]
     replacement = ("Replace pending sandbox draft " + ", ".join(existing) + "."
                    if existing else "Save a new sandbox draft.")
     return "\n".join(["Review draft save", replacement, *lines,
@@ -87,8 +94,8 @@ def _audit_args(value, key=None):
     if isinstance(value, list):
         return [_audit_args(item) for item in value]
     if isinstance(value, str) and key not in {"ticket_id", "draft_id"}:
-        # The citizen can repeat their contact digits in the description or search query.
-        return re.sub(r"\d{4,}", "****", value)
+        # İletişim haneleri serbest metinde ayraçlarla da yazılabilir.
+        return re.sub(r"\d(?:[\s.-]*\d){3,}", "****", value)
     return value
 
 
@@ -124,8 +131,11 @@ class BeldeskServer:
                          "error_code": None if pending else result.get("error", {}).get("code")}
                 if outcome is not None:
                     entry["confirmation_outcome"] = outcome
-                self.audit.write(json.dumps(entry) + "\n")
-                self.audit.flush()
+                try:
+                    self.audit.write(json.dumps(entry) + "\n")
+                    self.audit.flush()
+                except OSError:
+                    print("Beldesk audit log write failed.", file=sys.stderr)
             if pending:
                 return result
             return types.CallToolResult(content=[types.TextContent(type="text", text=json.dumps(result, ensure_ascii=False))],
@@ -135,9 +145,10 @@ class BeldeskServer:
         errors = validate(self.tools[CREATE].input_schema, args)
         if errors:
             return _error("invalid_arguments", "Invalid draft arguments.", " ".join(errors)), "invalid"
-        existing = sorted(self.registry.context.drafts_created_at_turn)
+        context = self.registry.context
+        existing = sorted(context.drafts_created_at_turn)
         response, outcome = await self.review(
-            ctx, params, args, _draft_preview(args, existing), "Save this sandbox draft?", existing,
+            ctx, params, args, _draft_preview(context.api, args, existing), "Save this sandbox draft?", existing,
         )
         if response is not None:
             return response, outcome
@@ -171,6 +182,8 @@ class BeldeskServer:
         except ApiError as exc:
             if exc.code not in {"expired", "not_found"}:
                 return _error(exc.code, exc.message, exc.hint), outcome
+            if exc.code == "expired":
+                context.api.cancel_draft(draft_id)
             result = _error(exc.code, exc.message, exc.hint)
         del context.drafts_created_at_turn[draft_id]
         self.message = self.challenge = None
