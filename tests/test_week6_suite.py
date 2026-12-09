@@ -107,3 +107,50 @@ def test_incomplete_suite_has_no_success_metrics():
     data = suite.suite_summary([(dict(complete=True), [row("W4-T01", True)])], 3)
     assert data["complete"] is False and data["task_success"] is None and data["pass_k"] is None
     assert data["per_task"][0]["runs"] == 1
+
+
+def test_provider_affected_runs_are_listed_but_success_is_not_adjusted():
+    meta = dict(complete=True)
+    hit = dict(row("W6-T19", False), provider_errors=3)
+    runs = [(meta, [row("W4-T01", True), dict(row("W6-T19", True), provider_errors=1)]),
+            (meta, [dict(row("W4-T01", True), provider_errors=0), hit])]
+    data = suite.suite_summary(runs, 2)
+    assert data["provider_affected_runs"] == {"count": 1, "task_runs": [{"id": "W6-T19", "run": 2}]}
+    assert data["task_success"]["value"] == 3 / 4
+
+
+def test_complete_requires_k_rows_per_task_and_git_dirty_is_combined():
+    meta = dict(complete=True, git_dirty=False)
+    runs = [(meta, [row("W4-T01", True), row("W6-T19", True)]), (meta, [row("W4-T01", True)])]
+    assert suite.suite_summary(runs, 2)["complete"] is False
+    full = [(dict(meta), [row("W4-T01", True)]) for _ in range(3)]
+    assert suite.suite_summary(full, 3)["provenance"]["git_dirty"] is False
+    full[1][0]["git_dirty"] = None
+    assert suite.suite_summary(full, 3)["provenance"]["git_dirty"] is None
+    full[2][0]["git_dirty"] = True
+    assert suite.suite_summary(full, 3)["provenance"]["git_dirty"] is True
+
+
+def test_week4_success_without_budget_ignores_budget_only_failures():
+    meta = dict(complete=True)
+    budget_only = dict(row("W4-T01", False), failed_checks=["budget.max_steps"])
+    mixed = dict(row("W4-T02", False), failed_checks=["budget.max_steps", "stop_reason"])
+    runs = [(meta, [budget_only, mixed, row("W6-T19", False)]), (meta, [row("W4-T01", True), row("W4-T02", True),
+                                                                       row("W6-T19", False)])]
+    subset = suite.suite_summary(runs, 2)["subsets"]["week4_carryover"]
+    assert subset["task_success"]["value"] == 2 / 4
+    assert subset["task_success_without_budget"]["value"] == 3 / 4
+    assert subset["task_success_without_budget"]["n"] == 4
+    assert "task_success_without_budget" not in suite.suite_summary(runs, 2)["subsets"]["week6_new"]
+
+
+def test_changed_provider_or_task_selection_is_refused(tasks_file, tmp_path):
+    out = tmp_path / "suite"
+    suite.run_suite(suite.parser().parse_args(["--tasks", str(tasks_file), "--out-dir", str(out), "--repeats", "1",
+                                               "--provider", "scripted", "--sleep", "0", "--limit", "1"]))
+    with pytest.raises(ValueError, match="task_ids"):
+        suite.run_suite(args_for(tasks_file, out, repeats=2))
+    with pytest.raises(ValueError, match="provider"):
+        suite.run_suite(suite.parser().parse_args(["--tasks", str(tasks_file), "--out-dir", str(out),
+                                                   "--repeats", "2", "--provider", "dry", "--limit", "1"]))
+    assert not (out / "run_2").exists()

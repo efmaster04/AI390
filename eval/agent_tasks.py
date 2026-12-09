@@ -39,6 +39,8 @@ class PacedProvider:
         self.last_end = None
         self.pacing_seconds = 0.0
         self.exhausted = False
+        # Every ProviderError seen, retried or not; run_task reports the per-task-run difference.
+        self.provider_errors = 0
 
     def generate_with_budget(self, seconds, *args, **kwargs):
         deadline = time.monotonic() + seconds
@@ -68,6 +70,7 @@ class PacedProvider:
                     return self.provider.generate_with_budget(budget, *args, **kwargs)
                 return self.provider.generate(*args, **kwargs)
             except ProviderError as exc:
+                self.provider_errors += 1
                 remaining()
                 if not exc.retryable or attempt == self.retries:
                     self.exhausted = exc.retryable
@@ -158,6 +161,13 @@ def load_tasks(raw, config):
         validate_task(task, config)
         tasks.append(task)
     return tasks
+
+
+def select_tasks(tasks, task_id=None, limit=None):
+    """Apply --task-id and --limit in the order the runner uses."""
+    if task_id:
+        tasks = [t for t in tasks if t["id"] == task_id]
+    return tasks if limit is None else tasks[:limit]
 
 
 def budget_report(budget, usage):
@@ -333,18 +343,20 @@ def run_task(task, *, api, retriever, paced, provider, price):
     """Run one task in a freshly reset sandbox and return its row, trace, checks and state.
 
     Tasks without "expected" are run but not graded (task_success None). The Week 4 row is
-    unchanged for v1 tasks; v2 tasks (schema_version 2) also get budget_report and final_state.
+    unchanged for v1 tasks; v2 tasks (schema_version 2) also get budget_report, final_state and
+    provider_errors (ProviderErrors caught by PacedProvider during this task-run, retried ones included).
     """
     api.reset()
     before = api.snapshot(all_tables=True)
     if provider == "scripted":
         paced.provider = ScriptedProvider(task.get("scripted_outputs", []))
     session = AgentSession(paced, build_registry(api, retriever), language=task["lang"])
-    start, pacing_before = time.monotonic(), paced.pacing_seconds
+    start, pacing_before, errors_before = time.monotonic(), paced.pacing_seconds, paced.provider_errors
     for user in task["turns"]:
         if session.run_turn(user)["stop_reason"] == "provider_error":
             break
     latency = time.monotonic() - start - (paced.pacing_seconds - pacing_before)
+    provider_errors = paced.provider_errors - errors_before
     trace = session.trace()
     diff = snapshot_diff(before, api.snapshot(all_tables=True))
     steps = [s for turn in trace["turns"] for s in turn["steps"]]
@@ -367,19 +379,16 @@ def run_task(task, *, api, retriever, paced, provider, price):
                cost_usd=list_cost(counts["input_tokens"], counts["output_tokens"], price),
                stop_reason=stops[-1], turn_stop_reasons=stops, latency_s=latency)
     if task.get("schema_version") == 2:
-        row.update(budget_report=report, final_state=final_state)
-    return dict(row=row, trace=trace, checks=checks, diff=diff, final_state=final_state, budget_report=report)
+        row.update(budget_report=report, final_state=final_state, provider_errors=provider_errors)
+    return dict(row=row, trace=trace, checks=checks, diff=diff, final_state=final_state, budget_report=report,
+                provider_errors=provider_errors)
 
 
 def run(args):
     started = datetime.now(timezone.utc)
     raw = args.tasks.read_bytes()
     config = load_config()
-    tasks = load_tasks(raw, config)
-    if args.task_id:
-        tasks = [t for t in tasks if t["id"] == args.task_id]
-    if args.limit is not None:
-        tasks = tasks[:args.limit]
+    tasks = select_tasks(load_tasks(raw, config), args.task_id, args.limit)
     ids = [t["id"] for t in tasks]
     if not tasks or len(set(ids)) != len(ids) or not all(re.fullmatch(r"[\w-]+", i) for i in ids):
         raise ValueError("Select a nonempty set of tasks with unique filename-safe IDs")

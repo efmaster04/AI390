@@ -9,7 +9,8 @@ From the repository root:
 ```
 
 Defaults: provider `gemini`, model `gemini-3.1-flash-lite`, 3 runs per task, retrieval `auto`
-(the SQLite index `data/index/beldesk.sqlite` if it exists, otherwise BM25 over the synthetic corpus).
+(the SQLite index `data/index/beldesk.sqlite` if it exists and answers a probe query, otherwise BM25 over the
+synthetic corpus).
 Options: `--repeats N`, `--provider {gemini,dry,scripted}`, `--model`, `--retrieval {auto,bm25,db,hybrid}`,
 `--db <path>`, `--summary <file.json>`, `--traces-dir <dir>`, `--sleep <seconds between Gemini calls>`, `--max-retries`.
 
@@ -24,31 +25,47 @@ export GEMINI_API_KEY=...        # only for --provider gemini; never commit it
 ```
 
 The SQLite index is optional. To build it, follow the README section on the full SQLite index
-(`requirements-retrieval.lock.txt`, then `python3 -m scripts.build_index`). Without it the command uses BM25
-and writes `"retrieval": "bm25"` and the reason in `retrieval_fallback` on every row.
+(`requirements-retrieval.lock.txt`, then `python3 -m scripts.build_index`). With `--retrieval auto` the command
+uses BM25 when the index file is missing, when opening or querying it raises an SQLite error, or when the local
+embedding or reranker models cannot be loaded. It then writes `"retrieval": "bm25"` and the reason in
+`retrieval_fallback` on every row. An explicit `--retrieval db` never falls back.
 
 ## Input
 
-A JSONL file, one task per line:
+A JSONL file, one task per line (UTF-8; a byte-order mark is accepted):
 
-- `id` (required): letters, digits, `_`, `-`, `.`; unique in the file.
-- The citizen input: `turns` (list of strings, one per citizen message) or one of `input`, `question`,
-  `prompt`, `message` (one string, one turn).
-- `lang` (optional): `tr` or `en`. If absent it is detected from the text with the agent's own rule
-  (`src/rag/answer.py`, `_language`), default `tr`.
-- `expected` (optional): Beldesk task format (`docs/week6_contract.md`, task schema v2). Without it, or if it
-  is not in that format, the row is not graded and `task_success` is `null`.
-- `budget` (optional): `max_steps`, `max_tool_calls`, `max_total_tokens`, `max_latency_s`. Unknown keys are an error.
+- `id` (required): a string or an integer, unique in the file. Any characters are allowed; only trace file
+  names use a sanitised form.
+- The citizen input, first match wins:
+  - `turns` or `messages`: a list, one entry per citizen message. Entries are strings, or chat objects
+    `{"role": "user", "content": "..."}`. Only `user` entries are used; other roles (`system`, `assistant`)
+    are ignored.
+  - one of `input`, `question`, `prompt`, `message`, `text`, `query`, `user`, `content`: one string, one turn.
+- `lang` (optional): accepted case-insensitively and by prefix (`tr`, `TR`, `Turkish`, `en`, `en-US`, `English`).
+  If absent, or not recognised (then with a warning), it is detected from the text by a small rule in the script
+  (`detect_language`): hits against an English and a Turkish function-word list (Turkish also in ASCII-folded
+  spelling), plus one Turkish point per lowercase word with a Turkish letter. Capitalised words, mostly place
+  names such as Merkez or Yeşilvadi, do not count. A tie or no signal gives `tr`. The row records
+  `lang_source`: `given` or `detected`.
+- `expected` (optional): Beldesk task format (`docs/week6_contract.md`, task schema v2). Without it the row is
+  not graded and `task_success` is `null`.
+- `budget` (optional): `max_steps`, `max_tool_calls`, `max_total_tokens`, `max_latency_s`.
+- If `expected` is not in the Beldesk format, or `expected` or `budget` fails validation (for example an unknown
+  budget key or a budget above the per-turn limits × turns), the task still runs. It is not graded:
+  `task_success` and `budget_report` are `null`, the given values are copied under `task`, and `warnings` says why.
 - Any other field is copied to the output under `task`.
 
 ```json
 {"id": "H-01", "question": "What is the marriage application fee?"}
 {"id": "H-02", "turns": ["Sokak lambası yanmıyor, bildirim açın.", "Onaylıyorum."], "lang": "tr"}
+{"id": "H-03", "messages": [{"role": "system", "content": "..."}, {"role": "user", "content": "Is the office open?"}]}
 ```
 
-A malformed line, a missing `id`, a duplicate `id` or missing citizen input stops the command before any
-task runs, with the line number in the message and exit code 2. An existing non-empty `--out` file is never
-overwritten.
+**Bad lines do not stop the command.** A line that is not valid JSON, has no usable `id`, repeats an earlier `id`
+or has no usable citizen input becomes one error row: `id` is the given id, or `line_<n>` if none is usable,
+`error` names the line and the problem, and every other result field is `null`. The other tasks still run.
+Only these stop the command before any task runs (exit code 2): a missing, unreadable or empty tasks file, an
+existing non-empty `--out` file (never overwritten), and a missing `GEMINI_API_KEY` for `--provider gemini`.
 
 ## Output
 
@@ -56,12 +73,22 @@ One JSON object per task and run (tasks × repeats rows), appended and flushed a
 the earlier rows. The sandbox is reset before every task-run. Fields: `id`, `run`, `lang`, `answer` (last
 citizen-facing answer), `turn_answers`, `tool_calls` (`turn`, `tool`, `args`, `ok`, `error`), `final_state`
 (rows added to `tickets` and `ticket_drafts`), `stop_reason`, `steps`, `input_tokens`, `output_tokens`,
-`cost_usd` (list price), `latency_s`, `task_success`, `failed_checks`, `budget_report`, `retrieval`,
-`retrieval_fallback`, `provider`, `model`, `prompt_version`, `git_commit`, `error`, `task`.
-Unmeasured values are `null`, never 0.
+`cost_usd` (list price), `latency_s`, `task_success`, `failed_checks`, `budget_report`, `provider_errors`
+(provider errors seen during the task-run, retried ones included), `lang_source`, `retrieval`,
+`retrieval_fallback`, `provider`, `model`, `prompt_version`, `git_commit`, `warnings`, `error`, `task`.
+Unmeasured values are `null`, never 0. Error rows for bad input lines come first and have `run` set to `null`.
 
-A provider failure after retries writes the row with `"error": "provider_error"` and the command continues.
-Exit code: 0 if no row has an error, 1 if any row has one, 2 if the input or setup is invalid.
+`error` is set when:
+
+- a turn stopped with `provider_error` (`"error": "provider_error"`);
+- the task-run had provider errors and did not end every turn with stop reason `final`
+  (`"error": "provider errors during run (<n>)"`). The agent loop reports a deadline reached during provider
+  retries as `max_seconds`, so this makes provider trouble visible instead of scoring it as an agent failure;
+- the runner itself failed (`"runner_error: <exception type>"`);
+- the input line was bad (see Input).
+
+The command continues after each of these. Exit code: 0 if no row has an error, 1 if any row has one, 2 if the
+command stopped before running (see Input).
 
 ## Trying it without a key
 

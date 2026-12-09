@@ -137,3 +137,33 @@ def test_week4_tasks_still_load_unchanged():
     raw = (runner.ROOT / "eval/testsets/week4_tasks.jsonl").read_bytes()
     tasks = runner.load_tasks(raw, runner.load_config())
     assert tasks == [json.loads(line) for line in raw.splitlines() if line.strip()]
+
+
+class Flaky:
+    """Fails with a retryable ProviderError `fail` times, then replays the given actions."""
+    def __init__(self, fail, *actions):
+        self.fail, self.outputs = fail, iter(scripted(*actions))
+
+    def generate(self, *args, **kwargs):
+        if self.fail:
+            self.fail -= 1
+            raise runner.ProviderError("busy", retryable=True)
+        return next(self.outputs)
+
+
+@pytest.mark.parametrize("schema_v2", [True, False])
+def test_provider_errors_are_counted_per_task_run(monkeypatch, schema_v2):
+    monkeypatch.setattr(runner.time, "sleep", lambda seconds: None)
+    task = v2_task()
+    if not schema_v2:
+        task.pop("schema_version"), task.pop("budget")
+    paced = runner.PacedProvider(Flaky(2, STATUS, FINAL), interval=0, retries=3)
+    paced.provider_errors = 5  # errors of earlier task-runs are not attributed to this one
+    result = runner.run_task(task, api=runner.FakeMunicipalAPI(), retriever=None, paced=paced,
+                             provider="gemini", price=None)
+    assert result["provider_errors"] == 2 and paced.provider_errors == 7
+    assert result["row"]["task_success"] is True
+    if schema_v2:
+        assert result["row"]["provider_errors"] == 2
+    else:
+        assert list(result["row"]) == V1_ROW_KEYS

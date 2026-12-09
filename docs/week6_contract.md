@@ -52,7 +52,7 @@ Rules for v2:
   - `max_steps`: model steps summed over all turns. Hard: exceeding it fails the task (`budget.max_steps`).
   - `max_tool_calls`: tool calls summed over all turns. Hard (`budget.max_tool_calls`).
   - `max_total_tokens`: input plus output tokens summed over all turns. Hard when token counts are known; when the provider reports no count the check is recorded as `null` in `budget_report` and does not fail the task.
-  - `max_latency_s`: task wall time, measured as today (pacing excluded). **Soft**: reported in `budget_report` and in the summary as `latency_budget_exceeded`, but it does not change `task_success`. Reason: provider latency varied between 1 s and 120 s per call for the same request in Weeks 4 and 5, so a hard latency check would measure the provider, not the agent.
+  - `max_latency_s`: task wall time, measured as today (pacing excluded). **Soft**: reported in `budget_report`, in the run summary (`summary.json`) as `latency_budget_exceeded` and in the suite summary as `budget_exceeded.latency_soft`, but it does not change `task_success`. Reason: provider latency varied between 1 s and 120 s per call for the same request in Weeks 4 and 5, so a hard latency check would measure the provider, not the agent.
   - Unknown budget keys are an error at load time, so that a typo cannot silently disable a budget.
 - The budget of a task may not exceed the per-turn limits in `config/agent.json` multiplied by the number of turns.
 - The 18 Week 4 tasks are carried over **with unchanged `turns` and `expected`** and keep their IDs (`W4-T01` to `W4-T18`), so Week 4, 5 and 6 numbers stay comparable on that subset. They only gain `schema_version` and `budget` (and `forbidden_calls` where useful). New tasks use `W6-T19` onward.
@@ -67,10 +67,11 @@ Rules for v2:
                    "tool_calls": {"used": 2, "limit": 4, "ok": true},
                    "total_tokens": {"used": 6502, "limit": 20000, "ok": true},
                    "latency_s": {"used": 12.4, "limit": 60, "ok": true}},
- "final_state": {"tickets": [], "ticket_drafts": []}}
+ "final_state": {"tickets": [], "ticket_drafts": []},
+ "provider_errors": 0}
 ```
 
-`final_state` holds the rows added to `tickets` and `ticket_drafts`. Week 4 output for v1 tasks does not change, byte for byte apart from timestamps.
+`final_state` holds the rows added to `tickets` and `ticket_drafts`. `provider_errors` counts the provider errors `PacedProvider` caught during this task-run, retried ones included. The agent loop turns a deadline reached during retries into stop reason `max_seconds`, so this count is what shows that a failure came from the provider. Week 4 output for v1 tasks does not change, byte for byte apart from timestamps.
 
 ## Repeated runs (`python -m eval.agent_suite`)
 
@@ -80,7 +81,7 @@ python -m eval.agent_suite --tasks eval/testsets/week6_tasks.jsonl --repeats 5 \
 ```
 
 - Writes `<out>/run_1 … run_k`, each in the existing `eval.agent_tasks` layout, and `<out>/suite_summary.json`.
-- **Resumable**: a run directory whose `summary.json` has `complete: true` is kept; an incomplete one is moved aside to `run_N.incomplete_<timestamp>` and run again. The suite refuses to mix runs whose `testset_sha256`, `git_commit`, `model`, `prompt_version` or `retrieval` differ.
+- **Resumable**: a run directory whose `summary.json` has `complete: true` is kept; an incomplete one is moved aside to `run_N.incomplete_<timestamp>` and run again. The suite refuses to mix runs whose `testset_sha256`, `git_commit`, `provider`, `model`, `prompt_version`, `retrieval` or selected task IDs differ. The task IDs of a kept (complete) run are read from its `results.jsonl`, so `summary.json` keeps the Week 4 keys, and compared with the selection of the current invocation (`--task-id`, `--limit`).
 - `suite_summary.json`:
 
 ```json
@@ -92,13 +93,19 @@ python -m eval.agent_suite --tasks eval/testsets/week6_tasks.jsonl --repeats 5 \
  "mean_steps": 2.7, "mean_tool_calls": 1.3,
  "cost_per_task_usd": null, "latency_p50_s": 9.1, "latency_p90_s": 31.0,
  "budget_exceeded": {"max_steps": 0, "max_tool_calls": 0, "max_total_tokens": 0, "latency_soft": 3},
- "subsets": {"week4_carryover": {"task_success": {}, "pass_k": {}}, "week6_new": {"task_success": {}, "pass_k": {}}},
+ "provider_affected_runs": {"count": 1, "task_runs": [{"id": "W6-T19", "run": 3}]},
+ "subsets": {"week4_carryover": {"task_success": {}, "pass_k": {}, "task_success_without_budget": {}},
+             "week6_new": {"task_success": {}, "pass_k": {}}},
  "provenance": {"git_commit": "", "git_dirty": false, "testset_sha256": "", "model": "", "prompt_version": "", "retrieval": "", "chunk_count": null}}
 ```
 
 - `task_success` pools all task-runs; because the five runs of one task are not independent, its interval is a bootstrap over tasks, not a Wilson interval over 120 runs. `pass_k` is the share of tasks with k successes out of k; its interval is Wilson over tasks.
+- The agent calls the model at temperature 0 with a fixed seed, so the five repeats are not independent samples of model randomness; `pass_k` mostly measures provider-side nondeterminism.
 - `cost_per_task_usd` is `null` if any task-run has no token count (unmeasured is never written as 0).
-- `complete` is true only if all k runs are complete.
+- `complete` is true only if all k runs are complete and every task has exactly k rows.
+- `provider_affected_runs` lists the failed task-runs (`task_success: false`) that had `provider_errors > 0`. `task_success` is **not** adjusted for them (conservative); the list only makes provider trouble visible.
+- `subsets.week4_carryover.task_success_without_budget` is the same pooled metric, but a task-run also counts as a success when its only failed checks start with `budget.`. Weeks 4 and 5 had no budget checks, so this is the number comparable with them.
+- `provenance.git_dirty` is `true` if any run was dirty, `null` if any is unknown and none is dirty, else `false`.
 
 ## Hidden-test run command (W6.5)
 
@@ -108,7 +115,8 @@ python -m scripts.run_hidden_tests --tasks <tasks.jsonl> --out <results.jsonl>
 
 - One command, no other required argument. Defaults: provider `gemini`, model `gemini-3.1-flash-lite`, `--repeats 3` (the handbook runs each hidden case three times), retrieval `auto` (the SQLite index if `data/index/beldesk.sqlite` exists, otherwise BM25, and the fallback is written into every result row).
 - Optional: `--repeats`, `--provider`, `--model`, `--retrieval`, `--summary <file>`, `--traces-dir <dir>`.
-- **Input.** The instructor's hidden format is not known to us. The command therefore accepts, per line: `id` (required), and the citizen input as `turns` (list of strings) or any one of `input`, `question`, `prompt`, `message` (single string, treated as one turn). `lang` is optional; if absent it is detected from the text with the same rule the demo uses, default `tr`. `expected` and `budget` are optional. Unknown fields are copied through under `task`.
+- **Input.** The instructor's hidden format is not known to us. The command therefore accepts, per line (UTF-8, a byte-order mark is accepted): `id` (required; string or integer, sanitised only for trace file names), and the citizen input as `turns` or `messages` (a list of strings or of chat objects `{"role": "user", "content": "..."}`; only `user` entries are used) or any one of `input`, `question`, `prompt`, `message`, `text`, `query`, `user`, `content` (single string, treated as one turn). `lang` is optional and accepted case-insensitively and by prefix (`TR`, `en-US`, `Turkish`, `English`). If absent or not recognised it is detected by a small function-word rule in the script (`detect_language`; capitalised words such as place names do not count; tie or no signal gives `tr`), and the row records `lang_source: "given" | "detected"`. `expected` and `budget` are optional; if either fails validation the task still runs ungraded (`task_success` and `budget_report` are `null`) and the row's `warnings` list says why. Unknown fields are copied through under `task`.
+- **Bad lines.** Invalid JSON, a missing or duplicate `id`, or no usable citizen input does not stop the command: the line becomes one error row (`id`, or `line_<n>` if no id is usable; `run` null; `error` set; other result fields `null`) and the other tasks run. Only a missing, unreadable or empty tasks file, a non-empty `--out` file or a missing key for `--provider gemini` stop the command before any task runs (exit code 2).
 - **Output.** One JSON object per task-run, appended and flushed as each finishes, so a crash keeps earlier rows:
 
 ```json
@@ -117,10 +125,12 @@ python -m scripts.run_hidden_tests --tasks <tasks.jsonl> --out <results.jsonl>
  "final_state": {"tickets": [], "ticket_drafts": []}, "stop_reason": "final",
  "steps": 2, "input_tokens": 3100, "output_tokens": 120, "cost_usd": 0.00096, "latency_s": 8.2,
  "task_success": null, "failed_checks": null, "budget_report": null,
- "retrieval": "db", "model": "gemini-3.1-flash-lite", "prompt_version": "v4", "git_commit": "", "error": null}
+ "provider_errors": 0, "lang_source": "detected", "retrieval": "db", "retrieval_fallback": null,
+ "model": "gemini-3.1-flash-lite", "prompt_version": "v4", "git_commit": "", "warnings": [], "error": null}
 ```
 
-  `task_success` is `null` when the task carries no `expected` (we do not grade what we cannot check). A provider failure after retries writes the row with `error` set and continues with the next task; the exit code is non-zero if any row has an error.
+  `task_success` is `null` when the task carries no valid `expected` (we do not grade what we cannot check). A provider failure after retries writes the row with `error` set and continues with the next task. A task-run that had `provider_errors > 0` and did not end every turn with stop reason `final` gets `error: "provider errors during run (<n>)"`. The exit code is non-zero if any row has an error.
+- `--retrieval auto` also falls back to BM25, with the reason in `retrieval_fallback`, when opening or querying the index raises an SQLite error or the local models fail to load.
 - The sandbox is reset before every task-run.
 - The command works without a key with `--provider scripted` (tasks that carry `scripted_outputs`) for the offline test.
 

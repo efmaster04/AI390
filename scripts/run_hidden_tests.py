@@ -2,9 +2,11 @@
 
     python -m scripts.run_hidden_tests --tasks <tasks.jsonl> --out <results.jsonl>
 
-Input, per line: "id" and the citizen input as "turns" (list of strings) or one of
-"input", "question", "prompt", "message" (one string, one turn). "lang", "expected" and "budget"
-are optional; other fields are copied to the output under "task". See docs/week6_run_command.md.
+Input, per line: "id" and the citizen input as "turns" or "messages" (list of strings or of
+{"role": "user", "content": ...} objects; other roles are ignored) or one of the single-string fields
+in TEXT_FIELDS (one turn). "lang", "expected" and "budget" are optional; other fields are copied to the
+output under "task". A bad line becomes an error row and the other tasks still run.
+See docs/week6_run_command.md.
 """
 import argparse
 from datetime import datetime, timezone
@@ -13,6 +15,7 @@ import json
 import os
 from pathlib import Path
 import re
+import sqlite3
 import sys
 
 from eval import agent_tasks
@@ -20,12 +23,83 @@ from eval.run_e2e import commit_hash
 from sandbox.fake_api import FakeMunicipalAPI
 from src.agent.loop import ROOT
 from src.baseline.providers import make_provider
-from src.rag.answer import _language
+from src.tools.lexical_retriever import LexicalRetriever
 
-TEXT_FIELDS = ("input", "question", "prompt", "message")
+TEXT_FIELDS = ("input", "question", "prompt", "message", "text", "query", "user", "content")
+LIST_FIELDS = ("turns", "messages")
 # Fields the runner reads; everything else is copied through under "task".
-KNOWN_FIELDS = {"id", "turns", *TEXT_FIELDS, "lang", "expected", "budget", "scripted_outputs", "schema_version"}
+KNOWN_FIELDS = {"id", *LIST_FIELDS, *TEXT_FIELDS, "lang", "expected", "budget", "scripted_outputs", "schema_version"}
 DEFAULT_DB = ROOT / "data/index/beldesk.sqlite"
+
+# Language detection when "lang" is absent: function and common words, Turkish also ASCII-folded.
+# Proper nouns (Merkez, Sokak, Yeşilvadi) are in neither list, so they cannot decide the language.
+EN_WORDS = set("""the a an is are was were be been i my me we our you your it its this that these there what when
+where which who whom how why can could would should will shall please to for of in into with from about and or
+but not no yes do does did don't have has had want need apply report broken out working thanks thank hello
+hi if any some all than then also just""".split())
+TR_WORDS = set("""ve veya bir bu şu su o ne neden nasıl nasil hangi nerede nereye kim kaç kac zaman için icin ile
+da de ki mi mı mu mü misiniz mısınız misin musunuz müsünüz var yok ben benim bana beni siz sizin size
+lütfen lutfen çok cok daha gibi ama fakat değil degil evet hayır hayir olarak olan oldu kadar sonra önce once
+merhaba nedir gün gun saat başvuru basvuru istiyorum kayıt kayit kaydı kaydi kaydımın kaydimin açar acar
+açın acin yanmıyor yanmiyor toplanıyor toplaniyor durumu onaylıyorum onayliyorum telefonumun hanesi""".split())
+TR_LETTERS = re.compile("[çğışöüÇĞİŞÖÜ]")
+
+
+def detect_language(text):
+    """Return "tr" or "en": word-list hits, plus one tr point per lowercase word with a Turkish letter.
+
+    Capitalised words are skipped for the letter rule (mostly place names). Tie or no signal gives "tr".
+    """
+    en = tr = 0
+    for word in re.findall(r"[^\W\d_]+(?:'[^\W\d_]+)?", text):
+        low = word.lower()
+        en += low in EN_WORDS
+        tr += low in TR_WORDS
+        tr += word[0].islower() and bool(TR_LETTERS.search(word))
+    return "en" if en > tr else "tr"
+
+
+def normalize_lang(value):
+    """Accept tr/en case-insensitively and by prefix (TR, en-US, Turkish, English); None if unknown."""
+    if not isinstance(value, str):
+        return None
+    low = value.strip().lower()
+    if low.startswith(("tr", "turk", "türk")):
+        return "tr"
+    if low.startswith("en"):
+        return "en"
+    return None
+
+
+def file_safe(task_id):
+    """A file-name form of the ID; a short hash keeps two IDs that sanitise alike apart."""
+    safe = re.sub(r"[^\w.-]", "_", task_id)[:80]
+    return safe if safe == task_id else f"{safe}-{hashlib.sha256(task_id.encode()).hexdigest()[:8]}"
+
+
+def citizen_turns(item):
+    """Return the citizen turns from a list field or a single-string field, or None."""
+    for field in LIST_FIELDS:
+        if field in item:
+            value = item[field]
+            if isinstance(value, str):
+                value = [value]
+            if not isinstance(value, list):
+                return None
+            turns = []
+            for entry in value:
+                if isinstance(entry, dict):
+                    if str(entry.get("role", "")).lower() != "user":
+                        continue
+                    entry = entry.get("content")
+                if not isinstance(entry, str) or not entry.strip():
+                    return None
+                turns.append(entry)
+            return turns or None
+    field = next((f for f in TEXT_FIELDS if f in item), None)
+    if field and isinstance(item[field], str) and item[field].strip():
+        return [item[field]]
+    return None
 
 
 def gradable(expected):
@@ -33,69 +107,75 @@ def gradable(expected):
     return isinstance(expected, dict) and {"tickets_created", "stop_reason"} <= expected.keys()
 
 
-def normalize(raw, number, config):
-    """Turn one input line into a runner task; raise ValueError naming the line on bad input."""
-    where = f"line {number}"
-    try:
-        item = json.loads(raw)
-    except json.JSONDecodeError as exc:
-        raise ValueError(f"{where}: not valid JSON ({exc.msg})") from None
-    if not isinstance(item, dict):
-        raise ValueError(f"{where}: expected a JSON object")
-    task_id = item.get("id")
-    if isinstance(task_id, int) and not isinstance(task_id, bool):
-        task_id = str(task_id)
-    if not isinstance(task_id, str) or not re.fullmatch(r"[\w.-]+", task_id):
-        raise ValueError(f"{where}: missing or invalid \"id\" (letters, digits, '_', '-', '.')")
-    where = f"line {number} (id {task_id})"
-    if "turns" in item:
-        turns = item["turns"]
-        if not isinstance(turns, list) or not turns or not all(isinstance(t, str) and t.strip() for t in turns):
-            raise ValueError(f"{where}: \"turns\" must be a nonempty list of nonempty strings")
-    else:
-        field = next((f for f in TEXT_FIELDS if f in item), None)
-        if field is None or not isinstance(item[field], str) or not item[field].strip():
-            raise ValueError(f"{where}: give the citizen input as \"turns\" or one of {list(TEXT_FIELDS)}")
-        turns = [item[field]]
-    lang = item.get("lang")
-    if lang is None:
-        lang = _language(" ".join(turns), None)
-    elif lang not in {"tr", "en"}:
-        raise ValueError(f"{where}: \"lang\" must be tr or en")
-    task = dict(id=task_id, lang=lang, turns=turns)
+def normalize(item, task_id, config):
+    """Turn one parsed input line into (task, passthrough); raise ValueError if it cannot run at all.
+
+    An invalid lang, expected or budget does not stop the task: it is recorded in task["warnings"].
+    """
+    turns = citizen_turns(item)
+    if turns is None:
+        raise ValueError(f"no usable citizen input; give \"turns\", \"messages\" or one of {list(TEXT_FIELDS)}")
+    warnings = []
+    lang = normalize_lang(item.get("lang"))
+    if lang is None and item.get("lang") is not None:
+        warnings.append(f"lang {item['lang']!r} not recognised; detected from the text")
+    task = dict(id=task_id, lang=lang or detect_language(" ".join(turns)), turns=turns,
+                lang_source="given" if lang else "detected", warnings=warnings)
     passthrough = {k: v for k, v in item.items() if k not in KNOWN_FIELDS}
-    if "expected" in item:
-        if gradable(item["expected"]):
-            task["expected"] = item["expected"]
-        else:
-            passthrough["expected"] = item["expected"]
-            print(f"warning: {where}: expected is not in the Beldesk task format; copied under task, not graded",
-                  file=sys.stderr)
-    for key in ("budget", "scripted_outputs", "schema_version"):
+    for key in ("expected", "budget", "scripted_outputs", "schema_version"):
         if key in item:
             task[key] = item[key]
-    try:
-        if "budget" in task:
-            agent_tasks.validate_budget(task, config)
-        agent_tasks.validate_task(task, config)
-    except ValueError as exc:
-        raise ValueError(f"{where}: {exc}") from None
+    problem = None
+    if "expected" in task and not gradable(task["expected"]):
+        problem = "expected is not in the Beldesk task format"
+    else:
+        try:
+            if "budget" in task:
+                agent_tasks.validate_budget(task, config)
+            agent_tasks.validate_task(task, config)
+        except ValueError as exc:
+            problem = str(exc)
+    if problem:
+        # Run the task anyway, ungraded and without a budget report; keep the given values visible.
+        for key in ("expected", "budget", "schema_version"):
+            if key in task:
+                passthrough[key] = task.pop(key)
+        warnings.append(f"not graded, no budget report: {problem}")
     return task, passthrough
 
 
 def load_hidden(path, config):
-    tasks = []
-    for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        if line.strip():
-            tasks.append((*normalize(line, number, config), number))
-    if not tasks:
+    """Return (tasks as (task, passthrough), bad lines as (id or line_<n>, message)), in file order."""
+    tasks, bad, seen = [], [], {}
+    for number, line in enumerate(path.read_bytes().decode("utf-8-sig").splitlines(), 1):
+        if not line.strip():
+            continue
+        where = f"line {number}"
+        try:
+            item = json.loads(line)
+        except json.JSONDecodeError as exc:
+            bad.append((f"line_{number}", f"{where}: not valid JSON ({exc.msg})"))
+            continue
+        if not isinstance(item, dict):
+            bad.append((f"line_{number}", f"{where}: expected a JSON object"))
+            continue
+        task_id = item.get("id")
+        if isinstance(task_id, int) and not isinstance(task_id, bool):
+            task_id = str(task_id)
+        if not isinstance(task_id, str) or not task_id.strip():
+            bad.append((f"line_{number}", f"{where}: missing or invalid \"id\""))
+            continue
+        if task_id in seen:
+            bad.append((task_id, f"{where}: duplicate id {task_id!r} (first on line {seen[task_id]})"))
+            continue
+        seen[task_id] = number
+        try:
+            tasks.append(normalize(item, task_id, config))
+        except ValueError as exc:
+            bad.append((task_id, f"{where} (id {task_id}): {exc}"))
+    if not tasks and not bad:
         raise ValueError(f"{path}: no tasks found")
-    seen = {}
-    for task, _, number in tasks:
-        if task["id"] in seen:
-            raise ValueError(f"line {number}: duplicate id {task['id']!r} (first on line {seen[task['id']]})")
-        seen[task["id"]] = number
-    return [(task, extra) for task, extra, _ in tasks]
+    return tasks, bad
 
 
 def resolve_retrieval(kind, db):
@@ -107,41 +187,71 @@ def resolve_retrieval(kind, db):
     return "bm25", f"auto: {agent_tasks.rel_path(db)} not found, used bm25"
 
 
+def open_retriever(kind, requested, fallback, db, meta, cache):
+    """Build the retriever; under --retrieval auto a broken index or local models fall back to BM25."""
+    if requested != "auto" or kind != "db":
+        return agent_tasks.build_retriever(kind, db, meta, cache), kind, fallback
+    try:
+        retriever = agent_tasks.build_retriever(kind, db, meta, cache)
+        retriever.search("su", k=1)  # a query proves the index is usable, not only present
+    except (sqlite3.Error, ImportError, OSError, RuntimeError) as exc:
+        reason = f"index unusable ({type(exc).__name__})"
+    else:
+        if not meta.get("model_fallback_reason"):
+            return retriever, kind, fallback
+        reason = meta["model_fallback_reason"]
+    meta.clear()
+    return LexicalRetriever(), "bm25", f"auto: {reason}, used bm25"
+
+
+def run_error(stops, provider_errors):
+    """Provider trouble that the loop may have reported as another stop reason (e.g. max_seconds)."""
+    if provider_errors and any(stop != "final" for stop in stops):
+        return f"provider errors during run ({provider_errors})"
+    return "provider_error" if "provider_error" in stops else None
+
+
 def hidden_row(task, extra, run, result, meta, error):
     trace, row = result["trace"], result["row"]
     tool_calls = [dict(turn=i, tool=s["tool"], args=s["args"], ok=(s["observation"] or {}).get("ok"),
                        error=((s["observation"] or {}).get("error") or {}).get("code"))
                   for i, turn in enumerate(trace["turns"], 1) for s in turn["steps"] if s["tool"] is not None]
     answers = [turn["answer"] for turn in trace["turns"]]
-    return dict(id=task["id"], run=run, lang=task["lang"], answer=answers[-1] if answers else None,
+    return dict(id=task["id"], run=run, lang=task["lang"], lang_source=task["lang_source"],
+                answer=answers[-1] if answers else None,
                 turn_answers=answers, tool_calls=tool_calls, final_state=result["final_state"],
                 stop_reason=row["stop_reason"], steps=row["steps"], input_tokens=row["input_tokens"],
                 output_tokens=row["output_tokens"], cost_usd=row["cost_usd"], latency_s=row["latency_s"],
                 task_success=row["task_success"], failed_checks=row["failed_checks"],
-                budget_report=result["budget_report"], **meta, error=error, task=extra)
+                budget_report=result["budget_report"], provider_errors=result["provider_errors"], **meta,
+                warnings=task["warnings"], error=error, task=extra)
 
 
-def error_row(task, extra, run, meta, error):
-    return dict(id=task["id"], run=run, lang=task["lang"], answer=None, turn_answers=[], tool_calls=[],
-                final_state=None, stop_reason=None, steps=None, input_tokens=None, output_tokens=None,
-                cost_usd=None, latency_s=None, task_success=None, failed_checks=None, budget_report=None,
-                **meta, error=error, task=extra)
+ROW_FIELDS = ("run", "lang", "lang_source", "answer", "turn_answers", "tool_calls", "final_state", "stop_reason",
+              "steps", "input_tokens", "output_tokens", "cost_usd", "latency_s", "task_success", "failed_checks",
+              "budget_report", "provider_errors")
+
+
+def error_row(task_id, error, meta, **known):
+    """A row for a task-run (or an input line) that produced no result: every unknown field is null."""
+    return dict(id=task_id, **{f: known.get(f) for f in ROW_FIELDS}, **meta, warnings=known.get("warnings"),
+                error=error, task=known.get("task"))
 
 
 def run(args):
     config = agent_tasks.load_config()
-    tasks = load_hidden(args.tasks, config)
+    tasks, bad = load_hidden(args.tasks, config)
     if args.out.exists() and args.out.stat().st_size:
         raise ValueError(f"{args.out} already has content; choose a new --out file")
+    provider = None if args.provider == "scripted" else make_provider(args.provider, args.model)
     retrieval, fallback = resolve_retrieval(args.retrieval, args.db)
+    retrieval_meta = {}
+    cache = (args.traces_dir or args.out.parent) / "retrieval_cache"
+    retriever, retrieval, fallback = open_retriever(retrieval, args.retrieval, fallback, args.db, retrieval_meta, cache)
     skip_git = os.getenv("BELDESK_NO_GIT") == "1"
     meta = dict(retrieval=retrieval, retrieval_fallback=fallback, provider=args.provider, model=args.model,
                 prompt_version=Path(config["prompt_path"]).stem,
                 git_commit=None if skip_git else commit_hash())
-    provider = None if args.provider == "scripted" else make_provider(args.provider, args.model)
-    retrieval_meta = {}
-    cache = (args.traces_dir or args.out.parent) / "retrieval_cache"
-    retriever = agent_tasks.build_retriever(retrieval, args.db, retrieval_meta, cache)
     price = agent_tasks.list_price(args.model)
     paced = agent_tasks.PacedProvider(provider, args.sleep if args.provider == "gemini" else 0, args.max_retries)
     api = FakeMunicipalAPI()
@@ -150,6 +260,14 @@ def run(args):
     args.out.parent.mkdir(parents=True, exist_ok=True)
     rows = []
     with args.out.open("a", encoding="utf-8") as out:
+        def write(row):
+            out.write(json.dumps(row, ensure_ascii=False) + "\n")
+            out.flush()
+            rows.append(row)
+
+        for task_id, message in bad:
+            print(f"error: {message}", file=sys.stderr)
+            write(error_row(task_id, message, meta))
         for run_number in range(1, args.repeats + 1):
             for task, extra in tasks:
                 paced.exhausted = False
@@ -157,21 +275,20 @@ def run(args):
                     result = agent_tasks.run_task(task, api=api, retriever=retriever, paced=paced,
                                                   provider=args.provider, price=price)
                 except Exception as exc:  # keep going: one broken task must not lose the other rows
-                    row = error_row(task, extra, run_number, meta, f"runner_error: {type(exc).__name__}")
-                else:
-                    stops = result["row"]["turn_stop_reasons"]
-                    error = "provider_error" if "provider_error" in stops else None
-                    row = hidden_row(task, extra, run_number, result, meta, error)
-                    if args.traces_dir:
-                        agent_tasks.write_json(args.traces_dir / f"{task['id']}.run{run_number}.json",
-                                               dict(**result["trace"], task=task, checks=result["checks"],
-                                                    state_diff=result["diff"], result=row))
-                out.write(json.dumps(row, ensure_ascii=False) + "\n")
-                out.flush()
-                rows.append(row)
+                    write(error_row(task["id"], f"runner_error: {type(exc).__name__}", meta, run=run_number,
+                                    lang=task["lang"], lang_source=task["lang_source"], turn_answers=[],
+                                    tool_calls=[], warnings=task["warnings"], task=extra))
+                    continue
+                error = run_error(result["row"]["turn_stop_reasons"], result["provider_errors"])
+                row = hidden_row(task, extra, run_number, result, meta, error)
+                if args.traces_dir:
+                    agent_tasks.write_json(args.traces_dir / f"{file_safe(task['id'])}.run{run_number}.json",
+                                           dict(**result["trace"], task=task, checks=result["checks"],
+                                                state_diff=result["diff"], result=row))
+                write(row)
     graded = [r for r in rows if r["task_success"] is not None]
-    summary = dict(schema="beldesk.hidden.v1", tasks=len(tasks), repeats=args.repeats, rows=len(rows),
-                   errors=sum(r["error"] is not None for r in rows), graded_rows=len(graded),
+    summary = dict(schema="beldesk.hidden.v1", tasks=len(tasks), bad_lines=len(bad), repeats=args.repeats,
+                   rows=len(rows), errors=sum(r["error"] is not None for r in rows), graded_rows=len(graded),
                    task_success=sum(r["task_success"] for r in graded) / len(graded) if graded else None,
                    tasks_sha256=hashlib.sha256(args.tasks.read_bytes()).hexdigest(), **meta,
                    retrieval_details=retrieval_meta or None, ended_at=datetime.now(timezone.utc).isoformat())
