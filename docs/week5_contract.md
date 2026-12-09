@@ -13,17 +13,20 @@ in something that can be shown running, with an offline fallback.
   run time (`mcp.types.LATEST_PROTOCOL_VERSION`, `2026-07-28` in 2.3.0) and printed by
   `python -m src.mcp_server --version`. Docs and reports quote that command, never a hand-typed date.
 - The server wraps the Week 4 registry (`src.tools.beldesk.build_registry`). It exposes the same five tools
-  with the same names, descriptions and input schemas, with one change in section 2.
+  with the same names. The write tool descriptions explain the forms in section 2.
 - One server process = one conversation = one in-memory sandbox (`FakeMunicipalAPI()`), reset on start.
   Retrieval: `LexicalRetriever()` by default, `--db <path>` selects `SqliteRetriever`.
 - Tool results keep the Week 4 envelope (`{"ok": true, "result": ...}` / `{"ok": false, "error": ...}`),
   returned as structured content and as the same JSON in a text block. A tool-level failure is a normal
   result with `ok: false` and `isError: true`, not a protocol error.
+  On modern MCP connections, the first call to a write tool that needs approval returns `InputRequiredResult`
+  in place of the result envelope.
 - Tool annotations: `search_documents`, `get_ticket_status`, `query_city_data` are `readOnlyHint: true`;
   the two ticket tools are `readOnlyHint: false`, `destructiveHint: false`, `openWorldHint: false`.
   Each tool also carries its risk tier (section 4) in `_meta` under `beldesk/risk_tier`.
 - Audit log: `--audit-log <path>` appends one JSON line per tool call: timestamp, tool, arguments,
-  `ok`, error code, and for writes the confirmation outcome. Contact digits are written as `"****"`.
+  `ok`, error code, and for writes the confirmation outcome. Contact digits are written as `"****"`,
+  including separated digits in free text. File errors go to stderr. The tool still returns its result.
 - No network access, no file writes other than the audit log, no environment variable that changes
   safety behaviour.
 
@@ -46,7 +49,9 @@ MCP the server asks the human directly:
   fallback in which the model can confirm on the citizen's behalf.
 - Only a draft created in this server process can be confirmed, and at most one draft is pending
   (Week 4 rule, unchanged).
-- `create_ticket_draft` shows the full draft fields and whether an existing draft would be replaced. Only an accepted form with `submit: true` saves or replaces the draft. The ticket requires its own approval.
+- `create_ticket_draft` opens a form with the values that will be saved. It says whether an existing draft
+  will be replaced. Only an accepted form with `submit: true` saves or replaces the draft. The ticket
+  requires its own approval.
 - On current MCP connections, each approval is bound to the tool, arguments and pending draft IDs. The server consumes the approval after a response.
 
 ## 3. Host demo (W5.2) and demo fallback
@@ -68,7 +73,7 @@ MCP the server asks the human directly:
 |---|---|---|
 | R0 | reads public text | none beyond input validation |
 | R1 | reads data about one person or one record | verification, lockout, no enumeration |
-| R2 | writes reversible state inside the sandbox | validation, single pending draft |
+| R2 | writes reversible state inside the sandbox | validation, single pending draft, MCP: human form |
 | R3 | writes state a human will act on | human confirmation outside the model |
 
 For each tool: tier, which trifecta legs it adds (private data, untrusted content, a way to send data out

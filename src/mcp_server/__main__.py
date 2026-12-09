@@ -1,9 +1,10 @@
 """Run the Beldesk server over standard input and output."""
 
 import argparse
+import sys
 from datetime import timedelta
 from time import monotonic
-from contextlib import nullcontext
+from contextlib import suppress
 from importlib.metadata import version
 from pathlib import Path
 
@@ -31,13 +32,23 @@ async def main():
     if args.db and not args.db.is_file():
         parser.error("--db must name an existing retrieval index")
     retriever = OfflineSqliteRetriever(args.db, log=False) if args.db else LexicalRetriever()
-    with (args.audit_log.open("a", encoding="utf-8") if args.audit_log else nullcontext()) as audit:
+    audit = None
+    if args.audit_log:
+        try:
+            audit = args.audit_log.open("a", encoding="utf-8")
+        except OSError:
+            print("Beldesk audit log could not be opened.", file=sys.stderr)
+    try:
         # Seed data is dated around DEFAULT_TIME; the clock advances from there so drafts really expire.
         started = monotonic()
         api = FakeMunicipalAPI(clock=lambda: DEFAULT_TIME + timedelta(seconds=monotonic() - started))
         server = BeldeskServer(api, retriever, audit).server
         async with stdio_server() as streams:
             await server.run(*streams, server.create_initialization_options())
+    finally:
+        if audit is not None:
+            with suppress(OSError):
+                audit.close()
 
 
 if __name__ == "__main__":
