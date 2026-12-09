@@ -135,7 +135,7 @@ We tested whether hardening would preserve task success. We used the same 18 tas
 
 ### Experiment 5: MCP write approval review
 
-The independent review found no path around either approval form. We addressed five findings. The preview now shows the normalized values saved. The audit log masks digits even when separated and a log file error leaves the tool result intact. Draft expiry also removes the sandbox row. Three new tests cover `request_state`. Test collection found 938 tests in 1.85 seconds.
+The independent review found no path around either approval form. We addressed five findings. The preview now shows the normalized values saved. The audit log masks digits even when separated and a log file error leaves the tool result intact. Draft expiry also removes the sandbox row. Three new tests cover `request_state`. The suite now has 938 tests.
 
 ## 5. Failure analysis
 
