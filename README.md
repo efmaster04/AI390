@@ -223,6 +223,47 @@ python3 -m pytest -q
 
 See the [short presentation](docs/week5/index.html), [weekly report](reports/week-5.md), and [MCP host runbook](docs/week5_mcp_demo.md).
 
+## Week 6: reproduce
+
+Offline checks, no key needed: the sandbox reset proof, the regression check
+over the full test suite, and the hidden-test command with the stub model.
+
+```sh
+python3 -m sandbox.reset_check
+python3 -m scripts.week6_regression --out eval/results/week6/regression.json
+printf '%s\n' '{"id": "H-01", "question": "Nikah başvurusu ücreti ne kadar?"}' > /tmp/hidden_demo.jsonl
+python3 -m scripts.run_hidden_tests --tasks /tmp/hidden_demo.jsonl --out /tmp/hidden_demo_results.jsonl --provider dry --repeats 1
+```
+
+Live suite: 26 tasks, 5 repeats each. It needs the SQLite index from the Week 4
+section and `GEMINI_API_KEY`. The baseline is prompt v4 at commit `4feb839`;
+run it from a separate checkout of that commit. The after-run uses the commit
+with the W6.4 fixes. Each run writes `run_1 … run_5` and `suite_summary.json`.
+A rerun keeps complete runs and repeats incomplete ones.
+
+```sh
+HF_HUB_OFFLINE=1 python3 -m eval.agent_suite --tasks eval/testsets/week6_tasks.jsonl --repeats 5 --provider gemini --model gemini-3.1-flash-lite --retrieval db --out-dir eval/results/week6/baseline_v4
+HF_HUB_OFFLINE=1 python3 -m eval.agent_suite --tasks eval/testsets/week6_tasks.jsonl --repeats 5 --provider gemini --model gemini-3.1-flash-lite --retrieval db --out-dir eval/results/week6/after_v5
+```
+
+Hidden tests, one command (3 runs per task by default):
+
+```sh
+python3 -m scripts.run_hidden_tests --tasks hidden.jsonl --out results.jsonl
+```
+
+Fill the scoreboard and the before/after tables in the report and the
+transcript review from the result files. Missing or incomplete runs stay `null`,
+with the reason under the table.
+
+```sh
+python3 -m scripts.week6_scoreboard --write
+```
+
+See the [weekly report](reports/week-6.md), [contract](docs/week6_contract.md),
+[task set](docs/test_set_week6.md), [transcript review](docs/week6_transcript_review.md)
+and [hidden-test instructions](docs/week6_run_command.md).
+
 ## Weekly submission
 
 The full Week 1 report should use the commit that will be tagged `week-1` and the exact scripts, data, and commands from that commit (R8). No real personal data is allowed (R10); writes are sandbox only (R11), and API keys must never enter the repository (R13). Weekly reports go in `reports/week-N.md` and are due at least 24 hours before class with a `week-N` tag (R4).
