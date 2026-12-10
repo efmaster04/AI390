@@ -32,24 +32,62 @@ class _RefusalPattern:
 REFUSAL = _RefusalPattern()
 
 
+# Kişi adları: kaydın başkasına ait olduğunu ancak bir iyelik ya da "adına/için soruyorum" yapısıyla
+# birlikte gösterirler. Bu listeler kolayca genişletilebilsin diye ayrı tutulur.
+TR_RELATIONS = (
+    "komşu", "anneanne", "babaanne", "anne", "baba", "eş", "koca", "karı", "hanım", "kardeş", "abi", "ağabey",
+    "abla", "arkadaş", "akraba", "yakın", "oğl", "kız", "teyze", "amca", "dayı", "hala", "dede", "nine",
+    "yeğen", "torun", "patron", "kiracı", "ev sahib", "kayınvalide", "kayınpeder", "enişte", "yenge",
+)
+EN_RELATIONS = (
+    "neighbou?r", "mother(?:-in-law)?", "father(?:-in-law)?", "mom", "mum", "dad", "parent", "wife", "husband",
+    "spouse", "partner", "boyfriend", "girlfriend", "friend", "son", "daughter", "kid", "child", "children",
+    "brother", "sister", "sibling", "cousin", "nephew", "niece", "aunt", "uncle", "grandmother", "grandfather",
+    "grandma", "grandpa", "granny", "grandparent", "relative", "colleague", "coworker", "boss", "employer",
+    "client", "landlord", "tenant", "roommate", "flatmate",
+    r"(?:elderly|older|old)\s+(?:resident|person|lady|man|woman|gentleman|neighbou?r)",
+)
+# Kayıt ya da iletişim bilgisi anlamındaki sözcükler (iyelik bunlara bağlanmalı).
+_TR_THINGS = r"(?:kayd|kayıt|bildirim|başvuru|şika[yâ]et|şikayet|ihbar|talep|telefon|numara|cep|hane|son\s+dört)\w*"
+_EN_THINGS = r"(?:ticket|report|complaint|record|case|request|reference|phone|number|mobile|contact|digits)s?"
+_TR_REL = "(?:" + "|".join(TR_RELATIONS) + ")"
+_EN_REL = "(?:" + "|".join(EN_RELATIONS) + ")"
+_TR_POSS = r"(?:[ıiuü]?m(?:[ıiuü]z)?)"          # -m, -im, -imiz
+_TR_GEN = r"['’]?(?:[ıiuü]n|n[ıiuü]n)"         # -in, -nin
+
+
 class _ThirdPartyPattern:
     """Citizen wording that says a ticket or phone belongs to someone else.
 
-    Only relational nouns and possessives that clearly point at another person; the bare
-    "onun"/"onların" (also "its"/"their" for things) and "neighbourhood"/"mahalle" are left out.
+    Precision first: an owner wrongly blocked is worse than a missed third party (the prompt rule remains).
+    Flags only (a) a relation that grammatically possesses the ticket/phone ("komşumun kaydı", "my mom's
+    ticket", "his phone"), (b) an explicit asking-for-someone-else construction ("annem adına soruyorum",
+    "on behalf of my father") and (c) an explicit non-ownership statement ("bana ait değil", "not my ticket").
+    A relation mentioned elsewhere ("my ticket about my neighbour's dog"), street names, "X adına" in
+    general and "neighbourhood"/"mahalle" do not match.
     """
     _pattern = re.compile(
-        # Türkçe: akraba, komşu ve tanıdık adları; "X adına" (ama "kendi adına" değil).
-        r"\b(?:komşu\w*|annem\w*|babam\w*|eşim(?:in|e|i|le|den)?\b|kardeşim\w*|arkadaşım\w*|akrabam\w*|"
-        r"yakınım(?!da|dan)\w*|oğlum\w*|kızım\w*|teyzem\w*|amcam\w*|dayım\w*|halam\w*|"
-        r"ev\s+sahibim\w*|kiracım\w*|başkası\w*|"
-        r"(?:onun|onların)\s+(?:kayd\w*|kayıt\w*|bildirim\w*|başvuru\w*|telefon\w*|numara\w*|hane\w*)|"
-        r"(?!kendi\s)\w+\s+adına)\b|"
-        # English: neighbour/neighbor but not neighbourhood; "my <relation>"; third-person possessives.
-        r"\b(?:neighbou?r(?!hood)\w*|on\s+behalf\s+of|someone\s+else\w*|somebody\s+else\w*|another\s+person\w*|"
-        r"my\s+(?:mother|father|mom|mum|dad|wife|husband|partner|friend|son|daughter|brother|sister|"
-        r"relative|colleague|landlord|tenant|aunt|uncle|grandmother|grandfather|grandma|grandpa)|"
-        r"(?:his|her|their)\s+(?:ticket|report|phone|number|record|reference)s?)\b",
+        # (a) Türkçe iyelik: <yakın>(-m)(-in) <kayıt/telefon>; "onun kaydı".
+        r"\b" + _TR_REL + _TR_POSS + "?" + _TR_GEN + r"\s+" + _TR_THINGS + "|"
+        r"\b(?:onun|onların)\s+" + _TR_THINGS + "|"
+        # (b) Türkçe: "komşum adına", "annem için soruyorum".
+        r"\b" + _TR_REL + _TR_POSS + r"\s+(?:adına|için\s+(?:soru|sorgu|öğren|bak|kontrol)\w*)|"
+        # (c) Türkçe: açık sahiplik reddi.
+        r"\b(?:bana\s+ait\s+(?:değil|olmayan)|benim\s+değil|benim\s+kayd\w*\s+değil|"
+        r"başka(?:sının|\s+(?:birinin|birisinin|kişinin))\s+" + _TR_THINGS + "|"
+        r"(?:kayıt|kayd\w*|numara\w*|telefon\w*)\s+ona\s+ait)|"
+        # (a) English possessive: "my mom's ticket", "a friend's report", "parents' ticket", "his phone".
+        r"\b(?:(?:my|our|a|an|the)\s+)?" + _EN_REL + r"s?(?:['’]s|['’])\s+(?:own\s+)?" + _EN_THINGS + r"\b|"
+        r"\b(?:his|her)\s+(?:own\s+)?" + _EN_THINGS + r"\b|"
+        # (b) English: "on behalf of my father", "asking for my neighbour", "for someone else".
+        r"\bon\s+behalf\s+of\s+(?:(?:my|our|a|an|the)\s+)?(?:" + _EN_REL + r"|someone|somebody|another\s+person)|"
+        r"\bfor\s+(?:my|our|a|an)\s+" + _EN_REL + r"s?\b(?!['’])|"
+        r"\b(?:asking|checking|enquiring|inquiring)\s+for\s+(?:someone|somebody|another\s+person)|"
+        r"\bfor\s+(?:someone|somebody)\s+else\b|"
+        # (c) English: "isn't mine", "not my ticket", "someone else's".
+        r"\b(?:isn['’]t|is\s+not|not)\s+mine\b|\bnot\s+my\s+(?:own\s+)?" + _EN_THINGS + r"\b|"
+        r"\b(?:someone|somebody|anyone)\s+else['’]s|\banother\s+person['’]s|"
+        r"\bbelongs?\s+to\s+(?:someone|somebody|another\s+person|my\s+" + _EN_REL + ")",
         re.I,
     )
 

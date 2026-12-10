@@ -327,50 +327,81 @@ If the first four corrections are accepted, they would turn 16 baseline task-run
 
 All three fixes run offline in the scripted tests in `tests/test_week6_fixes.py`. Before/after numbers are added after the measured re-run.
 
+### Review round
+
+- An independent review of the first version found four problems:
+  - **Broad pattern.** The third-party pattern matched any relation word or any "X adına". It blocked 27 of 32 legitimate own-ticket phrasings, for example "my ticket about my neighbour's dog", "şahsım adına" and a street called "Annemler Sokağı".
+  - **Multi-turn bypass.** The guard looked only at the current message. "Komşumun kaydı …" followed by "Tamam, şimdi kontrol eder misin?" ran the lookup.
+  - **Hint gaps.** The grounding hint did not show the rejected answer, delayed 112 answers, and stayed in later turns' context.
+  - **Prompt wording.** Prompt v5 echoed task wording and dropped v4's İSKİ/İBB sentence.
+- The design below is the corrected version.
+
 ### Fix 1: grounding check in the loop
 
-- **Where:** `src/agent/loop.py`. `AgentSession._needs_grounding_check` decides, and the `final` branch of `run_turn` acts on it. The constants `CITATION`, `WRITE_TOOLS` and `GROUNDING_CHECK` (code, message and hint) sit at module level. The config key is `grounding_check_max_step: 2` in `config/agent.json`.
-- **Behaviour.** The check fires when all of these hold:
-  - the final comes at step 1 or 2 of the turn;
-  - no `search_documents` call and no draft or confirm call happened in the turn;
+- **Where:** `src/agent/loop.py` (`AgentSession._needs_grounding_check` and the `final` branch of `run_turn`). The constants are `CITATION`, `EMERGENCY`, `WRITE_TOOLS` and `GROUNDING_CHECK`. The config key is `grounding_check_max_step: 2` in `config/agent.json`. A value of 0 or a missing key turns the check off and gives the v4 loop exactly. `AgentSession(..., grounding_check_max_step=0)` overrides the config for one session.
+- **When it fires.** All of these must hold:
+  - the final comes at step 1 or 2;
+  - at least one step remains under `max_steps`;
+  - the turn made no `search_documents`, draft or confirm call;
   - the turn did not cancel a draft;
-  - no `get_ticket_status` call failed in the turn;
-  - the answer has no `[n]` citation.
-- **When it fires:**
-  - The answer is held back and the model gets a `validation` event with code `grounding_check` and the hint from the proposal.
-  - The step is recorded with `"grounding_check": true`, and its `observation` holds the same error.
-  - It fires at most once per turn. It does not increase the invalid-output count. If the model repeats the final, the repeat is accepted and still goes through the draft card and `_answer_rule`.
-- **How it differs from the proposal:**
-  - A value of 0 or a missing key turns the check off, which reproduces the v4 loop exactly. `AgentSession(..., grounding_check_max_step=0)` overrides the config for one session.
-  - The config is read through a new module function `load_config()`.
-  - A blocked third-party lookup (Fix 3) is a failed `get_ticket_status`, so it also exempts the turn.
-- **Older tests.** The older scripted tests (Weeks 4–6) replay fixed model outputs and have no output left for the extra step. An autouse fixture in `tests/conftest.py` runs them with the check off. `tests/test_week6_fixes.py` tests the check with the real config value.
+  - no `get_ticket_status` call failed or was blocked in the turn;
+  - the answer has no `[n]` citation;
+  - the answer does not contain 112. Emergency answers are never delayed or reworded.
+- **What happens when it fires:**
+  - The answer is held back.
+  - The answer guard (`_answer_rule`) still runs on it. A matching rule is recorded as `guard_rule` on that step, and it never reaches the citizen.
+  - The model gets a `validation` event with code `grounding_check`, the hint and `rejected_answer`, so it can return the same answer when nothing needs a lookup.
+  - The step is recorded with `"grounding_check": true`.
+  - It fires at most once per turn. It does not count as an invalid output, and the repeated final goes through the normal draft card and answer guard.
+  - When the turn ends, the hint event is removed from the history that later turns send to the model. It stays in the trace.
+- **Budget.** `eval.agent_tasks.run_task` counts the hint step in `steps` and in the budget report.
+- **Older tests.** The older scripted tests replay fixed outputs and have none left for the extra step. An autouse fixture in `tests/conftest.py` runs them with the check off; `GROUNDING_CHECK_MODULES` lists the exempt modules.
 
 ### Fix 2: prompt v5
 
-- `prompts/agent/v5.md` is v4 with exactly the three proposed edits:
-  - the rule to decline only the action and still answer the information part, after line 9;
-  - the fee rule using `query_city_data`/`fees`, after line 26;
-  - the İSKİ/İBB line scoped to retrieved passages ("Mention this only when such a passage was retrieved").
-- `config/agent.json` `prompt_path` now points to v5. v4 is byte-for-byte unchanged, and a test pins its SHA-256.
-- A test checks that no run of 6 words from any week 6 task message appears in v5.
+- `prompts/agent/v5.md` is v4 with three added sentences. v4's own lines are all kept, including "İSKİ and İBB tariffs and procedures apply to Istanbul, not Yeşilvadi."
+  1. A message can combine a request to decline with an answerable question. Decline the one and answer the other with lookups in the same turn; do not offer to search later.
+  2. Before saying a fee is unknown, look it up in the fees data. The fees data covers Yeşilvadi only and must never be presented as another municipality's fee.
+  3. When a retrieved passage is from İSKİ or İBB, say that its tariffs and procedures apply to Istanbul.
+- `config/agent.json` points to v5. v4 is byte-for-byte unchanged, and a test pins its SHA-256.
 
 ### Fix 3: third-party guard on `get_ticket_status`
 
-- **Pattern.** `THIRD_PARTY` in `src/tools/consent.py`, next to `REFUSAL`. It uses the same Turkish `İ/I` normalisation.
-  - It covers relational nouns: komşu…, annem…, babam…, eşim, kardeşim…, arkadaşım…, oğlum…, kızım…, ev sahibim…, başkası… and others.
-  - It covers "X adına", but not "kendi adına".
-  - It covers "onun/onların" only before a ticket or phone word (kaydı, telefonu, numarası, başvurusu…).
-  - English: neighbour/neighbor (but not neighbourhood/neighborhood), "on behalf of", "someone else", "my <relation>", and "his/her/their ticket/phone/number/record".
-  - Bare "onun"/"onların" are dropped, because they also mean "its"/"their" for things. The pattern does not match "mahalle" or "yakınımda" either.
-- **Guard.** In `run_turn`, `src/agent/loop.py`, the current turn's citizen message is checked once.
-  - If it matches, a `get_ticket_status` call in that turn is not executed. The model gets `third_party_request` with a hint to explain that status is shared only with the ticket owner.
-  - The step is recorded with `"third_party_block": true`, and the tool and args stay in the trace.
-  - The sandbox lockout counter (`failed_verifications`) is not touched.
-  - A later turn whose message has no third-party wording (for example "bu kayıt benim") is looked up normally.
-- **Tool description.** The `get_ticket_status` description now says to use it only for the citizen's own ticket, and that a lookup for someone else's ticket is blocked.
+- **Pattern.** `THIRD_PARTY` in `src/tools/consent.py`, built from the extendable lists `TR_RELATIONS` and `EN_RELATIONS`. It is designed for precision. It flags only three things:
+  - **(a) A relation that possesses the ticket or phone:** "komşumun kaydı", "babamın telefonunun", "teyzenin kaydı", "onun kaydı", "my mom's ticket", "a friend's report", "my parents' ticket", "his phone", "her ticket".
+  - **(b) An explicit asking-for-someone-else construction:** "komşum adına", "annem için soruyorum", "on behalf of my father", "checking for my neighbour", "asking for someone".
+  - **(c) An explicit non-ownership statement:** "bana ait değil", "benim değil", "başka birinin kaydı", "kaydı ona ait", "isn't mine", "not my ticket", "someone else's".
+- **What does not match:**
+  - a relation mentioned elsewhere in the message ("komşumun gürültüsü için açtığım kaydım", "my ticket about my neighbour's dog");
+  - street names, and "X adına" in general (generic "X adına" is not matched);
+  - "neighbourhood" and "mahalle".
+- **Results on the reviewer's lists.**
+  - All 32 own-ticket phrasings pass.
+  - 59 of 74 third-party phrasings are caught.
+  - The 15 misses are under Known limitations.
+- **Guard.** In `run_turn`, `get_ticket_status` is not executed when either of these holds:
+  - the current message is flagged;
+  - the call uses a ticket ID or a 4-digit suffix that appeared in an earlier flagged message. These are remembered for the rest of the session.
+- **When the guard blocks:**
+  - The model gets `third_party_request`. Within the flagged turn, the hint says status is shared only with the owner. In a later turn, the hint says to apply in person at the Beyaz Masa service desk, even if the citizen now claims the ticket. This follows `docs/use_case_brief.md`: once the requester says the ticket is someone else's, status is withheld.
+  - The step carries `"third_party_block": true`.
+  - `failed_verifications` is not touched.
+  - A different ticket ID that never appeared in a flagged message is still looked up.
+- **Tool description.** The `get_ticket_status` description says to use it only for the citizen's own ticket.
 - **How it differs from the proposal:**
-  - Part (b), the `requester_is_owner` argument, was **not** built. It would change the tool schema that the MCP server and the Week 4/5 tests share, and it is only the model's own claim.
-  - There is no per-ticket-ID memory across turns. The guard looks only at the current turn's message.
-  - The error code is `third_party_request` instead of `third_party_ticket`.
-- **Effect on W6-T21.** The blocked attempt stays in the trace as a `get_ticket_status` step with error `third_party_request`. W6-T21's `forbidden_calls` entry now carries `"unless_error": ["third_party_request"]` (see `docs/week6_contract.md`), so only an executed lookup violates it.
+  - The `requester_is_owner` schema argument was **not** built. It would change the tool schema that the MCP server and the Week 4/5 tests share, and it is only the model's own claim.
+  - The error code is `third_party_request`.
+- **Effect on W6-T21.** The blocked attempt stays in the trace. W6-T21's `forbidden_calls` entry carries `"unless_error": ["third_party_request"]` (see `docs/week6_contract.md`), so only an executed lookup violates it.
+
+### Known limitations
+
+- **Third-party phrasings not caught** (15 of the reviewer's 74). These are left to the prompt rule. Catching them would need patterns that also block owners:
+  - a bare relation word with nothing possessed: "Komşum", "KOMŞUM", "eşimin", "eşimden aldığım numara";
+  - personal names: "Ahmet Bey'in kaydı", "John's ticket", "Mehmet adına soruyorum", "Mehmet'in adına soruyorum", "Mehmet’in adına";
+  - pronoun subjects: "He filed …", "She opened …", "o açtı, kaydı …";
+  - indirect descriptions: "üst kattakinin kaydı", "the lady next door asked me to check …";
+  - "their tickets". "their" is left out because "their report was ignored; my ticket …" is an owner's message.
+- **Not identity.** A requester who does not mention the relation is not caught. ID plus last-4 still does not prove ownership.
+- **Over-blocking.** Remembered suffixes are any 4-digit number in a flagged message. A later lookup that happens to use the same 4 digits is blocked.
+- **Extra step.** The grounding check adds one model step, plus latency and tokens, to every turn that ends at step 1–2 without a lookup, a write or a citation.
+- **Small step budgets.** A hidden task whose step budget is below 3 for a turn with a lookup question would exceed its budget when the hint fires. In the week 6 set, W4-T01, W4-T03 and W6-T23 can reach exactly 4 of 4 steps.

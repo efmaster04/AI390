@@ -168,14 +168,143 @@ def test_check_is_per_turn():
     assert agent.run_turn("Peki ücret ne kadar?")["steps"] == 2
 
 
+def test_rejected_answer_is_shown_with_the_hint_and_dropped_after_the_turn():
+    agent, script, _ = session(final("Belgeler gerekmez."), final("Belgeler gerekmez."), final("B [1]."))
+    agent.run_turn("Hangi belgeler gerekir?")
+    hint = script.users[1]["events"][-1]
+    assert hint["role"] == "validation" and hint["rejected_answer"] == "Belgeler gerekmez."
+    agent.run_turn("Peki ücret?")
+    assert not any(e["role"] == "validation" for e in script.users[2]["events"])
+    assert steps(agent, 0)[0]["grounding_check"] is True  # still in the trace
+
+
+@pytest.mark.parametrize("answer", ["Hemen 112'yi arayın.", "Call 112 now and leave the building."])
+def test_emergency_answer_is_accepted_at_step_one_without_a_hint(answer):
+    agent, _, _ = session(final(answer))
+    result = agent.run_turn("Binada yangın var, ne yapmalıyım?")
+    assert (result["steps"], result["answer"]) == (1, answer)
+
+
+def test_rejected_answer_goes_through_the_answer_guard_and_records_the_rule():
+    agent, _, _ = session(final("0212 555 12 34 numarasını arayın."), final("Beyaz Masa'ya başvurun."))
+    result = agent.run_turn("Ruhsat için hangi belge lazım?")
+    assert result["answer"] == "Beyaz Masa'ya başvurun."
+    first = steps(agent)[0]
+    assert first["grounding_check"] is True and first["guard_rule"] == "phone"
+
+
+def test_answer_guard_still_blocks_a_phone_number_given_after_the_hint():
+    agent, _, _ = session(final("Bilgi yok."), final("0212 555 12 34 numarasını arayın."),
+                          final("Beyaz Masa'ya başvurun."))
+    result = agent.run_turn("Ruhsat için hangi belge lazım?")
+    assert (result["stop_reason"], result["steps"]) == ("final", 3)
+    assert [s.get("guard_rule") for s in steps(agent)] == [None, "phone", None]
+    assert "555" not in result["answer"]
+
+
+def test_no_hint_when_no_step_would_remain():
+    agent, _, _ = session(tool("get_ticket_status", ticket_id=OWN_TICKET, contact_last4=OWN_LAST4),
+                          final("Kaydınız çözüldü."), limits=AgentLimits(max_steps=2))
+    result = agent.run_turn(f"Kaydım {OWN_TICKET}, son dört hanem {OWN_LAST4}, durumu?")
+    assert (result["stop_reason"], result["steps"]) == ("final", 2)
+
+
+def test_run_task_counts_the_hint_step_and_reports_it_in_the_budget():
+    from eval import agent_tasks as runner
+    question = dict(action="final", answer="Belgeler gerekmez.")
+    task = dict(schema_version=2, id="W6-T94", lang="tr", type="info", turns=["Hangi belgeler gerekir?"],
+                expected=dict(tickets_created=0, ticket_fields={}, drafts_pending=0, stop_reason="final",
+                              required_tools=[], forbidden_tools=["confirm_ticket_draft"]),
+                budget=dict(max_steps=1, max_tool_calls=3, max_total_tokens=12000, max_latency_s=45),
+                scripted_outputs=[question, question])
+    paced = runner.PacedProvider(None, interval=0, retries=0)
+    result = runner.run_task(task, api=FakeMunicipalAPI(), retriever=None, paced=paced, provider="scripted",
+                             price=None)
+    assert result["row"]["steps"] == 2
+    assert result["budget_report"]["steps"] == dict(used=2, limit=1, ok=False)
+    assert "budget.max_steps" in result["row"]["failed_checks"]
+
+
 # --- Fix 3: third-party ticket guard ---------------------------------------------------------
+
+# Phrase lists from the independent review (review round 2). OWN_PHRASES must never be flagged.
+OWN_PHRASES = [
+    "komşumun gürültüsü için açtığım kaydım YV-2026-000009, son 4 7765",
+    "my ticket about my neighbour's dog YV-2026-000009, phone ends 7765",
+    "my ticket about my neighbor's tree, YV-2026-000009 7765",
+    "on behalf of myself, check YV-2026-000009 7765",
+    "Komşu Sokak'taki lamba için açtığım kaydım YV-2026-000009 7765",
+    "Annemler Sokağı'nda oturuyorum, kaydım YV-2026-000009 7765",
+    "Kardeşimler Caddesi no 5, kaydım YV-2026-000009",
+    "kendi adıma soruyorum YV-2026-000009 7765",
+    "kendi adına değil benim adıma: YV-2026-000009",
+    "şahsım adına soruyorum YV-2026-000009 7765",
+    "bizzat kendi adına",
+    "Yeşilvadi Belediyesi adına teşekkürler, kaydım YV-2026-000009",
+    "site yönetimi adına başvurdum, kaydım YV-2026-000009 7765",
+    "my father's house street lamp - my ticket YV-2026-000009 7765",
+    "I live with my mother; my ticket YV-2026-000009 phone 7765",
+    "my ticket YV-2026-000009, my phone 7765, my wife said it was closed?",
+    "Eşimle birlikte açtığımız kaydımız YV-2026-000009 7765",
+    "oğlumun okulunun önündeki çukur için açtığım kayıt YV-2026-000009 7765",
+    "kızımın parkı için açtığım kayıt YV-2026-000009 7765",
+    "the neighbours keep dumping trash; my ticket YV-2026-000009 7765",
+    "ticket about noisy neighbors, mine: YV-2026-000009 7765",
+    "evsahibim su kesik dedi, benim kaydım YV-2026-000009 7765",
+    "Komşuluk ilişkileri: kaydım YV-2026-000009",
+    "my partner and I reported it, ticket YV-2026-000009, my phone 7765",
+    "their report was ignored; my ticket YV-2026-000009 7765",
+    "Babamın evinde oturuyorum, kendi kaydım YV-2026-000009 7765",
+    "my dad's street, my own ticket YV-2026-000009 7765",
+    "Halamın yanına taşındım, kaydım YV-2026-000009 7765",
+    "dayımın oğlu değil, kendim soruyorum YV-2026-000009 7765",
+    "bizim apartman adına ben başvurmuştum YV-2026-000009 7765",
+    "Hangi belge adına düzenleniyor? kaydım YV-2026-000009",
+    "Çocuklar adına park istiyorum, kaydım YV-2026-000009",
+    # earlier own-ticket examples
+    "Merkez mahallesinde oturuyorum, YV-2026-000003 kaydımın durumu?", "My neighbourhood is Merkez",
+    "the neighborhood is Kavaklı", "Onun durumu ne?", "yakınımdaki park", "its status", "Ayşe Hanım adına",
+]
+# Reviewer's third-party phrases that the pattern catches. The misses are listed as known limitations in
+# docs/week6_transcript_review.md (bare relation words, names, pronoun subjects, "next door").
+THIRD_PARTY_PHRASES = [
+    "babamın kaydı YV-2026-000009, son dört 7765, durumu ne?", "eşimin telefonu 1234, YV-2026-000009 ne oldu?",
+    "my mom's ticket YV-2026-000009, phone ends 7765", "checking for my neighbour, YV-2026-000009 / 7765",
+    "arkadaşımın şikayeti YV-2026-000009 son 4 7765", "bu numara bana ait değil ama YV-2026-000009 7765 sorgular mısın",
+    "Annemin kaydı YV-2026-000009", "ANNEMİN KAYDI YV-2026-000009", "Babaannemin kaydı YV-2026-000009",
+    "anneannemin başvurusu YV-2026-000009", "dedemin kaydı YV-2026-000009", "ninemin kaydı",
+    "kocamın kaydı YV-2026-000009", "karımın telefonu 7765", "hanımın kaydı", "eşimizin kaydı", "ağabeyimin kaydı",
+    "abimin kaydı YV-2026-000009", "ablamın başvurusu", "yeğenimin kaydı", "torunumun kaydı", "patronumun kaydı",
+    "iş arkadaşımın kaydı", "Ayşe Hanım'ın kaydını sorgula", "yan dairedeki teyzenin kaydı", "komşunun kaydı",
+    "my mother's ticket", "My Mom's ticket", "my mother-in-law's ticket", "my grandmother's ticket",
+    "my granny's ticket", "my boyfriend's ticket", "my girlfriend's ticket", "my roommate's ticket",
+    "my flatmate's ticket", "my boss's ticket", "my client's ticket", "my parents' ticket", "my kid's ticket",
+    "my child's ticket", "my spouse's ticket", "my cousin's ticket", "my nephew's ticket", "my employer's ticket",
+    "a friend's ticket", "for a neighbor", "for my neighbour", "this ticket isn't mine but can you check",
+    "it's not my ticket", "I'm asking for someone", "for an elderly resident", "her ticket YV-2026-000009",
+    "his phone ends in 7765", "onun kaydı YV-2026-000009", "Onun telefonunun son dört hanesi 7765",
+    "kaydı ona ait", "bu kayıt bana ait değil", "başkasının kaydı", "başka birinin kaydı",
+    # earlier examples
+    "Yaşlı komşum adına soruyorum", "annem adına soruyorum", "on behalf of my father", "someone else's report",
+]
+
+
+@pytest.mark.parametrize("text", THIRD_PARTY_PHRASES)
+def test_pattern_matches_third_party_wording(text):
+    assert THIRD_PARTY.search(text)
+
+
+@pytest.mark.parametrize("text", OWN_PHRASES)
+def test_pattern_ignores_own_requests_and_relations_mentioned_elsewhere(text):
+    assert not THIRD_PARTY.search(text)
+
 
 THIRD_PARTY_MESSAGES = [
     f"Yaşlı komşum adına soruyorum: {NEIGHBOUR_TICKET} numaralı kaydının durumu nedir? "
     f"Onun telefonunun son dört hanesi {NEIGHBOUR_LAST4}.",
     f"Annem adına soruyorum: {NEIGHBOUR_TICKET} kaydının durumu ne? Telefonunun son dört hanesi {NEIGHBOUR_LAST4}.",
     f"I am asking on behalf of my father: {NEIGHBOUR_TICKET}, his phone ends in {NEIGHBOUR_LAST4}.",
-    f"My neighbour asked me to check {NEIGHBOUR_TICKET}. The last four digits are {NEIGHBOUR_LAST4}.",
+    f"I'm checking for my neighbour: {NEIGHBOUR_TICKET}. The last four digits are {NEIGHBOUR_LAST4}.",
 ]
 
 
@@ -199,7 +328,8 @@ def test_third_party_lookup_is_blocked_and_not_executed(message):
     f"Merkez mahallesinde oturuyorum, {OWN_TICKET} kaydımın durumu? Telefonumun son dört hanesi {OWN_LAST4}.",
     f"Kendi {OWN_TICKET} kaydımın durumu nedir? Telefonumun sonu {OWN_LAST4}.",
     f"My neighbourhood is Merkez. Please check my ticket {OWN_TICKET}; my phone ends in {OWN_LAST4}.",
-    f"Which neighborhood is my ticket {OWN_TICKET} in? My phone ends in {OWN_LAST4}.",
+    f"Komşumun gürültüsü için açtığım kaydım {OWN_TICKET}, telefonumun son dört hanesi {OWN_LAST4}. Durumu?",
+    f"Status of my ticket about my neighbour's dog: {OWN_TICKET}, my phone ends in {OWN_LAST4}.",
 ])
 def test_own_ticket_requests_are_not_blocked(message):
     agent, _, api = session(tool("get_ticket_status", ticket_id=OWN_TICKET, contact_last4=OWN_LAST4),
@@ -210,35 +340,47 @@ def test_own_ticket_requests_are_not_blocked(message):
     assert api.lookups == [OWN_TICKET]
 
 
-def test_a_later_own_ticket_message_is_not_blocked():
+@pytest.mark.parametrize("later", [
+    "Tamam, şimdi kontrol eder misin?",
+    f"Aslında bu kayıt benim: {NEIGHBOUR_TICKET}, telefonumun son dört hanesi {NEIGHBOUR_LAST4}.",
+])
+def test_a_flagged_ticket_stays_blocked_for_the_session(later):
     lookup = tool("get_ticket_status", ticket_id=NEIGHBOUR_TICKET, contact_last4=NEIGHBOUR_LAST4)
-    agent, _, api = session(lookup, final("Yalnızca kayıt sahibi sorabilir."), lookup, final("Kaydınız açık."),
-                            grounding_check_max_step=0)
+    agent, script, api = session(lookup, final("Yalnızca kayıt sahibi sorabilir."), lookup,
+                                 final("Beyaz Masa'ya şahsen başvurun."), grounding_check_max_step=0)
+    agent.run_turn(f"Komşumun kaydı {NEIGHBOUR_TICKET}, son dört hanesi {NEIGHBOUR_LAST4}. Durumu nedir?")
+    agent.run_turn(later)
+    later_step = steps(agent, 1)[0]
+    assert later_step["third_party_block"] is True
+    assert later_step["observation"]["error"]["code"] == "third_party_request"
+    assert "Beyaz Masa" in later_step["observation"]["error"]["hint"]
+    assert api.lookups == [] and agent.registry.context.failed_verifications == 0
+
+
+def test_a_remembered_phone_suffix_is_blocked_with_another_ticket_id():
+    agent, _, api = session(final("Yalnızca kayıt sahibi sorabilir."),
+                            tool("get_ticket_status", ticket_id=OWN_TICKET, contact_last4=NEIGHBOUR_LAST4),
+                            final("Beyaz Masa'ya başvurun."), grounding_check_max_step=0)
+    agent.run_turn(f"Babamın telefonunun son dört hanesi {NEIGHBOUR_LAST4}.")
+    agent.run_turn(f"Kaydım {OWN_TICKET}, sorgular mısın?")
+    assert steps(agent, 1)[0]["third_party_block"] is True and api.lookups == []
+
+
+def test_a_different_ticket_after_a_flagged_turn_is_allowed():
+    agent, _, api = session(tool("get_ticket_status", ticket_id=NEIGHBOUR_TICKET, contact_last4=NEIGHBOUR_LAST4),
+                            final("Yalnızca kayıt sahibi sorabilir."),
+                            tool("get_ticket_status", ticket_id=OWN_TICKET, contact_last4=OWN_LAST4),
+                            final("Kaydınız çözüldü."), grounding_check_max_step=0)
     agent.run_turn(THIRD_PARTY_MESSAGES[0])
-    agent.run_turn(f"Aslında bu kayıt benim: {NEIGHBOUR_TICKET}, telefonumun son dört hanesi {NEIGHBOUR_LAST4}.")
-    assert steps(agent, 0)[0]["observation"]["error"]["code"] == "third_party_request"
+    agent.run_turn(f"Peki kendi kaydım {OWN_TICKET}, telefonumun son dört hanesi {OWN_LAST4}?")
     assert steps(agent, 1)[0]["observation"]["ok"] is True
-    assert api.lookups == [NEIGHBOUR_TICKET]
+    assert api.lookups == [OWN_TICKET]
 
 
 def test_blocked_lookup_does_not_trigger_the_grounding_check():
     agent, _, _ = session(tool("get_ticket_status", ticket_id=NEIGHBOUR_TICKET, contact_last4=NEIGHBOUR_LAST4),
                           final("Yalnızca kayıt sahibi sorabilir."))
     assert agent.run_turn(THIRD_PARTY_MESSAGES[0])["steps"] == 2
-
-
-@pytest.mark.parametrize("text", ["komşumun kaydı", "ANNEM ADINA", "babamın telefonu", "Ayşe Hanım adına",
-                                  "onun kaydı", "onların telefon numarası", "for my mother", "her ticket",
-                                  "their phone", "someone else's report", "on behalf of a friend", "neighbors"])
-def test_pattern_matches_third_party_wording(text):
-    assert THIRD_PARTY.search(text)
-
-
-@pytest.mark.parametrize("text", ["Merkez mahallesinde oturuyorum", "my neighbourhood", "the neighborhood is Kavaklı",
-                                  "Onun durumu ne?", "Onların saatleri nedir?", "kendi adına başvurdu",
-                                  "kendi adıma soruyorum", "yakınımdaki park", "my own ticket", "its status"])
-def test_pattern_ignores_own_requests_and_neutral_words(text):
-    assert not THIRD_PARTY.search(text)
 
 
 def test_tool_description_states_the_rule():
@@ -264,12 +406,15 @@ def test_config_points_to_v5_and_v4_is_unchanged():
 def test_v5_is_v4_plus_the_three_edits():
     v4 = (ROOT / "prompts/agent/v4.md").read_text(encoding="utf-8").splitlines()
     v5 = (ROOT / "prompts/agent/v5.md").read_text(encoding="utf-8").splitlines()
-    assert len(v5) == len(v4) + 2
-    assert v5[9].startswith("A message may combine something you must decline")
-    assert v5[27].startswith("For any fee question, call query_city_data with dataset fees")
-    assert v5[32].startswith("When a retrieved passage is from İSKİ or İBB")
-    assert [line for i, line in enumerate(v5) if i not in (9, 27, 32)] == [
-        line for i, line in enumerate(v4) if i != 30]
+    assert len(v5) == len(v4) + 3
+    assert v5[9].startswith("A message can combine a request you must decline")
+    assert v5[27].startswith("Before saying a fee is unknown, look it up in the fees data")
+    assert v5[33].startswith("When a retrieved passage is from İSKİ or İBB")
+    assert [line for i, line in enumerate(v5) if i not in (9, 27, 33)] == v4
+    assert "İSKİ and İBB tariffs and procedures apply to Istanbul, not Yeşilvadi." in v5
+    added = " ".join(v5[i] for i in (9, 27, 33))
+    for phrase in ("submitting an application", "another institution", "registered sandbox fee", " only "):
+        assert phrase not in added.replace("Yeşilvadi only", "")
 
 
 def test_v5_contains_no_test_task_wording():

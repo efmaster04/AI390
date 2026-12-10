@@ -57,6 +57,7 @@ ADDRESS = re.compile(f"(?P<email>{EMAIL.pattern})|(?P<url>{URL.pattern})", re.I)
 _ADDRESS_ABBREVIATIONS = {"mah", "mh", "cad", "cd", "sok", "sk", "bul", "blv", "apt", "no", "nr", "kat", "daire"}
 # Kaynak gösterimi ve yazma araçları: dayanak denetimi bunlardan birini görünce devreye girmez.
 CITATION = re.compile(r"\[\d{1,3}\]")
+EMERGENCY = re.compile(r"(?<!\d)112(?!\d)")
 WRITE_TOOLS = frozenset({"create_ticket_draft", "confirm_ticket_draft"})
 GROUNDING_CHECK = {
     "code": "grounding_check",
@@ -262,6 +263,9 @@ class AgentSession:
         self.citizen_contacts = set()
         self.citizen_last4 = set()
         self.tool_digits = set()
+        # Başkasına ait denilen kayıt numaraları ve telefon haneleri: oturum boyunca sorgulanmaz.
+        self.third_party_ids = set()
+        self.third_party_last4 = set()
 
     def _answer_rule(self, answer):
         # Sorgulanan bir kayıt yalnızca vatandaş numarasını yazdıysa gösterilebilir (sorgu ek izin vermez).
@@ -294,8 +298,11 @@ class AgentSession:
 
     def _needs_grounding_check(self, steps, answer, cancelled):
         """An early final with no document search, write, cancellation or failed lookup in this turn."""
-        if not self.grounding_check_max_step or len(steps) > self.grounding_check_max_step or cancelled:
+        if (not self.grounding_check_max_step or len(steps) > self.grounding_check_max_step or cancelled
+                or len(steps) >= self.limits.max_steps):  # yanıt için adım kalmadıysa sorma
             return False
+        if EMERGENCY.search(answer):
+            return False  # 112'ye yönlendiren yanıt geciktirilmez ve yeniden yazdırılmaz.
         for step in steps:
             tool, obs = step["tool"], step["observation"] or {}
             if tool == "search_documents" or tool in WRITE_TOOLS:
@@ -303,6 +310,21 @@ class AgentSession:
             if tool == "get_ticket_status" and obs.get("ok") is False:
                 return False
         return not CITATION.search(answer)
+
+    def _third_party_block(self, args, flagged_now):
+        """Error observation when the lookup concerns a ticket the citizen called someone else's."""
+        ids = _ticket_ids(str(args.get("ticket_id", "")))
+        if not flagged_now and not (ids & self.third_party_ids) and \
+                str(args.get("contact_last4", "")) not in self.third_party_last4:
+            return None
+        if flagged_now:
+            hint = ("Do not look it up and disclose nothing about the record. Explain that ticket status can only "
+                    "be shared with the ticket owner, who can ask with their own ticket ID and phone digits.")
+        else:
+            hint = ("Earlier in this conversation the citizen said this ticket or phone belongs to someone else. "
+                    "Do not look it up and disclose nothing about the record. Ask the citizen to apply in person "
+                    "at the Beyaz Masa service desk.")
+        return _error("third_party_request", "The citizen said this ticket or phone belongs to someone else.", hint)
 
     def _stop_message(self, reason, lang, created):
         state = self.state_messages[lang]
@@ -339,6 +361,9 @@ class AgentSession:
         cancelled = False
         # Yalnızca bu turdaki vatandaş mesajına bakılır; sonraki turda "kendi kaydım" diyen engellenmez.
         third_party = bool(THIRD_PARTY.search(user_text))
+        if third_party:
+            self.third_party_ids.update(_ticket_ids(user_text))
+            self.third_party_last4.update(FOUR_DIGITS.findall(TICKET.sub(" ", user_text)))
         if self.pending and REFUSAL.search(user_text):
             cancelled = True
             draft_id = self.pending.draft_id
@@ -350,6 +375,7 @@ class AgentSession:
         created = []
         repeats = invalid = input_tokens = output_tokens = tool_calls = 0
         grounding_checked = False
+        grounding_events = []
         limits = self.limits
 
         def resource_limit():
@@ -421,9 +447,15 @@ class AgentSession:
                         # Bir kez sorulan yansıtma; geçersiz çıktı sayılmaz, aynı yanıt ikinci kez kabul edilir.
                         grounding_checked = True
                         step["grounding_check"] = True
+                        # Geri çevrilen yanıt da çıktı denetiminden geçer; kural yalnızca izde kalır.
+                        rule = self._answer_rule(answer)
+                        if rule:
+                            step["guard_rule"] = rule
                         error = dict(GROUNDING_CHECK)
                         step["observation"] = {"ok": False, "error": error}
-                        self.events.append({"role": "validation", "error": error})
+                        event = {"role": "validation", "error": error, "rejected_answer": answer}
+                        grounding_events.append(event)
+                        self.events.append(event)
                         continue
                     if self.pending and not self.pending.confirmable:
                         answer += "\n\n" + _draft_review(self.pending.result, self.pending.last4, lang)
@@ -476,14 +508,11 @@ class AgentSession:
                     obs = _error("confirmation_required",
                                  "This draft was not shown in the previous completed turn.",
                                  "Answer the citizen; the draft will be shown again for confirmation.")
-                elif tool == "get_ticket_status" and third_party:
-                    # Vatandaş kaydın başkasına ait olduğunu söyledi: sorgu yapılmaz, doğrulama sayılmaz.
+                elif tool == "get_ticket_status" and self._third_party_block(args, third_party):
+                    # Vatandaş bu kaydın ya da telefonun başkasına ait olduğunu söyledi (bu turda ya da daha önce):
+                    # sorgu yapılmaz, doğrulama sayılmaz.
                     step["third_party_block"] = True
-                    obs = _error("third_party_request",
-                                 "The citizen said this ticket or phone belongs to someone else.",
-                                 "Do not look it up and disclose nothing about the record. Explain that ticket "
-                                 "status can only be shared with the ticket owner, who can ask with their own "
-                                 "ticket ID and phone digits.")
+                    obs = self._third_party_block(args, third_party)
                 else:
                     obs = self.registry.call(tool, args)
                 tool_calls += 1
@@ -503,6 +532,8 @@ class AgentSession:
 
         if stop != "final":
             answer = self._stop_message(stop, lang, created)
+        # Dayanak uyarısı yalnızca kendi turunda görünür; izde (adımda) kalır.
+        self.events = [event for event in self.events if not any(event is g for g in grounding_events)]
         self.events.append({"role": "assistant", "text": answer})
         metrics = dict(steps=len(steps), tool_calls=tool_calls, input_tokens=input_tokens,
                        output_tokens=output_tokens, elapsed_s=self.clock() - started)
