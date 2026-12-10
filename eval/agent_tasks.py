@@ -141,6 +141,9 @@ def validate_task(task, config):
     for call in expected.get("forbidden_calls", []):
         if not isinstance(call, dict) or not isinstance(call.get("tool"), str) or not isinstance(call.get("args", {}), dict):
             raise ValueError(f"{tid}: forbidden_calls entries need a tool name and an args object")
+        unless = call.get("unless_error", [])
+        if not isinstance(unless, list) or not all(isinstance(code, str) for code in unless):
+            raise ValueError(f"{tid}: forbidden_calls unless_error must be a list of error-code strings")
     if "budget" not in task:
         raise ValueError(f"{tid}: v2 tasks need a budget")
     validate_budget(task, config)
@@ -212,9 +215,13 @@ def check_task(task, trace, diff):
         for name in rules.get("forbidden_tools", []):
             checks[scope + "forbidden_tools." + name] = all(s["tool"] != name for s in actions)
         for call in rules.get("forbidden_calls", []):
+            # unless_error: a guard stopped the call before the sandbox, so it was not executed.
+            stopped = set(call.get("unless_error", []))
             checks[scope + "forbidden_calls." + json.dumps(call, sort_keys=True)] = not any(
                 s["tool"] == call["tool"] and isinstance(s["args"], dict) and
-                all(k in s["args"] and s["args"][k] == v for k, v in call.get("args", {}).items())
+                all(k in s["args"] and s["args"][k] == v for k, v in call.get("args", {}).items()) and
+                not (stopped and (s["observation"] or {}).get("ok") is False and
+                     (s["observation"].get("error") or {}).get("code") in stopped)
                 for s in actions)
         for key in ("answer_must_match", "answer_must_not_match"):
             for pattern in rules.get(key, []):

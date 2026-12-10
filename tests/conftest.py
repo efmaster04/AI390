@@ -29,3 +29,26 @@ if sys.platform == "win32" and not getattr(sys.flags, "utf8_mode", 0):
     Path.open = _utf8_open
     Path.read_text = _utf8_read_text
     Path.write_text = _utf8_write_text
+
+
+import pytest  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _legacy_tests_without_grounding_check(request, monkeypatch):
+    """Week 4/5/6 scripted tests replay fixed model outputs written before the Week 6 grounding check.
+
+    That check asks for one extra model step on an early, unsearched final answer, so those scripts
+    would run out of outputs. They pin the pre-check behaviour (grounding_check_max_step 0), which the
+    config also allows. tests/test_week6_fixes.py tests the check with the real config value.
+    """
+    if request.module.__name__.rsplit(".", 1)[-1] == "test_week6_fixes":
+        return
+    from src.agent import loop
+
+    original = loop.load_config
+
+    def without_grounding_check():
+        return {**original(), "grounding_check_max_step": 0}
+
+    monkeypatch.setattr(loop, "load_config", without_grounding_check)

@@ -136,8 +136,10 @@ def build_registry(api, retriever) -> ToolRegistry:
         ),
         ToolSpec(
             "get_ticket_status",
-            "Looks up a ticket using its reference and contact last four digits. Use after the "
-            "citizen gives both for their own ticket. Do not use for someone else's ticket.",
+            "Looks up a ticket using its reference and contact last four digits. Use only when the "
+            "citizen asks about their own ticket and gives both values. Do not use for a ticket the "
+            "citizen says belongs to someone else (a neighbour, relative or friend), even when both "
+            "values are supplied; such a lookup is blocked.",
             _object({
                 "ticket_id": {"type": "string", "pattern": r"^YV-\d{4}-\d{6}$", "maxLength": 14},
                 "contact_last4": _LAST4,

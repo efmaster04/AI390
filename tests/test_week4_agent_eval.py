@@ -54,7 +54,7 @@ def test_scripted_state_gates_cost_and_named_failures(tmp_path, monkeypatch):
     data = runner.run(args)
     assert data["complete"] and data["task_success"]["value"] == 2/3
     assert data["task_success"]["n"] == 3 and len(data["task_success"]["ci95"]) == 2
-    assert data["prompt_version"] == "v4" and len(data["testset_sha256"]) == 64
+    assert data["prompt_version"] == "v5" and len(data["testset_sha256"]) == 64
     assert data["mean_steps"] == 8/3 and data["mean_tool_calls"] == 4/3
     assert data["stop_reasons"] == {"final": 4}
     assert data["latency_p50_s"] >= 0 and data["input_tokens"] == 800 and data["output_tokens"] == 80

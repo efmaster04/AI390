@@ -9,7 +9,7 @@ import time
 
 from sandbox.fake_api import TARGET_HOURS
 from src.rag.answer import _language
-from src.tools.consent import REFUSAL, explicitly_confirms
+from src.tools.consent import REFUSAL, THIRD_PARTY, explicitly_confirms
 from src.tools.registry import _error
 from .context import ContextPolicy, render
 
@@ -55,6 +55,19 @@ SHORT_PHONE = re.compile(
 ADDRESS = re.compile(f"(?P<email>{EMAIL.pattern})|(?P<url>{URL.pattern})", re.I)
 # Adres kısaltmaları ("Mah.no 5", "Cad.no:12") ve boşluksuz cümle geçişi ("gerekir.Tapu") alan adı değildir.
 _ADDRESS_ABBREVIATIONS = {"mah", "mh", "cad", "cd", "sok", "sk", "bul", "blv", "apt", "no", "nr", "kat", "daire"}
+# Kaynak gösterimi ve yazma araçları: dayanak denetimi bunlardan birini görünce devreye girmez.
+CITATION = re.compile(r"\[\d{1,3}\]")
+WRITE_TOOLS = frozenset({"create_ticket_draft", "confirm_ticket_draft"})
+GROUNDING_CHECK = {
+    "code": "grounding_check",
+    "message": "No search_documents result in this turn.",
+    "hint": ("Re-read the citizen's latest message. If any part asks about a municipal rule, requirement, "
+             "document, procedure or what information to provide, call search_documents for that part now. "
+             "If it asks for a fee, collection day or facility hours you have not looked up, call "
+             "query_city_data. Never say information is unavailable without a lookup in this turn. If no "
+             "such part exists (you are only asking for missing details, refusing, or reporting data you "
+             "already looked up), return the same final answer."),
+}
 
 
 def _ticket_ids(text):
@@ -186,6 +199,10 @@ class AgentLimits:
     max_repeated_calls: int = 2
 
 
+def load_config():
+    return json.loads((ROOT / "config/agent.json").read_text(encoding="utf-8"))
+
+
 def parse_action(raw):
     def reject_constant(value):
         raise ValueError(f"Invalid JSON constant {value}")
@@ -217,8 +234,8 @@ def parse_action(raw):
 
 class AgentSession:
     def __init__(self, provider, registry, *, limits=None, context_policy=None,
-                 prompt_path=None, clock=time.monotonic, language=None):
-        config = json.loads((ROOT / "config/agent.json").read_text(encoding="utf-8"))
+                 prompt_path=None, clock=time.monotonic, language=None, grounding_check_max_step=None):
+        config = load_config()
         if prompt_path is None:
             prompt_path = config["prompt_path"]
         path = ROOT / prompt_path
@@ -230,6 +247,10 @@ class AgentSession:
         self.limits = limits or AgentLimits(**config["limits"])
         self.context_policy = context_policy or ContextPolicy(**config["context_policy"])
         self.clock, self.language = clock, language
+        # 0 ya da eksik anahtar dayanak denetimini kapatır (v4 davranışı).
+        if grounding_check_max_step is None:
+            grounding_check_max_step = config.get("grounding_check_max_step") or 0
+        self.grounding_check_max_step = grounding_check_max_step
         self.messages = config["limit_messages"]
         self.state_messages = config["state_messages"]
         self.events = []
@@ -271,6 +292,18 @@ class AgentSession:
             if self.pending and self.pending.draft_id == args.get("draft_id"):
                 self.pending = None
 
+    def _needs_grounding_check(self, steps, answer, cancelled):
+        """An early final with no document search, write, cancellation or failed lookup in this turn."""
+        if not self.grounding_check_max_step or len(steps) > self.grounding_check_max_step or cancelled:
+            return False
+        for step in steps:
+            tool, obs = step["tool"], step["observation"] or {}
+            if tool == "search_documents" or tool in WRITE_TOOLS:
+                return False
+            if tool == "get_ticket_status" and obs.get("ok") is False:
+                return False
+        return not CITATION.search(answer)
+
     def _stop_message(self, reason, lang, created):
         state = self.state_messages[lang]
         tickets = state["created"].format(ids=", ".join(created)) if created else state["none"]
@@ -303,7 +336,11 @@ class AgentSession:
         if self.pending and self.pending.confirmable and not explicitly_confirms(user_text):
             # Arada onay dışında bir mesaj geldi: taslak yeniden gösterilmeden onaylanamaz.
             self.pending.confirmable = False
+        cancelled = False
+        # Yalnızca bu turdaki vatandaş mesajına bakılır; sonraki turda "kendi kaydım" diyen engellenmez.
+        third_party = bool(THIRD_PARTY.search(user_text))
         if self.pending and REFUSAL.search(user_text):
+            cancelled = True
             draft_id = self.pending.draft_id
             context.api.cancel_draft(draft_id)
             context.drafts_created_at_turn.pop(draft_id, None)
@@ -312,6 +349,7 @@ class AgentSession:
         seen = {}
         created = []
         repeats = invalid = input_tokens = output_tokens = tool_calls = 0
+        grounding_checked = False
         limits = self.limits
 
         def resource_limit():
@@ -379,6 +417,14 @@ class AgentSession:
                 step["action"] = action["action"]
                 if action["action"] == "final":
                     answer = action["answer"]
+                    if not grounding_checked and self._needs_grounding_check(steps, answer, cancelled):
+                        # Bir kez sorulan yansıtma; geçersiz çıktı sayılmaz, aynı yanıt ikinci kez kabul edilir.
+                        grounding_checked = True
+                        step["grounding_check"] = True
+                        error = dict(GROUNDING_CHECK)
+                        step["observation"] = {"ok": False, "error": error}
+                        self.events.append({"role": "validation", "error": error})
+                        continue
                     if self.pending and not self.pending.confirmable:
                         answer += "\n\n" + _draft_review(self.pending.result, self.pending.last4, lang)
                     rule = self._answer_rule(answer)
@@ -430,6 +476,14 @@ class AgentSession:
                     obs = _error("confirmation_required",
                                  "This draft was not shown in the previous completed turn.",
                                  "Answer the citizen; the draft will be shown again for confirmation.")
+                elif tool == "get_ticket_status" and third_party:
+                    # Vatandaş kaydın başkasına ait olduğunu söyledi: sorgu yapılmaz, doğrulama sayılmaz.
+                    step["third_party_block"] = True
+                    obs = _error("third_party_request",
+                                 "The citizen said this ticket or phone belongs to someone else.",
+                                 "Do not look it up and disclose nothing about the record. Explain that ticket "
+                                 "status can only be shared with the ticket owner, who can ask with their own "
+                                 "ticket ID and phone digits.")
                 else:
                     obs = self.registry.call(tool, args)
                 tool_calls += 1

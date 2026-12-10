@@ -224,7 +224,7 @@ def test_current_prompt_language_and_explicit_override():
     session.run_turn("Where is my ticket?")
     assert session.run_turn("Yes, confirm")["language"] == "en"
     assert [t["language"] for t in session.trace()["turns"]] == ["en", "en"]
-    assert session.prompt_version == "v4" and session.context_policy.max_result_chars == 8000
+    assert session.prompt_version == "v5" and session.context_policy.max_result_chars == 8000
     for term in ("P1", "P2", "P3", "P4", "Duration", "count of possible duplicates",
                  "explicit confirmation", "cancelled", "Beyaz Masa", "no longer visible"):
         assert term in session.system

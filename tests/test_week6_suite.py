@@ -54,7 +54,7 @@ def test_two_tasks_three_repeats(tasks_file, tmp_path):
     assert data["subsets"]["week6_new"]["task_success"]["value"] == 0.0
     assert data["cost_per_task_usd"] == pytest.approx((100 * .25 + 10 * 1.5) * 2 / 1e6)
     assert data["budget_exceeded"] == {"max_steps": 0, "max_tool_calls": 0, "max_total_tokens": 0, "latency_soft": 0}
-    assert data["provenance"]["testset_sha256"] and data["provenance"]["prompt_version"] == "v4"
+    assert data["provenance"]["testset_sha256"] and data["provenance"]["prompt_version"] == "v5"
     assert data["latency_p50_s"] <= data["latency_p90_s"]
 
 

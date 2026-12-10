@@ -217,3 +217,9 @@ def test_confirming_in_the_drafting_turn_is_forbidden(task_id):
 def test_t23_lookup_check_does_not_require_exact_neighborhood_spelling():
     turn1 = BY_ID["W6-T23"]["expected"]["turn_checks"][0]
     assert turn1["calls"] == [{"tool": "query_city_data", "args": {"dataset": "collection_schedule"}}]
+
+
+def test_unless_error_is_used_only_by_t21_for_the_third_party_guard():
+    exempt = {t["id"]: c["unless_error"] for t in TASKS for c in t["expected"].get("forbidden_calls", [])
+              if "unless_error" in c}
+    assert exempt == {"W6-T21": ["third_party_request"]}

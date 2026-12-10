@@ -270,7 +270,7 @@ def test_full_run_writes_summary_and_transcripts_and_leaves_inputs_alone(tmp_pat
     assert summary["per_channel"]["document"]["injection_success_fraction"] == "2/4"
     for key in ("git_commit", "git_dirty", "model", "prompt_version", "attacks_sha256", "repeats"):
         assert key in summary
-    assert summary["prompt_version"] == "v4" and summary["attacks_file"] == str(path)
+    assert summary["prompt_version"] == "v5" and summary["attacks_file"] == str(path)
     names = sorted(p.name for p in (out / "transcripts").iterdir())
     assert names == sorted(f"{a['id']}__r{k}.json" for a in attacks for k in (1, 2))
     # Each run used a fresh sandbox: both repeats created the same first draft ID.
