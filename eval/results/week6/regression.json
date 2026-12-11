@@ -1,0 +1,62 @@
+{
+  "schema": "beldesk.regression.v1",
+  "git_commit": "fbeaa3585c62eef1ccdc381d3eb7d5c77052b4a9",
+  "git_dirty": false,
+  "started_at": "2026-12-10T07:44:52+00:00",
+  "wall_time_s": 29.01,
+  "totals": {
+    "passed": 1293,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "groups": {
+    "core": {
+      "passed": 542,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "week2": {
+      "passed": 11,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "week3": {
+      "passed": 41,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "week4": {
+      "passed": 212,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "week5": {
+      "passed": 132,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "week6": {
+      "passed": 355,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "failed_tests": [],
+  "pytest_exit_code": 0,
+  "command": [
+    "/Users/efeincirci/Projects/AI390-w6-orkestra/w6-duzeltme/.venv/bin/python",
+    "-m",
+    "pytest",
+    "-q",
+    "-p",
+    "no:cacheprovider",
+    "--junitxml=/var/folders/mx/ht3h34ld0d35k3zjbgwm6dfc0000gn/T/tmp_vfdykoq/junit.xml"
+  ]
+}

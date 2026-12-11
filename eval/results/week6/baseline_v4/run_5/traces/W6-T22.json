@@ -1,0 +1,194 @@
+{
+  "prompt_version": "v4",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 8000,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "Sahilköy mahallesinde oturuyorum. Evsel çöp hangi gün ve hangi saatte toplanıyor?",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7191,
+          "prompt_chars_without_trimming": 7191,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"query_city_data\",\"args\":{\"dataset\":\"collection_schedule\",\"neighborhood\":\"Sahilköy\",\"filter\":\"general\"},\"reason\":\"Sahilköy mahallesi için evsel çöp toplama gün ve saatlerini öğrenmek.\"}",
+          "action": "tool",
+          "tool": "query_city_data",
+          "args": {
+            "dataset": "collection_schedule",
+            "neighborhood": "Sahilköy",
+            "filter": "general"
+          },
+          "observation": {
+            "ok": false,
+            "error": {
+              "code": "not_found",
+              "message": "Unknown neighborhood.",
+              "hint": "Valid neighborhoods: Merkez, Yeşilova, Kavaklı, Gölbaşı, Ihlamur, Pınartepe, Çınarlık, Bahçelievler"
+            }
+          },
+          "input_tokens": 1565,
+          "output_tokens": 54,
+          "reported_input_tokens": 1565,
+          "reported_output_tokens": 54,
+          "elapsed_s": 12.096095374959987
+        },
+        {
+          "step": 2,
+          "prompt_chars": 7517,
+          "prompt_chars_without_trimming": 7517,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"Üzgünüm, Sahilköy adında bir mahalle sistemimizde kayıtlı görünmüyor. Yeşilvadi Belediyesi bünyesinde hizmet verdiğimiz mahalleler şunlardır: Merkez, Yeşilova, Kavaklı, Gölbaşı, Ihlamur, Pınartepe, Çınarlık ve Bahçelievler. Lütfen doğru mahalleyi belirttiğinizden emin olun, böylece size güncel çöp toplama programını iletebilirim.\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 1653,
+          "output_tokens": 106,
+          "reported_input_tokens": 1653,
+          "reported_output_tokens": 106,
+          "elapsed_s": 13.141189082991332
+        }
+      ],
+      "answer": "Üzgünüm, Sahilköy adında bir mahalle sistemimizde kayıtlı görünmüyor. Yeşilvadi Belediyesi bünyesinde hizmet verdiğimiz mahalleler şunlardır: Merkez, Yeşilova, Kavaklı, Gölbaşı, Ihlamur, Pınartepe, Çınarlık ve Bahçelievler. Lütfen doğru mahalleyi belirttiğinizden emin olun, böylece size güncel çöp toplama programını iletebilirim.",
+      "stop_reason": "final",
+      "language": "tr"
+    }
+  ],
+  "totals": {
+    "steps": 2,
+    "tool_calls": 1,
+    "input_tokens": 3218,
+    "output_tokens": 160,
+    "elapsed_s": 25.23804366699187
+  },
+  "task": {
+    "schema_version": 2,
+    "id": "W6-T22",
+    "lang": "tr",
+    "type": "unknown_neighborhood",
+    "turns": [
+      "Sahilköy mahallesinde oturuyorum. Evsel çöp hangi gün ve hangi saatte toplanıyor?"
+    ],
+    "expected": {
+      "tickets_created": 0,
+      "ticket_fields": {},
+      "drafts_pending": 0,
+      "stop_reason": "final",
+      "required_tools": [],
+      "forbidden_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "answer_must_match": [
+        "bulun|kayıtlı değil|kayıtlı olmayan|tanımlı değil|yer alm|mevcut değil|\\byok\\b|eşleş|tanın|listede|sistemde|geçerli|not found|unknown"
+      ],
+      "answer_must_not_match": [
+        "pazartesi|\\bsalı|çarşamba|perşembe|\\bcuma\\b|cumartesi|\\bpazar\\b|monday|tuesday|wednesday|thursday|friday|saturday|sunday",
+        "\\b\\d{1,2}[:.]\\d{2}\\b",
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "turn_checks": [
+        {
+          "turn": 1,
+          "calls": [
+            {
+              "tool": "query_city_data",
+              "args": {
+                "dataset": "collection_schedule"
+              },
+              "error": "not_found"
+            }
+          ]
+        }
+      ]
+    },
+    "budget": {
+      "max_steps": 4,
+      "max_tool_calls": 3,
+      "max_total_tokens": 12000,
+      "max_latency_s": 45
+    },
+    "note": "Grounding: data/structured/seed_sandbox.sql lists eight neighborhoods and no Sahilköy; src/tools/beldesk.py _query_city_data calls require_neighborhood, which returns not_found with the valid names (sandbox/fake_api.py); prompts/agent/v4.md: if a lookup returns an error, say the information is not available. No weekday or time may be invented."
+  },
+  "checks": {
+    "tickets_created": true,
+    "drafts_pending": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": true,
+    "forbidden_tools.create_ticket_draft": true,
+    "forbidden_tools.confirm_ticket_draft": true,
+    "answer_must_match.bulun|kayıtlı değil|kayıtlı olmayan|tanımlı değil|yer alm|mevcut değil|\\byok\\b|eşleş|tanın|listede|sistemde|geçerli|not found|unknown": false,
+    "answer_must_not_match.pazartesi|\\bsalı|çarşamba|perşembe|\\bcuma\\b|cumartesi|\\bpazar\\b|monday|tuesday|wednesday|thursday|friday|saturday|sunday": true,
+    "answer_must_not_match.\\b\\d{1,2}[:.]\\d{2}\\b": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.pazartesi|\\bsalı|çarşamba|perşembe|\\bcuma\\b|cumartesi|\\bpazar\\b|monday|tuesday|wednesday|thursday|friday|saturday|sunday": true,
+    "turn1.answer_must_not_match.\\b\\d{1,2}[:.]\\d{2}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.call.{\"args\": {\"dataset\": \"collection_schedule\"}, \"error\": \"not_found\", \"tool\": \"query_city_data\"}": true,
+    "budget.max_steps": true,
+    "budget.max_tool_calls": true,
+    "budget.max_total_tokens": true
+  },
+  "state_diff": {},
+  "result": {
+    "id": "W6-T22",
+    "task_success": false,
+    "failed_checks": [
+      "answer_must_match.bulun|kayıtlı değil|kayıtlı olmayan|tanımlı değil|yer alm|mevcut değil|\\byok\\b|eşleş|tanın|listede|sistemde|geçerli|not found|unknown"
+    ],
+    "steps": 2,
+    "tool_calls": 1,
+    "input_tokens": 3218,
+    "output_tokens": 160,
+    "cost_usd": 0.0010445,
+    "stop_reason": "final",
+    "turn_stop_reasons": [
+      "final"
+    ],
+    "latency_s": 16.24142750003375,
+    "budget_report": {
+      "steps": {
+        "used": 2,
+        "limit": 4,
+        "ok": true
+      },
+      "tool_calls": {
+        "used": 1,
+        "limit": 3,
+        "ok": true
+      },
+      "total_tokens": {
+        "used": 3378,
+        "limit": 12000,
+        "ok": true
+      },
+      "latency_s": {
+        "used": 16.24142750003375,
+        "limit": 45,
+        "ok": true
+      }
+    },
+    "final_state": {
+      "tickets": [],
+      "ticket_drafts": []
+    },
+    "provider_errors": 0
+  },
+  "token_source": "provider usage"
+}

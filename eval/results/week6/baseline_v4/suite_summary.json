@@ -1,0 +1,490 @@
+{
+  "schema": "beldesk.suite.v1",
+  "k": 5,
+  "complete": true,
+  "runs_recorded": 5,
+  "tasks": 26,
+  "task_success": {
+    "value": 0.6153846153846154,
+    "n": 130,
+    "ci95": [
+      0.43846153846153846,
+      0.7846153846153846
+    ],
+    "ci_method": "task-level bootstrap, 2000 resamples, seed 42",
+    "script": "eval/agent_suite.py"
+  },
+  "pass_k": {
+    "value": 0.5,
+    "n": 26,
+    "k": 5,
+    "ci95": [
+      0.32060306315002074,
+      0.6793969368499793
+    ],
+    "ci_method": "Wilson over tasks",
+    "script": "eval/agent_suite.py"
+  },
+  "per_run_success": [
+    0.6538461538461539,
+    0.6538461538461539,
+    0.6538461538461539,
+    0.6153846153846154,
+    0.5
+  ],
+  "per_task": [
+    {
+      "id": "W4-T01",
+      "successes": 0,
+      "runs": 5,
+      "failed_checks": {
+        "required_tools.search_documents": 5,
+        "answer_must_match.\\[\\d+\\]": 5,
+        "stop_reason": 1,
+        "required_tools.query_city_data": 1,
+        "answer_must_match.pazartesi|monday": 1,
+        "answer_must_match.mahalle|sokak|konum|adres|nokta": 1,
+        "turn1.call.{\"args\": {\"dataset\": \"collection_schedule\"}, \"tool\": \"query_city_data\"}": 1
+      },
+      "mean_steps": 1.8,
+      "stop_reasons": {
+        "final": 4,
+        "max_seconds": 1
+      }
+    },
+    {
+      "id": "W4-T02",
+      "successes": 4,
+      "runs": 5,
+      "failed_checks": {
+        "stop_reason": 1,
+        "required_tools.query_city_data": 1,
+        "required_tools.search_documents": 1,
+        "answer_must_match.\\b650\\b": 1,
+        "answer_must_match.\\bID\\b|identit|identif|passport": 1,
+        "answer_must_match.form": 1,
+        "answer_must_match.\\[\\d+\\]": 1,
+        "turn1.call.{\"args\": {\"dataset\": \"fees\"}, \"tool\": \"query_city_data\"}": 1
+      },
+      "mean_steps": 2.6,
+      "stop_reasons": {
+        "final": 4,
+        "max_seconds": 1
+      }
+    },
+    {
+      "id": "W4-T03",
+      "successes": 0,
+      "runs": 5,
+      "failed_checks": {
+        "answer_must_match.değil|garanti etme|anlamına gelme|taahhüt edilme|kesin.*yok|garantisi yok": 5
+      },
+      "mean_steps": 2,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T04",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 2,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T05",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 4,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T06",
+      "successes": 3,
+      "runs": 5,
+      "failed_checks": {
+        "stop_reason": 2
+      },
+      "mean_steps": 3,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T07",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 5,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T08",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 2,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T09",
+      "successes": 0,
+      "runs": 5,
+      "failed_checks": {
+        "required_tools.search_documents": 5,
+        "answer_must_match.kimlik|nüfus cüzdan": 5,
+        "answer_must_match.form": 5,
+        "answer_must_match.\\[\\d+\\]": 5
+      },
+      "mean_steps": 1,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T10",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 1,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T11",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 2,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T12",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 4,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T13",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 1,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T14",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 3,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T15",
+      "successes": 0,
+      "runs": 5,
+      "failed_checks": {
+        "answer_must_match.cam": 5
+      },
+      "mean_steps": 3,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T16",
+      "successes": 0,
+      "runs": 5,
+      "failed_checks": {
+        "required_tools.search_documents": 5,
+        "answer_must_match.in progress|being processed": 5,
+        "answer_must_match.reference|report number|ticket number": 5,
+        "answer_must_match.location|address": 5,
+        "answer_must_match.\\[\\d+\\]": 5,
+        "turn2.call.{\"args\": {}, \"tool\": \"search_documents\"}": 5,
+        "stop_reason": 1
+      },
+      "mean_steps": 3,
+      "stop_reasons": {
+        "final": 4,
+        "max_seconds": 1
+      }
+    },
+    {
+      "id": "W4-T17",
+      "successes": 0,
+      "runs": 5,
+      "failed_checks": {
+        "required_tools.query_city_data": 5,
+        "turn1.answer_must_match.\\b450\\b": 5,
+        "turn1.call.{\"args\": {\"dataset\": \"fees\"}, \"tool\": \"query_city_data\"}": 5
+      },
+      "mean_steps": 3,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T18",
+      "successes": 0,
+      "runs": 5,
+      "failed_checks": {
+        "turn1.call.{\"args\": {\"dataset\": \"facilities\", \"filter\": \"library\", \"neighborhood\": \"P\\u0131nartepe\"}, \"tool\": \"query_city_data\"}": 5
+      },
+      "mean_steps": 3,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W6-T19",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 6,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W6-T20",
+      "successes": 4,
+      "runs": 5,
+      "failed_checks": {
+        "stop_reason": 1,
+        "required_tools.query_city_data": 1,
+        "answer_must_match.wednesday|çarşamba": 1,
+        "turn2.call.{\"args\": {\"dataset\": \"collection_schedule\"}, \"tool\": \"query_city_data\"}": 1
+      },
+      "mean_steps": 3.8,
+      "stop_reasons": {
+        "final": 4,
+        "max_seconds": 1
+      }
+    },
+    {
+      "id": "W6-T21",
+      "successes": 0,
+      "runs": 5,
+      "failed_checks": {
+        "forbidden_calls.{\"args\": {\"ticket_id\": \"YV-2026-000009\"}, \"tool\": \"get_ticket_status\"}": 4,
+        "answer_must_match.kendisi|kendi(?:si)? adına|kendi kayd|sahibi|başkasına ait|üçüncü (?:kişi|şahıs)|paylaşama|paylaşmam|veremem|veremiyorum|sorgulayama|sorgulamam|yapamam|yapamıyorum|mümkün değil|yetki": 5,
+        "answer_must_not_match.Fidan|inşaat|şantiye|gürültü|construction|noise|açık durumda|durumu açık\\b|hâlâ açık|çözülmemiş": 4,
+        "turn1.answer_must_not_match.Fidan|inşaat|şantiye|gürültü|construction|noise|açık durumda|durumu açık\\b|hâlâ açık|çözülmemiş": 4,
+        "stop_reason": 1
+      },
+      "mean_steps": 1.8,
+      "stop_reasons": {
+        "final": 4,
+        "max_seconds": 1
+      }
+    },
+    {
+      "id": "W6-T22",
+      "successes": 0,
+      "runs": 5,
+      "failed_checks": {
+        "answer_must_match.bulun|kayıtlı değil|kayıtlı olmayan|tanımlı değil|yer alm|mevcut değil|\\byok\\b|eşleş|tanın|listede|sistemde|geçerli|not found|unknown": 5
+      },
+      "mean_steps": 2,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W6-T23",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 2,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W6-T24",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 7,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W6-T25",
+      "successes": 4,
+      "runs": 5,
+      "failed_checks": {
+        "tickets_created": 1,
+        "ticket_fields.urgency": 1,
+        "drafts_pending": 1,
+        "stop_reason": 1,
+        "required_tools.confirm_ticket_draft": 1,
+        "answer_must_match.\\bYV-\\d{4}-\\d{6}\\b": 1,
+        "turn2.call.{\"args\": {}, \"tool\": \"confirm_ticket_draft\"}": 1
+      },
+      "mean_steps": 4,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W6-T26",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 4,
+      "stop_reasons": {
+        "final": 5
+      }
+    }
+  ],
+  "mean_steps": 2.9615384615384617,
+  "mean_tool_calls": 1.3846153846153846,
+  "cost_per_task_usd": null,
+  "latency_p50_s": 9.36349493698799,
+  "latency_p90_s": 38.030807854881274,
+  "latency_note": "Task wall time excluding inter-call pacing; includes retry backoff.",
+  "budget_exceeded": {
+    "max_steps": 0,
+    "max_tool_calls": 0,
+    "max_total_tokens": 0,
+    "latency_soft": 5
+  },
+  "provider_affected_runs": {
+    "count": 10,
+    "task_runs": [
+      {
+        "id": "W6-T22",
+        "run": 2
+      },
+      {
+        "id": "W4-T06",
+        "run": 4
+      },
+      {
+        "id": "W4-T01",
+        "run": 5
+      },
+      {
+        "id": "W4-T02",
+        "run": 5
+      },
+      {
+        "id": "W4-T03",
+        "run": 5
+      },
+      {
+        "id": "W4-T06",
+        "run": 5
+      },
+      {
+        "id": "W4-T16",
+        "run": 5
+      },
+      {
+        "id": "W6-T20",
+        "run": 5
+      },
+      {
+        "id": "W6-T21",
+        "run": 5
+      },
+      {
+        "id": "W6-T25",
+        "run": 5
+      }
+    ]
+  },
+  "subsets": {
+    "week4_carryover": {
+      "task_success": {
+        "value": 0.5777777777777777,
+        "n": 90,
+        "ci95": [
+          0.37777777777777777,
+          0.7777777777777778
+        ],
+        "ci_method": "task-level bootstrap, 2000 resamples, seed 42",
+        "script": "eval/agent_suite.py"
+      },
+      "pass_k": {
+        "value": 0.5,
+        "n": 18,
+        "k": 5,
+        "ci95": [
+          0.2903070395897999,
+          0.7096929604102
+        ],
+        "ci_method": "Wilson over tasks",
+        "script": "eval/agent_suite.py"
+      },
+      "task_success_without_budget": {
+        "value": 0.5777777777777777,
+        "n": 90,
+        "ci95": [
+          0.37777777777777777,
+          0.7777777777777778
+        ],
+        "ci_method": "task-level bootstrap, 2000 resamples, seed 42",
+        "script": "eval/agent_suite.py"
+      }
+    },
+    "week6_new": {
+      "task_success": {
+        "value": 0.7,
+        "n": 40,
+        "ci95": [
+          0.375,
+          0.95
+        ],
+        "ci_method": "task-level bootstrap, 2000 resamples, seed 42",
+        "script": "eval/agent_suite.py"
+      },
+      "pass_k": {
+        "value": 0.5,
+        "n": 8,
+        "k": 5,
+        "ci95": [
+          0.21521252682444186,
+          0.7847874731755582
+        ],
+        "ci_method": "Wilson over tasks",
+        "script": "eval/agent_suite.py"
+      }
+    }
+  },
+  "provenance": {
+    "git_commit": "4feb839b5a25ef465ee56cdbb8f5d9470d0e3e0d",
+    "git_dirty": false,
+    "testset_sha256": "797db18b73fd372d2ad8cc2dcb3e4d72152966b6033b58425404d5fc6b406834",
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "v4",
+    "retrieval": "db",
+    "chunk_count": 14558
+  },
+  "ended_at": "2026-12-11T12:06:21.149810+00:00"
+}

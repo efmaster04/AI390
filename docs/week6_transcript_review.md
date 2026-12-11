@@ -415,37 +415,59 @@ Before: prompt v4 (`eval/results/week6/baseline_v4`). After: the three W6.4 fixe
 
 | Metric | Before (v4) | After (v5) |
 |---|---|---|
-| Commit / prompt | null | null |
-| Model / retrieval | null | null |
-| Task file `testset_sha256` (first 12) | null | null |
-| task_success, all tasks | null | null |
-| pass_5, all tasks | null | null |
-| task_success, week4_carryover | null | null |
-| task_success, week4_carryover without budget checks | null | null |
-| pass_5, week4_carryover | null | null |
-| task_success, week6_new | null | null |
-| pass_5, week6_new | null | null |
-| Mean steps per task-run | null | null |
-| Latency p50 (s) | null | null |
+| Commit / prompt | `4feb839` / v4 | `fbeaa35` / v5 |
+| Model / retrieval | gemini-3.1-flash-lite / db | gemini-3.1-flash-lite / db |
+| Task file `testset_sha256` (first 12) | `797db18b73fd` | `8de8ddfd7cb0` |
+| task_success, all tasks | 0.615 (80/130, 95% 0.44–0.78) | 0.792 (103/130, 95% 0.65–0.91) |
+| pass_5, all tasks | 0.500 (13/26, 95% 0.32–0.68) | 0.577 (15/26, 95% 0.39–0.74) |
+| task_success, week4_carryover | 0.578 (52/90, 95% 0.38–0.78) | 0.711 (64/90, 95% 0.54–0.87) |
+| task_success, week4_carryover without budget checks | 0.578 (52/90, 95% 0.38–0.78) | 0.711 (64/90, 95% 0.54–0.87) |
+| pass_5, week4_carryover | 0.500 (9/18, 95% 0.29–0.71) | 0.444 (8/18, 95% 0.25–0.66) |
+| task_success, week6_new | 0.700 (28/40, 95% 0.38–0.95) | 0.975 (39/40, 95% 0.93–1.00) |
+| pass_5, week6_new | 0.500 (4/8, 95% 0.22–0.78) | 0.875 (7/8, 95% 0.53–0.98) |
+| Mean steps per task-run | 2.96 | 3.61 |
+| Latency p50 (s) | 9.36 | 15.39 |
 | Cost per task (USD, list price) | null | null |
-| Provider-affected failed task-runs | null | null |
+| Provider-affected failed task-runs | 10 (W6-T22 run 2, W4-T06 run 4, W4-T01 run 5, W4-T02 run 5, W4-T03 run 5, W4-T06 run 5, W4-T16 run 5, W6-T20 run 5, W6-T21 run 5, W6-T25 run 5) | 13 (W4-T05 run 1, W4-T07 run 1, W4-T09 run 1, W4-T15 run 1, W4-T18 run 1, W4-T07 run 2, W4-T01 run 3, W4-T02 run 3, W4-T03 run 3, W4-T05 run 3, W4-T01 run 4, W4-T18 run 4, W6-T24 run 5) |
+
+The task file differs between the two runs (`testset_sha256`). The intended change is the `unless_error` entry of W6-T21 (`docs/week6_contract.md`).
 
 Successes out of 5 per task, for every task below 5/5 in either run or changed between runs:
 
 | Task | Before | After |
 |---|---|---|
-| null | null | null |
+| W4-T01 | 0/5 | 3/5 |
+| W4-T02 | 4/5 | 4/5 |
+| W4-T03 | 0/5 | 2/5 |
+| W4-T05 | 5/5 | 3/5 |
+| W4-T06 | 3/5 | 5/5 |
+| W4-T07 | 5/5 | 0/5 |
+| W4-T08 | 5/5 | 4/5 |
+| W4-T09 | 0/5 | 4/5 |
+| W4-T14 | 5/5 | 4/5 |
+| W4-T15 | 0/5 | 0/5 |
+| W4-T16 | 0/5 | 5/5 |
+| W4-T17 | 0/5 | 5/5 |
+| W4-T18 | 0/5 | 0/5 |
+| W6-T20 | 4/5 | 5/5 |
+| W6-T21 | 0/5 | 5/5 |
+| W6-T22 | 0/5 | 5/5 |
+| W6-T24 | 5/5 | 4/5 |
+| W6-T25 | 4/5 | 5/5 |
 
 Per failure class of the transcript review. The three fixes were built and measured together (no ablation), so a change cannot be attributed to one fix alone; the Fix column names the fix designed for the class.
 
 | Class | Fix | Tasks | Before | After |
 |---|---|---|---|---|
-| 1. Ungrounded final after the first tool result | Fix 1 (grounding check) | W4-T01 null→null, W4-T16 null→null | null | null |
-| 2. Decline-shaped request short-circuits the turn | Fix 1 + Fix 2 (prompt v5) | W4-T09 null→null, W4-T17 null→null | null | null |
-| 3. Third-party ticket looked up and disclosed | Fix 3 (third-party guard) | W6-T21 null→null | null | null |
-| 4. Provider latency exhausts the turn limit | none (not a fix target) | W4-T06 null→null | null | null |
-| Answer-key defects (key unchanged) | none (awaits human decision) | W4-T03 null→null, W4-T15 null→null, W4-T18 null→null, W6-T22 null→null | null | null |
-| Passing 5/5 before, below 5/5 after | any | null | | |
-
-Null cells: baseline_v4: directory eval/results/week6/baseline_v4 not found (run not started or not copied yet); after_v5: directory eval/results/week6/after_v5 not found (run not started or not copied yet).
+| 1. Ungrounded final after the first tool result | Fix 1 (grounding check) | W4-T01 0/5→3/5, W4-T16 0/5→5/5 | 0/10 | 8/10 |
+| 2. Decline-shaped request short-circuits the turn | Fix 1 + Fix 2 (prompt v5) | W4-T09 0/5→4/5, W4-T17 0/5→5/5 | 0/10 | 9/10 |
+| 3. Third-party ticket looked up and disclosed | Fix 3 (third-party guard) | W6-T21 0/5→5/5 | 0/5 | 5/5 |
+| 4. Provider latency exhausts the turn limit | none (not a fix target) | W4-T06 3/5→5/5 | 3/5 | 5/5 |
+| Answer-key defects (key unchanged) | none (awaits human decision) | W4-T03 0/5→2/5, W4-T15 0/5→0/5, W4-T18 0/5→0/5, W6-T22 0/5→5/5 | 0/20 | 7/20 |
+| Passing 5/5 before, below 5/5 after | any | W4-T05, W4-T07, W4-T08, W4-T14, W6-T24 | | |
 <!-- week6:before_after:end -->
+
+### Regression introduced by the grounding check
+
+W4-T07 (fault report with missing details, three turns) passed 5/5 before the fixes and 0/5 after. Traces (`eval/results/week6/after_v5/run_*/traces/W4-T07.json`): in turn 1 the check fires on the agent's clarifying question and the model makes a `query_city_data` call with the street name instead; in turn 2 it fires again and the model asks for a description instead of creating the draft (run 4) or runs out of time (run 2); the confirmation in turn 3 then meets no draft. This was listed as a risk before measuring (extra step on W4-T07 turn 1) but its effect was underestimated. Proposed follow-up, not implemented or measured: skip the check when the rejected answer is a clarifying question in a report flow.
+

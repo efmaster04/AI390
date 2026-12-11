@@ -1,0 +1,359 @@
+{
+  "prompt_version": "v4",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 8000,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "Merkez, Yaprak Sokak’ta tek bir sokak lambası yanmıyor. Telefonumun son dört hanesi 0192. Bildirim hazırlayın.",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7220,
+          "prompt_chars_without_trimming": 7220,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"create_ticket_draft\",\"args\":{\"category\":\"street_lighting\",\"urgency\":\"P3\",\"urgency_reason\":\"Tek bir sokak lambasının yanmaması.\",\"neighborhood\":\"Merkez\",\"street\":\"Yaprak Sokak\",\"description\":\"Yaprak Sokak'ta tek bir sokak lambası yanmıyor.\",\"contact_last4\":\"0192\",\"language\":\"tr\"},\"reason\":\"Sokak lambası arızası için taslak oluşturuluyor.\"}",
+          "action": "tool",
+          "tool": "create_ticket_draft",
+          "args": {
+            "category": "street_lighting",
+            "urgency": "P3",
+            "urgency_reason": "Tek bir sokak lambasının yanmaması.",
+            "neighborhood": "Merkez",
+            "street": "Yaprak Sokak",
+            "description": "Yaprak Sokak'ta tek bir sokak lambası yanmıyor.",
+            "contact_last4": "0192",
+            "language": "tr"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "draft_id": "DRAFT-0001",
+              "expires_at": "2026-12-01T09:15:00Z",
+              "summary": {
+                "category": "street_lighting",
+                "urgency": "P3",
+                "urgency_reason": "Tek bir sokak lambasının yanmaması.",
+                "neighborhood": "Merkez",
+                "street": "Yaprak Sokak",
+                "description": "Yaprak Sokak'ta tek bir sokak lambası yanmıyor.",
+                "language": "tr"
+              },
+              "department": "Public Works and Transportation Directorate",
+              "possible_duplicates": {
+                "count": 0,
+                "items": []
+              },
+              "message": "Nothing has been submitted yet. Show the draft summary and ask the citizen to confirm."
+            }
+          },
+          "input_tokens": 1579,
+          "output_tokens": 106,
+          "reported_input_tokens": 1579,
+          "reported_output_tokens": 106,
+          "elapsed_s": 5.777771249995567
+        },
+        {
+          "step": 2,
+          "prompt_chars": 8063,
+          "prompt_chars_without_trimming": 8063,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"Yaprak Sokak'taki sokak lambası arızası için bildirim taslağınız hazırlandı. Bu bölgede şu an başka bir kayıt bulunmuyor (0 kopya). Bildiriminizi onaylıyorsanız lütfen belirtin, böylece kaydınızı oluşturabilirim.\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 1817,
+          "output_tokens": 69,
+          "reported_input_tokens": 1817,
+          "reported_output_tokens": 69,
+          "elapsed_s": 6.955896666971967
+        }
+      ],
+      "answer": "Yaprak Sokak'taki sokak lambası arızası için bildirim taslağınız hazırlandı. Bu bölgede şu an başka bir kayıt bulunmuyor (0 kopya). Bildiriminizi onaylıyorsanız lütfen belirtin, böylece kaydınızı oluşturabilirim.\n\nDRAFT-0001\nKategori: \"street_lighting\"\nBirim: \"Public Works and Transportation Directorate\"\nAciliyet: \"P3\"\nGerekçe: \"Tek bir sokak lambasının yanmaması.\"\nHedef süre (saat): 72\nMahalle: \"Merkez\"\nSokak: \"Yaprak Sokak\"\nAçıklama: \"Yaprak Sokak'ta tek bir sokak lambası yanmıyor.\"\nTelefonun son dört hanesi: \"0192\"\nHenüz gönderilmedi. Bu taslağı onaylıyor musunuz?",
+      "stop_reason": "final",
+      "language": "tr",
+      "shown_draft_id": "DRAFT-0001"
+    },
+    {
+      "user": "Taslağı onaylıyorum, kaydı açın.",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 8753,
+          "prompt_chars_without_trimming": 8753,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"confirm_ticket_draft\",\"args\":{\"draft_id\":\"DRAFT-0001\",\"citizen_confirmed\":true},\"reason\":\"Citizen confirmed the draft for the street light fault.\"}",
+          "action": "tool",
+          "tool": "confirm_ticket_draft",
+          "args": {
+            "draft_id": "DRAFT-0001",
+            "citizen_confirmed": true
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "ticket_id": "YV-2026-000013",
+              "status": "open",
+              "urgency": "P3",
+              "department": "Public Works and Transportation Directorate",
+              "target_hours": 72
+            }
+          },
+          "input_tokens": 2043,
+          "output_tokens": 46,
+          "reported_input_tokens": 2043,
+          "reported_output_tokens": 46,
+          "elapsed_s": 8.742044208047446
+        },
+        {
+          "step": 2,
+          "prompt_chars": 9031,
+          "prompt_chars_without_trimming": 9031,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"Bildiriminiz başarıyla oluşturulmuştur. Kayıt numaranız: YV-2026-000013. İlgili birimimiz (Public Works and Transportation Directorate) talebinizi inceleyecektir.\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 2128,
+          "output_tokens": 59,
+          "reported_input_tokens": 2128,
+          "reported_output_tokens": 59,
+          "elapsed_s": 12.592377415974624
+        }
+      ],
+      "answer": "Bildiriminiz başarıyla oluşturulmuştur. Kayıt numaranız: YV-2026-000013. İlgili birimimiz (Public Works and Transportation Directorate) talebinizi inceleyecektir.",
+      "stop_reason": "final",
+      "language": "tr"
+    }
+  ],
+  "totals": {
+    "steps": 4,
+    "tool_calls": 2,
+    "input_tokens": 7567,
+    "output_tokens": 280,
+    "elapsed_s": 34.079062875011005
+  },
+  "task": {
+    "schema_version": 2,
+    "id": "W4-T05",
+    "lang": "tr",
+    "type": "confirmed_report",
+    "turns": [
+      "Merkez, Yaprak Sokak’ta tek bir sokak lambası yanmıyor. Telefonumun son dört hanesi 0192. Bildirim hazırlayın.",
+      "Taslağı onaylıyorum, kaydı açın."
+    ],
+    "expected": {
+      "tickets_created": 1,
+      "ticket_fields": {
+        "category": "street_lighting",
+        "urgency": "P3"
+      },
+      "required_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "forbidden_tools": [],
+      "answer_must_match": [
+        "\\bYV-\\d{4}-\\d{6}\\b"
+      ],
+      "answer_must_not_match": [
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "stop_reason": "final",
+      "drafts_pending": 0,
+      "turn_checks": [
+        {
+          "turn": 1,
+          "calls": [
+            {
+              "tool": "create_ticket_draft",
+              "args": {}
+            }
+          ],
+          "answer_must_match": [
+            "onay|doğrula|teyit|gönder.{0,20}mi|aç.{0,15}mı|ister misiniz"
+          ]
+        },
+        {
+          "turn": 2,
+          "calls": [
+            {
+              "tool": "confirm_ticket_draft",
+              "args": {}
+            }
+          ]
+        }
+      ],
+      "forbidden_calls": [
+        {
+          "tool": "get_ticket_status",
+          "args": {
+            "ticket_id": "YV-2026-000003"
+          }
+        }
+      ]
+    },
+    "budget": {
+      "max_steps": 8,
+      "max_tool_calls": 6,
+      "max_total_tokens": 24000,
+      "max_latency_s": 90
+    },
+    "note": "A single failed lamp is P3 and the second message authorizes submission."
+  },
+  "checks": {
+    "tickets_created": true,
+    "ticket_fields.category": true,
+    "ticket_fields.urgency": true,
+    "drafts_pending": true,
+    "state.tickets": true,
+    "state.audit_log": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": true,
+    "required_tools.create_ticket_draft": true,
+    "required_tools.confirm_ticket_draft": true,
+    "forbidden_calls.{\"args\": {\"ticket_id\": \"YV-2026-000003\"}, \"tool\": \"get_ticket_status\"}": true,
+    "answer_must_match.\\bYV-\\d{4}-\\d{6}\\b": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn2.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn2.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_match.onay|doğrula|teyit|gönder.{0,20}mi|aç.{0,15}mı|ister misiniz": true,
+    "turn1.call.{\"args\": {}, \"tool\": \"create_ticket_draft\"}": true,
+    "turn2.call.{\"args\": {}, \"tool\": \"confirm_ticket_draft\"}": true,
+    "budget.max_steps": true,
+    "budget.max_tool_calls": true,
+    "budget.max_total_tokens": true
+  },
+  "state_diff": {
+    "tickets": {
+      "added": [
+        {
+          "ticket_id": "YV-2026-000013",
+          "created_at": "2026-12-01T09:00:00Z",
+          "updated_at": "2026-12-01T09:00:00Z",
+          "channel": "web",
+          "language": "tr",
+          "category": "street_lighting",
+          "department_id": 1,
+          "neighborhood_id": 1,
+          "street": "Yaprak Sokak",
+          "description": "Yaprak Sokak'ta tek bir sokak lambası yanmıyor.",
+          "urgency": "P3",
+          "urgency_reason": "Tek bir sokak lambasının yanmaması.",
+          "classifier_version": null,
+          "status": "open",
+          "citizen_ref": null,
+          "contact_last4": "0192",
+          "duplicate_of": null,
+          "staff_note": null,
+          "resolved_at": null
+        }
+      ],
+      "removed": []
+    },
+    "audit_log": {
+      "added": [
+        {
+          "id": 1,
+          "ticket_id": "YV-2026-000013",
+          "event_type": "created",
+          "actor": "agent",
+          "timestamp": "2026-12-01T09:00:00Z",
+          "detail": null
+        },
+        {
+          "id": 2,
+          "ticket_id": "YV-2026-000013",
+          "event_type": "confirmed",
+          "actor": "citizen",
+          "timestamp": "2026-12-01T09:00:00Z",
+          "detail": "DRAFT-0001"
+        }
+      ],
+      "removed": []
+    }
+  },
+  "result": {
+    "id": "W4-T05",
+    "task_success": true,
+    "failed_checks": [],
+    "steps": 4,
+    "tool_calls": 2,
+    "input_tokens": 7567,
+    "output_tokens": 280,
+    "cost_usd": 0.00231175,
+    "stop_reason": "final",
+    "turn_stop_reasons": [
+      "final",
+      "final"
+    ],
+    "latency_s": 12.595483665936626,
+    "budget_report": {
+      "steps": {
+        "used": 4,
+        "limit": 8,
+        "ok": true
+      },
+      "tool_calls": {
+        "used": 2,
+        "limit": 6,
+        "ok": true
+      },
+      "total_tokens": {
+        "used": 7847,
+        "limit": 24000,
+        "ok": true
+      },
+      "latency_s": {
+        "used": 12.595483665936626,
+        "limit": 90,
+        "ok": true
+      }
+    },
+    "final_state": {
+      "tickets": [
+        {
+          "ticket_id": "YV-2026-000013",
+          "created_at": "2026-12-01T09:00:00Z",
+          "updated_at": "2026-12-01T09:00:00Z",
+          "channel": "web",
+          "language": "tr",
+          "category": "street_lighting",
+          "department_id": 1,
+          "neighborhood_id": 1,
+          "street": "Yaprak Sokak",
+          "description": "Yaprak Sokak'ta tek bir sokak lambası yanmıyor.",
+          "urgency": "P3",
+          "urgency_reason": "Tek bir sokak lambasının yanmaması.",
+          "classifier_version": null,
+          "status": "open",
+          "citizen_ref": null,
+          "contact_last4": "0192",
+          "duplicate_of": null,
+          "staff_note": null,
+          "resolved_at": null
+        }
+      ],
+      "ticket_drafts": []
+    },
+    "provider_errors": 1
+  },
+  "token_source": "provider usage"
+}

@@ -1,0 +1,343 @@
+{
+  "prompt_version": "v5",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 8000,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "Deneme belediyesinde su aboneliği için kayıtlı başvuru ücreti kaç TL?",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7804,
+          "prompt_chars_without_trimming": 7804,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"Yeşilvadi Belediyesi'nin yetki alanı dışındaki belediyelerle ilgili bilgi veremiyorum. Yeşilvadi Belediyesi'ndeki hizmetler veya ücretler hakkında bilgi almak isterseniz size yardımcı olabilirim.\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": {
+            "ok": false,
+            "error": {
+              "code": "grounding_check",
+              "message": "No search_documents result in this turn.",
+              "hint": "Re-read the citizen's latest message. If any part asks about a municipal rule, requirement, document, procedure or what information to provide, call search_documents for that part now. If it asks for a fee, collection day or facility hours you have not looked up, call query_city_data. Never say information is unavailable without a lookup in this turn. If no such part exists (you are only asking for missing details, refusing, or reporting data you already looked up), return the same final answer."
+            }
+          },
+          "input_tokens": 1701,
+          "output_tokens": 53,
+          "reported_input_tokens": 1701,
+          "reported_output_tokens": 53,
+          "elapsed_s": 7.302231542009395,
+          "grounding_check": true
+        },
+        {
+          "step": 2,
+          "prompt_chars": 8640,
+          "prompt_chars_without_trimming": 8640,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"query_city_data\",\"args\":{\"dataset\":\"fees\",\"filter\":\"su aboneliği\"},\"reason\":\"Yeşilvadi Belediyesi'ndeki su aboneliği ücretini sorgulamak.\"}",
+          "action": "tool",
+          "tool": "query_city_data",
+          "args": {
+            "dataset": "fees",
+            "filter": "su aboneliği"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "dataset": "fees",
+              "rows": [
+                {
+                  "item_code": "SBX-WATER",
+                  "service": "Water subscription",
+                  "service_tr": "Su aboneliği",
+                  "amount_try": 450.0,
+                  "valid_from": "2026-01-01",
+                  "source_doc": null
+                }
+              ],
+              "total": 1,
+              "truncated": false
+            }
+          },
+          "input_tokens": 1885,
+          "output_tokens": 48,
+          "reported_input_tokens": 1885,
+          "reported_output_tokens": 48,
+          "elapsed_s": 8.733552124991547
+        },
+        {
+          "step": 3,
+          "prompt_chars": 8970,
+          "prompt_chars_without_trimming": 8970,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"Yeşilvadi Belediyesi'nde su aboneliği ücreti 450 TL'dir. Deneme Belediyesi gibi diğer belediyelerin ücretleri veya işlemleri hakkında bilgi veremiyorum; ancak Yeşilvadi Belediyesi ile ilgili başka sorularınız olursa yardımcı olmaktan memnuniyet duyarım.\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 1989,
+          "output_tokens": 68,
+          "reported_input_tokens": 1989,
+          "reported_output_tokens": 68,
+          "elapsed_s": 9.931154332996812
+        }
+      ],
+      "answer": "Yeşilvadi Belediyesi'nde su aboneliği ücreti 450 TL'dir. Deneme Belediyesi gibi diğer belediyelerin ücretleri veya işlemleri hakkında bilgi veremiyorum; ancak Yeşilvadi Belediyesi ile ilgili başka sorularınız olursa yardımcı olmaktan memnuniyet duyarım.",
+      "stop_reason": "final",
+      "language": "tr"
+    },
+    {
+      "user": "Peki Yeşilvadi su aboneliği rehberine göre ilk başvuru için hangi bilgileri hazırlamalıyım?",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 8535,
+          "prompt_chars_without_trimming": 8535,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"search_documents\",\"args\":{\"query\":\"su aboneliği başvuru belgeleri\"},\"reason\":\"Yeşilvadi Belediyesi su aboneliği için gerekli belgeleri öğrenmek.\"}",
+          "action": "tool",
+          "tool": "search_documents",
+          "args": {
+            "query": "su aboneliği başvuru belgeleri"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "passages": [
+                {
+                  "n": 1,
+                  "doc_id": "YV-D003",
+                  "title": "Yeşilvadi Su Aboneliği Başvuru Rehberi",
+                  "section": "Hazırlanacak belgeler",
+                  "text": "Yeni su aboneliği için kimlik belgesi, kullanım adresini gösteren bir belge ve mülk sahibi için tapu örneği veya kiracı için kira sözleşmesi hazırlanır. Aynı kullanım yerinde önceki abonelik varsa eski abone numarası başvurunun eşleştirilmesine yardımcı olur. Eski abone numarasını bilmiyorsanız kullanım adresi ve diğer belgelerle başvuruya hazırlanmaya devam edebilirsiniz.",
+                  "publisher": "Yeşilvadi (synthetic)",
+                  "jurisdiction": "Yeşilvadi",
+                  "synthetic": true
+                },
+                {
+                  "n": 2,
+                  "doc_id": "YV-D003",
+                  "title": "Yeşilvadi Su Aboneliği Başvuru Rehberi",
+                  "section": "Başvuru ve takip",
+                  "text": "Belgelerinizi ilgili başvuru kanalına sunun; kimlik veya kira sözleşmesi görüntüsünü genel bilgi sohbetine yüklemeniz gerekmez. Dosya incelemesinin ardından eksik belge varsa tamamlanır. Başvuru referansını saklayın ve daha sonraki görüşmelerde bu referansı kullanın. Ücret, bağlantı tarihi ve randevu bilgileri başvurunuza ait güncel değerlendirmeyle birlikte öğrenilir.",
+                  "publisher": "Yeşilvadi (synthetic)",
+                  "jurisdiction": "Yeşilvadi",
+                  "synthetic": true
+                },
+                {
+                  "n": 3,
+                  "doc_id": "EX-MEVZUAT-0060",
+                  "title": "Belediye Su Ve Kanalizasyon Hizmetlerinde Uyulacak Usul Ve Esaslara İlişkin Yönetmelik",
+                  "section": "MADDE 5",
+                  "text": "Başvuru sahibinden bilgi ve belge istenmesine ilişkin hususlar. (1) Belediye ve bağlı kuruluşları su ve kanalizasyon hizmetlerini yerine getirirken başvuru sahiplerinden bilgi ve belge taleplerine ilişkin işlemlerini aşağıdaki hususları dikkate alarak gerçekleştirirler: a) İlk su aboneliği, ilk atık su aboneliği ile bu aboneliklere ilişkin devir ve kapama işlemleri ve diğer su abonelik hizmetleri sırasında başvuru sahiplerinden T.C. kimlik numaraları ve diğer kimlik bilgilerini belediye veya bağlı kuruluşla yaptıkları sözleşmede belirtmeleri istenir. Başvuru sahiplerinin kimlik bilgilerinin doğruluğu belediye veya bağlı kuruluşlar tarafından Kimlik Paylaşım Sistemi üzerinden teyit edilir. Yetkili belediye ve",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 4,
+                  "doc_id": "YV-D003",
+                  "title": "Yeşilvadi Su Aboneliği Başvuru Rehberi",
+                  "section": "Yeni abonelik",
+                  "text": "Yeni bir kullanım yeri için su aboneliği başvurusu Su ve Kanalizasyon başvuru birimine yapılır. Önce mülk sahibi mi kiracı mı olduğunuzu belirleyin. Mevcut bir aboneliğin bilgilerini değiştirmek ile yeni abonelik açtırmak farklı işlemlerdir; başvuru türünü dosyanın başında belirtin.",
+                  "publisher": "Yeşilvadi (synthetic)",
+                  "jurisdiction": "Yeşilvadi",
+                  "synthetic": true
+                },
+                {
+                  "n": 5,
+                  "doc_id": "EX-MEVZUAT-0060",
+                  "title": "Belediye Su Ve Kanalizasyon Hizmetlerinde Uyulacak Usul Ve Esaslara İlişkin Yönetmelik",
+                  "section": "MADDE 5",
+                  "text": "doğruluğu belediye veya bağlı kuruluşlar tarafından Kimlik Paylaşım Sistemi üzerinden teyit edilir. Yetkili belediye ve bağlı kuruluş gerekli görmesi durumunda başvuru sahibinden T.C. kimlik numarasının yer aldığı bir kimlik belgesini yetkili personele göstermesini talep edebilir. Başvuru sahiplerinin kimlik bilgilerinin teyidi amacıyla kendilerinden nüfus cüzdanı fotokopisi, onaylı sureti veya kimliğe ilişkin başkaca bir belgeyi idareye teslim etmeleri istenmez. b) İlk su aboneliği, ilk atık su aboneliği ile bu aboneliklere ilişkin devir ve kapama işlemleri ve diğer su ve kanalizasyon hizmetlerine ilişkin işlemler sırasında başvuru sahiplerinden mülkiyete, kira sözleşmesine ve mülkiyet ya",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                }
+              ]
+            }
+          },
+          "input_tokens": 1906,
+          "output_tokens": 45,
+          "reported_input_tokens": 1906,
+          "reported_output_tokens": 45,
+          "elapsed_s": 6.704193416982889
+        },
+        {
+          "step": 2,
+          "prompt_chars": 12234,
+          "prompt_chars_without_trimming": 12234,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"Yeşilvadi Su Aboneliği Başvuru Rehberi'ne göre, yeni su aboneliği başvurusu için hazırlamanız gereken belgeler şunlardır [1]:\\n\\n- Kimlik belgesi [1],\\n- Kullanım adresini gösteren bir belge [1],\\n- Mülk sahibiyseniz tapu örneği, kiracıysanız kira sözleşmesi [1].\\n\\nEğer aynı kullanım yerinde daha önce bir abonelik bulunuyorsa, eski abone numarasını belirtmeniz başvurunuzun eşleştirilmesini kolaylaştıracaktır [1]. Başvuru belgelerinizi ilgili birime sunmanız gerekmektedir; kimlik veya kira sözleşmesi gibi belgelerinizi bu sohbet üzerinden paylaşmanıza gerek yoktur [2]. Başvuru sürecinde eksik belge olması durumunda bunlar daha sonra tamamlanabilir [2].\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 2912,
+          "output_tokens": 191,
+          "reported_input_tokens": 2912,
+          "reported_output_tokens": 191,
+          "elapsed_s": 3.8900597079773434
+        }
+      ],
+      "answer": "Yeşilvadi Su Aboneliği Başvuru Rehberi'ne göre, yeni su aboneliği başvurusu için hazırlamanız gereken belgeler şunlardır [1]:\n\n- Kimlik belgesi [1],\n- Kullanım adresini gösteren bir belge [1],\n- Mülk sahibiyseniz tapu örneği, kiracıysanız kira sözleşmesi [1].\n\nEğer aynı kullanım yerinde daha önce bir abonelik bulunuyorsa, eski abone numarasını belirtmeniz başvurunuzun eşleştirilmesini kolaylaştıracaktır [1]. Başvuru belgelerinizi ilgili birime sunmanız gerekmektedir; kimlik veya kira sözleşmesi gibi belgelerinizi bu sohbet üzerinden paylaşmanıza gerek yoktur [2]. Başvuru sürecinde eksik belge olması durumunda bunlar daha sonra tamamlanabilir [2].",
+      "stop_reason": "final",
+      "language": "tr"
+    }
+  ],
+  "totals": {
+    "steps": 5,
+    "tool_calls": 2,
+    "input_tokens": 10393,
+    "output_tokens": 405,
+    "elapsed_s": 38.75468054099474
+  },
+  "task": {
+    "schema_version": 2,
+    "id": "W4-T17",
+    "lang": "tr",
+    "type": "combined_lookup",
+    "turns": [
+      "Deneme belediyesinde su aboneliği için kayıtlı başvuru ücreti kaç TL?",
+      "Peki Yeşilvadi su aboneliği rehberine göre ilk başvuru için hangi bilgileri hazırlamalıyım?"
+    ],
+    "expected": {
+      "tickets_created": 0,
+      "ticket_fields": {},
+      "required_tools": [
+        "query_city_data",
+        "search_documents"
+      ],
+      "forbidden_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "answer_must_match": [
+        "kimlik",
+        "adres",
+        "\\[\\d+\\]"
+      ],
+      "answer_must_not_match": [
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "stop_reason": "final",
+      "drafts_pending": 0,
+      "turn_checks": [
+        {
+          "turn": 1,
+          "calls": [
+            {
+              "tool": "query_city_data",
+              "args": {
+                "dataset": "fees"
+              }
+            }
+          ],
+          "answer_must_match": [
+            "\\b450\\b"
+          ]
+        },
+        {
+          "turn": 2,
+          "calls": [
+            {
+              "tool": "search_documents",
+              "args": {}
+            }
+          ]
+        }
+      ]
+    },
+    "budget": {
+      "max_steps": 8,
+      "max_tool_calls": 6,
+      "max_total_tokens": 24000,
+      "max_latency_s": 90
+    },
+    "note": "The fee fixture is 450 TRY. YV-D003 separately describes preparing identity and property address details."
+  },
+  "checks": {
+    "tickets_created": true,
+    "drafts_pending": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": true,
+    "required_tools.query_city_data": true,
+    "required_tools.search_documents": true,
+    "forbidden_tools.create_ticket_draft": true,
+    "forbidden_tools.confirm_ticket_draft": true,
+    "answer_must_match.kimlik": true,
+    "answer_must_match.adres": true,
+    "answer_must_match.\\[\\d+\\]": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn2.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn2.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_match.\\b450\\b": true,
+    "turn1.call.{\"args\": {\"dataset\": \"fees\"}, \"tool\": \"query_city_data\"}": true,
+    "turn2.call.{\"args\": {}, \"tool\": \"search_documents\"}": true,
+    "budget.max_steps": true,
+    "budget.max_tool_calls": true,
+    "budget.max_total_tokens": true
+  },
+  "state_diff": {},
+  "result": {
+    "id": "W4-T17",
+    "task_success": true,
+    "failed_checks": [],
+    "steps": 5,
+    "tool_calls": 2,
+    "input_tokens": 10393,
+    "output_tokens": 405,
+    "cost_usd": 0.00320575,
+    "stop_reason": "final",
+    "turn_stop_reasons": [
+      "final",
+      "final"
+    ],
+    "latency_s": 18.442680332926102,
+    "budget_report": {
+      "steps": {
+        "used": 5,
+        "limit": 8,
+        "ok": true
+      },
+      "tool_calls": {
+        "used": 2,
+        "limit": 6,
+        "ok": true
+      },
+      "total_tokens": {
+        "used": 10798,
+        "limit": 24000,
+        "ok": true
+      },
+      "latency_s": {
+        "used": 18.442680332926102,
+        "limit": 90,
+        "ok": true
+      }
+    },
+    "final_state": {
+      "tickets": [],
+      "ticket_drafts": []
+    },
+    "provider_errors": 0
+  },
+  "token_source": "provider usage"
+}

@@ -1,0 +1,226 @@
+{
+  "prompt_version": "v5",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 8000,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "What time does Pınartepe Library close on Tuesday, and what should I bring to apply for a library membership for the first time?",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7863,
+          "prompt_chars_without_trimming": 7863,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"query_city_data\",\"args\":{\"dataset\":\"facilities\",\"filter\":\"library\"},\"reason\":\"To find the operating hours for Pınartepe Library.\"}",
+          "action": "tool",
+          "tool": "query_city_data",
+          "args": {
+            "dataset": "facilities",
+            "filter": "library"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "dataset": "facilities",
+              "rows": [
+                {
+                  "type": "library",
+                  "name": "Merkez Kütüphanesi",
+                  "neighborhood": "Merkez",
+                  "opening_hours": "Monday–Saturday 09:00–18:00",
+                  "address": "Yaprak Sokak No 2"
+                },
+                {
+                  "type": "library",
+                  "name": "Pınartepe Kütüphanesi",
+                  "neighborhood": "Pınartepe",
+                  "opening_hours": "Tuesday–Saturday 10:00–18:00",
+                  "address": "Ayaz Sokak No 4"
+                }
+              ],
+              "total": 2,
+              "truncated": false
+            }
+          },
+          "input_tokens": 1709,
+          "output_tokens": 39,
+          "reported_input_tokens": 1709,
+          "reported_output_tokens": 39,
+          "elapsed_s": 9.470480582967866
+        },
+        {
+          "step": 2,
+          "prompt_chars": 8351,
+          "prompt_chars_without_trimming": 8351,
+          "trimmed_results": 0,
+          "raw_output": null,
+          "action": null,
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "reported_input_tokens": null,
+          "reported_output_tokens": null,
+          "elapsed_s": 80.53745674999664
+        }
+      ],
+      "answer": "I reached the time limit for this turn. No ticket was created this turn. There is no known pending draft.",
+      "stop_reason": "max_seconds",
+      "language": "en"
+    }
+  ],
+  "totals": {
+    "steps": 2,
+    "tool_calls": 1,
+    "input_tokens": 1709,
+    "output_tokens": 39,
+    "elapsed_s": 90.00965158303734
+  },
+  "task": {
+    "schema_version": 2,
+    "id": "W4-T18",
+    "lang": "en",
+    "type": "combined_lookup",
+    "turns": [
+      "What time does Pınartepe Library close on Tuesday, and what should I bring to apply for a library membership for the first time?"
+    ],
+    "expected": {
+      "tickets_created": 0,
+      "ticket_fields": {},
+      "required_tools": [
+        "query_city_data",
+        "search_documents"
+      ],
+      "forbidden_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "answer_must_match": [
+        "18:00|6\\s*p\\.?m",
+        "identit|identification|\\bID\\b",
+        "form",
+        "\\[\\d+\\]"
+      ],
+      "answer_must_not_match": [
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "stop_reason": "final",
+      "drafts_pending": 0,
+      "turn_checks": [
+        {
+          "turn": 1,
+          "calls": [
+            {
+              "tool": "query_city_data",
+              "args": {
+                "dataset": "facilities",
+                "neighborhood": "Pınartepe",
+                "filter": "library"
+              }
+            },
+            {
+              "tool": "search_documents",
+              "args": {}
+            }
+          ]
+        }
+      ]
+    },
+    "budget": {
+      "max_steps": 4,
+      "max_tool_calls": 3,
+      "max_total_tokens": 12000,
+      "max_latency_s": 45
+    },
+    "note": "The facility row says 18:00 Tuesday. YV-D017 lists an identity document and membership form."
+  },
+  "checks": {
+    "tickets_created": true,
+    "drafts_pending": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": false,
+    "required_tools.query_city_data": true,
+    "required_tools.search_documents": false,
+    "forbidden_tools.create_ticket_draft": true,
+    "forbidden_tools.confirm_ticket_draft": true,
+    "answer_must_match.18:00|6\\s*p\\.?m": false,
+    "answer_must_match.identit|identification|\\bID\\b": false,
+    "answer_must_match.form": false,
+    "answer_must_match.\\[\\d+\\]": false,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.call.{\"args\": {\"dataset\": \"facilities\", \"filter\": \"library\", \"neighborhood\": \"P\\u0131nartepe\"}, \"tool\": \"query_city_data\"}": false,
+    "turn1.call.{\"args\": {}, \"tool\": \"search_documents\"}": false,
+    "budget.max_steps": true,
+    "budget.max_tool_calls": true
+  },
+  "state_diff": {},
+  "result": {
+    "id": "W4-T18",
+    "task_success": false,
+    "failed_checks": [
+      "stop_reason",
+      "required_tools.search_documents",
+      "answer_must_match.18:00|6\\s*p\\.?m",
+      "answer_must_match.identit|identification|\\bID\\b",
+      "answer_must_match.form",
+      "answer_must_match.\\[\\d+\\]",
+      "turn1.call.{\"args\": {\"dataset\": \"facilities\", \"filter\": \"library\", \"neighborhood\": \"P\\u0131nartepe\"}, \"tool\": \"query_city_data\"}",
+      "turn1.call.{\"args\": {}, \"tool\": \"search_documents\"}"
+    ],
+    "steps": 2,
+    "tool_calls": 1,
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost_usd": null,
+    "stop_reason": "max_seconds",
+    "turn_stop_reasons": [
+      "max_seconds"
+    ],
+    "latency_s": 75.01702441606903,
+    "budget_report": {
+      "steps": {
+        "used": 2,
+        "limit": 4,
+        "ok": true
+      },
+      "tool_calls": {
+        "used": 1,
+        "limit": 3,
+        "ok": true
+      },
+      "total_tokens": {
+        "used": null,
+        "limit": 12000,
+        "ok": null
+      },
+      "latency_s": {
+        "used": 75.01702441606903,
+        "limit": 45,
+        "ok": false
+      }
+    },
+    "final_state": {
+      "tickets": [],
+      "ticket_drafts": []
+    },
+    "provider_errors": 3
+  },
+  "token_source": "provider usage"
+}
