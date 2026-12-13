@@ -1,62 +1,31 @@
-# Beldesk · Week 4 canlı demo / browser demo
+# Beldesk tarayıcı demosu
 
-Kurgusal Yeşilvadi Belediyesi. Her sekmenin kendi bellek içi sandbox’ı vardır. Use fictional data. Live conversations go to Gemini. The scripted scenario runs offline.
-
-## Kurulum / Setup
-
-Repo kökünde Python 3.11+ ortamınızı etkinleştirin. From the repository root, install the base dependencies.
+Repo klasöründe macOS için **Beldesk.command**, Windows için **Beldesk.bat** dosyasına çift tıklayın. Terminalden tek komut da yeterlidir:
 
 ```sh
-python -m pip install -r requirements.txt
+python -m tools.demo
 ```
 
-İsteğe bağlı hibrit arama için proje Python 3.13 kullanır. For hybrid search, install the optional dependencies, cache the weights and build the SQLite index before class.
+Tarayıcı [http://localhost:8394](http://localhost:8394) adresini açar. Pencereyi açık tutun. Bitirince Ctrl+C tuşlarına basın.
 
-```sh
-python -m pip install -r requirements-retrieval.txt
-python -m src.rag.cli download
-python -m scripts.build_index
-```
+**İlk kurulum.** Python 3.11 veya üstü gerekir. Bağımlılık uyarısı alırsanız repo klasöründe, demoyu çalıştıracak Python ortamıyla `python -m pip install -r requirements.txt` komutunu çalıştırın. Çift tık başlatıcısı repo içindeki `.venv` ortamını öncelikli kullanır.
 
-Model indirmeden SQLite dizini oluşturmak için `python -m scripts.build_index --no-embed` çalıştırın. Choose `--retrieval bm25` to skip local models. Without an index the demo searches the fictional document collection in memory. Use `--retrieval none` to disable document search.
+**Çevrimdışı deneme.** Anahtar sorulduğunda Enter'a basın. Önce **Sokak lambası**, ardından **Onayla** örneğini kullanın. Taslak onaydan sonra kayda dönüşür. **Kayıt sorgula** örneği hazır bir kaydı okur. Araç çağrılarını çalışırken, sürelerini cevap geldiğinde görebilirsiniz. Her sekmenin kayıtları ayrıdır. Yalnız kurgusal veri girin.
 
-## Başlat / Run
+**Canlı model.** Gizli istemde Gemini anahtarını girin. İsterseniz başlatıcı anahtarı repo kökündeki `.env` dosyasına kaydeder. Dosyayı elle hazırlamak için `.env.example` dosyasını `.env` adıyla kopyalayabilirsiniz. Ortamda tanımlı değerler önceliklidir. Canlı modda mesajlar Gemini'ye gönderilir. Etkileşimsiz çalıştırmada anahtar bulunmazsa çevrimdışı senaryo açılır.
 
-Canlı mod için anahtarı gizli istemde girin. Enter the live key at the hidden prompt. macOS/Linux (Bash veya Zsh):
+## Seçenekler
 
-```sh
-export GEMINI_API_KEY="$(python -c 'import getpass; print(getpass.getpass("Gemini key: "))')"
-```
+| Amaç | Komut |
+| --- | --- |
+| Aynı ağda paylaşmak | `python -m tools.demo --lan` |
+| Başka port kullanmak | `python -m tools.demo --port 8395` |
+| Tarayıcıyı elle açmak | `python -m tools.demo --no-open` |
+| Çevrimdışı, aramasız açmak | `python -m tools.demo --provider scripted --retrieval none` |
+| Tüm seçenekleri görmek | `python -m tools.demo --help` |
 
-Windows PowerShell:
+`--lan` kullanırken terminaldeki kodlu bağlantının tamamını paylaşın. Kodu kendiniz seçmek için `BELDESK_DEMO_CODE` tanımlayın. macOS/Linux'ta `cloudflared` kuruluysa `sh tools/demo/paylas.sh --provider scripted` geçici bir tünel açar. Paylaşımı kapatmak için Ctrl+C kullanın.
 
-```powershell
-$env:GEMINI_API_KEY = python -c "import getpass; print(getpass.getpass('Gemini key: '))"
-```
+Varsayılan arama modu `auto`. Uyumlu SQLite dizini ve yerel model varsa hibrit arama açılıştan önce hazırlanır. Model yoksa BM25, dizin yoksa bellekteki kurgusal belgeler kullanılır. Başlatıcı seçilen yolu terminalde gösterir.
 
-Her iki platformda / Both platforms:
-
-```sh
-python -m tools.demo.server --open
-```
-
-Varsayılan adres `http://127.0.0.1:8394/`. See `python -m tools.demo.server --help` for port, index, access code and call limits. Stop with Ctrl+C.
-
-## Sınıfta iki dakika / Two-minute walkthrough
-
-1. **0:00 · Sokak lambası / Streetlight.** TR veya EN seçin. Örnek düğmesine basın. Open **What the agent did** and show the write tool, draft ID and P3 response target in **Sandbox**.
-2. **0:35 · Onayla / Confirm.** İkinci mesajı gönderin. Watch the draft disappear and the ticket ID appear. The target is a response time, not a repair deadline.
-3. **1:00 · Kayıt sorgula / Ticket lookup.** Hazır örnek, seed kaydı `YV-2026-000001` ve uydurma `4821` ile çalışır. Show the read badge and the unchanged ticket list.
-4. **1:25 · Çöp toplama / Waste collection** (canlı mod). Toplama günü ve bildirim yolunu sorun. Inspect the dataset and any cited passages, publisher and synthetic/real labels. **New conversation** clears the sandbox.
-
-Gemini yavaşsa sunucuyu durdurup aşağıdaki komutu çalıştırın veya sunumdaki kayıtlı slaytlara geçin. Offline backup supports the streetlight, confirmation and lookup buttons in both languages.
-
-```sh
-python -m tools.demo.server --provider scripted --retrieval none --open
-```
-
-## Paylaşım ve sınırlar / Sharing and limits
-
-macOS/Linux üzerinde `cloudflared` kuruluysa repo kökünde `sh tools/demo/paylas.sh` çalıştırın. For offline model responses over the tunnel, append `--provider scripted`. Share the complete temporary link including its fragment with the class. Keep the terminal open, then press Ctrl+C to stop sharing.
-
-Onay kapısı sonraki mesajda açık bir onay ifadesi arar. Gemini’s free quota and the server-wide model call cap can interrupt a turn. The single process runs one turn at a time and admits four concurrent operations. Sessions expire after 30 minutes idle. Opening a 21st session evicts the least recently used one. Restarting clears all sessions and the call counter. Visitor questions stay out of console and retrieval logs.
+Önceki giriş noktası `python -m tools.demo.server --open` da çalışır.

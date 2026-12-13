@@ -334,3 +334,102 @@ def test_quick_retry_recovers_from_overloaded_model():
     with pytest.raises(ProviderError):
         QuickRetryProvider(fatal, pause=0).generate_with_budget(60, "s", "u", 0, 10, 42)
     assert len(fatal.budgets) == 1                                             # a permanent error is not retried
+
+
+def test_turn_stream_and_legacy_contract(tmp_path, monkeypatch):
+    demo = Demo("scripted", "none", tmp_path / "missing", 30)
+    with running(demo, "") as url:
+        def post(path, payload, headers=None):
+            req = Request(url + path, json.dumps(payload).encode(),
+                          {"Content-Type": "application/json", **(headers or {})})
+            return urlopen(req, timeout=5)
+
+        def new_sid():
+            with post("/session", {}) as response:
+                return response.headers[SESSION_HEADER]
+
+        with urlopen(url + "/info") as response:
+            info = json.load(response)
+        assert info["address"] == url.replace("127.0.0.1", "localhost")
+        assert info["notice"] is None and info["lan"] is False
+        message = {"message": EXAMPLES["tr"][0][1]}
+        with post("/turn", message, {SESSION_HEADER: new_sid()}) as response:
+            assert response.headers.get_content_type() == "text/event-stream"
+            legacy = json.load(response)
+
+        with post("/turn", message, {SESSION_HEADER: new_sid(), "X-Demo-Stream": "1"}) as response:
+            assert response.headers["Content-Type"] == "application/x-ndjson; charset=utf-8"
+            lines = response.readlines()
+        assert all(line.endswith(b"\n") for line in lines)
+        *events, result = map(json.loads, lines)
+        assert result["event"] == "result" and result["body"].keys() == legacy.keys()
+        assert all({"model_s", "tool_s"} <= step.keys() for step in result["body"]["steps"])
+        model, start, end, last = events
+        assert model == {"event": "status", "type": "model_start", "step": 1}
+        assert last == dict(model, step=2)
+        assert start == dict(model, type="tool_start", tool="create_ticket_draft", risk="write", label="")
+        assert end.pop("elapsed_s") >= 0
+        assert end == dict(model, type="tool_end", tool=start["tool"], ok=True)
+
+        def broken(*args, **kwargs):
+            raise RuntimeError("private-marker")
+
+        from src.agent.loop import AgentSession
+        monkeypatch.setattr(AgentSession, "run_turn", broken)
+        with post("/turn", message, {SESSION_HEADER: new_sid(), "X-Demo-Stream": "1"}) as response:
+            assert list(map(json.loads, response)) == [{"event": "result", "body": {"error": "server"}}]
+
+
+def test_retry_reaches_only_current_worker_turn(tmp_path, monkeypatch):
+    from queue import Queue
+    from tools.demo.server import QuickRetryProvider, public_event
+    from src.baseline.providers import ProviderError
+
+    demo = Demo("scripted", "none", tmp_path / "missing", 30)
+    barrier = threading.Barrier(2)
+    generate = demo.counted.generate_with_budget
+    local = threading.local()
+
+    def flaky(*args, **kwargs):
+        if not getattr(local, "tried", False):
+            local.tried = True
+            barrier.wait(timeout=3)
+            raise ProviderError("HTTP 503", retryable=True)
+        return generate(*args, **kwargs)
+
+    monkeypatch.setattr(demo.counted, "generate_with_budget", flaky)
+    try:
+        jobs = []
+        for _ in range(2):
+            sid = demo.handle("/session", "", "")[2][SESSION_HEADER]
+            agent = demo.sessions[sid].conversation.agent
+            agent.provider = QuickRetryProvider(demo.counted, pause=0)
+            events = Queue()
+            jobs.append((demo.submit("/turn", sid, "hello", events), events))
+        for job, events in jobs:
+            assert job.result(timeout=5)[1]["stop_reason"] == "final"
+            assert list(events.queue) == [
+                dict(event="status", type="model_start", step=1),
+                dict(event="status", type="retry", attempt=2, reason="http_503"),
+            ]
+    finally:
+        demo.close()
+    event = dict(type="tool_start", step=1, tool="search_documents",
+                 label_args={"query": "a" * 150}, answer="private-marker")
+    assert public_event(event, {}) == dict(event="status", type="tool_start", step=1,
+                                           tool="search_documents", risk=None, label="a" * 80)
+
+
+def test_live_progress_and_heartbeat_before_model_finishes(tmp_path, monkeypatch):
+    monkeypatch.setattr("tools.demo.server.HEARTBEAT_SECONDS", 0.05)
+    demo = Demo("scripted", "none", tmp_path / "missing", 30)
+    with running(demo, "") as url:
+        sid = demo.handle("/session", "", "")[2][SESSION_HEADER]
+        headers = {"Content-Type": "application/json", "X-Demo-Stream": "1", SESSION_HEADER: sid}
+        req = Request(url + "/turn", b'{"message":"wait"}', headers)
+        with blocked_calls(monkeypatch, demo, "wait") as entered:
+            response = urlopen(req, timeout=3)
+            with response:
+                entered.wait(timeout=3)
+                assert json.loads(response.readline()) == dict(event="status", type="model_start", step=1)
+                assert json.loads(response.readline()) == {"event": "wait"}

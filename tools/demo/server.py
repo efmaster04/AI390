@@ -1,21 +1,26 @@
 """Serve the Week 4 agent and a private in-memory sandbox for each tab."""
-import argparse
 from concurrent.futures import Future, ThreadPoolExecutor, TimeoutError as FutureTimeout, wait
 from dataclasses import dataclass, field
 import hmac
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
-import os
 from pathlib import Path
+from queue import Empty, Queue
 import secrets
+import socket
 import threading
 import time
 from urllib.parse import quote
-import webbrowser
 
-from eval.agent_tasks import PacedProvider, snapshot_diff
+if __name__ == "__main__":
+    from tools.demo.launch import main
+    raise SystemExit(main(legacy=True))
+
+from requests.exceptions import Timeout as RequestTimeout
+
+from eval.agent_tasks import snapshot_diff
 from sandbox.fake_api import FakeMunicipalAPI, TARGET_HOURS
-from src.agent.loop import AgentLimits, AgentSession, ROOT, TurnDeadlineExceeded
+from src.agent.loop import AgentLimits, AgentSession, ROOT, TurnDeadlineExceeded, report_retry
 from src.baseline.providers import make_provider, ProviderError
 from src.rag.models import LocalModels
 from src.rag.store import DEFAULT_DB, SqliteRetriever
@@ -27,6 +32,7 @@ MODEL = "gemini-3.1-flash-lite"
 SESSION_HEADER = "X-Demo-Session"
 MAX_SESSIONS, IDLE_SECONDS, MAX_TURNS, MAX_CHARS = 40, 1800, 6, 600
 CONTROL_TIMEOUT = 10
+HEARTBEAT_SECONDS = 10
 EVICT_AFTER_SECONDS = 300   # a full server only replaces sessions idle this long
 MAX_CONNECTIONS = 48        # open sockets, counted before any thread is created
 EXAMPLES = {
@@ -64,18 +70,27 @@ class DemoSearch(SqliteRetriever):
 
 def configure_search(mode, path):
     if mode == "none":
+        print("Belge araması kapalı (--retrieval none).")
         return None, "none", "Document search disabled by --retrieval none.", 0
     if not Path(path).is_file():
         search = LexicalRetriever()
+        print("SQLite dizini bulunamadı. Kurgusal belgeler bellekte aranıyor.")
         return search, "bm25", "No SQLite index. Searching fictional municipal documents.", len(search.chunks)
     search = DemoSearch(path, mode)
     reason = "BM25 requested." if mode == "bm25" else "Index has no matching embeddings."
+    message = "BM25 seçildi." if mode == "bm25" else "Dizinde uyumlu vektör yok. BM25 kullanılıyor."
     if mode == "auto" and search.has_embeddings:
         try:
+            started = time.monotonic()
             search.models = LocalModels(search.config)
+            search.warmup(rerank=False)
             reason = "Indexed embeddings and local encoder available."
+            message = f"Hibrit arama {time.monotonic() - started:.2f} saniyede hazırlandı."
         except (ImportError, OSError, RuntimeError, ValueError):
+            search.models = None
             reason = "Local encoder unavailable. Using SQLite BM25."
+            message = "Yerel model yüklenemedi. SQLite BM25 kullanılıyor."
+    print(message)
     return search, search.auto_mode, reason, search.stats()["chunks"]
 
 
@@ -141,6 +156,11 @@ class QuickRetryProvider:
             except ProviderError as exc:
                 if not exc.retryable or attempt == self.attempts - 1:
                     raise ProviderError("Provider request failed", retryable=exc.retryable) from None
+                if isinstance(exc.__cause__, (RequestTimeout, TimeoutError)):
+                    reason = "timeout"
+                else:
+                    reason = {"HTTP 503": "http_503", "Network error": "network"}.get(str(exc), "other")
+                report_retry(attempt + 2, reason)
                 self.retries += 1
             time.sleep(max(0, min(self.pause * (attempt + 1), deadline - time.monotonic())))
         raise ProviderError("Provider request failed", retryable=True)
@@ -185,8 +205,29 @@ def select_fields(row, keys):
     return {key: row[key] for key in keys if key in row}
 
 
+def public_event(event, specs):
+    kind = event["type"]
+    fields = {
+        "model_start": ("step",),
+        "tool_start": ("step", "tool"),
+        "tool_end": ("step", "tool", "ok", "elapsed_s"),
+        "retry": ("attempt", "reason"),
+        "check": ("kind",),
+    }
+    if kind not in fields:
+        return None
+    data = dict(event="status", type=kind, **select_fields(event, fields[kind]))
+    if kind == "tool_start":
+        tool = event["tool"]
+        spec = specs.get(tool)
+        key = {"search_documents": "query", "query_city_data": "dataset"}.get(tool)
+        data.update(risk=spec.risk if spec else None, label=event["label_args"].get(key, "")[:80])
+    return data
+
+
 def public_step(step, specs):
     data = select_fields(step, ("action", "tool", "args"))
+    data.update(select_fields(step.get("timing", {}), ("model_s", "tool_s")))
     spec = specs.get(step["tool"])
     data["risk"] = spec.risk if spec else None
     obs = step["observation"]
@@ -247,7 +288,7 @@ class Demo:
         config = json.loads((ROOT / "config/agent.json").read_text(encoding="utf-8"))
         config["limits"]["max_seconds"] = 75
         self.limits = AgentLimits(**config["limits"])
-        self.info = dict(provider=provider, model="scripted" if self.script else model,
+        self.info = dict(notice=None, provider=provider, model="scripted" if self.script else model,
                          prompt_version=Path(config["prompt_path"]).stem, mode_used=mode,
                          retrieval_reason=reason, chunk_count=chunks, examples=EXAMPLES,
                          limits=dict(**config["limits"], label="demo limit", max_calls=max_calls, max_chars=MAX_CHARS,
@@ -281,7 +322,7 @@ class Demo:
         return Conversation(api, AgentSession(provider, build_registry(api, self.search), limits=self.limits),
                             api.snapshot())
 
-    def submit(self, path, sid, message):
+    def submit(self, path, sid, message, events=None):
         with self.lock:
             self.expire()
             if self.closed:
@@ -300,7 +341,7 @@ class Demo:
             if path == "/turn" and not self.slots.acquire(blocking=False):
                 return 429, {"error": "busy"}, {}
             worker.pending += 1
-            future = worker.executor.submit(self.execute, worker, path, sid, message)
+            future = worker.executor.submit(self.execute, worker, path, sid, message, events)
 
             def finished(done):
                 with self.lock:
@@ -337,7 +378,7 @@ class Demo:
                 job.add_done_callback(discard_new)
             return 503, {"error": "busy"}, {}
 
-    def execute(self, worker, path, sid, message):
+    def execute(self, worker, path, sid, message, events):
         if path in {"/session", "/reset"}:
             conversation = self.new()
             worker.close()
@@ -353,7 +394,16 @@ class Demo:
             self.script.pending_id = next(iter(session.agent.registry.context.drafts_created_at_turn), None)
         self.counted.turn.denied = False
         retries_before = getattr(session.agent.provider, "retries", 0)
-        turn = session.agent.run_turn(message)
+        def publish(event):
+            status = public_event(event, session.agent.specs)
+            if status is not None:
+                events.put(status)
+
+        session.agent.on_event = publish if events is not None else None
+        try:
+            turn = session.agent.run_turn(message)
+        finally:
+            session.agent.on_event = None
         steps = session.agent.turns[-1]["steps"]
         usage = select_fields(turn, ("steps", "elapsed_s"))
         usage["model_retries"] = getattr(session.agent.provider, "retries", 0) - retries_before
@@ -369,11 +419,22 @@ class Demo:
 
 
 class Server(ThreadingHTTPServer):
-    def __init__(self, port, demo, code=""):
-        super().__init__(("127.0.0.1", port), Handler)
+    def __init__(self, port, demo=None, code="", *, lan=False):
+        if lan and not code.strip():
+            raise ValueError("Yerel ağa açmak için erişim kodu gerekli.")
+        super().__init__(("0.0.0.0" if lan else "127.0.0.1", port), Handler)
+        self.address = f"http://localhost:{self.server_port}"
+        self.lan = lan
         self.demo, self.code = demo, code
         self.connections = threading.BoundedSemaphore(MAX_CONNECTIONS)
         self.last_cleanup = time.monotonic()
+
+    def server_bind(self):
+        # Windows'ta SO_REUSEADDR ikinci sürecin aynı portu açmasına izin verebilir.
+        if hasattr(socket, "SO_EXCLUSIVEADDRUSE"):
+            self.allow_reuse_address = False
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
 
     def service_actions(self):
         if time.monotonic() - self.last_cleanup >= 30:
@@ -395,7 +456,7 @@ class Server(ThreadingHTTPServer):
             self.connections.release()
 
     def server_close(self):
-        if hasattr(self, "demo"):
+        if getattr(self, "demo", None) is not None:
             self.demo.close()
         super().server_close()
 
@@ -420,14 +481,41 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Referrer-Policy", "no-referrer")
         for name, value in extra.items():
             self.send_header(name, value)
+        if getattr(self, "path", None) == "/info":
+            self.send_header("X-Beldesk-Demo", "1")
         self.end_headers()
 
     def send(self, status, body, extra=None):
+        if (self.command == "POST" and getattr(self, "path", None) == "/turn"
+                and getattr(self, "headers", {}).get("X-Demo-Stream") == "1"):
+            self.headers_for(status, "application/x-ndjson; charset=utf-8", extra or {})
+            return self.write_event({"event": "result", "body": body})
         html = isinstance(body, bytes)
         data = body if html else json.dumps(body).encode()
         self.headers_for(status, ("text/html" if html else "application/json") + "; charset=utf-8",
                          {"Content-Length": str(len(data)), **(extra or {})})
         self.wfile.write(data)
+
+    def write_event(self, event):
+        self.wfile.write((json.dumps(event, ensure_ascii=False) + "\n").encode())
+        self.wfile.flush()
+
+    def stream_result(self, future, events):
+        self.headers_for(200, "application/x-ndjson; charset=utf-8", {})
+        future.add_done_callback(lambda _: events.put(None))
+        while True:
+            try:
+                event = events.get(timeout=HEARTBEAT_SECONDS)
+            except Empty:
+                event = {"event": "wait"}
+            if event is None:
+                break
+            self.write_event(event)
+        try:
+            _, body, _ = future.result()
+        except Exception:
+            body = {"error": "server"}
+        self.write_event({"event": "result", "body": body})
 
     def authorized(self):
         code = self.server.code
@@ -441,7 +529,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send(200, Path(__file__).with_name("index.html").read_bytes())
         elif self.path == "/info":
             if self.authorized():
-                self.send(200, self.server.demo.info)
+                self.send(200, dict(self.server.demo.info, address=self.server.address, lan=self.server.lan))
         elif self.path == "/state":
             if self.authorized():
                 self.send(*self.server.demo.handle("/state", self.headers.get(SESSION_HEADER), None))
@@ -490,9 +578,12 @@ class Handler(BaseHTTPRequestHandler):
             sid = self.headers.get(SESSION_HEADER)
             if self.path != "/turn":
                 return self.send(*self.server.demo.handle(self.path, sid, message, deadline=deadline))
-            job = self.server.demo.submit(self.path, sid, message)
+            events = Queue() if self.headers.get("X-Demo-Stream") == "1" else None
+            job = self.server.demo.submit(self.path, sid, message, events)
             if not isinstance(job, Future):
                 return self.send(*job)
+            if events is not None:
+                return self.stream_result(job, events)
             future = job
             # Tünel yavaş model çağrısında açık kalır. Son durum JSON gövdesindedir.
             self.headers_for(200, "text/event-stream; charset=utf-8", {})
@@ -513,36 +604,6 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main(argv=None):
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, default=8394)
-    parser.add_argument("--open", action="store_true")
-    parser.add_argument("--retrieval", choices=("auto", "bm25", "none"), default="auto")
-    parser.add_argument("--db", type=Path, default=DEFAULT_DB)
-    parser.add_argument("--max-calls", type=int, default=800)
-    parser.add_argument("--call-interval", type=float, default=2.0,
-                        help="Seconds between model call starts, shared by all visitors. The free tier of one key "
-                             "serves about 15 calls a minute; a billed key can use 0.5.")
-    parser.add_argument("--code", default=os.getenv("BELDESK_DEMO_CODE", ""))
-    parser.add_argument("--provider", choices=("gemini", "scripted"), default="gemini")
-    parser.add_argument("--model", default=MODEL,
-                        help="Gemini model id. The measured system uses the default; another id is a demo-only fallback.")
-    args = parser.parse_args(argv)
-    if not 0 <= args.port <= 65535 or args.max_calls < 0:
-        parser.error("Invalid port or model call limit")
-    try:
-        demo = Demo(args.provider, args.retrieval, args.db, args.max_calls, args.model, args.call_interval)
-    except ValueError as exc:
-        parser.error(str(exc))
-    with Server(args.port, demo, args.code) as server:
-        url = f"http://127.0.0.1:{server.server_port}/"
-        print(f"Beldesk ready {url}", flush=True)
-        if args.open:
-            webbrowser.open(url + ("#" + quote(args.code, safe="") if args.code else ""))
-        try:
-            server.serve_forever()
-        except KeyboardInterrupt:
-            pass
+    from tools.demo.launch import main as launch
+    return launch(argv, legacy=True)
 
-
-if __name__ == "__main__":
-    main()
