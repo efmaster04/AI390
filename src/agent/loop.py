@@ -233,6 +233,12 @@ def parse_action(raw):
     return obj
 
 
+# Vatandaşın kendi mesajı bir soru soruyorsa karşı soru netleştirme sayılmaz: bilgi isteği dayanaklı cevap ister.
+CITIZEN_ASKS = re.compile(
+    r"\?|\b(?:hangi|nasıl|ne zaman|nerede|nereye|nereden|kaç|ne kadar|nedir|neler|kimler?"
+    r"|what|which|when|where|how|who|why)\b", re.I)
+
+
 class AgentSession:
     def __init__(self, provider, registry, *, limits=None, context_policy=None,
                  prompt_path=None, clock=time.monotonic, language=None, grounding_check_max_step=None):
@@ -445,7 +451,8 @@ class AgentSession:
                 if action["action"] == "final":
                     answer = action["answer"]
                     needs_check = not grounding_checked and self._needs_grounding_check(steps, answer, cancelled)
-                    if needs_check and self.grounding_check_skip_clarifying and tool_calls == 0 and "?" in answer:
+                    if (needs_check and self.grounding_check_skip_clarifying and tool_calls == 0 and "?" in answer
+                            and not CITIZEN_ASKS.search(user_text)):
                         step["grounding_check_skipped"] = "clarifying_question"
                     elif needs_check:
                         # Bir kez sorulan yansıtma; geçersiz çıktı sayılmaz, aynı yanıt ikinci kez kabul edilir.
