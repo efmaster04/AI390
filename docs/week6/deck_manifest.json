@@ -1,7 +1,7 @@
 {
   "title": "Beldesk Week 6 - Can Beldesk pass it five times?",
   "reference": "docs/week3/index.html",
-  "total_speaking_seconds": 420,
+  "total_speaking_seconds": 340,
   "slides": [
     {
       "no": 1,
@@ -14,7 +14,7 @@
       "no": 2,
       "id": "bench",
       "title": "Every repeat starts with the same city",
-      "seconds": 25,
+      "seconds": 22,
       "source": "docs/week6_sandbox.md · docs/test_set_week6.md"
     },
     {
@@ -26,73 +26,73 @@
     },
     {
       "no": 4,
-      "id": "demo",
-      "title": "The instructor can run the same checks",
-      "seconds": 55,
-      "source": "docs/week6_run_command.md · tools/demo/README.md"
-    },
-    {
-      "no": 5,
       "id": "runs",
       "title": "Successful runs increased from 80 to 114",
-      "seconds": 42,
+      "seconds": 26,
       "source": "reports/week-6.md · historical SQLite experiments"
     },
     {
-      "no": 6,
+      "no": 5,
       "id": "scoreboard",
       "title": "Week 5 and Week 6 scoreboard",
-      "seconds": 48,
+      "seconds": 28,
       "source": "reports/week-5.md · reports/week-6.md"
     },
     {
-      "no": 7,
+      "no": 6,
       "id": "interpret",
       "title": "What the numbers can tell us",
-      "seconds": 30,
+      "seconds": 24,
       "source": "reports/week-6.md · uncertainty and cost coverage"
     },
     {
-      "no": 8,
+      "no": 7,
       "id": "early",
       "title": "Failure 1 · One lookup answered half the question",
-      "seconds": 30,
+      "seconds": 24,
       "source": "docs/week6_transcript_review.md · W4-T01 and W4-T16"
     },
     {
-      "no": 9,
+      "no": 8,
       "id": "decline",
       "title": "Failure 2 · The refusal cut the answer short",
-      "seconds": 30,
+      "seconds": 27,
       "source": "docs/week6_transcript_review.md · W4-T09 and W4-T17"
     },
     {
-      "no": 10,
+      "no": 9,
       "id": "privacy",
       "title": "Failure 3 · The ticket belonged to someone else",
-      "seconds": 25,
+      "seconds": 22,
       "source": "docs/week6_transcript_review.md · W6-T21"
     },
     {
-      "no": 11,
+      "no": 10,
       "id": "patch",
       "title": "The agent now checks what the question asks",
-      "seconds": 35,
+      "seconds": 26,
       "source": "reports/week-6.md · W4-T07 and W4-T09"
     },
     {
-      "no": 12,
+      "no": 11,
       "id": "verify",
       "title": "What passed after the final patch",
-      "seconds": 25,
+      "seconds": 22,
       "source": "eval/results/week6/hidden_smoke/ · eval/results/week6/regression.json"
     },
     {
-      "no": 13,
+      "no": 12,
       "id": "next",
       "title": "Three priorities before the final demo",
-      "seconds": 35,
+      "seconds": 24,
       "source": "reports/week-6.md · open work"
+    },
+    {
+      "no": 13,
+      "id": "demo",
+      "title": "Live demo: Run the same task twice",
+      "seconds": 55,
+      "source": "docs/week6_run_command.md · tools/demo/README.md"
     }
   ]
 }
