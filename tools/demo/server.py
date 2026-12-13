@@ -4,6 +4,7 @@ from dataclasses import dataclass, field
 import hmac
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
+import re
 from pathlib import Path
 from queue import Empty, Queue
 import secrets
@@ -527,6 +528,16 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         if self.path == "/":
             self.send(200, Path(__file__).with_name("index.html").read_bytes())
+        elif self.path.startswith("/assets/"):
+            # Yalnız demo klasöründeki yazı tipi ve görseller; yol ayracı içeren ad kabul edilmez.
+            name = self.path[len("/assets/"):]
+            kind = {".woff2": "font/woff2", ".png": "image/png"}.get(Path(name).suffix)
+            file = Path(__file__).with_name("assets") / name
+            if not kind or not re.fullmatch(r"[A-Za-z0-9-]+\.[a-z0-9]+", name) or not file.is_file():
+                return self.send(404, {"error": "not_found"})
+            data = file.read_bytes()
+            self.headers_for(200, kind, {"Content-Length": str(len(data))})
+            self.wfile.write(data)
         elif self.path == "/info":
             if self.authorized():
                 self.send(200, dict(self.server.demo.info, address=self.server.address, lan=self.server.lan))
