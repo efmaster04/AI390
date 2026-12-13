@@ -1,161 +1,429 @@
 <!doctype html>
 <html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light"><title>Beldesk · Week 4</title>
+<meta name="color-scheme" content="light dark"><title>Beldesk</title>
 <style>
-:root{--paper:#f3ead8;--card:#fffaf0;--ink:#251f19;--muted:#615748;--red:#a33219;--green:#305d48}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-main{max-width:1160px;margin:auto;padding:clamp(15px,4vw,42px)}header,.toolbar,.composer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-header{justify-content:space-between}h1,h2,h3,p{margin:0}h1{font: bold clamp(36px,6vw,60px)/1 Georgia,serif;letter-spacing:-.05em}
-h2{font: bold 28px Georgia,serif}h3{font-size:16px;margin-top:18px}.notice{margin:14px 0;color:var(--muted)}
-.strip{border-block:2px solid;padding:10px 0;font:14px/1.65 ui-monospace,monospace}.strip strong{color:var(--red)}
-.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:26px;margin:22px 0}
-aside,article,textarea{border:2px solid var(--ink);border-radius:12px;background:var(--card);padding:14px}
-aside{align-self:start;box-shadow:4px 4px var(--ink)}button,select{font:inherit;color:inherit;border:1.5px solid;border-radius:7px;background:var(--card);padding:6px 10px;cursor:pointer}
-button:hover:enabled{background:#e8ddc9}button:disabled{opacity:.55;cursor:wait}
-.toolbar{margin:8px 0}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}.chips button{font-size:14px}
-article{margin:12px 0;overflow-wrap:anywhere;white-space:pre-wrap}.user{margin-left:12%;background:var(--ink);color:var(--card)}
-details{margin-top:10px;border-top:1px solid #c6bba7;padding-top:8px}summary{cursor:pointer;color:var(--red);font-weight:600}
-.step{padding:8px 0}.tag{font:12px ui-monospace,monospace;padding:2px 5px;background:#dae8d9;color:var(--green);border:1px solid;border-radius:4px}
-.write{color:var(--red);background:#fae5ce}pre,.meta,.entry{font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
-pre{margin:6px 0}.meta,.empty{color:var(--muted)}.entry{margin:7px 0;border-top:1px solid #c6bba7;padding-top:6px}
-.composer{align-items:stretch;margin-top:16px}.composer textarea{flex:1;min-width:0;font:inherit;resize:vertical}
-.composer button{background:var(--red);color:white;border:2px solid var(--ink)}.composer button:hover:enabled{background:#842811}
-#status{color:var(--red);margin-top:8px}@media(max-width:740px){.layout{grid-template-columns:1fr}.composer{position:static}}
-</style></head><body><main>
-<header><h1>Beldesk</h1><button id="reset">New conversation</button></header>
-<p class="notice">Kurgusal Yeşilvadi Belediyesi · Kayıtlar sandbox’ta açılır. Kişisel bilgi yazmayın. Telefonun son dört hanesi için uydurma rakam kullanın. Canlı modda mesajlar Gemini’ye gider.<br>
-Fictional municipality. Use invented contact digits and omit personal data. Live messages are sent to Gemini.</p>
-<div class="strip"><strong id="model"></strong><span id="limits"></span><div id="search"></div></div>
-<div class="layout"><section aria-label="Conversation">
-<div class="toolbar"><label for="lang">Örnekler / Examples</label><select id="lang"><option>TR</option><option>EN</option></select></div>
-<div class="chips" id="examples"></div><div id="log" aria-live="polite"></div>
-<form class="composer" id="form"><textarea id="message" rows="2" maxlength="600" aria-label="Message" placeholder="Mesajınızı yazın / Type a message"></textarea><button id="send">Gönder</button></form>
-<p id="status" role="status"></p></section>
-<aside><h2>Sandbox</h2><h3>Bekleyen taslaklar / Drafts</h3><div id="drafts">—</div>
-<h3>Açılan kayıtlar / Tickets</h3><div id="tickets">—</div></aside></div></main>
+:root{
+  --zemin:#e9eef0;--yuzey:#fff;--murekkep:#15202b;--soluk:#566671;--cizgi:#c7d2d8;
+  --levha:#14438b;--levha-koyu:#0d2f66;--kirmizi:#c4122f;--vadi:#1f7a55;--kehribar:#8a5200;
+  --ben:#dbe6f6;--vurgu:#14438b;--kirmizi-zemin:#fdecef;--vadi-zemin:#e4f3ec;--kehribar-zemin:#fff1d6;--uyari:#c4122f;
+  --baslik:Bahnschrift,"Avenir Next Condensed","Roboto Condensed","Arial Narrow",system-ui,sans-serif;
+  --govde:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media(prefers-color-scheme:dark){:root{
+  --zemin:#0f161c;--yuzey:#18222b;--murekkep:#e6edf2;--soluk:#9db0bc;--cizgi:#2c3a45;
+  --ben:#1d3558;--vurgu:#8db8f5;--kirmizi-zemin:#3a1820;--vadi-zemin:#143226;--kehribar-zemin:#3a2a0c;
+  --vadi:#5fc79b;--kehribar:#f0b755;--uyari:#ff9aa9;
+}}
+*{box-sizing:border-box}
+html{height:100%}
+body{margin:0;min-height:100%;background:var(--zemin);color:var(--murekkep);font:16px/1.55 var(--govde);display:flex;flex-direction:column}
+h1,h2,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer}button:disabled{cursor:default;opacity:.55}
+:focus-visible{outline:3px solid var(--vurgu);outline-offset:2px}
+.gizli{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* Üst bant: sokak levhası */
+.ust{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:16px clamp(16px,4vw,40px);max-width:1180px;width:100%;margin:0 auto}
+.levha{display:grid;border:2px solid #fff;outline:2px solid var(--levha);border-radius:6px;background:var(--levha);color:#fff;font-family:var(--baslik);overflow:hidden;flex:none}
+.levha-ilce{background:var(--kirmizi);font-size:12.5px;line-height:1;font-weight:600;letter-spacing:.03em;padding:5px 14px 4px}
+.levha-ad{font-size:30px;line-height:1;font-weight:700;letter-spacing:.01em;padding:7px 14px 9px}
+.kurgu{flex:1 1 260px;max-width:46ch;color:var(--soluk);font-size:14px;line-height:1.45}
+.araclar{display:flex;gap:10px;align-items:center;margin-left:auto}
+.dil{display:flex;border:1.5px solid var(--cizgi);border-radius:8px;overflow:hidden;background:var(--yuzey)}
+.dil button{border:0;background:none;padding:6px 11px;font:600 14px var(--baslik);letter-spacing:.04em}
+.dil button[aria-pressed=true]{background:var(--levha);color:#fff}
+.duz{border:1.5px solid var(--cizgi);border-radius:8px;background:var(--yuzey);padding:6px 12px}
+.duz:hover:enabled{border-color:var(--vurgu)}
+
+.bildirim{max-width:1180px;width:100%;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.bildirim p{background:var(--kehribar-zemin);color:var(--kehribar);border-left:4px solid currentColor;padding:9px 14px;font-size:14.5px;border-radius:0 6px 6px 0}
+
+.duzen{flex:1;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:clamp(20px,4vw,48px);align-items:start;max-width:1180px;width:100%;margin:0 auto;padding:8px clamp(16px,4vw,40px) 0}
+main{display:flex;flex-direction:column;min-height:calc(100vh - 150px);max-width:720px;width:100%}
+
+/* Boş durum */
+.karsilama{padding:clamp(18px,6vh,64px) 0 8px}
+.karsilama h1{font:700 clamp(34px,5.2vw,54px)/1.02 var(--baslik);letter-spacing:-.005em;max-width:14ch}
+.karsilama p{margin-top:12px;color:var(--soluk);max-width:52ch}
+.ornekler{display:grid;gap:8px;margin:22px 0 10px}
+.ornekler button{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;text-align:left;border:1.5px solid var(--cizgi);border-radius:8px;background:var(--yuzey);padding:11px 14px}
+.ornekler button:hover:enabled{border-color:var(--vurgu)}
+.ornekler b{font:600 17px/1.3 var(--baslik);min-width:8.5em;color:var(--vurgu)}
+.ornekler span{color:var(--soluk);font-size:14.5px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.basladi .karsilama h1,.basladi .karsilama p{display:none}
+.basladi .karsilama{padding:0;order:2}
+.basladi .ornekler{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.basladi .ornekler button{display:block;padding:4px 10px;border-radius:999px;font-size:14px}
+.basladi .ornekler b{font:500 14px var(--govde);color:inherit;min-width:0}
+.basladi .ornekler span{display:none}
+
+/* Görüşme */
+#log{display:flex;flex-direction:column;gap:14px;padding:8px 0 4px}
+.basladi #log{flex:1}
+.ben{align-self:flex-end;max-width:85%;background:var(--ben);border-radius:14px 14px 4px 14px;padding:9px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tur{max-width:100%}
+.cevap{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:4px 14px 14px 14px;padding:12px 16px;white-space:pre-wrap;overflow-wrap:anywhere;max-width:68ch}
+.cevap.hata{border-color:var(--uyari)}
+.sorun{margin-top:8px;color:var(--uyari);font-size:14.5px}
+
+/* Güzergâh: agent'ın uğradığı duraklar */
+.guzergah{margin:2px 0 10px 6px;font-size:15px}
+.durak{position:relative;display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:3px 0 9px 26px}
+.durak::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--cizgi)}
+.durak:first-child::before{top:11px}.durak:last-child::before{bottom:auto;height:11px}
+.durak:only-child::before{display:none}
+.nokta{position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:50%;background:var(--zemin);border:2.5px solid var(--soluk)}
+.bitti .nokta{background:var(--vurgu);border-color:var(--vurgu)}
+.sorunlu .nokta{background:var(--uyari);border-color:var(--uyari)}
+.simdi .nokta{border-color:var(--vurgu);box-shadow:0 0 0 0 color-mix(in srgb,var(--vurgu) 45%,transparent);animation:nabiz 1.4s ease-out infinite}
+@keyframes nabiz{to{box-shadow:0 0 0 9px transparent}}
+.durak .ad{font-weight:600}.simdi .ad{color:var(--vurgu)}
+.durak .ek{display:block;color:var(--soluk);font-size:14px;overflow-wrap:anywhere}
+.durak .sure{color:var(--soluk);font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap;padding-top:1px}
+.etiket{display:inline-block;margin-left:8px;font-size:12.5px;font-weight:600;line-height:1;padding:3px 6px;border-radius:4px;background:var(--vadi-zemin);color:var(--vadi);vertical-align:1px}
+.etiket.yazar{background:var(--kirmizi-zemin);color:var(--uyari)}
+.ayrinti{margin-top:8px;font-size:14.5px}
+.ayrinti summary{cursor:pointer;color:var(--soluk);width:fit-content;padding:2px 0}
+.ayrinti summary:hover{color:var(--vurgu)}
+.ayrinti .guzergah{margin-top:10px}
+.bilgi{grid-column:1/-1;margin-top:4px;color:var(--soluk);font-size:13.5px;line-height:1.5;overflow-wrap:anywhere}
+.bilgi code{font:inherit;color:var(--murekkep)}
+.kunye{margin:6px 0 0 6px;color:var(--soluk);font-size:13.5px}
+
+/* Yazma alanı */
+.yaz{position:sticky;bottom:0;background:linear-gradient(transparent,var(--zemin) 18px);padding:22px 0 16px;order:3}
+.yaz form{display:flex;gap:8px;align-items:flex-end;background:var(--yuzey);border:1.5px solid var(--cizgi);border-radius:12px;padding:8px}
+.yaz form:focus-within{border-color:var(--vurgu)}
+.yaz textarea{flex:1;min-width:0;border:0;background:none;resize:none;padding:6px 8px;max-height:180px;outline:none}
+.gonder{border:0;border-radius:8px;background:var(--levha);color:#fff;font:600 16px var(--baslik);letter-spacing:.02em;padding:9px 18px}
+.gonder:hover:enabled{background:var(--levha-koyu)}
+#status{color:var(--uyari);font-size:14.5px;margin-top:8px;min-height:1.4em}
+
+/* Yan sütun: başvuru fişleri */
+aside{position:sticky;top:16px;padding-bottom:24px}
+aside h2{font:700 21px/1.2 var(--baslik);margin:10px 0 12px}
+.fis-yok{color:var(--soluk);font-size:14.5px;border:1.5px dashed var(--cizgi);border-radius:4px;padding:14px}
+.fis{position:relative;background:var(--yuzey);border-radius:4px;margin-bottom:14px;padding:0 0 12px;border:1px solid var(--cizgi);border-top:0}
+.fis::before{content:"";display:block;height:7px;background:radial-gradient(circle at 6px -1px,var(--zemin) 5px,transparent 5.5px) 0 0/12px 7px repeat-x}
+.fis-bant{font-size:13px;font-weight:600;padding:5px 14px;background:var(--vadi-zemin);color:var(--vadi)}
+.taslak .fis-bant{background:var(--kirmizi-zemin);color:var(--uyari)}
+.fis-no{font:700 25px/1.1 var(--baslik);letter-spacing:.02em;font-variant-numeric:tabular-nums;padding:11px 14px 3px;overflow-wrap:anywhere}
+.fis-satir{padding:0 14px;font-size:14.5px;color:var(--soluk)}
+.fis-satir b{color:var(--murekkep);font-weight:600}
+.oncelik{display:inline-block;font:700 13px/1 var(--baslik);padding:3px 6px;border-radius:4px;border:1.5px solid currentColor;margin-right:6px;color:var(--soluk)}
+.oncelik.P1{color:var(--uyari)}.oncelik.P2{color:var(--kehribar)}
+.fis-dugme{display:flex;gap:8px;padding:12px 14px 0}
+.fis-dugme button{flex:1;border-radius:8px;padding:7px 10px;border:1.5px solid var(--cizgi);background:var(--yuzey)}
+.fis-dugme .onayla{background:var(--kirmizi);border-color:var(--kirmizi);color:#fff;font-weight:600}
+.fis-dugme .onayla:hover:enabled{filter:brightness(.9)}
+.oturum{margin-top:22px;font-size:13.5px;color:var(--soluk);border-top:1px solid var(--cizgi);padding-top:12px}
+.oturum summary{cursor:pointer;font-weight:600}
+.oturum li{margin-top:6px;overflow-wrap:anywhere}
+
+@media(max-width:860px){
+  .duzen{grid-template-columns:1fr;gap:0}
+  aside{position:static;order:-1;padding-bottom:0}
+  aside h2{font-size:17px;margin:4px 0 8px}
+  .fis-yok,.oturum{display:none}
+  #slips{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+  .fis{margin:0}
+  aside:not(.dolu) h2{display:none}
+  main{min-height:calc(100vh - 190px)}
+  .araclar{margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){.simdi .nokta{animation:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--vurgu) 30%,transparent)}}
+</style></head><body>
+<header class="ust">
+  <div class="levha"><span class="levha-ilce" id="t-muni"></span><span class="levha-ad">Beldesk</span></div>
+  <p class="kurgu" id="t-fiction"></p>
+  <div class="araclar">
+    <div class="dil" role="group" aria-label="Dil / Language"><button type="button" data-lang="tr">TR</button><button type="button" data-lang="en">EN</button></div>
+    <button type="button" class="duz" id="reset"></button>
+  </div>
+</header>
+<div class="bildirim" id="notice" hidden><p></p></div>
+<div class="duzen">
+  <main id="main">
+    <div id="log"></div>
+    <section class="karsilama"><h1 id="t-hero"></h1><p id="t-herosub"></p><div class="ornekler" id="examples"></div></section>
+    <div class="yaz"><form id="form"><label class="gizli" for="message" id="t-label"></label>
+      <textarea id="message" rows="1" maxlength="600"></textarea><button class="gonder" id="send"></button></form>
+      <p id="status" role="status"></p></div>
+  </main>
+  <aside id="aside"><h2 id="t-slips"></h2><div id="slips"></div>
+    <details class="oturum"><summary id="t-session"></summary><ul id="session"></ul></details></aside>
+</div>
+<p class="gizli" id="sr" aria-live="polite"></p>
 <script>
 const $ = id => document.getElementById(id);
-const errors = {code:"Erişim kodunu içeren tam bağlantıyı açın. / Open the full access link.",
-  connection:"Bağlantı koptu ya da sunucu yanıt vermedi. Mesajınız işlenmemiş olabilir; sandbox panelini kontrol edip tekrar deneyin. / Connection lost or the server did not respond. Your message may not have been processed. Check the sandbox panel and try again.",
-  session:"Oturum sona erdi. / Session expired.",budget:"Toplam model çağrısı sınırı doldu. / Model call limit reached.",
-  busy:"Sunucu yoğun. Biraz sonra tekrar deneyin.",message:"1–600 karakter girin.",server:"Sunucuya ulaşılamadı. / Server error."};
+const TEXT = {
+tr:{muni:"Yeşilvadi Belediyesi",fiction:"Kurgusal bir belediye. Gerçek kişisel bilgi yazmayın; telefon için uydurma dört hane kullanın.",
+  reset:"Yeni görüşme",hero:"Bugün ne için geldiniz?",herosub:"Bir soru sorun, arıza bildirin ya da kaydınızı sorgulayın. Aşağıdaki örneklerden biriyle de başlayabilirsiniz.",
+  placeholder:"Mesajınızı yazın",send:"Gönder",slips:"Başvurularım",
+  slipsEmpty:"Henüz başvuru yok. Arıza bildirdiğinizde taslak burada görünür; siz onaylamadan kayıt açılmaz.",
+  draft:"Onayınızı bekliyor",ticket:"Kayıt açıldı",confirm:"Onayla",cancel:"Vazgeç",
+  confirmMsg:"Evet, taslağı onaylıyorum.",cancelMsg:"Vazgeçtim, taslağı iptal edin.",
+  target:h=>"Hedef yanıt süresi "+h+" saat",session:"Bu oturum",
+  read:"İsteğinizi okuyor",think:"Sonucu değerlendiriyor",wrote:"Cevabı yazdı",thought:"Karar verdi",
+  retry:n=>"Model meşgul, yeniden deniyor ("+n+". deneme)",
+  check:{grounding:"Cevabı kaynaklarla karşılaştırıyor",third_party:"Başkasına ait kayıt isteğini durdurdu"},
+  tool:{search_documents:["Belgelerde arıyor","Belgelerde aradı"],query_city_data:["Belediye verisine bakıyor","Belediye verisine baktı"],
+    get_ticket_status:["Kaydı sorguluyor","Kaydı sorguladı"],create_ticket_draft:["Taslak hazırlıyor","Taslak hazırladı"],
+    confirm_ticket_draft:["Kaydı açıyor","Kaydı açtı"],cancel_ticket_draft:["Taslağı iptal ediyor","Taslağı iptal etti"]},
+  summary:(n,s)=>"Ne yaptı: "+n+" adım, "+s,sec:"sn",risk:{read:"okuma",write:"yazma"},
+  synthetic:"kurgusal belge",real:"gerçek belge",publisher:"Yayıncı belirtilmemiş",failed:"Başarısız",
+  meta:(u,stop)=>"Bitiş nedeni "+stop+", "+(u.input_tokens??"?")+" giriş ve "+(u.output_tokens??"?")+" çıkış token"+(u.model_retries?", "+u.model_retries+" yeniden deneme":""),
+  live:m=>m+", canlı model",scripted:"Çevrimdışı senaryo, canlı model değil",
+  noticeScripted:"Çevrimdışı senaryo modundasınız: yalnız sokak lambası, onay ve kayıt sorgulama örnekleri gerçek cevap verir.",
+  noticeNoKey:"Gemini anahtarı bulunamadı, bu yüzden çevrimdışı senaryo açıldı. Canlı model için anahtarı .env dosyasına ekleyip yeniden başlatın.",
+  search:(m,c)=>m+" arama, "+c+" belge parçası",limits:l=>"Tur başına en çok "+l.max_steps+" adım ve "+l.max_seconds+" sn",prompt:p=>"Prompt sürümü "+p,
+  errors:{code:"Erişim kodunu içeren tam bağlantıyı açın.",connection:"Bağlantı koptu ya da sunucu yanıt vermedi. Mesajınız işlenmemiş olabilir; Başvurularım bölümüne bakıp yeniden deneyin.",
+    session:"Oturum sona erdi.",budget:"Sunucunun toplam model çağrısı sınırı doldu. Sunucuyu yeniden başlatın.",busy:"Sunucu şu an dolu. Birkaç saniye sonra yeniden deneyin.",
+    message:"Mesaj 1 ile 600 karakter arasında olmalı.",server:"Sunucu hata verdi. Terminaldeki çıktıya bakın.",
+    renewed:"Önceki oturum sona ermişti. Yeni bir görüşme açıldı.",panel:"Başvurularım yenilenemedi."}},
+en:{muni:"Yeşilvadi Municipality",fiction:"A fictional municipality. Leave out real personal details and use invented digits for the phone number.",
+  reset:"New conversation",hero:"What brings you in today?",herosub:"Ask a question, report a problem or look up your ticket. You can also start with one of the examples below.",
+  placeholder:"Type your message",send:"Send",slips:"My requests",
+  slipsEmpty:"No requests yet. When you report a problem, the draft shows up here. Nothing is filed until you confirm it.",
+  draft:"Waiting for your confirmation",ticket:"Ticket filed",confirm:"Confirm",cancel:"Cancel draft",
+  confirmMsg:"Yes, I confirm the draft.",cancelMsg:"I changed my mind, cancel the draft.",
+  target:h=>"Response target "+h+" hours",session:"This session",
+  read:"Reading your request",think:"Weighing the result",wrote:"Wrote the answer",thought:"Decided what to do",
+  retry:n=>"Model is busy, retrying (attempt "+n+")",
+  check:{grounding:"Checking the answer against its sources",third_party:"Stopped a request for someone else's ticket"},
+  tool:{search_documents:["Searching the documents","Searched the documents"],query_city_data:["Looking up city data","Looked up city data"],
+    get_ticket_status:["Looking up the ticket","Looked up the ticket"],create_ticket_draft:["Preparing a draft","Prepared a draft"],
+    confirm_ticket_draft:["Filing the ticket","Filed the ticket"],cancel_ticket_draft:["Cancelling the draft","Cancelled the draft"]},
+  summary:(n,s)=>"What it did: "+n+(n===1?" step, ":" steps, ")+s,sec:"s",risk:{read:"reads",write:"writes"},
+  synthetic:"fictional document",real:"real document",publisher:"Publisher not stated",failed:"Failed",
+  meta:(u,stop)=>"Stopped on "+stop+", "+(u.input_tokens??"?")+" tokens in and "+(u.output_tokens??"?")+" out"+(u.model_retries?", "+u.model_retries+(u.model_retries===1?" retry":" retries"):""),
+  live:m=>m+", live model",scripted:"Offline scenario, not a live model",
+  noticeScripted:"You are in the offline scenario: only the streetlight, confirm and ticket lookup examples give real answers.",
+  noticeNoKey:"No Gemini key was found, so the offline scenario opened. For the live model, add the key to the .env file and restart.",
+  search:(m,c)=>m+" search, "+c+" document chunks",limits:l=>"At most "+l.max_steps+" steps and "+l.max_seconds+" s per turn",prompt:p=>"Prompt version "+p,
+  errors:{code:"Open the full link, including the access code.",connection:"The connection dropped or the server did not answer. Your message may not have been processed; check My requests and try again.",
+    session:"The session expired.",budget:"The server reached its model call limit. Restart the server.",busy:"The server is full right now. Try again in a few seconds.",
+    message:"A message needs 1 to 600 characters.",server:"The server reported an error. Check the terminal output.",
+    renewed:"The previous session had expired. A new conversation is open.",panel:"My requests could not be refreshed."}}};
 const headers = {"Content-Type":"application/json","X-Demo-Code":location.hash.slice(1)};
-let sid="", info=null, busy=false;
-function element(parent, tag, text, cls=""){
-  const node=document.createElement(tag);node.textContent=text;node.className=cls;parent.append(node);return node;
+let sid="", info=null, busy=false, sandbox={drafts:[],tickets:[]};
+let lang = (()=>{try{const v=localStorage.getItem("beldesk-lang");if(v==="tr"||v==="en")return v}catch{}
+  return (navigator.language||"tr").toLowerCase().startsWith("tr")?"tr":"en"})();
+let L = TEXT[lang];
+
+function el(parent, tag, text="", cls=""){
+  const node=document.createElement(tag);if(text!=="")node.textContent=text;if(cls)node.className=cls;parent.append(node);return node;
 }
+const seconds = s => s.toLocaleString(lang,{minimumFractionDigits:1,maximumFractionDigits:1})+" "+L.sec;
+const human = v => String(v??"").replace(/_/g," ");
+const fail = kind => Object.assign(Error(L.errors[kind]||L.errors.server),{kind});
+
 function lock(value){
   busy=value;
-  for(const e of document.querySelectorAll("button, select")) e.disabled=value;
+  for(const e of document.querySelectorAll("button")) e.disabled=value;
   $("send").disabled=value||!sid;
 }
-async function request(path,data){
+function accept(response, body){
+  if(body.sandbox)panel(body.sandbox);
+  if(body.error && !body.steps)throw fail(body.error);
+  if(!response.ok)throw fail("server");
+  return body;
+}
+async function request(path, data){
   const opts={headers:{...headers,"X-Demo-Session":sid}};
   if(data!==undefined){opts.method="POST";opts.body=JSON.stringify(data)}
-  let response,body;
-  try{
-    response=await fetch(path,opts);
-    body=await response.json();
-  }catch{
-    throw Object.assign(Error(errors.connection),{kind:"connection"});
-  }
-  if(body.sandbox)panel(body.sandbox);
-  if(body.error && !body.steps){
-    throw Object.assign(Error(errors[body.error]||errors.server),{kind:body.error});
-  }
-  if(!response.ok)throw Error(errors.server);
+  let response, body;
+  try{response=await fetch(path,opts);body=await response.json()}catch{throw fail("connection")}
+  accept(response,body);
   if(path==="/session")sid=response.headers.get("X-Demo-Session");
   return body;
 }
+// /turn satır satır akar: önce durum olayları, en sonda sonuç. Eski sunucu tek JSON döndürür.
+async function turn(message, onStatus){
+  let response, body;
+  try{
+    response=await fetch("/turn",{method:"POST",body:JSON.stringify({message}),
+      headers:{...headers,"X-Demo-Session":sid,"X-Demo-Stream":"1"}});
+    if((response.headers.get("Content-Type")||"").includes("ndjson") && response.body){
+      const reader=response.body.getReader(), decoder=new TextDecoder();
+      let buffer="";
+      const take=line=>{
+        if(!line.trim())return;
+        const item=JSON.parse(line);
+        if(item.event==="status")onStatus(item);else if(item.event==="result")body=item.body;
+      };
+      for(;;){
+        const {value,done}=await reader.read();
+        if(value)buffer+=decoder.decode(value,{stream:true});
+        let cut;
+        while((cut=buffer.indexOf("\n"))>=0){take(buffer.slice(0,cut));buffer=buffer.slice(cut+1)}
+        if(done)break;
+      }
+      take(buffer);
+      if(!body)throw 0;
+    }else body=JSON.parse(await response.text());
+  }catch{throw fail("connection")}
+  return accept(response,body);
+}
+
 function panel(data){
-  for(const key of ["drafts","tickets"]){
-    const list=$(key);list.replaceChildren();
-    if(!data[key].length)element(list,"span","—","empty");
-    for(const row of data[key]){
-      const box=element(list,"div","","entry");element(box,"strong",row.id);
-      element(box,"div",row.category+" · "+row.urgency+" · target "+row.target_hours+" h");
+  sandbox=data;
+  const box=$("slips");box.replaceChildren();
+  $("aside").classList.toggle("dolu",data.drafts.length+data.tickets.length>0);
+  if(!data.drafts.length&&!data.tickets.length)el(box,"p",L.slipsEmpty,"fis-yok");
+  for(const [rows,draft] of [[data.drafts,true],[data.tickets,false]])for(const row of rows){
+    const slip=el(box,"div","","fis"+(draft?" taslak":""));
+    el(slip,"div",draft?L.draft:L.ticket,"fis-bant");
+    el(slip,"div",row.id,"fis-no");
+    const line=el(slip,"div","","fis-satir");
+    el(line,"span",row.urgency,"oncelik "+row.urgency);el(line,"b",human(row.category));
+    el(slip,"div",L.target(row.target_hours),"fis-satir");
+    if(draft){
+      const actions=el(slip,"div","","fis-dugme");
+      const yes=el(actions,"button",L.confirm,"onayla");yes.type="button";yes.disabled=busy;yes.onclick=()=>ask(L.confirmMsg);
+      const no=el(actions,"button",L.cancel);no.type="button";no.disabled=busy;no.onclick=()=>ask(L.cancelMsg);
     }
   }
 }
 function examples(){
-  $("examples").replaceChildren();
-  for(const [label,message] of info.examples[$("lang").value.toLowerCase()]){
-    element($("examples"),"button",label).onclick=()=>ask(message);
+  const box=$("examples");box.replaceChildren();
+  if(!info)return;
+  for(const [label,message] of info.examples[lang]){
+    if(message===info.examples[lang][1][1])continue;   // onay örneği: fişteki Onayla düğmesi var
+    const button=el(box,"button");button.type="button";button.disabled=busy;
+    el(button,"b",label);el(button,"span",message);button.onclick=()=>ask(message);
   }
-  $("send").textContent=$("lang").value==="TR"?"Gönder":"Send";
 }
-function showTurn(card,data){
-  card.textContent=data.answer;
-  if(data.error)element(card,"p",errors[data.error]||errors.server);
-  const d=element(card,"details","");
-  element(d,"summary","What the agent did");
-  for(const [i,s] of data.steps.entries()){
-    const section=element(d,"div","","step");
-    element(section,"strong",(i+1)+". "+(s.tool||s.action||"Model call")+" ");
-    if(s.risk)element(section,"span",s.risk,"tag "+s.risk);
-    if(s.args)element(section,"pre",JSON.stringify(s.args,null,2));
-    if(s.observation){
-      const {ok,passages,...fields}=s.observation;
-      element(section,"div",(ok?"OK":"Error")+" "+Object.entries(fields).map(([k,v])=>k+" = "+(typeof v==="object"?JSON.stringify(v):v)).join(" · "),"meta");
+function sessionInfo(){
+  const list=$("session");list.replaceChildren();
+  const note=$("notice");note.hidden=true;
+  if(!info)return;
+  const scripted=info.provider==="scripted";
+  if(scripted){note.hidden=false;note.firstElementChild.textContent=info.notice==="no_key"?L.noticeNoKey:L.noticeScripted}
+  el(list,"li",scripted?L.scripted:L.live(info.model));
+  el(list,"li",L.search(String(info.mode_used).toUpperCase(),Number(info.chunk_count).toLocaleString(lang)));
+  el(list,"li",L.limits(info.limits));el(list,"li",L.prompt(info.prompt_version));
+  if(info.address)el(list,"li",info.address);
+}
+function paint(){
+  L=TEXT[lang];document.documentElement.lang=lang;
+  for(const key of ["muni","fiction","hero","herosub","slips","session"])$("t-"+key).textContent=L[key];
+  $("t-label").textContent=L.placeholder;$("message").placeholder=L.placeholder;
+  $("send").textContent=L.send;$("reset").textContent=L.reset;
+  for(const b of document.querySelectorAll(".dil button"))b.setAttribute("aria-pressed",b.dataset.lang===lang);
+  examples();sessionInfo();panel(sandbox);
+}
+
+// Canlı güzergâh: her durum olayı bir durak açar ya da kapatır.
+function route(host){
+  const list=el(host,"ol","","guzergah");
+  let current=null, started=0, firstCall=true;
+  const clock=setInterval(()=>{
+    if(current)current.querySelector(".sure").textContent=Math.floor((performance.now()-started)/1000)+" "+L.sec;
+  },500);
+  function close(ok=true, took){
+    if(!current)return;
+    current.className="durak "+(ok?"bitti":"sorunlu");
+    current.querySelector(".sure").textContent=seconds(took??(performance.now()-started)/1000);
+    current=null;
+  }
+  function open(label, extra){
+    close();
+    current=el(list,"li","","durak simdi");el(current,"span","","nokta");
+    const text=el(current,"div");el(text,"span",label,"ad");el(text,"span",extra||"","ek");
+    el(current,"span","0 "+L.sec,"sure");
+    started=performance.now();$("sr").textContent=label;
+    current.scrollIntoView({block:"nearest"});
+  }
+  open(L.read);
+  return {
+    on(item){
+      if(item.type==="model_start"){
+        if(firstCall)firstCall=false;else open(L.think);   // ilk çağrının durağı zaten açık
+      }else if(item.type==="tool_start"){
+        open((L.tool[item.tool]||[human(item.tool)])[0],item.label?"“"+item.label+"”":"");
+      }else if(item.type==="tool_end")close(item.ok!==false,item.elapsed_s);
+      else if(item.type==="retry"){if(current)current.querySelector(".ek").textContent=L.retry(item.attempt)}
+      else if(item.type==="check")open(L.check[item.kind]||human(item.kind));
+    },
+    end(){clearInterval(clock);list.remove()}
+  };
+}
+function showTurn(host, data){
+  const answer=el(host,"div",data.answer||"","cevap"+(data.error?" hata":""));
+  if(data.error)el(answer,"p",L.errors[data.error]||L.errors.server,"sorun");
+  const usage=data.usage, details=el(host,"details","","ayrinti");
+  el(details,"summary",L.summary(data.steps.length,seconds(usage.elapsed_s)));
+  const list=el(details,"ol","","guzergah");
+  for(const step of data.steps){
+    const item=el(list,"li","","durak "+(step.observation&&!step.observation.ok?"sorunlu":"bitti"));el(item,"span","","nokta");
+    const text=el(item,"div");
+    el(text,"span",step.tool?(L.tool[step.tool]||[0,human(step.tool)])[1]:step.action==="final"?L.wrote:L.thought,"ad");
+    if(step.risk)el(text,"span",L.risk[step.risk]||step.risk,"etiket"+(step.risk==="write"?" yazar":""));
+    const took=(step.model_s||0)+(step.tool_s||0);
+    el(item,"span",took?seconds(took):"","sure");
+    if(step.args&&Object.keys(step.args).length){
+      const args=el(item,"div","","bilgi");
+      for(const [key,value] of Object.entries(step.args)){
+        el(args,"span",human(key)+": ");el(args,"code",typeof value==="object"?JSON.stringify(value):String(value));el(args,"br");
+      }
+    }
+    if(step.observation){
+      const {ok,passages,...fields}=step.observation;
+      const facts=Object.entries(fields).map(([k,v])=>human(k)+" "+(typeof v==="object"?JSON.stringify(v):v));
+      if(!ok||facts.length)el(item,"div",(ok?"":L.failed+(facts.length?": ":""))+facts.join(", "),"bilgi");
       for(const p of passages||[]){
-        const line=element(section,"div","["+p.n+"] "+p.title+" · "+(p.publisher||"Unknown publisher")+" ");
-        element(line,"span",p.synthetic?"synthetic":"real","tag");
+        const line=el(item,"div","["+p.n+"] "+p.title+", "+(p.publisher||L.publisher),"bilgi");
+        el(line,"span",p.synthetic?L.synthetic:L.real,"etiket");
       }
     }
   }
-  const u=data.usage;
-  element(card,"div",data.stop_reason+" · "+data.language+" · "+u.steps+" steps · "+u.elapsed_s.toFixed(1)+" s · tokens in/out "+(u.input_tokens??"—")+"/"+(u.output_tokens??"—")+(u.model_retries?" · model retries "+u.model_retries:""),"meta");
+  el(details,"p",L.meta(usage,data.stop_reason),"kunye");
 }
 async function recover(error){
   if(error.kind==="connection" && sid){
     try{await request("/state")}
     catch(stateError){
-      if(stateError.kind!=="session")return error.message+" Panel yenilenemedi. / Panel refresh failed.";
+      if(stateError.kind!=="session")return error.message+" "+L.errors.panel;
       error=stateError;
     }
   }
   if(error.kind==="session"){
-    sid="";
-    panel({drafts:[],tickets:[]});
-    try{
-      await request("/session",{});
-      $("log").replaceChildren();
-      return "Önceki oturum sona erdi. Yeni oturum açıldı. / Previous session expired. A new session is ready.";
-    }catch(openError){return error.message+" "+openError.message}
+    sid="";panel({drafts:[],tickets:[]});
+    try{await request("/session",{});clear();return L.errors.renewed}
+    catch(openError){return error.message+" "+openError.message}
   }
   return error.message;
 }
+function clear(){$("log").replaceChildren();$("main").classList.remove("basladi")}
+function grow(){const box=$("message");box.style.height="auto";box.style.height=box.scrollHeight+"px"}
 async function ask(text){
   if(busy||!sid||!text.trim())return;
-  lock(true);$("status").textContent="";$("message").value="";
-  element($("log"),"article",text,"user");
-  const card=element($("log"),"article","Yanıt bekleniyor… 0 s / Waiting…");
-  const started=Date.now();
-  const timer=setInterval(()=>{card.textContent="Yanıt bekleniyor… "+Math.floor((Date.now()-started)/1000)+" s / Waiting…"},1000);
-  try{showTurn(card,await request("/turn",{message:text.trim()}))}
-  catch(e){clearInterval(timer);card.textContent="";$("status").textContent=await recover(e);card.remove()}
-  finally{clearInterval(timer);lock(false);card.scrollIntoView({block:"nearest"})}
+  lock(true);$("status").textContent="";$("message").value="";grow();
+  $("main").classList.add("basladi");
+  el($("log"),"div",text.trim(),"ben");
+  const host=el($("log"),"div","","tur"), live=route(host);
+  try{const data=await turn(text.trim(),live.on);live.end();showTurn(host,data)}
+  catch(e){live.end();host.remove();$("status").textContent=await recover(e)}
+  finally{lock(false);(host.isConnected?host:$("status")).scrollIntoView({block:"nearest"});$("message").focus()}
 }
 async function start(){
   lock(true);$("status").textContent="";
   try{
-    if(!info){
-      info=await request("/info");const l=info.limits;
-      $("model").textContent=info.provider==="scripted"?"scripted demo, not a live model":info.model;
-      $("limits").textContent=" · prompt "+info.prompt_version+" · "+l.max_steps+" steps · "+l.max_total_tokens+" tokens · "+l.max_seconds+" s / turn ("+l.label+") · "+l.max_calls+" calls / server";
-      $("search").textContent=info.mode_used.toUpperCase()+" · "+info.chunk_count+" chunks · "+info.retrieval_reason;
-      examples();
-    }
-    if(sid){
-      await request("/reset",{})
-    }
+    if(!info){info=await request("/info");paint()}
+    if(sid)await request("/reset",{});
     if(!sid)await request("/session",{});
-    panel({drafts:[],tickets:[]});$("log").replaceChildren();
+    panel({drafts:[],tickets:[]});clear();
   }catch(e){$("status").textContent=await recover(e)}
   finally{lock(false)}
 }
-$("lang").onchange=examples;$("reset").onclick=start;
+for(const b of document.querySelectorAll(".dil button"))b.onclick=()=>{
+  lang=b.dataset.lang;try{localStorage.setItem("beldesk-lang",lang)}catch{}paint();lock(busy);
+};
+$("reset").onclick=start;
 $("form").onsubmit=e=>{e.preventDefault();ask($("message").value)};
+$("message").oninput=grow;
 $("message").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(e.target.value)}};
-start();
+paint();start();
 </script></body></html>
