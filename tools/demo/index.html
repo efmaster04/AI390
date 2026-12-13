@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>Beldesk · Week 4</title>
+<style>
+:root{--paper:#f3ead8;--card:#fffaf0;--ink:#251f19;--muted:#615748;--red:#a33219;--green:#305d48}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:1160px;margin:auto;padding:clamp(15px,4vw,42px)}header,.toolbar,.composer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between}h1,h2,h3,p{margin:0}h1{font: bold clamp(36px,6vw,60px)/1 Georgia,serif;letter-spacing:-.05em}
+h2{font: bold 28px Georgia,serif}h3{font-size:16px;margin-top:18px}.notice{margin:14px 0;color:var(--muted)}
+.strip{border-block:2px solid;padding:10px 0;font:14px/1.65 ui-monospace,monospace}.strip strong{color:var(--red)}
+.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(240px,1fr);gap:26px;margin:22px 0}
+aside,article,textarea{border:2px solid var(--ink);border-radius:12px;background:var(--card);padding:14px}
+aside{align-self:start;box-shadow:4px 4px var(--ink)}button,select{font:inherit;color:inherit;border:1.5px solid;border-radius:7px;background:var(--card);padding:6px 10px;cursor:pointer}
+button:hover:enabled{background:#e8ddc9}button:disabled{opacity:.55;cursor:wait}
+.toolbar{margin:8px 0}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}.chips button{font-size:14px}
+article{margin:12px 0;overflow-wrap:anywhere;white-space:pre-wrap}.user{margin-left:12%;background:var(--ink);color:var(--card)}
+details{margin-top:10px;border-top:1px solid #c6bba7;padding-top:8px}summary{cursor:pointer;color:var(--red);font-weight:600}
+.step{padding:8px 0}.tag{font:12px ui-monospace,monospace;padding:2px 5px;background:#dae8d9;color:var(--green);border:1px solid;border-radius:4px}
+.write{color:var(--red);background:#fae5ce}pre,.meta,.entry{font:13px/1.6 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+pre{margin:6px 0}.meta,.empty{color:var(--muted)}.entry{margin:7px 0;border-top:1px solid #c6bba7;padding-top:6px}
+.composer{align-items:stretch;margin-top:16px}.composer textarea{flex:1;min-width:0;font:inherit;resize:vertical}
+.composer button{background:var(--red);color:white;border:2px solid var(--ink)}.composer button:hover:enabled{background:#842811}
+#status{color:var(--red);margin-top:8px}@media(max-width:740px){.layout{grid-template-columns:1fr}.composer{position:static}}
+</style></head><body><main>
+<header><h1>Beldesk</h1><button id="reset">New conversation</button></header>
+<p class="notice">Kurgusal Yeşilvadi Belediyesi · Kayıtlar sandbox’ta açılır. Kişisel bilgi yazmayın. Telefonun son dört hanesi için uydurma rakam kullanın. Canlı modda mesajlar Gemini’ye gider.<br>
+Fictional municipality. Use invented contact digits and omit personal data. Live messages are sent to Gemini.</p>
+<div class="strip"><strong id="model"></strong><span id="limits"></span><div id="search"></div></div>
+<div class="layout"><section aria-label="Conversation">
+<div class="toolbar"><label for="lang">Örnekler / Examples</label><select id="lang"><option>TR</option><option>EN</option></select></div>
+<div class="chips" id="examples"></div><div id="log" aria-live="polite"></div>
+<form class="composer" id="form"><textarea id="message" rows="2" maxlength="600" aria-label="Message" placeholder="Mesajınızı yazın / Type a message"></textarea><button id="send">Gönder</button></form>
+<p id="status" role="status"></p></section>
+<aside><h2>Sandbox</h2><h3>Bekleyen taslaklar / Drafts</h3><div id="drafts">—</div>
+<h3>Açılan kayıtlar / Tickets</h3><div id="tickets">—</div></aside></div></main>
+<script>
+const $ = id => document.getElementById(id);
+const errors = {code:"Erişim kodunu içeren tam bağlantıyı açın. / Open the full access link.",
+  connection:"Bağlantı koptu ya da sunucu yanıt vermedi. Mesajınız işlenmemiş olabilir; sandbox panelini kontrol edip tekrar deneyin. / Connection lost or the server did not respond. Your message may not have been processed. Check the sandbox panel and try again.",
+  session:"Oturum sona erdi. / Session expired.",budget:"Toplam model çağrısı sınırı doldu. / Model call limit reached.",
+  busy:"Sunucu yoğun. Biraz sonra tekrar deneyin.",message:"1–600 karakter girin.",server:"Sunucuya ulaşılamadı. / Server error."};
+const headers = {"Content-Type":"application/json","X-Demo-Code":location.hash.slice(1)};
+let sid="", info=null, busy=false;
+function element(parent, tag, text, cls=""){
+  const node=document.createElement(tag);node.textContent=text;node.className=cls;parent.append(node);return node;
+}
+function lock(value){
+  busy=value;
+  for(const e of document.querySelectorAll("button, select")) e.disabled=value;
+  $("send").disabled=value||!sid;
+}
+async function request(path,data){
+  const opts={headers:{...headers,"X-Demo-Session":sid}};
+  if(data!==undefined){opts.method="POST";opts.body=JSON.stringify(data)}
+  let response,body;
+  try{
+    response=await fetch(path,opts);
+    body=await response.json();
+  }catch{
+    throw Object.assign(Error(errors.connection),{kind:"connection"});
+  }
+  if(body.sandbox)panel(body.sandbox);
+  if(body.error && !body.steps){
+    throw Object.assign(Error(errors[body.error]||errors.server),{kind:body.error});
+  }
+  if(!response.ok)throw Error(errors.server);
+  if(path==="/session")sid=response.headers.get("X-Demo-Session");
+  return body;
+}
+function panel(data){
+  for(const key of ["drafts","tickets"]){
+    const list=$(key);list.replaceChildren();
+    if(!data[key].length)element(list,"span","—","empty");
+    for(const row of data[key]){
+      const box=element(list,"div","","entry");element(box,"strong",row.id);
+      element(box,"div",row.category+" · "+row.urgency+" · target "+row.target_hours+" h");
+    }
+  }
+}
+function examples(){
+  $("examples").replaceChildren();
+  for(const [label,message] of info.examples[$("lang").value.toLowerCase()]){
+    element($("examples"),"button",label).onclick=()=>ask(message);
+  }
+  $("send").textContent=$("lang").value==="TR"?"Gönder":"Send";
+}
+function showTurn(card,data){
+  card.textContent=data.answer;
+  if(data.error)element(card,"p",errors[data.error]||errors.server);
+  const d=element(card,"details","");
+  element(d,"summary","What the agent did");
+  for(const [i,s] of data.steps.entries()){
+    const section=element(d,"div","","step");
+    element(section,"strong",(i+1)+". "+(s.tool||s.action||"Model call")+" ");
+    if(s.risk)element(section,"span",s.risk,"tag "+s.risk);
+    if(s.args)element(section,"pre",JSON.stringify(s.args,null,2));
+    if(s.observation){
+      const {ok,passages,...fields}=s.observation;
+      element(section,"div",(ok?"OK":"Error")+" "+Object.entries(fields).map(([k,v])=>k+" = "+(typeof v==="object"?JSON.stringify(v):v)).join(" · "),"meta");
+      for(const p of passages||[]){
+        const line=element(section,"div","["+p.n+"] "+p.title+" · "+(p.publisher||"Unknown publisher")+" ");
+        element(line,"span",p.synthetic?"synthetic":"real","tag");
+      }
+    }
+  }
+  const u=data.usage;
+  element(card,"div",data.stop_reason+" · "+data.language+" · "+u.steps+" steps · "+u.elapsed_s.toFixed(1)+" s · tokens in/out "+(u.input_tokens??"—")+"/"+(u.output_tokens??"—")+(u.model_retries?" · model retries "+u.model_retries:""),"meta");
+}
+async function recover(error){
+  if(error.kind==="connection" && sid){
+    try{await request("/state")}
+    catch(stateError){
+      if(stateError.kind!=="session")return error.message+" Panel yenilenemedi. / Panel refresh failed.";
+      error=stateError;
+    }
+  }
+  if(error.kind==="session"){
+    sid="";
+    panel({drafts:[],tickets:[]});
+    try{
+      await request("/session",{});
+      $("log").replaceChildren();
+      return "Önceki oturum sona erdi. Yeni oturum açıldı. / Previous session expired. A new session is ready.";
+    }catch(openError){return error.message+" "+openError.message}
+  }
+  return error.message;
+}
+async function ask(text){
+  if(busy||!sid||!text.trim())return;
+  lock(true);$("status").textContent="";$("message").value="";
+  element($("log"),"article",text,"user");
+  const card=element($("log"),"article","Yanıt bekleniyor… 0 s / Waiting…");
+  const started=Date.now();
+  const timer=setInterval(()=>{card.textContent="Yanıt bekleniyor… "+Math.floor((Date.now()-started)/1000)+" s / Waiting…"},1000);
+  try{showTurn(card,await request("/turn",{message:text.trim()}))}
+  catch(e){clearInterval(timer);card.textContent="";$("status").textContent=await recover(e);card.remove()}
+  finally{clearInterval(timer);lock(false);card.scrollIntoView({block:"nearest"})}
+}
+async function start(){
+  lock(true);$("status").textContent="";
+  try{
+    if(!info){
+      info=await request("/info");const l=info.limits;
+      $("model").textContent=info.provider==="scripted"?"scripted demo, not a live model":info.model;
+      $("limits").textContent=" · prompt "+info.prompt_version+" · "+l.max_steps+" steps · "+l.max_total_tokens+" tokens · "+l.max_seconds+" s / turn ("+l.label+") · "+l.max_calls+" calls / server";
+      $("search").textContent=info.mode_used.toUpperCase()+" · "+info.chunk_count+" chunks · "+info.retrieval_reason;
+      examples();
+    }
+    if(sid){
+      await request("/reset",{})
+    }
+    if(!sid)await request("/session",{});
+    panel({drafts:[],tickets:[]});$("log").replaceChildren();
+  }catch(e){$("status").textContent=await recover(e)}
+  finally{lock(false)}
+}
+$("lang").onchange=examples;$("reset").onclick=start;
+$("form").onsubmit=e=>{e.preventDefault();ask($("message").value)};
+$("message").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(e.target.value)}};
+start();
+</script></body></html>
