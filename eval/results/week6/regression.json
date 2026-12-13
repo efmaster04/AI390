@@ -1,11 +1,11 @@
 {
   "schema": "beldesk.regression.v1",
-  "git_commit": "fbeaa3585c62eef1ccdc381d3eb7d5c77052b4a9",
-  "git_dirty": false,
-  "started_at": "2026-12-10T07:44:52+00:00",
-  "wall_time_s": 29.01,
+  "git_commit": "dfe39b73fc607a9f504bbae44f1cab1edb75ab98",
+  "git_dirty": true,
+  "started_at": "2026-12-13T17:37:32+00:00",
+  "wall_time_s": 31.42,
   "totals": {
-    "passed": 1293,
+    "passed": 1309,
     "failed": 0,
     "errors": 0,
     "skipped": 0
@@ -42,7 +42,7 @@
       "skipped": 0
     },
     "week6": {
-      "passed": 355,
+      "passed": 371,
       "failed": 0,
       "errors": 0,
       "skipped": 0
@@ -51,12 +51,12 @@
   "failed_tests": [],
   "pytest_exit_code": 0,
   "command": [
-    "/Users/efeincirci/Projects/AI390-w6-orkestra/w6-duzeltme/.venv/bin/python",
+    "/Users/efeincirci/Projects/AI390-w6/.venv/bin/python",
     "-m",
     "pytest",
     "-q",
     "-p",
     "no:cacheprovider",
-    "--junitxml=/var/folders/mx/ht3h34ld0d35k3zjbgwm6dfc0000gn/T/tmp_vfdykoq/junit.xml"
+    "--junitxml=/var/folders/mx/ht3h34ld0d35k3zjbgwm6dfc0000gn/T/tmp8idi_ekn/junit.xml"
   ]
 }
