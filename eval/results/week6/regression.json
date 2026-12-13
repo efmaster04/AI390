@@ -1,18 +1,18 @@
 {
   "schema": "beldesk.regression.v1",
-  "git_commit": "52d4bea7bd544dbe2c397a01b5bee9594372b28b",
+  "git_commit": "8e30509158ff85dac6dcf3faa6ca4bae015b1278",
   "git_dirty": false,
-  "started_at": "2026-12-13T19:21:16+00:00",
-  "wall_time_s": 16.76,
+  "started_at": "2026-12-13T21:04:33+00:00",
+  "wall_time_s": 18.55,
   "totals": {
-    "passed": 1313,
+    "passed": 1356,
     "failed": 0,
     "errors": 0,
     "skipped": 0
   },
   "groups": {
     "core": {
-      "passed": 542,
+      "passed": 561,
       "failed": 0,
       "errors": 0,
       "skipped": 0
@@ -30,7 +30,7 @@
       "skipped": 0
     },
     "week4": {
-      "passed": 212,
+      "passed": 230,
       "failed": 0,
       "errors": 0,
       "skipped": 0
@@ -42,7 +42,7 @@
       "skipped": 0
     },
     "week6": {
-      "passed": 375,
+      "passed": 381,
       "failed": 0,
       "errors": 0,
       "skipped": 0
@@ -57,6 +57,6 @@
     "-q",
     "-p",
     "no:cacheprovider",
-    "--junitxml=/var/folders/m1/9zlrdlws4rbc3v3xzsd_z78m0000gn/T/tmpepg7t95z/junit.xml"
+    "--junitxml=/var/folders/m1/9zlrdlws4rbc3v3xzsd_z78m0000gn/T/tmpk4bfotm2/junit.xml"
   ]
 }
