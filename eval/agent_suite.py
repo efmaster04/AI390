@@ -78,6 +78,12 @@ def combined_dirty(values):
     return True if True in values else None if None in values else False
 
 
+def observed_cost(rows):
+    costs = [row["cost_usd"] for row in rows if row["cost_usd"] is not None]
+    return dict(measured_runs=len(costs), total_runs=len(rows),
+                mean_usd=sum(costs) / len(costs) if costs else None)
+
+
 def suite_summary(runs, k):
     """Aggregate [(summary, rows), ...] of runs 1..n into the suite_summary.json structure."""
     rows = [row for _, run_rows in runs for row in run_rows]
@@ -114,7 +120,7 @@ def suite_summary(runs, k):
     # Provider trouble is not subtracted from task_success (conservative); it is only made visible.
     affected = [dict(id=row["id"], run=number) for number, (_, run_rows) in enumerate(runs, 1)
                 for row in run_rows if row["task_success"] is False and (row.get("provider_errors") or 0) > 0]
-    costs = [r["cost_usd"] for r in rows]
+    costs = observed_cost(rows)
     latencies = sorted(r["latency_s"] for r in rows)
     exceeded = {field["summary"]: 0 for field in agent_tasks.BUDGET_FIELDS.values()}
     for row in rows:
@@ -131,7 +137,8 @@ def suite_summary(runs, k):
         per_task=per_task,
         mean_steps=mean(r["steps"] for r in rows) if rows else None,
         mean_tool_calls=mean(r["tool_calls"] for r in rows) if rows else None,
-        cost_per_task_usd=sum(costs) / len(costs) if costs and None not in costs else None,
+        cost_per_task_usd=costs["mean_usd"] if costs["measured_runs"] == costs["total_runs"] else None,
+        observed_cost=costs,
         latency_p50_s=median(latencies) if latencies else None,
         latency_p90_s=percentile(latencies, 90) if latencies else None,
         latency_note="Task wall time excluding inter-call pacing; includes retry backoff.",

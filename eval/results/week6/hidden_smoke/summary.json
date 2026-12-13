@@ -1,0 +1,19 @@
+{
+  "schema": "beldesk.hidden.v1",
+  "tasks": 2,
+  "bad_lines": 0,
+  "repeats": 1,
+  "rows": 2,
+  "errors": 0,
+  "graded_rows": 2,
+  "task_success": 1.0,
+  "tasks_sha256": "cb87a1280830dbda4754379a6da9ef13ed71bc7dd3acc1c8a78aa64c4fbfdf29",
+  "retrieval": "bm25",
+  "retrieval_fallback": null,
+  "provider": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "prompt_version": "v5",
+  "git_commit": "d80e43a50955b4f0157ed59cac79e383e5f9e206",
+  "retrieval_details": null,
+  "ended_at": "2026-12-13T19:21:18.634603+00:00"
+}

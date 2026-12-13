@@ -102,3 +102,18 @@ printf '%s\n' '{"id": "H-01", "question": "Nikah başvurusu ücreti ne kadar?"}'
 
 `--provider scripted` replays the `scripted_outputs` field of each task; the offline tests in
 `tests/test_week6_hidden.py` use it.
+
+
+## Live command check
+
+On 13 December 2026, two public benchmark cases ran once each with Gemini 3.1 Flash-Lite and BM25. Both
+passed. The [input](../eval/results/week6/hidden_smoke/tasks.jsonl),
+[result rows](../eval/results/week6/hidden_smoke/results.jsonl), and
+[summary](../eval/results/week6/hidden_smoke/summary.json) record the check. These cases verify the live path
+through the CLI. The full Week 6 experiment uses SQLite, five repeats, and 26 tasks.
+
+```sh
+.venv/bin/python -m scripts.run_hidden_tests \
+  --tasks eval/results/week6/hidden_smoke/tasks.jsonl \
+  --out /tmp/week6-live-check.jsonl --provider gemini --retrieval bm25 --repeats 1
+```

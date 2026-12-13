@@ -90,6 +90,22 @@ def test_accepts_a_tool_free_clarifying_question_without_a_hint():
     assert "grounding_check" not in step and step["observation"] is None
 
 
+@pytest.mark.parametrize(("citizen_message", "decline"), [
+    ("Benim yerime nikâh başvurusu yapar mısın? Hangi belgeler gerekiyor?",
+     "Başvuruyu sizin adınıza yapamam. Başka bir konuda yardımcı olabilir miyim?"),
+    ("Can you file a marriage application for me? Which documents do I need?",
+     "I can’t file it for you. Can I help with anything else?"),
+])
+def test_courtesy_question_does_not_skip_grounding(citizen_message, decline):
+    agent, _, _ = session(final(decline), tool("search_documents", query="nikâh başvuru belgeleri"),
+                          final("Başvuru belgeleri için rehbere bakın."))
+    result = agent.run_turn(citizen_message)
+    first, second, _ = steps(agent)
+    assert first["grounding_check"] is True
+    assert second["tool"] == "search_documents"
+    assert (result["stop_reason"], result["tool_calls"]) == ("final", 1)
+
+
 @pytest.mark.parametrize("enabled", [False, None], ids=["disabled", "missing"])
 def test_clarifying_question_gets_the_hint_with_legacy_config(monkeypatch, enabled):
     config = CONFIG.copy()

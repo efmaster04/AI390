@@ -428,6 +428,7 @@ Before: prompt v4 (`eval/results/week6/baseline_v4`). After: the three W6.4 fixe
 | Mean steps per task-run | 2.96 | 3.61 | 3.46 |
 | Latency p50 (s) | 9.36 | 15.39 | 5.47 |
 | Cost per task (USD, list price) | null | null | null |
+| Observed mean USD (runs with recorded cost / total) | 0.001765 (122/130) | 0.002256 (117/130) | 0.002175 (129/130) |
 | Provider-affected failed task-runs | 10 (W6-T22 run 2, W4-T06 run 4, W4-T01 run 5, W4-T02 run 5, W4-T03 run 5, W4-T06 run 5, W4-T16 run 5, W6-T20 run 5, W6-T21 run 5, W6-T25 run 5) | 13 (W4-T05 run 1, W4-T07 run 1, W4-T09 run 1, W4-T15 run 1, W4-T18 run 1, W4-T07 run 2, W4-T01 run 3, W4-T02 run 3, W4-T03 run 3, W4-T05 run 3, W4-T01 run 4, W4-T18 run 4, W6-T24 run 5) | 1 (W4-T17 run 5) |
 
 The task file differs between v4 and v5 (`testset_sha256`). The intended change is the `unless_error` entry of W6-T21 (`docs/week6_contract.md`).

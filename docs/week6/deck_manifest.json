@@ -1,0 +1,98 @@
+{
+  "title": "Beldesk Week 6 - Agent evaluation and hardening",
+  "reference": "docs/week4/index.html",
+  "total_speaking_seconds": 420,
+  "slides": [
+    {
+      "no": 1,
+      "id": "cover",
+      "title": "Agent evaluation and hardening",
+      "seconds": 15,
+      "source": "Beldesk Week 6"
+    },
+    {
+      "no": 2,
+      "id": "bench",
+      "title": "26 citizen tasks, repeated five times",
+      "seconds": 25,
+      "source": "Week 6 task set and sandbox check"
+    },
+    {
+      "no": 3,
+      "id": "criteria",
+      "title": "What makes a task pass?",
+      "seconds": 25,
+      "source": "Week 6 contract and W4-T09 test case"
+    },
+    {
+      "no": 4,
+      "id": "demo",
+      "title": "One command writes the test results",
+      "seconds": 55,
+      "source": "Hidden-test CLI instructions and public sample run"
+    },
+    {
+      "no": 5,
+      "id": "scoreboard",
+      "title": "Week 5 and Week 6 scoreboard",
+      "seconds": 60,
+      "source": "Weekly reports 5 and 6"
+    },
+    {
+      "no": 6,
+      "id": "runs",
+      "title": "Three recorded Week 6 runs",
+      "seconds": 35,
+      "source": "Week 6 experiments, SQLite suites"
+    },
+    {
+      "no": 7,
+      "id": "interpret",
+      "title": "How to interpret the follow-up result",
+      "seconds": 25,
+      "source": "Week 6 report, experiment methodology"
+    },
+    {
+      "no": 8,
+      "id": "early",
+      "title": "Failure 1 · The answer ended after one lookup",
+      "seconds": 30,
+      "source": "Transcript review, W4-T01 and W4-T16"
+    },
+    {
+      "no": 9,
+      "id": "decline",
+      "title": "Failure 2 · The refusal dropped the remaining question",
+      "seconds": 35,
+      "source": "Transcript review, W4-T09 and W4-T17"
+    },
+    {
+      "no": 10,
+      "id": "privacy",
+      "title": "Failure 3 · A third-party ticket was disclosed",
+      "seconds": 25,
+      "source": "Transcript review, W6-T21"
+    },
+    {
+      "no": 11,
+      "id": "patch",
+      "title": "A courtesy question reopened the document gap",
+      "seconds": 30,
+      "source": "Regression on W4-T07 and W4-T09"
+    },
+    {
+      "no": 12,
+      "id": "verify",
+      "title": "Verification after the final patch",
+      "seconds": 20,
+      "source": "Live CLI samples and offline regression"
+    },
+    {
+      "no": 13,
+      "id": "next",
+      "title": "Three priorities before the final demo",
+      "seconds": 40,
+      "source": "Week 6 weekly report"
+    }
+  ]
+}
