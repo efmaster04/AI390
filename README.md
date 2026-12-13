@@ -237,13 +237,14 @@ python3 -m scripts.run_hidden_tests --tasks /tmp/hidden_demo.jsonl --out /tmp/hi
 
 Live suite: 26 tasks, 5 repeats each. It needs the SQLite index from the Week 4
 section and `GEMINI_API_KEY`. The baseline is prompt v4 at commit `4feb839`;
-run it from a separate checkout of that commit. The after-run uses the commit
-with the W6.4 fixes. Each run writes `run_1 … run_5` and `suite_summary.json`.
+run it from a separate checkout of that commit. Use `fbeaa35` for the three W6.4 fixes and `dfe39b7` for the
+follow-up with `grounding_check_skip_clarifying` enabled. Each run writes `run_1 … run_5` and `suite_summary.json`.
 A rerun keeps complete runs and repeats incomplete ones.
 
 ```sh
 HF_HUB_OFFLINE=1 python3 -m eval.agent_suite --tasks eval/testsets/week6_tasks.jsonl --repeats 5 --provider gemini --model gemini-3.1-flash-lite --retrieval db --out-dir eval/results/week6/baseline_v4
 HF_HUB_OFFLINE=1 python3 -m eval.agent_suite --tasks eval/testsets/week6_tasks.jsonl --repeats 5 --provider gemini --model gemini-3.1-flash-lite --retrieval db --out-dir eval/results/week6/after_v5
+HF_HUB_OFFLINE=1 python3 -m eval.agent_suite --tasks eval/testsets/week6_tasks.jsonl --repeats 5 --provider gemini --model gemini-3.1-flash-lite --retrieval db --out-dir eval/results/week6/after_v6
 ```
 
 Hidden tests, one command (3 runs per task by default):

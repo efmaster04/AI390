@@ -88,6 +88,30 @@ def test_complete_case(tmp_path):
     assert "task file differs" in ba
 
 
+def test_followup_selects_latest_suite_and_shows_partial_pass_losses(tmp_path):
+    original = blocks(tmp_path)
+    followup = tmp_path / "after_v6"
+    args = (tmp_path / "baseline_v4", tmp_path / "after_v5", tmp_path / "reg.json")
+    assert ws.build(*args, followup_dir=followup) == original
+    make_suite(followup, {**AFTER, "W4-T02": 0}, commit="dfe39b7abc", prompt="v5")
+    out = ws.build(*args, followup_dir=followup)
+    sb = scoreboard_json(out["scoreboard"])
+    assert sb["task_success"]["value"] == 15 / 25
+    assert "after_v6 (commit dfe39b7" in sb["task_success"]["script"]
+    assert "| W4-T02 | 5/5 | 4/5 | 0/5 |" in out["before_after"]
+    assert "| Fewer passes on follow-up than on v5 | any | W4-T02 |" in out["before_after"]
+
+
+def test_incomplete_followup_keeps_latest_metrics_null(tmp_path):
+    blocks(tmp_path)
+    followup = make_suite(tmp_path / "partial", AFTER, runs_done=3)
+    out = ws.build(tmp_path / "baseline_v4", tmp_path / "after_v5", tmp_path / "reg.json",
+                   followup_dir=followup)
+    assert scoreboard_json(out["scoreboard"])["task_success"]["value"] is None
+    assert "follow-up: complete: false" in out["scoreboard"]
+    assert "| W4-T02 | 5/5 | 4/5 | null |" in out["before_after"]
+
+
 def test_missing_after_run(tmp_path):
     out = blocks(tmp_path, after=None)
     sb = scoreboard_json(out["scoreboard"])

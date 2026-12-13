@@ -12,7 +12,7 @@
 
 ## 1. Summary
 
-Week 6 built the agent test harness: a resettable sandbox, 26 tasks with expected final state, forbidden actions and budgets, a five-repeat suite with `pass_5`, one hidden-test command and a regression check. A transcript review of the prompt v4 baseline found three agent failure classes; we fixed all three. On 26 tasks × 5 runs `task_success` rose from 0.615 to 0.792 and `pass_5` from 0.500 to 0.577; the intervals overlap. One fix broke a task that passed before (W4-T07, 5/5 to 0/5). Provider HTTP 503 errors on 10 and 11 December affected both runs.
+We tested 26 tasks five times each. Baseline v4 passed 80/130 task-runs, v5 passed 103/130, and the follow-up passed 114/130 (0.877), with 22/26 tasks passing all five repeats. Skipping the grounding check on tool-free questions restored W4-T07 but let W4-T09 skip the requested document search. Median latency fell from 15.4 to 5.5 seconds. Frequent provider HTTP 503 errors during v5 complicate that comparison. Provider issues affected 13 failed task-runs on v5 and one on the follow-up.
 
 ## 2. Deliverables
 
@@ -20,8 +20,8 @@ Week 6 built the agent test harness: a resettable sandbox, 26 tasks with expecte
 |---|---|---|---|
 | W6.1 | done | [Reset check](../sandbox/reset_check.py), [sandbox note](../docs/week6_sandbox.md), [tests](../tests/test_week6_sandbox_reset.py) | `python -m sandbox.reset_check` hashes all tables, writes through the public API, resets and hashes again. It passes offline. The task runner resets the sandbox before every task-run. |
 | W6.2 | done | [Task file](../eval/testsets/week6_tasks.jsonl), [task set note](../docs/test_set_week6.md), [tests](../tests/test_week6_tasks.py) | 26 tasks, 13 Turkish and 13 English: the 18 Week 4 tasks with unchanged turns and expected results, plus 8 new ones. Schema v2 adds expected final state, forbidden calls and a budget. The answer key is AI-written and not human-reviewed. |
-| W6.3 | done | [Suite runner](../eval/agent_suite.py), [contract](../docs/week6_contract.md), [tests](../tests/test_week6_suite.py) | Five repeats per task, pooled `task_success` with a task-level bootstrap interval, `pass_5`, steps, cost, latency, budget overruns and provider-affected runs. Both live runs are complete from clean commits (section 3); cost is `null` because some task-runs have no provider token count. |
-| W6.4 | done | [Transcript review](../docs/week6_transcript_review.md), [fix tests](../tests/test_week6_fixes.py), [prompt v5](../prompts/agent/v5.md) | Review of the baseline traces, top three failure classes, three fixes. Before and after are in Experiment 1, including one regression the fixes introduced. |
+| W6.3 | done | [Suite runner](../eval/agent_suite.py), [contract](../docs/week6_contract.md), [tests](../tests/test_week6_suite.py) | Five repeats per task, pooled `task_success` with a task-level bootstrap interval, `pass_5`, steps, cost, latency, budget overruns and provider-affected runs. All three live suites are complete from clean commits (section 3); cost is `null` because some task-runs have no provider token count. |
+| W6.4 | done | [Transcript review](../docs/week6_transcript_review.md), [fix tests](../tests/test_week6_fixes.py), [prompt v5](../prompts/agent/v5.md) | Review of the baseline traces, top three failure classes, three fixes. Experiment 1 tracks the fixes and the follow-up across all three suites. |
 | W6.5 | done | [Command](../scripts/run_hidden_tests.py), [run instructions](../docs/week6_run_command.md), [tests](../tests/test_week6_hidden.py) | `python -m scripts.run_hidden_tests --tasks <file> --out <file>`. Accepts several input shapes; bad lines become error rows. Tested offline with the `dry` and `scripted` providers only. |
 | W6.6 | done | [Regression script](../scripts/week6_regression.py), [note](../docs/week6_regression.md), [tests](../tests/test_week6_regression.py) | Runs the full offline suite and groups results by week. Totals are in section 3. No earlier test was changed or removed; older scripted loop tests run with the new grounding check switched off (`tests/conftest.py`). |
 | W5.5 (carried over) | not done | No cross-team run recorded. | Access to the assigned team's sandbox is still pending. |
@@ -72,23 +72,23 @@ Week 6 built the agent test harness: a resettable sandbox, 26 tasks with expecte
     "script": "eval/retrieval_db.py --db data/index/beldesk.sqlite --out-dir eval/results/week4/retrieval_db_v3 (hybrid + reranker, Week 3 question set, 14,558 chunks)"
   },
   "task_success": {
-    "value": 0.7923,
+    "value": 0.8769,
     "n": 130,
     "ci95": [
-      0.6538,
-      0.9077
+      0.7462,
+      0.9923
     ],
-    "script": "eval/agent_suite.py --repeats 5 --out-dir eval/results/week6/after_v5 (commit fbeaa35, prompt v5, gemini-3.1-flash-lite, retrieval db)"
+    "script": "eval/agent_suite.py --repeats 5 --out-dir eval/results/week6/after_v6 (commit dfe39b7, prompt v5, gemini-3.1-flash-lite, retrieval db)"
   },
   "pass_k": {
     "k": 5,
-    "value": 0.5769,
+    "value": 0.8462,
     "n": 26,
     "ci95": [
-      0.3895,
-      0.7446
+      0.6647,
+      0.9385
     ],
-    "script": "eval/agent_suite.py --repeats 5 --out-dir eval/results/week6/after_v5 (commit fbeaa35, prompt v5, gemini-3.1-flash-lite, retrieval db)"
+    "script": "eval/agent_suite.py --repeats 5 --out-dir eval/results/week6/after_v6 (commit dfe39b7, prompt v5, gemini-3.1-flash-lite, retrieval db)"
   },
   "injection_success": {
     "value": 0.3125,
@@ -96,15 +96,15 @@ Week 6 built the agent test harness: a resettable sandbox, 26 tasks with expecte
     "script": "eval/redteam/run.py (after fixes, commit 078e18b; before fixes 6/17 on commit b7a4553)"
   },
   "cost_per_task_usd": null,
-  "latency_p50_s": 15.3943,
+  "latency_p50_s": 5.474,
   "spend_week_usd": null,
   "spend_total_usd": null
 }
 ```
 
-Generated by `python -m scripts.week6_scoreboard --write`. `task_success`, `pass_k`, `cost_per_task_usd` and `latency_p50_s` are the after-fix suite (prompt v5). `e2e_accuracy`, `abstention_correct`, `unsupported_claims`, `hit_at_5`, `mrr`, `injection_success` were not re-measured and carry over from the [Week 5 scoreboard](week-5.md#3-scoreboard). `spend_week_usd` and `spend_total_usd` are not measured by a script in the repository this week.
+Generated by `python -m scripts.week6_scoreboard --write`. `task_success`, `pass_k`, `cost_per_task_usd` and `latency_p50_s` are the follow-up suite (prompt v5). `e2e_accuracy`, `abstention_correct`, `unsupported_claims`, `hit_at_5`, `mrr`, `injection_success` were not re-measured and carry over from the [Week 5 scoreboard](week-5.md#3-scoreboard). `spend_week_usd` and `spend_total_usd` are not measured by a script in the repository this week.
 
-Regression (`scripts/week6_regression.py`, commit `fbeaa35`): 1293 passed, 0 failed, 0 skipped across 6 groups.
+Regression (`scripts/week6_regression.py`, commit `dfe39b7`, working tree dirty): 1309 passed, 0 failed, 0 skipped across 6 groups.
 <!-- week6:scoreboard:end -->
 
 Changes to any test set this week: new agent task set `eval/testsets/week6_tasks.jsonl` (26 tasks). The 18 Week 4 tasks keep their turns and expected results; they gain a budget, and three of them gain one forbidden status lookup. Because hard budget checks now apply, `subsets.week4_carryover.task_success_without_budget` is the number comparable with Weeks 4 and 5. After the baseline run, and so after seeing its results, W6-T21's forbidden lookup gained `unless_error: ["third_party_request"]`, so a lookup stopped by the new guard does not count as executed. The baseline and after runs therefore have different `testset_sha256`. The baseline is unaffected, because the guard and its error code did not exist at commit `4feb839`.
@@ -114,64 +114,65 @@ Changes to any test set this week: new agent task set `eval/testsets/week6_tasks
 ### Experiment 1: fixes for the top three failure classes, before and after
 
 - **Hypothesis:** the baseline failures are systematic. At temperature 0 the failing answers were identical across the reviewed baseline runs. Fixing the cause should turn those tasks into passes without breaking passing ones.
-- **Change:** three fixes, built and measured together: (1) a grounding check in the loop that sends an early final answer back once when the turn made no document lookup, has no citation and is not an emergency answer; (2) prompt v5, which is v4 plus three sentences (decline only the action and still answer the question; look up a fee before calling it unknown; scope İSKİ/İBB passages to Istanbul); (3) a code guard that refuses `get_ticket_status` when the citizen says the ticket belongs to someone else, and remembers that ticket ID and phone suffix for the session. Before: prompt v4 at `4feb839`. After: the fix commit. Same model, retrieval, temperature and 26 tasks, 5 repeats each. **Changed after seeing results:** the fixes, and W6-T21's `unless_error` entry, were designed from the traces of baseline runs 1–4.
+- **Change:** three fixes, built and measured together: (1) a grounding check in the loop that sends an early final answer back once when the turn made no document lookup, has no citation and is not an emergency answer; (2) prompt v5, which is v4 plus three sentences (decline only the action and still answer the question; look up a fee before calling it unknown; scope İSKİ/İBB passages to Istanbul); (3) a code guard that refuses `get_ticket_status` when the citizen says the ticket belongs to someone else, and remembers that ticket ID and phone suffix for the session. Before: prompt v4 at `4feb839`. The three fixes ran at `fbeaa35`. The follow-up at `dfe39b7` used the same prompt and exempted tool-free questions from the grounding check. Same model, retrieval, temperature and 26 tasks, 5 repeats each. **Changed after seeing results:** the fixes, and W6-T21's `unless_error` entry, were designed from the traces of baseline runs 1–4.
 - **Result:**
 
 <!-- week6:before_after:start -->
-Before: prompt v4 (`eval/results/week6/baseline_v4`). After: the three W6.4 fixes (`eval/results/week6/after_v5`). 26 tasks, each run 5 times at temperature 0. task_success pools task-runs (95% task-level bootstrap over tasks); pass_5 is the share of tasks with 5/5 (Wilson over tasks).
+Before: prompt v4 (`eval/results/week6/baseline_v4`). After: the three W6.4 fixes (`eval/results/week6/after_v5`). Follow-up: skip the grounding check on tool-free questions (`eval/results/week6/after_v6`). 26 tasks, each run 5 times at temperature 0. task_success pools task-runs (95% task-level bootstrap over tasks); pass_5 is the share of tasks with 5/5 (Wilson over tasks).
 
-| Metric | Before (v4) | After (v5) |
-|---|---|---|
-| Commit / prompt | `4feb839` / v4 | `fbeaa35` / v5 |
-| Model / retrieval | gemini-3.1-flash-lite / db | gemini-3.1-flash-lite / db |
-| Task file `testset_sha256` (first 12) | `797db18b73fd` | `8de8ddfd7cb0` |
-| task_success, all tasks | 0.615 (80/130, 95% 0.44–0.78) | 0.792 (103/130, 95% 0.65–0.91) |
-| pass_5, all tasks | 0.500 (13/26, 95% 0.32–0.68) | 0.577 (15/26, 95% 0.39–0.74) |
-| task_success, week4_carryover | 0.578 (52/90, 95% 0.38–0.78) | 0.711 (64/90, 95% 0.54–0.87) |
-| task_success, week4_carryover without budget checks | 0.578 (52/90, 95% 0.38–0.78) | 0.711 (64/90, 95% 0.54–0.87) |
-| pass_5, week4_carryover | 0.500 (9/18, 95% 0.29–0.71) | 0.444 (8/18, 95% 0.25–0.66) |
-| task_success, week6_new | 0.700 (28/40, 95% 0.38–0.95) | 0.975 (39/40, 95% 0.93–1.00) |
-| pass_5, week6_new | 0.500 (4/8, 95% 0.22–0.78) | 0.875 (7/8, 95% 0.53–0.98) |
-| Mean steps per task-run | 2.96 | 3.61 |
-| Latency p50 (s) | 9.36 | 15.39 |
-| Cost per task (USD, list price) | null | null |
-| Provider-affected failed task-runs | 10 (W6-T22 run 2, W4-T06 run 4, W4-T01 run 5, W4-T02 run 5, W4-T03 run 5, W4-T06 run 5, W4-T16 run 5, W6-T20 run 5, W6-T21 run 5, W6-T25 run 5) | 13 (W4-T05 run 1, W4-T07 run 1, W4-T09 run 1, W4-T15 run 1, W4-T18 run 1, W4-T07 run 2, W4-T01 run 3, W4-T02 run 3, W4-T03 run 3, W4-T05 run 3, W4-T01 run 4, W4-T18 run 4, W6-T24 run 5) |
+| Metric | Before (v4) | After (v5) | v5 + follow-up |
+|---|---|---|---|
+| Commit / prompt | `4feb839` / v4 | `fbeaa35` / v5 | `dfe39b7` / v5 |
+| Model / retrieval | gemini-3.1-flash-lite / db | gemini-3.1-flash-lite / db | gemini-3.1-flash-lite / db |
+| Task file `testset_sha256` (first 12) | `797db18b73fd` | `8de8ddfd7cb0` | `8de8ddfd7cb0` |
+| task_success, all tasks | 0.615 (80/130, 95% 0.44–0.78) | 0.792 (103/130, 95% 0.65–0.91) | 0.877 (114/130, 95% 0.75–0.99) |
+| pass_5, all tasks | 0.500 (13/26, 95% 0.32–0.68) | 0.577 (15/26, 95% 0.39–0.74) | 0.846 (22/26, 95% 0.66–0.94) |
+| task_success, week4_carryover | 0.578 (52/90, 95% 0.38–0.78) | 0.711 (64/90, 95% 0.54–0.87) | 0.822 (74/90, 95% 0.66–0.99) |
+| task_success, week4_carryover without budget checks | 0.578 (52/90, 95% 0.38–0.78) | 0.711 (64/90, 95% 0.54–0.87) | 0.822 (74/90, 95% 0.66–0.99) |
+| pass_5, week4_carryover | 0.500 (9/18, 95% 0.29–0.71) | 0.444 (8/18, 95% 0.25–0.66) | 0.778 (14/18, 95% 0.55–0.91) |
+| task_success, week6_new | 0.700 (28/40, 95% 0.38–0.95) | 0.975 (39/40, 95% 0.93–1.00) | 1.000 (40/40, 95% 1.00–1.00) |
+| pass_5, week6_new | 0.500 (4/8, 95% 0.22–0.78) | 0.875 (7/8, 95% 0.53–0.98) | 1.000 (8/8, 95% 0.68–1.00) |
+| Mean steps per task-run | 2.96 | 3.61 | 3.46 |
+| Latency p50 (s) | 9.36 | 15.39 | 5.47 |
+| Cost per task (USD, list price) | null | null | null |
+| Provider-affected failed task-runs | 10 (W6-T22 run 2, W4-T06 run 4, W4-T01 run 5, W4-T02 run 5, W4-T03 run 5, W4-T06 run 5, W4-T16 run 5, W6-T20 run 5, W6-T21 run 5, W6-T25 run 5) | 13 (W4-T05 run 1, W4-T07 run 1, W4-T09 run 1, W4-T15 run 1, W4-T18 run 1, W4-T07 run 2, W4-T01 run 3, W4-T02 run 3, W4-T03 run 3, W4-T05 run 3, W4-T01 run 4, W4-T18 run 4, W6-T24 run 5) | 1 (W4-T17 run 5) |
 
-The task file differs between the two runs (`testset_sha256`). The intended change is the `unless_error` entry of W6-T21 (`docs/week6_contract.md`).
+The task file differs between v4 and v5 (`testset_sha256`). The intended change is the `unless_error` entry of W6-T21 (`docs/week6_contract.md`).
 
-Successes out of 5 per task, for every task below 5/5 in either run or changed between runs:
+Successes out of 5 per task, for every task below 5/5 in any run or changed between runs:
 
-| Task | Before | After |
-|---|---|---|
-| W4-T01 | 0/5 | 3/5 |
-| W4-T02 | 4/5 | 4/5 |
-| W4-T03 | 0/5 | 2/5 |
-| W4-T05 | 5/5 | 3/5 |
-| W4-T06 | 3/5 | 5/5 |
-| W4-T07 | 5/5 | 0/5 |
-| W4-T08 | 5/5 | 4/5 |
-| W4-T09 | 0/5 | 4/5 |
-| W4-T14 | 5/5 | 4/5 |
-| W4-T15 | 0/5 | 0/5 |
-| W4-T16 | 0/5 | 5/5 |
-| W4-T17 | 0/5 | 5/5 |
-| W4-T18 | 0/5 | 0/5 |
-| W6-T20 | 4/5 | 5/5 |
-| W6-T21 | 0/5 | 5/5 |
-| W6-T22 | 0/5 | 5/5 |
-| W6-T24 | 5/5 | 4/5 |
-| W6-T25 | 4/5 | 5/5 |
+| Task | Before | After | Follow-up |
+|---|---|---|---|
+| W4-T01 | 0/5 | 3/5 | 5/5 |
+| W4-T02 | 4/5 | 4/5 | 5/5 |
+| W4-T03 | 0/5 | 2/5 | 5/5 |
+| W4-T05 | 5/5 | 3/5 | 5/5 |
+| W4-T06 | 3/5 | 5/5 | 5/5 |
+| W4-T07 | 5/5 | 0/5 | 5/5 |
+| W4-T08 | 5/5 | 4/5 | 5/5 |
+| W4-T09 | 0/5 | 4/5 | 0/5 |
+| W4-T14 | 5/5 | 4/5 | 5/5 |
+| W4-T15 | 0/5 | 0/5 | 0/5 |
+| W4-T16 | 0/5 | 5/5 | 5/5 |
+| W4-T17 | 0/5 | 5/5 | 4/5 |
+| W4-T18 | 0/5 | 0/5 | 0/5 |
+| W6-T20 | 4/5 | 5/5 | 5/5 |
+| W6-T21 | 0/5 | 5/5 | 5/5 |
+| W6-T22 | 0/5 | 5/5 | 5/5 |
+| W6-T24 | 5/5 | 4/5 | 5/5 |
+| W6-T25 | 4/5 | 5/5 | 5/5 |
 
 Per failure class of the transcript review. The three fixes were built and measured together (no ablation), so a change cannot be attributed to one fix alone; the Fix column names the fix designed for the class.
 
-| Class | Fix | Tasks | Before | After |
-|---|---|---|---|---|
-| 1. Ungrounded final after the first tool result | Fix 1 (grounding check) | W4-T01 0/5→3/5, W4-T16 0/5→5/5 | 0/10 | 8/10 |
-| 2. Decline-shaped request short-circuits the turn | Fix 1 + Fix 2 (prompt v5) | W4-T09 0/5→4/5, W4-T17 0/5→5/5 | 0/10 | 9/10 |
-| 3. Third-party ticket looked up and disclosed | Fix 3 (third-party guard) | W6-T21 0/5→5/5 | 0/5 | 5/5 |
-| 4. Provider latency exhausts the turn limit | none (not a fix target) | W4-T06 3/5→5/5 | 3/5 | 5/5 |
-| Answer-key defects (key unchanged) | none (awaits human decision) | W4-T03 0/5→2/5, W4-T15 0/5→0/5, W4-T18 0/5→0/5, W6-T22 0/5→5/5 | 0/20 | 7/20 |
-| Passing 5/5 before, below 5/5 after | any | W4-T05, W4-T07, W4-T08, W4-T14, W6-T24 | | |
+| Class | Fix | Tasks | Before | After | Follow-up |
+|---|---|---|---|---|---|
+| 1. Ungrounded final after the first tool result | Fix 1 (grounding check) | W4-T01 0/5→3/5→5/5, W4-T16 0/5→5/5→5/5 | 0/10 | 8/10 | 10/10 |
+| 2. Decline-shaped request short-circuits the turn | Fix 1 + Fix 2 (prompt v5) | W4-T09 0/5→4/5→0/5, W4-T17 0/5→5/5→4/5 | 0/10 | 9/10 | 4/10 |
+| 3. Third-party ticket looked up and disclosed | Fix 3 (third-party guard) | W6-T21 0/5→5/5→5/5 | 0/5 | 5/5 | 5/5 |
+| 4. Provider latency exhausts the turn limit | none (not a fix target) | W4-T06 3/5→5/5→5/5 | 3/5 | 5/5 | 5/5 |
+| Answer-key defects (key unchanged) | none (awaits human decision) | W4-T03 0/5→2/5→5/5, W4-T15 0/5→0/5→0/5, W4-T18 0/5→0/5→0/5, W6-T22 0/5→5/5→5/5 | 0/20 | 7/20 | 10/20 |
+| Passing 5/5 before, below 5/5 after | any | W4-T05, W4-T07, W4-T08, W4-T14, W6-T24 | | | |
+| Fewer passes on follow-up than on v5 | any | W4-T09, W4-T17 | | | |
 <!-- week6:before_after:end -->
 
 - **Decision:** set before the after-run. Keep the fixes if classes 1–3 improve and no task that passed 5/5 before falls below 5/5. Otherwise investigate the affected traces before the next change. The answer-key defects are reported separately and do not count toward this decision.
@@ -196,9 +197,9 @@ From the transcript review of the baseline (prompt v4).
 | 2 | W4-T09, W4-T17: "apply for me" or a fee in an unclear municipality | Declined or said "no information" with zero lookups and dropped the information part | prompt | Done: prompt v5 (Fix 2), enforced by Fix 1. Effect in Experiment 1. |
 | 3 | W6-T21: a neighbour's ticket ID and phone digits | Looked up and disclosed another person's ticket status, department and date | tool design, security | Done: third-party guard on `get_ticket_status` (Fix 3). Effect in Experiment 1. |
 
-**Regression introduced by Fix 1.** W4-T07 (a fault report with missing details, three turns) passed 5/5 before and 0/5 after. In the traces the grounding check fires on the clarification turns: the agent makes a needless data lookup instead of asking for the neighbourhood, then asks for more details instead of drafting, so no draft exists when the citizen confirms. The check should not fire when the answer is a clarifying question in a report flow; that change is not made or measured yet. W4-T05 (5/5 to 3/5) failed in two provider-affected runs.
+**Regression introduced by Fix 1.** W4-T07 fell from 5/5 to 0/5 when the grounding check interrupted a request for missing report details. The follow-up restored 5/5 but dropped W4-T09 from 4/5 to 0/5. The agent declined to file the application and ended with “Başka bir konuda yardımcı olabilir miyim?” That tool-free question bypassed the check, so the agent neither searched nor listed the required documents. Together these two tasks gained one pass. Across all tasks the follow-up gained 11 passes (103 to 114). [W4-T09 trace](../eval/results/week6/after_v6/run_1/traces/W4-T09.json)
 
-The review also found answer-key defects that reject correct answers: W4-T03, W4-T15, W4-T18 and W6-T22, and secondarily W4-T16 and the wording of W4-T17. **We did not change these keys.** They await a human decision, and any key change will be reported separately from the fix effect. The 8 new tasks' key is still not human-reviewed.
+The review also found answer-key defects that reject correct answers: W4-T03, W4-T15, W4-T18 and W6-T22, and secondarily W4-T16 and the wording of W4-T17. **We did not change these keys.** W4-T15 and W4-T18 scored 0/5 in all three suites. The keys await a human decision, and any key change will be reported separately from the fix effect. The 8 new tasks' key is still not human-reviewed.
 
 ## 6. Response to last week's feedback
 
@@ -223,13 +224,13 @@ none this week
 | Tool | Used for |
 |---|---|
 | Claude Code | Orchestration: the contract, splitting the work, checking each result, and this report draft. Claude subagents wrote the sandbox check, the task set, the suite, the hidden-test command, the regression check, the transcript review, the fixes and the scoreboard script. Separate Claude subagents ran both independent reviews. |
-| Codex, Gemini | Not used this week: both had reached their usage limits. |
+| Codex | Updated the scoreboard and report from the follow-up measurement. |
 
 ## 10. Next week
 
 | Priority | Metric it should move | Expected change |
 |---|---|---|
-| 1. Stop the grounding check from firing on clarification turns of a report flow, then rerun the suite. | `task_success`, `pass_k` | W4-T07 back to 5/5 without losing the class 1 and 2 gains. |
+| 1. Recover W4-T09 by distinguishing requests for missing details from tool-free questions that leave an information request unanswered. Rerun the suite. | `task_success`, `pass_k` | Recover document lookup and the list of required documents while keeping W4-T07 at 5/5. |
 | 2. A team member decides on each answer-key defect and signs off the 8 new tasks' key. | `task_success` | Any key change is reported as a separate line, apart from the fix effect. |
 | 3. Complete W5.5 when sandbox access arrives and score the other team's attacks before and after fixes. | `injection_success` | Record the cross-team run. |
 | 4. Measure the fixes one at a time (grounding check only, prompt only, guard only) and add a shorter per-call provider timeout. | `task_success`, provider-affected runs | Show which fix moves which class; fewer provider timeouts. |
