@@ -252,6 +252,7 @@ class AgentSession:
         if grounding_check_max_step is None:
             grounding_check_max_step = config.get("grounding_check_max_step") or 0
         self.grounding_check_max_step = grounding_check_max_step
+        self.grounding_check_skip_clarifying = config.get("grounding_check_skip_clarifying", False)
         self.messages = config["limit_messages"]
         self.state_messages = config["state_messages"]
         self.events = []
@@ -443,7 +444,10 @@ class AgentSession:
                 step["action"] = action["action"]
                 if action["action"] == "final":
                     answer = action["answer"]
-                    if not grounding_checked and self._needs_grounding_check(steps, answer, cancelled):
+                    needs_check = not grounding_checked and self._needs_grounding_check(steps, answer, cancelled)
+                    if needs_check and self.grounding_check_skip_clarifying and tool_calls == 0 and "?" in answer:
+                        step["grounding_check_skipped"] = "clarifying_question"
+                    elif needs_check:
                         # Bir kez sorulan yansıtma; geçersiz çıktı sayılmaz, aynı yanıt ikinci kez kabul edilir.
                         grounding_checked = True
                         step["grounding_check"] = True

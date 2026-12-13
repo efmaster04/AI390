@@ -80,9 +80,55 @@ def test_fires_once_on_early_unsearched_final_then_accepts_the_repeat():
     assert "search_documents" in feedback["error"]["hint"]
 
 
+def test_accepts_a_tool_free_clarifying_question_without_a_hint():
+    question = "Hangi mahallede? Bildirim için mahalle adını paylaşabilirsiniz."
+    agent, _, _ = session(final(question))
+    result = agent.run_turn("Yaprak Sokak'ta lamba yanmıyor.")
+    assert (result["stop_reason"], result["answer"], result["tool_calls"]) == ("final", question, 0)
+    step, = steps(agent)
+    assert step["grounding_check_skipped"] == "clarifying_question"
+    assert "grounding_check" not in step and step["observation"] is None
+
+
+@pytest.mark.parametrize("enabled", [False, None], ids=["disabled", "missing"])
+def test_clarifying_question_gets_the_hint_with_legacy_config(monkeypatch, enabled):
+    config = CONFIG.copy()
+    if enabled is None:
+        del config["grounding_check_skip_clarifying"]
+    else:
+        config["grounding_check_skip_clarifying"] = enabled
+    monkeypatch.setattr(loop, "load_config", lambda: config)
+    question = final("Hangi mahallede?")
+    agent, _, _ = session(question, question)
+    agent.run_turn("Yaprak Sokak'ta lamba yanmıyor.")
+    first, second = steps(agent)
+    assert first["observation"]["error"]["code"] == "grounding_check"
+    assert "grounding_check_skipped" not in first and "grounding_check_skipped" not in second
+
+
+def test_clarifies_fault_location_then_creates_and_confirms_draft():
+    question = "Hangi mahallede ve telefonunuzun son dört hanesi nedir?"
+    agent, _, api = session(final(question), tool("create_ticket_draft", **DRAFT_ARGS),
+                            final("Taslağı onaylıyor musunuz?"),
+                            tool("confirm_ticket_draft", draft_id="DRAFT-0001", citizen_confirmed=True),
+                            final("Kaydınız oluşturuldu."))
+    before = len(api.snapshot()["tickets"])
+    first = agent.run_turn("Yaprak Sokak'ta bir lamba yanmıyor. Bildirim açın.")
+    assert (first["answer"], first["steps"], first["tool_calls"]) == (question, 1, 0)
+    assert steps(agent)[0]["grounding_check_skipped"] == "clarifying_question"
+    agent.run_turn("Merkez mahallesi, telefonumun son dört hanesi 0192.")
+    assert agent.trace()["turns"][-1]["shown_draft_id"] == "DRAFT-0001"
+    assert len(api.snapshot()["tickets"]) == before
+    result = agent.run_turn("Taslağı onaylıyorum, kaydı açın.")
+    assert result["stop_reason"] == "final"
+    assert steps(agent)[0]["observation"]["ok"] is True
+    assert len(api.snapshot()["tickets"]) == before + 1
+
+
 def test_fires_after_a_data_lookup_and_lets_the_model_search():
     agent, _, _ = session(tool("query_city_data", dataset="collection_schedule", neighborhood="Merkez"),
-                          final("Pazartesi."), tool("search_documents", query="çöp bildirimi konum bilgisi"),
+                          final("Pazartesi. Bildirimi hazırlayayım mı?"),
+                          tool("search_documents", query="çöp bildirimi konum bilgisi"),
                           final("Pazartesi. Bildirimde konum bilgisi gerekir."))
     result = agent.run_turn("Merkez'de çöp hangi gün alınır, bildirimde ne yazmalıyım?")
     assert (result["stop_reason"], result["steps"], result["tool_calls"]) == ("final", 4, 2)

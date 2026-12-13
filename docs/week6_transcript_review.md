@@ -469,5 +469,10 @@ Per failure class of the transcript review. The three fixes were built and measu
 
 ### Regression introduced by the grounding check
 
-W4-T07 (fault report with missing details, three turns) passed 5/5 before the fixes and 0/5 after. Traces (`eval/results/week6/after_v5/run_*/traces/W4-T07.json`): in turn 1 the check fires on the agent's clarifying question and the model makes a `query_city_data` call with the street name instead; in turn 2 it fires again and the model asks for a description instead of creating the draft (run 4) or runs out of time (run 2); the confirmation in turn 3 then meets no draft. This was listed as a risk before measuring (extra step on W4-T07 turn 1) but its effect was underestimated. Proposed follow-up, not implemented or measured: skip the check when the rejected answer is a clarifying question in a report flow.
+W4-T07 (fault report with missing details, three turns) passed 5/5 before the fixes and 0/5 after. Traces (`eval/results/week6/after_v5/run_*/traces/W4-T07.json`): in turn 1 the check fires on the agent's clarifying question and the model makes a `query_city_data` call with the street name instead; in turn 2 it fires again and the model asks for a description instead of creating the draft (run 4) or runs out of time (run 2); the confirmation in turn 3 then meets no draft. This was listed as a risk before measuring (extra step on W4-T07 turn 1) but its effect was underestimated.
 
+#### Follow-up fix
+
+With `grounding_check_skip_clarifying` enabled, the loop accepts a question about missing details without a grounding hint. It checks for a question mark anywhere in the proposed answer and requires that the current turn has made no tool calls. The skipped step records `grounding_check_skipped` as `clarifying_question`. Setting the flag to false or omitting it restores the previous behavior.
+
+A scripted fault report covers the clarifying question, draft creation after the citizen supplies the details, and ticket creation after confirmation. A tool-free reply that asks a question while overlooking an information request can also pass without a grounding hint.
