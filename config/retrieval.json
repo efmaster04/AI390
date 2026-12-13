@@ -9,6 +9,7 @@
   "batch_size": 8,
   "max_words": 140,
   "overlap_words": 20,
+  "cache_size": 256,
   "candidate_k": 20,
   "rrf_constant": 60,
   "max_model_tokens": 512,

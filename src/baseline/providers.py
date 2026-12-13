@@ -2,6 +2,8 @@
 
 import json
 import os
+from contextvars import ContextVar
+from threading import local
 from urllib.parse import quote
 
 import requests
@@ -14,9 +16,13 @@ class ProviderError(Exception):
         self.retryable = retryable
 
 
-def _post(url, *, headers=None, payload, timeout=120):
+# İç içe sağlayıcı sarmalayıcıları da aynı senkron çağrı ayarını görür.
+agent_thinking_budget = ContextVar("agent_thinking_budget", default=None)
+
+
+def _post(url, *, headers=None, payload, timeout=120, client=requests):
     try:
-        response = requests.post(url, headers=headers, json=payload, timeout=timeout)
+        response = client.post(url, headers=headers, json=payload, timeout=timeout)
     except requests.RequestException as exc:
         # İstisna metni URL'deki olası kimlik bilgilerini açığa çıkarabilir.
         raise ProviderError("Network error", retryable=True) from exc
@@ -42,16 +48,24 @@ class DryProvider:
 class GeminiProvider:
     def __init__(self, model, api_key):
         self.model, self.api_key = model, api_key
+        self._http = local()
+
+    def _session(self):
+        if not hasattr(self._http, "session"):
+            self._http.session = requests.Session()
+        return self._http.session
 
     def generate(self, system, user, temperature, max_tokens, seed, *, json_mode=False, timeout=120):
+        budget = agent_thinking_budget.get()
         data = _post(
             f"https://generativelanguage.googleapis.com/v1beta/models/{quote(self.model, safe='')}:generateContent",
-            timeout=timeout,
+            client=self._session(), timeout=timeout,
             headers={"x-goog-api-key": self.api_key},
             payload={"systemInstruction": {"parts": [{"text": system}]},
                      "contents": [{"role": "user", "parts": [{"text": user}]}],
                      "generationConfig": {"temperature": temperature, "maxOutputTokens": max_tokens,
                                           "seed": seed,
+                                          **({"thinkingConfig": {"thinkingBudget": budget}} if budget is not None else {}),
                                           **({"responseMimeType": "application/json"} if json_mode else {})}},
         )
         candidate = (data.get("candidates") or [{}])[0]
@@ -64,6 +78,8 @@ class GeminiProvider:
         return {"output": "".join(p.get("text", "") for p in parts if not p.get("thought")),
                 "input_tokens": usage.get("promptTokenCount"),
                 "output_tokens": out_tokens,
+                "thinking_tokens": usage.get("thoughtsTokenCount"),
+                "cached_tokens": usage.get("cachedContentTokenCount"),
                 "finish_reason": candidate.get("finishReason")}
 
     def generate_with_budget(self, seconds, *args, **kwargs):

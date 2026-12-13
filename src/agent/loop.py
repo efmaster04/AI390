@@ -1,4 +1,5 @@
 """Bounded, synchronous tool loop for the Beldesk single-message provider."""
+from contextvars import ContextVar
 from copy import deepcopy
 from dataclasses import asdict, dataclass
 import json
@@ -7,8 +8,10 @@ from pathlib import Path
 import re
 import time
 
+from src.baseline.providers import agent_thinking_budget
 from sandbox.fake_api import TARGET_HOURS
 from src.rag.answer import _language
+from src.rag.external import PERSONAL_PATTERN
 from src.tools.consent import REFUSAL, THIRD_PARTY, explicitly_confirms
 from src.tools.registry import _error
 from .context import ContextPolicy, render
@@ -233,10 +236,22 @@ def parse_action(raw):
     return obj
 
 
+_retry_listener = ContextVar("agent_retry_listener", default=None)
+
+
+def report_retry(attempt, reason):
+    """Sağlayıcı sarmalayıcısı bir sonraki denemeden önce çağırır."""
+    listener = _retry_listener.get()
+    if listener is not None and type(attempt) is int and attempt > 0:
+        listener(attempt, reason if reason in ("http_503", "timeout", "network") else "other")
+
+
 class AgentSession:
     def __init__(self, provider, registry, *, limits=None, context_policy=None,
-                 prompt_path=None, clock=time.monotonic, language=None, grounding_check_max_step=None):
+                 prompt_path=None, clock=time.monotonic, language=None, grounding_check_max_step=None, on_event=None):
         config = load_config()
+        self.on_event = on_event
+        self.thinking_budget = config.get("provider_options", {}).get("thinking_budget")
         if prompt_path is None:
             prompt_path = config["prompt_path"]
         path = ROOT / prompt_path
@@ -267,6 +282,23 @@ class AgentSession:
         # Başkasına ait denilen kayıt numaraları ve telefon haneleri: oturum boyunca sorgulanmaz.
         self.third_party_ids = set()
         self.third_party_last4 = set()
+
+    def _emit(self, event_type, **fields):
+        if self.on_event is not None:
+            try:
+                self.on_event({"type": event_type, **fields})
+            except Exception:
+                pass  # İlerleme dinleyicisi vatandaşın turunu kesemez.
+
+    def _tool_start(self, number, tool, args, rejected):
+        label = {"search_documents": "query", "query_city_data": "dataset"}.get(tool)
+        safe_args = {}
+        value = args.get(label)
+        if isinstance(value, str) and not any(answer in value for answer in rejected):
+            value = PERSONAL_PATTERN.sub("[redacted]", value)
+            value = TICKET.sub("[redacted]", value)
+            safe_args[label] = " ".join(value.split())[:200]
+        self._emit("tool_start", step=number, tool=tool, label_args=safe_args)
 
     def _answer_rule(self, answer):
         # Sorgulanan bir kayıt yalnızca vatandaş numarasını yazdıysa gösterilebilir (sorgu ek izin vermez).
@@ -340,6 +372,8 @@ class AgentSession:
 
     def run_turn(self, user_text: str) -> dict:
         started = self.clock()
+        turn_number = len(self.turns) + 1
+        self._emit("turn_start", turn=turn_number)
         self.citizen_ticket_ids.update(_ticket_ids(user_text))
         contacts = _contacts(user_text)
         self.citizen_contacts.update(contacts)
@@ -377,6 +411,7 @@ class AgentSession:
         repeats = invalid = input_tokens = output_tokens = tool_calls = 0
         grounding_checked = False
         grounding_events = []
+        rejected = []
         limits = self.limits
 
         def resource_limit():
@@ -399,11 +434,17 @@ class AgentSession:
                     "trimmed_results": trimmed, "raw_output": None, "action": None,
                     "tool": None, "args": None, "observation": None, "input_tokens": 0,
                     "output_tokens": 0, "reported_input_tokens": None,
-                    "reported_output_tokens": None, "elapsed_s": 0.0}
+                    "reported_output_tokens": None, "elapsed_s": 0.0,
+                    "thinking_tokens": None, "cached_tokens": None,
+                    "timing": {"model_s": 0.0, "tool_s": 0.0}}
             stop = resource_limit()
             if stop:
                 break
             steps.append(step)
+            number = step["step"]
+            retry_token = _retry_listener.set(lambda attempt, reason: self._emit(
+                "retry", step=number, attempt=attempt, reason=reason))
+            budget_token = agent_thinking_budget.set(self.thinking_budget)
             call_started = self.clock()
             try:
                 remaining_tokens = limits.max_total_tokens - input_tokens - output_tokens
@@ -411,6 +452,7 @@ class AgentSession:
                 budget = limits.max_seconds - (self.clock() - started)
                 if budget <= 0:
                     raise TurnDeadlineExceeded
+                self._emit("model_start", step=number)
                 if hasattr(self.provider, "generate_with_budget"):
                     response = self.provider.generate_with_budget(budget, *args, json_mode=True)
                 else:
@@ -425,7 +467,8 @@ class AgentSession:
                         raise ValueError("Invalid provider token count")
                     usage["reported_" + key] = count
                     usage[key] = size // 4 if count is None else count
-                step.update(raw_output=raw, **usage)
+                step.update(raw_output=raw, thinking_tokens=response.get("thinking_tokens"),
+                            cached_tokens=response.get("cached_tokens"), **usage)
             except TurnDeadlineExceeded:
                 stop = "max_seconds"
                 break
@@ -433,7 +476,9 @@ class AgentSession:
                 stop = resource_limit() or "provider_error"
                 break
             finally:
-                step["elapsed_s"] = self.clock() - call_started
+                step["timing"]["model_s"] = step["elapsed_s"] = self.clock() - call_started
+                agent_thinking_budget.reset(budget_token)
+                _retry_listener.reset(retry_token)
             input_tokens += step["input_tokens"]
             output_tokens += step["output_tokens"]
             stop = resource_limit()
@@ -449,6 +494,8 @@ class AgentSession:
                         step["grounding_check_skipped"] = "clarifying_question"
                     elif needs_check:
                         # Bir kez sorulan yansıtma; geçersiz çıktı sayılmaz, aynı yanıt ikinci kez kabul edilir.
+                        self._emit("check", step=number, kind="grounding")
+                        rejected.append(answer)
                         grounding_checked = True
                         step["grounding_check"] = True
                         # Geri çevrilen yanıt da çıktı denetiminden geçer; kural yalnızca izde kalır.
@@ -465,6 +512,7 @@ class AgentSession:
                         answer += "\n\n" + _draft_review(self.pending.result, self.pending.last4, lang)
                     rule = self._answer_rule(answer)
                     if rule:
+                        rejected.append(answer)
                         step["guard_rule"] = rule
                         raise ValueError(f"The answer was blocked by the output guard ({rule}). Only cite ticket "
                                          "IDs the citizen gave, confirmed or looked up; give no phone numbers, "
@@ -515,10 +563,20 @@ class AgentSession:
                 elif tool == "get_ticket_status" and self._third_party_block(args, third_party):
                     # Vatandaş bu kaydın ya da telefonun başkasına ait olduğunu söyledi (bu turda ya da daha önce):
                     # sorgu yapılmaz, doğrulama sayılmaz.
+                    self._emit("check", step=number, kind="third_party")
                     step["third_party_block"] = True
                     obs = self._third_party_block(args, third_party)
                 else:
+                    public_tool = tool if tool in self.specs or tool in {
+                        "search_documents", "query_city_data", "get_ticket_status",
+                        "create_ticket_draft", "confirm_ticket_draft"} else "unknown"
+                    if self.on_event is not None:
+                        self._tool_start(number, public_tool, args, rejected)
+                    tool_started = time.monotonic()
                     obs = self.registry.call(tool, args)
+                    elapsed = time.monotonic() - tool_started
+                    step["timing"]["tool_s"] = elapsed
+                    self._emit("tool_end", step=number, tool=public_tool, ok=bool(obs["ok"]), elapsed_s=elapsed)
                 tool_calls += 1
                 if obs.get("error", {}).get("code") == "invalid_arguments":
                     seen[exact] = tool_calls
@@ -547,6 +605,9 @@ class AgentSession:
         if stop == "final" and self.pending and not self.pending.confirmable:
             self.pending.confirmable = True
             turn["shown_draft_id"] = self.pending.draft_id
+        if self.on_event is not None:
+            turn["elapsed_s"] = metrics["elapsed_s"]
+        self._emit("turn_end", turn=turn_number, stop_reason=stop, elapsed_s=metrics["elapsed_s"], steps=len(steps))
         return dict(answer=answer, stop_reason=stop, language=lang, **metrics)
 
     def trace(self) -> dict:

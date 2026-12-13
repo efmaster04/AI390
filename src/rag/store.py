@@ -1,4 +1,7 @@
 """SQLite evidence retrieval and query auditing."""
+from collections import OrderedDict
+from copy import deepcopy
+from threading import Lock
 from contextlib import closing, contextmanager
 from datetime import datetime, timezone
 try:
@@ -73,12 +76,17 @@ class SqliteRetriever:
         self.path = Path(db_path).resolve()
         self.config = config_for(config_path)
         self.models, self.log, self.caller = models, log, caller
+        self._cache = OrderedDict()
+        self._cache_lock = Lock()
         self._matrix_key = None
         self._matrix = self._indices = None
 
     @contextmanager
-    def _connection(self):
+    def _connection(self, timings=None):
+        started = perf_counter()
         with index_lock(self.path):
+            if timings is not None:
+                timings["index_lock"] = perf_counter() - started
             mode = "rw" if self.log else "ro"
             with closing(sqlite3.connect(f"{self.path.as_uri()}?mode={mode}", uri=True)) as db:
                 db.row_factory = sqlite3.Row
@@ -112,8 +120,22 @@ class SqliteRetriever:
     def auto_mode(self):
         return "hybrid" if self.models is not None and self.has_embeddings else "bm25"
 
-    def _dense(self, db, query, role, index_key, limit):
+    def warmup(self, *, rerank=True):
+        if self.models is None:
+            return
+        with self._connection() as db:
+            if self._has_embeddings(db):
+                index_key = db.execute("SELECT value FROM meta WHERE key='built_at'").fetchone()[0]
+                self._dense(db, "belediye", "public", index_key, 1)
+            else:
+                self.models.encode(["belediye"], "query")
+            if rerank:
+                self.models.rerank("belediye", ["Belediye hizmetleri"])
+
+    def _dense(self, db, query, role, index_key, limit, timings=None):
         import numpy as np
+        timings = {} if timings is None else timings
+        started = perf_counter()
         if self._matrix_key != index_key:
             rows = db.execute("SELECT chunk_id,dim,vector FROM embeddings WHERE model=? AND revision=? "
                               "ORDER BY chunk_id", self._model_key())
@@ -128,15 +150,20 @@ class SqliteRetriever:
             norms = np.linalg.norm(matrix, axis=1, keepdims=True)
             self._matrix = matrix / np.where(norms == 0, 1, norms)
             self._indices, self._matrix_key = indices, index_key
+        timings["matrix"] = perf_counter() - started
+        started = perf_counter()
         q = np.asarray(self.models.encode([query], "query"), dtype=np.float32)
         if q.shape != (1, self._matrix.shape[1]) or not np.isfinite(q).all():
             raise ValueError("invalid query embedding")
         q = q[0] / (np.linalg.norm(q) or 1)
+        timings["embedding"] = perf_counter() - started
+        started = perf_counter()
         eligible = [row[0] for row in db.execute("SELECT c.chunk_id" + JOIN + "WHERE " + ACCESS,
                                                   {"role": role})]
         ids = [cid for cid in eligible if cid in self._indices]
         scores = self._matrix[[self._indices[cid] for cid in ids]] @ q
         ranked = sorted(zip(ids, scores), key=lambda pair: (-pair[1], pair[0]))[:limit]
+        timings["dense_rank"] = perf_counter() - started
         return {cid: float(score) for cid, score in ranked}
 
     @contextmanager
@@ -153,6 +180,7 @@ class SqliteRetriever:
             raise
         finally:
             if "timings" in entry or "error_type" in entry:
+                audit_start = perf_counter()
                 timings = entry.get("timings", {"total": perf_counter()-start})
                 if query_truncated:
                     timings = dict(timings, query_truncated=True)
@@ -164,6 +192,8 @@ class SqliteRetriever:
                            (utc_now(), redacted, role, entry.get("mode", mode), k, rerank, json.dumps(audit),
                             json.dumps(timings), self.caller, entry.get("error_type")))
                 db.commit()
+                if "response_timings" in entry:
+                    entry["response_timings"]["audit"] = perf_counter() - audit_start
 
     def search(self, query, *, role="public", k=5, mode="hybrid", rerank=True):
         start = perf_counter()
@@ -176,17 +206,39 @@ class SqliteRetriever:
         query_truncated = len(query) > MAX_QUERY_CHARS
         query = query[:MAX_QUERY_CHARS]
         apply_rerank = rerank and self.models is not None
-        with self._connection() as db, self._audit(
+        detail = {}
+        with self._connection(detail) as db, self._audit(
             db, query, role, mode, k, apply_rerank, query_truncated=query_truncated
         ) as entry:
+            detail["connection"] = perf_counter() - start
             meta = dict(db.execute("SELECT key,value FROM meta"))
             available = self.models is not None and self._has_embeddings(db)
             used = ("hybrid" if available else "bm25") if mode == "auto" else mode
             entry["mode"] = used
             if used != "bm25" and not available:
                 raise ValueError(f"{used} requires models and indexed embeddings; use bm25 or auto")
-            lexical, dense, fusion, reranked = {}, {}, {}, {}
             terms = list(dict.fromkeys(tokenize(query)))[:64]
+            cache_size = self.config.get("cache_size", 256)
+            if cache_size > 0:
+                # BM25 yalnızca terimleri görür. Encoder ve reranker harf büyüklüğüne duyarlı olabilir.
+                normalized = (tuple(terms) if used == "bm25" and not apply_rerank
+                              else " ".join(query.split()))
+                cache_key = (normalized, role, k, mode, used, rerank, apply_rerank,
+                             meta["corpus_sha256"], meta["index_sha256"], meta["built_at"])
+                with self._cache_lock:
+                    cached = self._cache.get(cache_key)
+                    if cached is not None:
+                        self._cache.move_to_end(cache_key)
+                if cached is not None:
+                    response = deepcopy(cached)
+                    response["query"] = query
+                    elapsed = perf_counter() - start
+                    response["timings_s"] = dict(retrieval=elapsed, reranking=0.0, total=elapsed)
+                    entry.update(results=response["results"], response_timings=response["timings_s"],
+                                 timings=dict(response["timings_s"], **detail, cache_hit=True))
+                    return response
+            lexical, dense, fusion, reranked = {}, {}, {}, {}
+            lexical_start = perf_counter()
             if terms and used in ("bm25", "hybrid"):
                 expression = " OR ".join(f'"{term}"' for term in terms)
                 lexical = dict(db.execute(
@@ -194,8 +246,9 @@ class SqliteRetriever:
                     "JOIN chunks_fts ON chunks_fts.rowid=c.rowid WHERE chunks_fts MATCH :expression AND " +
                     ACCESS + " ORDER BY bm25(chunks_fts),c.chunk_id LIMIT :limit",
                     dict(expression=expression, role=role, limit=limit)))
+            detail["bm25"] = perf_counter() - lexical_start
             if terms and used in ("dense", "hybrid"):
-                dense = self._dense(db, query, role, meta["built_at"], limit)
+                dense = self._dense(db, query, role, meta["built_at"], limit, detail)
             if used == "hybrid":
                 order, fusion = reciprocal_rank_fusion([list(lexical), list(dense)], self.config["rrf_constant"])
             else:
@@ -218,6 +271,7 @@ class SqliteRetriever:
                     raise ValueError("invalid reranker scores")
                 reranked = dict(zip(order, scores))
                 order.sort(key=lambda cid: (-reranked[cid], cid))
+            detail["reranker"] = perf_counter() - retrieved
             results = []
             for rank, cid in enumerate(order[:k], 1):
                 row = rows[cid]
@@ -232,10 +286,18 @@ class SqliteRetriever:
                 results.append(row)
             end = perf_counter()
             timings = dict(retrieval=retrieved-start, reranking=end-retrieved, total=end-start)
-            entry.update(results=results, timings=timings)
-            return dict(query=query, role=role, mode=mode, mode_used=used, rerank=apply_rerank,
+            entry.update(results=results, response_timings=timings, timings=dict(timings, **detail, cache_hit=False))
+            response = dict(query=query, role=role, mode=mode, mode_used=used, rerank=apply_rerank,
                         corpus_sha256=meta["corpus_sha256"], index_sha256=meta["index_sha256"],
                         candidate_passage_ids=passages, results=results, timings_s=timings)
+            if cache_size > 0:
+                cached = deepcopy(response)
+                with self._cache_lock:
+                    self._cache[cache_key] = cached
+                    self._cache.move_to_end(cache_key)
+                    while len(self._cache) > cache_size:
+                        self._cache.popitem(last=False)
+            return response
 
     def recent_searches(self, n=10):
         if type(n) is not int or n < 0:
