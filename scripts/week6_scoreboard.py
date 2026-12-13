@@ -22,6 +22,8 @@ import re
 import sys
 from pathlib import Path
 
+from eval.agent_suite import observed_cost, read_run
+
 ROOT = Path(__file__).resolve().parents[1]
 RESULTS = ROOT / "eval/results/week6"
 DEFAULT_BASELINE = RESULTS / "baseline_v4"
@@ -93,6 +95,14 @@ def load_suite(directory, label):
                       f"{_complete_run_dirs(directory)} complete), filled when all {k} runs are complete")
     if (data.get("provenance") or {}).get("git_dirty") is True:
         return None, f"{label}: git_dirty: true, not from a clean commit"
+    if "observed_cost" not in data:
+        try:
+            runs = [read_run(directory / f"run_{i}") for i in range(1, data["k"] + 1)]
+            rows = [row for _, run_rows in runs for row in run_rows]
+            if len(rows) == data["k"] * data["tasks"]:
+                data["observed_cost"] = observed_cost(rows)
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
     return data, None
 
 
@@ -217,6 +227,13 @@ def table_row(*cells):
     return "|" + "".join(f" {value} |" if value else " |" for value in cells)
 
 
+def fmt_observed_cost(data):
+    cost = (data or {}).get("observed_cost")
+    if not cost or cost["mean_usd"] is None:
+        return NULL
+    return f"{cost['mean_usd']:.6f} ({cost['measured_runs']}/{cost['total_runs']})"
+
+
 def render_before_after(before, after, reasons, before_dir=DEFAULT_BASELINE, after_dir=DEFAULT_AFTER,
                         followup=None, followup_dir=None):
     suites = [before, after]
@@ -248,6 +265,7 @@ def render_before_after(before, after, reasons, before_dir=DEFAULT_BASELINE, aft
         ("Mean steps per task-run", lambda d: fmt_num(get(d, "mean_steps"))),
         ("Latency p50 (s)", lambda d: fmt_num(get(d, "latency_p50_s"))),
         ("Cost per task (USD, list price)", lambda d: fmt_num(get(d, "cost_per_task_usd"), 6)),
+        ("Observed mean USD (runs with recorded cost / total)", fmt_observed_cost),
         ("Provider-affected failed task-runs",
          lambda d: (str(d["provider_affected_runs"]["count"]) + "".join(
              f"{' (' if i == 0 else ', '}{x['id']} run {x['run']}" for i, x in
