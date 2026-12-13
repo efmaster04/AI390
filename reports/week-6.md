@@ -199,6 +199,8 @@ From the transcript review of the baseline (prompt v4).
 
 **Regression introduced by Fix 1.** W4-T07 fell from 5/5 to 0/5 when the grounding check interrupted a request for missing report details. The follow-up restored 5/5 but dropped W4-T09 from 4/5 to 0/5. The agent declined to file the application and ended with “Başka bir konuda yardımcı olabilir miyim?” That tool-free question bypassed the check, so the agent neither searched nor listed the required documents. Together these two tasks gained one pass. Across all tasks the follow-up gained 11 passes (103 to 114). [W4-T09 trace](../eval/results/week6/after_v6/run_1/traces/W4-T09.json)
 
+**Fix for W4-T09, not yet measured.** The check is now skipped only when the citizen's own message does not ask for information (no question mark and no question word); a refusal that ends with an offer no longer bypasses it. Unit tests cover both directions. The five-repeat suite could not be completed on 13 December because the provider's free daily quota was exhausted (HTTP 429), so the tables in this report still show the follow-up run taken before this fix.
+
 The review also found answer-key defects that reject correct answers: W4-T03, W4-T15, W4-T18 and W6-T22, and secondarily W4-T16 and the wording of W4-T17. **We did not change these keys.** W4-T15 and W4-T18 scored 0/5 in all three suites. The keys await a human decision, and any key change will be reported separately from the fix effect. The 8 new tasks' key is still not human-reviewed.
 
 ## 6. Response to last week's feedback
