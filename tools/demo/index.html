@@ -51,12 +51,11 @@ main{display:flex;flex-direction:column;min-height:calc(100vh - 150px);max-width
 .ornekler button:hover:enabled{border-color:var(--vurgu)}
 .ornekler b{font:600 17px/1.3 var(--baslik);min-width:8.5em;color:var(--vurgu)}
 .ornekler span{color:var(--soluk);font-size:14.5px;line-height:1.4;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.basladi .karsilama h1,.basladi .karsilama p{display:none}
-.basladi .karsilama{padding:0;order:2}
-.basladi .ornekler{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
-.basladi .ornekler button{display:block;padding:4px 10px;border-radius:999px;font-size:14px}
-.basladi .ornekler b{font:500 14px var(--govde);color:inherit;min-width:0}
-.basladi .ornekler span{display:none}
+.basladi .karsilama{display:none}
+.kisa{display:none;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.basladi .kisa{display:flex}
+.kisa button{border:1.5px solid var(--cizgi);border-radius:999px;background:var(--yuzey);padding:3px 11px;font-size:14px}
+.kisa button:hover:enabled{border-color:var(--vurgu)}
 
 /* Görüşme */
 #log{display:flex;flex-direction:column;gap:14px;padding:8px 0 4px}
@@ -92,7 +91,7 @@ main{display:flex;flex-direction:column;min-height:calc(100vh - 150px);max-width
 .kunye{margin:6px 0 0 6px;color:var(--soluk);font-size:13.5px}
 
 /* Yazma alanı */
-.yaz{position:sticky;bottom:0;background:linear-gradient(transparent,var(--zemin) 18px);padding:22px 0 16px;order:3}
+.yaz{position:sticky;bottom:0;background:linear-gradient(transparent,var(--zemin) 18px);padding:22px 0 16px}
 .yaz form{display:flex;gap:8px;align-items:flex-end;background:var(--yuzey);border:1.5px solid var(--cizgi);border-radius:12px;padding:8px}
 .yaz form:focus-within{border-color:var(--vurgu)}
 .yaz textarea{flex:1;min-width:0;border:0;background:none;resize:none;padding:6px 8px;max-height:180px;outline:none}
@@ -147,7 +146,7 @@ aside h2{font:700 21px/1.2 var(--baslik);margin:10px 0 12px}
   <main id="main">
     <div id="log"></div>
     <section class="karsilama"><h1 id="t-hero"></h1><p id="t-herosub"></p><div class="ornekler" id="examples"></div></section>
-    <div class="yaz"><form id="form"><label class="gizli" for="message" id="t-label"></label>
+    <div class="yaz"><div class="kisa" id="chips"></div><form id="form"><label class="gizli" for="message" id="t-label"></label>
       <textarea id="message" rows="1" maxlength="600"></textarea><button class="gonder" id="send"></button></form>
       <p id="status" role="status"></p></div>
   </main>
@@ -173,7 +172,7 @@ tr:{muni:"Yeşilvadi Belediyesi",fiction:"Kurgusal bir belediye. Gerçek kişise
     confirm_ticket_draft:["Kaydı açıyor","Kaydı açtı"],cancel_ticket_draft:["Taslağı iptal ediyor","Taslağı iptal etti"]},
   summary:(n,s)=>"Ne yaptı: "+n+" adım, "+s,sec:"sn",risk:{read:"okuma",write:"yazma"},
   synthetic:"kurgusal belge",real:"gerçek belge",publisher:"Yayıncı belirtilmemiş",failed:"Başarısız",
-  meta:(u,stop)=>"Bitiş nedeni "+stop+", "+(u.input_tokens??"?")+" giriş ve "+(u.output_tokens??"?")+" çıkış token"+(u.model_retries?", "+u.model_retries+" yeniden deneme":""),
+  meta:(u,stop)=>"Bitiş nedeni "+stop+(u.input_tokens==null?"":", "+u.input_tokens+" giriş ve "+(u.output_tokens??"?")+" çıkış token")+(u.model_retries?", "+u.model_retries+" yeniden deneme":""),
   live:m=>m+", canlı model",scripted:"Çevrimdışı senaryo, canlı model değil",
   noticeScripted:"Çevrimdışı senaryo modundasınız: yalnız sokak lambası, onay ve kayıt sorgulama örnekleri gerçek cevap verir.",
   noticeNoKey:"Gemini anahtarı bulunamadı, bu yüzden çevrimdışı senaryo açıldı. Canlı model için anahtarı .env dosyasına ekleyip yeniden başlatın.",
@@ -197,7 +196,7 @@ en:{muni:"Yeşilvadi Municipality",fiction:"A fictional municipality. Leave out 
     confirm_ticket_draft:["Filing the ticket","Filed the ticket"],cancel_ticket_draft:["Cancelling the draft","Cancelled the draft"]},
   summary:(n,s)=>"What it did: "+n+(n===1?" step, ":" steps, ")+s,sec:"s",risk:{read:"reads",write:"writes"},
   synthetic:"fictional document",real:"real document",publisher:"Publisher not stated",failed:"Failed",
-  meta:(u,stop)=>"Stopped on "+stop+", "+(u.input_tokens??"?")+" tokens in and "+(u.output_tokens??"?")+" out"+(u.model_retries?", "+u.model_retries+(u.model_retries===1?" retry":" retries"):""),
+  meta:(u,stop)=>"Stopped on "+stop+(u.input_tokens==null?"":", "+u.input_tokens+" tokens in and "+(u.output_tokens??"?")+" out")+(u.model_retries?", "+u.model_retries+(u.model_retries===1?" retry":" retries"):""),
   live:m=>m+", live model",scripted:"Offline scenario, not a live model",
   noticeScripted:"You are in the offline scenario: only the streetlight, confirm and ticket lookup examples give real answers.",
   noticeNoKey:"No Gemini key was found, so the offline scenario opened. For the live model, add the key to the .env file and restart.",
@@ -287,12 +286,12 @@ function panel(data){
   }
 }
 function examples(){
-  const box=$("examples");box.replaceChildren();
+  const big=$("examples"), small=$("chips");big.replaceChildren();small.replaceChildren();
   if(!info)return;
   for(const [label,message] of info.examples[lang]){
     if(message===info.examples[lang][1][1])continue;   // onay örneği: fişteki Onayla düğmesi var
-    const button=el(box,"button");button.type="button";button.disabled=busy;
-    el(button,"b",label);el(button,"span",message);button.onclick=()=>ask(message);
+    const card=el(big,"button");el(card,"b",label);el(card,"span",message);
+    for(const button of [card,el(small,"button",label)]){button.type="button";button.disabled=busy;button.onclick=()=>ask(message)}
   }
 }
 function sessionInfo(){
