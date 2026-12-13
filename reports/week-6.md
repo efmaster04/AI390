@@ -221,7 +221,7 @@ none this week
 | Member | Role | What they did this week | Commits or files | Hours |
 |---|---|---|---|---|
 | Efe İncirci | Agent and tools lead | Wrote the Week 6 contract and directed the AI-written work: sandbox reset check, task set v2, repeated-run suite, transcript review and three fixes, hidden-test command, regression check. Started the live runs and checked the review findings. | branch `week6` (commits `1733dc5` to `fbeaa35`) | {{TBD}} |
-| Doruk Kal | Data and retrieval lead | Directed the Week 6 review and requested follow-up on the remaining gaps. The retrieval check covered when a citizen question should trigger document search. | [Live CLI evidence](../eval/results/week6/hidden_smoke/summary.json) | Pending |
+| Doruk Kal | Data and retrieval lead | Used Codex to check document retrieval in the Week 6 agent evaluation. Reviewed why W4-T09 skipped the municipality’s marriage guide, then verified that the patched run called `search_documents` and cited the required documents. Used W4-T07 to check that the agent could still ask for a missing location before opening a report. | [Earlier W4-T09 trace](../eval/results/week6/after_v6/run_1/traces/W4-T09.json), [targeted live results](../eval/results/week6/hidden_smoke/results.jsonl) | Pending |
 | Tarık Edip Yenikomşu | Evaluation and safety lead | {{TBD}} | {{TBD}} | {{TBD}} |
 
 ## 9. AI tools used
