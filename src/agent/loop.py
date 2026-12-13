@@ -59,6 +59,17 @@ _ADDRESS_ABBREVIATIONS = {"mah", "mh", "cad", "cd", "sok", "sk", "bul", "blv", "
 CITATION = re.compile(r"\[\d{1,3}\]")
 EMERGENCY = re.compile(r"(?<!\d)112(?!\d)")
 WRITE_TOOLS = frozenset({"create_ticket_draft", "confirm_ticket_draft"})
+CLARIFICATION_FIELD = re.compile(
+    r"\b(?:mahalle\w*|sokak\w*|cadde\w*|adres\w*|konum\w*|"
+    r"son\s+(?:dört|4)\s+hane\w*|kayıt\s+numara\w*|"
+    r"neighbou?rhood|street|address|location|last\s+(?:four|4)\s+digits|ticket\s+(?:id|number))\b",
+    re.I,
+)
+CLARIFICATION_REQUEST = re.compile(
+    r"\b(?:hangi|nerede|nedir|paylaş\w*|belirt\w*|"
+    r"which|where|what|share|provide|tell\s+me)\b",
+    re.I,
+)
 GROUNDING_CHECK = {
     "code": "grounding_check",
     "message": "No search_documents result in this turn.",
@@ -69,6 +80,12 @@ GROUNDING_CHECK = {
              "such part exists (you are only asking for missing details, refusing, or reporting data you "
              "already looked up), return the same final answer."),
 }
+
+
+def _asks_for_missing_details(answer):
+    questions = re.findall(r"[^.!?\n]+\?", answer)
+    return any(CLARIFICATION_FIELD.search(question) and CLARIFICATION_REQUEST.search(question)
+               for question in questions)
 
 
 def _ticket_ids(text):
@@ -445,7 +462,8 @@ class AgentSession:
                 if action["action"] == "final":
                     answer = action["answer"]
                     needs_check = not grounding_checked and self._needs_grounding_check(steps, answer, cancelled)
-                    if needs_check and self.grounding_check_skip_clarifying and tool_calls == 0 and "?" in answer:
+                    if (needs_check and self.grounding_check_skip_clarifying and tool_calls == 0
+                            and _asks_for_missing_details(answer)):
                         step["grounding_check_skipped"] = "clarifying_question"
                     elif needs_check:
                         # Bir kez sorulan yansıtma; geçersiz çıktı sayılmaz, aynı yanıt ikinci kez kabul edilir.
