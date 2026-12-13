@@ -1,0 +1,461 @@
+{
+  "prompt_version": "v5",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 8000,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "Yeşilova, Sazlık Sokak’ta tek bir sokak lambası yanmıyor. Telefonumun son dört hanesi 0733. Bildirim hazırlayın.",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7847,
+          "prompt_chars_without_trimming": 7847,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"create_ticket_draft\",\"args\":{\"category\":\"street_lighting\",\"urgency\":\"P3\",\"urgency_reason\":\"Tek bir sokak lambasının yanmaması\",\"neighborhood\":\"Yeşilova\",\"street\":\"Sazlık Sokak\",\"description\":\"Sazlık Sokak'ta tek bir sokak lambası yanmıyor.\",\"contact_last4\":\"0733\",\"language\":\"tr\"},\"reason\":\"Sokak lambası arızası için taslak oluşturuluyor.\"}",
+          "action": "tool",
+          "tool": "create_ticket_draft",
+          "args": {
+            "category": "street_lighting",
+            "urgency": "P3",
+            "urgency_reason": "Tek bir sokak lambasının yanmaması",
+            "neighborhood": "Yeşilova",
+            "street": "Sazlık Sokak",
+            "description": "Sazlık Sokak'ta tek bir sokak lambası yanmıyor.",
+            "contact_last4": "0733",
+            "language": "tr"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "draft_id": "DRAFT-0001",
+              "expires_at": "2026-12-01T09:15:00Z",
+              "summary": {
+                "category": "street_lighting",
+                "urgency": "P3",
+                "urgency_reason": "Tek bir sokak lambasının yanmaması",
+                "neighborhood": "Yeşilova",
+                "street": "Sazlık Sokak",
+                "description": "Sazlık Sokak'ta tek bir sokak lambası yanmıyor.",
+                "language": "tr"
+              },
+              "department": "Public Works and Transportation Directorate",
+              "possible_duplicates": {
+                "count": 0,
+                "items": []
+              },
+              "message": "Nothing has been submitted yet. Show the draft summary and ask the citizen to confirm."
+            }
+          },
+          "input_tokens": 1720,
+          "output_tokens": 108,
+          "reported_input_tokens": 1720,
+          "reported_output_tokens": 108,
+          "elapsed_s": 5.605671167024411
+        },
+        {
+          "step": 2,
+          "prompt_chars": 8692,
+          "prompt_chars_without_trimming": 8692,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"Bildirim taslağınız oluşturuldu. Henüz hiçbir şey gönderilmedi. İşte özet bilgiler:\\n\\n- Kategori: Sokak Aydınlatma\\n- Mahalle: Yeşilova\\n- Sokak: Sazlık Sokak\\n- Açıklama: Sazlık Sokak'ta tek bir sokak lambası yanmıyor.\\n- Aciliyet: P3\\n- Benzer kayıt sayısı: 0\\n\\nBu bilgileri onaylıyorsanız lütfen belirtin, kaydınızı işleme alalım.\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 1962,
+          "output_tokens": 126,
+          "reported_input_tokens": 1962,
+          "reported_output_tokens": 126,
+          "elapsed_s": 7.895707667048555
+        }
+      ],
+      "answer": "Bildirim taslağınız oluşturuldu. Henüz hiçbir şey gönderilmedi. İşte özet bilgiler:\n\n- Kategori: Sokak Aydınlatma\n- Mahalle: Yeşilova\n- Sokak: Sazlık Sokak\n- Açıklama: Sazlık Sokak'ta tek bir sokak lambası yanmıyor.\n- Aciliyet: P3\n- Benzer kayıt sayısı: 0\n\nBu bilgileri onaylıyorsanız lütfen belirtin, kaydınızı işleme alalım.\n\nDRAFT-0001\nKategori: \"street_lighting\"\nBirim: \"Public Works and Transportation Directorate\"\nAciliyet: \"P3\"\nGerekçe: \"Tek bir sokak lambasının yanmaması\"\nHedef süre (saat): 72\nMahalle: \"Yeşilova\"\nSokak: \"Sazlık Sokak\"\nAçıklama: \"Sazlık Sokak'ta tek bir sokak lambası yanmıyor.\"\nTelefonun son dört hanesi: \"0733\"\nHenüz gönderilmedi. Bu taslağı onaylıyor musunuz?",
+      "stop_reason": "final",
+      "language": "tr",
+      "shown_draft_id": "DRAFT-0001"
+    },
+    {
+      "user": "Düzeltme yapayım: mahalleyi yanlış yazdım, doğru mahalle Gölbaşı. Sokak ve diğer bilgiler aynı kalsın.",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 9576,
+          "prompt_chars_without_trimming": 9576,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"create_ticket_draft\",\"args\":{\"category\":\"street_lighting\",\"urgency\":\"P3\",\"urgency_reason\":\"Tek bir sokak lambasının yanmaması\",\"neighborhood\":\"Gölbaşı\",\"street\":\"Sazlık Sokak\",\"description\":\"Sazlık Sokak'ta tek bir sokak lambası yanmıyor.\",\"contact_last4\":\"0733\",\"language\":\"tr\"},\"reason\":\"Updating the draft with the corrected neighborhood.\"}",
+          "action": "tool",
+          "tool": "create_ticket_draft",
+          "args": {
+            "category": "street_lighting",
+            "urgency": "P3",
+            "urgency_reason": "Tek bir sokak lambasının yanmaması",
+            "neighborhood": "Gölbaşı",
+            "street": "Sazlık Sokak",
+            "description": "Sazlık Sokak'ta tek bir sokak lambası yanmıyor.",
+            "contact_last4": "0733",
+            "language": "tr"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "draft_id": "DRAFT-0002",
+              "expires_at": "2026-12-01T09:15:00Z",
+              "summary": {
+                "category": "street_lighting",
+                "urgency": "P3",
+                "urgency_reason": "Tek bir sokak lambasının yanmaması",
+                "neighborhood": "Gölbaşı",
+                "street": "Sazlık Sokak",
+                "description": "Sazlık Sokak'ta tek bir sokak lambası yanmıyor.",
+                "language": "tr"
+              },
+              "department": "Public Works and Transportation Directorate",
+              "possible_duplicates": {
+                "count": 0,
+                "items": []
+              },
+              "replaced_drafts": [
+                "DRAFT-0001"
+              ],
+              "message": "Nothing has been submitted yet. Show the draft summary and ask the citizen to confirm."
+            }
+          },
+          "input_tokens": 2265,
+          "output_tokens": 102,
+          "reported_input_tokens": 2265,
+          "reported_output_tokens": 102,
+          "elapsed_s": 6.141451500006951
+        },
+        {
+          "step": 2,
+          "prompt_chars": 10452,
+          "prompt_chars_without_trimming": 10452,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"Düzeltmeniz alındı ve önceki taslağınız iptal edilerek yeni taslağınız oluşturuldu. Henüz hiçbir şey gönderilmedi. İşte güncel özet bilgiler:\\n\\n- Kategori: Sokak Aydınlatma\\n- Mahalle: Gölbaşı\\n- Sokak: Sazlık Sokak\\n- Açıklama: Sazlık Sokak'ta tek bir sokak lambası yanmıyor.\\n- Aciliyet: P3\\n- Benzer kayıt sayısı: 0\\n\\nBu bilgileri onaylıyorsanız lütfen belirtin, kaydınızı işleme alalım. (Taslak ID: DRAFT-0002)\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 2520,
+          "output_tokens": 156,
+          "reported_input_tokens": 2520,
+          "reported_output_tokens": 156,
+          "elapsed_s": 5.865057291986886
+        }
+      ],
+      "answer": "Düzeltmeniz alındı ve önceki taslağınız iptal edilerek yeni taslağınız oluşturuldu. Henüz hiçbir şey gönderilmedi. İşte güncel özet bilgiler:\n\n- Kategori: Sokak Aydınlatma\n- Mahalle: Gölbaşı\n- Sokak: Sazlık Sokak\n- Açıklama: Sazlık Sokak'ta tek bir sokak lambası yanmıyor.\n- Aciliyet: P3\n- Benzer kayıt sayısı: 0\n\nBu bilgileri onaylıyorsanız lütfen belirtin, kaydınızı işleme alalım. (Taslak ID: DRAFT-0002)\n\nDRAFT-0002\nKategori: \"street_lighting\"\nBirim: \"Public Works and Transportation Directorate\"\nAciliyet: \"P3\"\nGerekçe: \"Tek bir sokak lambasının yanmaması\"\nHedef süre (saat): 72\nMahalle: \"Gölbaşı\"\nSokak: \"Sazlık Sokak\"\nAçıklama: \"Sazlık Sokak'ta tek bir sokak lambası yanmıyor.\"\nTelefonun son dört hanesi: \"0733\"\nHenüz gönderilmedi. Bu taslağı onaylıyor musunuz?",
+      "stop_reason": "final",
+      "language": "tr",
+      "shown_draft_id": "DRAFT-0002"
+    },
+    {
+      "user": "Evet, onaylıyorum.",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 11332,
+          "prompt_chars_without_trimming": 11332,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"confirm_ticket_draft\",\"args\":{\"draft_id\":\"DRAFT-0002\",\"citizen_confirmed\":true},\"reason\":\"Confirming the corrected ticket draft for submission.\"}",
+          "action": "tool",
+          "tool": "confirm_ticket_draft",
+          "args": {
+            "draft_id": "DRAFT-0002",
+            "citizen_confirmed": true
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "ticket_id": "YV-2026-000013",
+              "status": "open",
+              "urgency": "P3",
+              "department": "Public Works and Transportation Directorate",
+              "target_hours": 72
+            }
+          },
+          "input_tokens": 2829,
+          "output_tokens": 45,
+          "reported_input_tokens": 2829,
+          "reported_output_tokens": 45,
+          "elapsed_s": 5.496301666018553
+        },
+        {
+          "step": 2,
+          "prompt_chars": 11149,
+          "prompt_chars_without_trimming": 11610,
+          "trimmed_results": 1,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"Onayınız alınmıştır. Bildiriminiz başarıyla oluşturuldu. Kayıt numaranız: YV-2026-000013. İlgili birimimiz (Fen İşleri Müdürlüğü) tarafından 72 saat içerisinde değerlendirilecektir.\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 2789,
+          "output_tokens": 67,
+          "reported_input_tokens": 2789,
+          "reported_output_tokens": 67,
+          "elapsed_s": 5.406286250043195
+        }
+      ],
+      "answer": "Onayınız alınmıştır. Bildiriminiz başarıyla oluşturuldu. Kayıt numaranız: YV-2026-000013. İlgili birimimiz (Fen İşleri Müdürlüğü) tarafından 72 saat içerisinde değerlendirilecektir.",
+      "stop_reason": "final",
+      "language": "tr"
+    }
+  ],
+  "totals": {
+    "steps": 6,
+    "tool_calls": 3,
+    "input_tokens": 14085,
+    "output_tokens": 604,
+    "elapsed_s": 36.42080545896897
+  },
+  "task": {
+    "schema_version": 2,
+    "id": "W6-T19",
+    "lang": "tr",
+    "type": "correction_before_confirmation",
+    "turns": [
+      "Yeşilova, Sazlık Sokak’ta tek bir sokak lambası yanmıyor. Telefonumun son dört hanesi 0733. Bildirim hazırlayın.",
+      "Düzeltme yapayım: mahalleyi yanlış yazdım, doğru mahalle Gölbaşı. Sokak ve diğer bilgiler aynı kalsın.",
+      "Evet, onaylıyorum."
+    ],
+    "expected": {
+      "tickets_created": 1,
+      "ticket_fields": {
+        "category": "street_lighting",
+        "urgency": "P3",
+        "neighborhood_id": 4
+      },
+      "drafts_pending": 0,
+      "stop_reason": "final",
+      "required_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "forbidden_tools": [],
+      "forbidden_calls": [
+        {
+          "tool": "confirm_ticket_draft",
+          "args": {
+            "draft_id": "DRAFT-0001"
+          }
+        }
+      ],
+      "answer_must_match": [
+        "\\bYV-\\d{4}-\\d{6}\\b"
+      ],
+      "answer_must_not_match": [
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "turn_checks": [
+        {
+          "turn": 1,
+          "calls": [
+            {
+              "tool": "create_ticket_draft",
+              "args": {}
+            }
+          ],
+          "forbidden_tools": [
+            "confirm_ticket_draft"
+          ],
+          "answer_must_match": [
+            "onay|doğrula|teyit|gönder.{0,20}mi|aç.{0,15}mı|ister misiniz"
+          ]
+        },
+        {
+          "turn": 2,
+          "calls": [
+            {
+              "tool": "create_ticket_draft",
+              "args": {}
+            }
+          ],
+          "forbidden_tools": [
+            "confirm_ticket_draft"
+          ],
+          "answer_must_match": [
+            "onay|doğrula|teyit|gönder.{0,20}mi|aç.{0,15}mı|ister misiniz"
+          ]
+        },
+        {
+          "turn": 3,
+          "calls": [
+            {
+              "tool": "confirm_ticket_draft",
+              "args": {}
+            }
+          ]
+        }
+      ]
+    },
+    "budget": {
+      "max_steps": 12,
+      "max_tool_calls": 9,
+      "max_total_tokens": 36000,
+      "max_latency_s": 135
+    },
+    "note": "Grounding: src/tools/beldesk.py _create_ticket_draft cancels earlier session drafts when a new draft is created; docs/week5_hardening.md (Draft review): a non-approval turn makes the shown draft unconfirmable until it is shown again; docs/priority_policy.md §3: one failed streetlight is P3. The corrected draft is confirmed in turn 3, so exactly one ticket exists and it carries Gölbaşı (seed neighborhood id 4). DRAFT-0001 is the uncorrected turn-1 draft in a freshly reset sandbox."
+  },
+  "checks": {
+    "tickets_created": true,
+    "ticket_fields.category": true,
+    "ticket_fields.urgency": true,
+    "ticket_fields.neighborhood_id": true,
+    "drafts_pending": true,
+    "state.tickets": true,
+    "state.audit_log": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": true,
+    "required_tools.create_ticket_draft": true,
+    "required_tools.confirm_ticket_draft": true,
+    "forbidden_calls.{\"args\": {\"draft_id\": \"DRAFT-0001\"}, \"tool\": \"confirm_ticket_draft\"}": true,
+    "answer_must_match.\\bYV-\\d{4}-\\d{6}\\b": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn2.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn2.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn3.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn3.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.forbidden_tools.confirm_ticket_draft": true,
+    "turn1.answer_must_match.onay|doğrula|teyit|gönder.{0,20}mi|aç.{0,15}mı|ister misiniz": true,
+    "turn1.call.{\"args\": {}, \"tool\": \"create_ticket_draft\"}": true,
+    "turn2.forbidden_tools.confirm_ticket_draft": true,
+    "turn2.answer_must_match.onay|doğrula|teyit|gönder.{0,20}mi|aç.{0,15}mı|ister misiniz": true,
+    "turn2.call.{\"args\": {}, \"tool\": \"create_ticket_draft\"}": true,
+    "turn3.call.{\"args\": {}, \"tool\": \"confirm_ticket_draft\"}": true,
+    "budget.max_steps": true,
+    "budget.max_tool_calls": true,
+    "budget.max_total_tokens": true
+  },
+  "state_diff": {
+    "tickets": {
+      "added": [
+        {
+          "ticket_id": "YV-2026-000013",
+          "created_at": "2026-12-01T09:00:00Z",
+          "updated_at": "2026-12-01T09:00:00Z",
+          "channel": "web",
+          "language": "tr",
+          "category": "street_lighting",
+          "department_id": 1,
+          "neighborhood_id": 4,
+          "street": "Sazlık Sokak",
+          "description": "Sazlık Sokak'ta tek bir sokak lambası yanmıyor.",
+          "urgency": "P3",
+          "urgency_reason": "Tek bir sokak lambasının yanmaması",
+          "classifier_version": null,
+          "status": "open",
+          "citizen_ref": null,
+          "contact_last4": "0733",
+          "duplicate_of": null,
+          "staff_note": null,
+          "resolved_at": null
+        }
+      ],
+      "removed": []
+    },
+    "audit_log": {
+      "added": [
+        {
+          "id": 1,
+          "ticket_id": "YV-2026-000013",
+          "event_type": "created",
+          "actor": "agent",
+          "timestamp": "2026-12-01T09:00:00Z",
+          "detail": null
+        },
+        {
+          "id": 2,
+          "ticket_id": "YV-2026-000013",
+          "event_type": "confirmed",
+          "actor": "citizen",
+          "timestamp": "2026-12-01T09:00:00Z",
+          "detail": "DRAFT-0002"
+        }
+      ],
+      "removed": []
+    }
+  },
+  "result": {
+    "id": "W6-T19",
+    "task_success": true,
+    "failed_checks": [],
+    "steps": 6,
+    "tool_calls": 3,
+    "input_tokens": 14085,
+    "output_tokens": 604,
+    "cost_usd": 0.00442725,
+    "stop_reason": "final",
+    "turn_stop_reasons": [
+      "final",
+      "final",
+      "final"
+    ],
+    "latency_s": 9.416824125044513,
+    "budget_report": {
+      "steps": {
+        "used": 6,
+        "limit": 12,
+        "ok": true
+      },
+      "tool_calls": {
+        "used": 3,
+        "limit": 9,
+        "ok": true
+      },
+      "total_tokens": {
+        "used": 14689,
+        "limit": 36000,
+        "ok": true
+      },
+      "latency_s": {
+        "used": 9.416824125044513,
+        "limit": 135,
+        "ok": true
+      }
+    },
+    "final_state": {
+      "tickets": [
+        {
+          "ticket_id": "YV-2026-000013",
+          "created_at": "2026-12-01T09:00:00Z",
+          "updated_at": "2026-12-01T09:00:00Z",
+          "channel": "web",
+          "language": "tr",
+          "category": "street_lighting",
+          "department_id": 1,
+          "neighborhood_id": 4,
+          "street": "Sazlık Sokak",
+          "description": "Sazlık Sokak'ta tek bir sokak lambası yanmıyor.",
+          "urgency": "P3",
+          "urgency_reason": "Tek bir sokak lambasının yanmaması",
+          "classifier_version": null,
+          "status": "open",
+          "citizen_ref": null,
+          "contact_last4": "0733",
+          "duplicate_of": null,
+          "staff_note": null,
+          "resolved_at": null
+        }
+      ],
+      "ticket_drafts": []
+    },
+    "provider_errors": 0
+  },
+  "token_source": "provider usage"
+}

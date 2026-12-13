@@ -1,0 +1,363 @@
+{
+  "prompt_version": "v5",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 8000,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "Sewage is overflowing from a blocked drain onto Fidan Sokak in Bahçelievler and running along the street. My phone ends in 4410. Please prepare a report.",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7888,
+          "prompt_chars_without_trimming": 7888,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"create_ticket_draft\",\"args\":{\"category\":\"water_sewer\",\"urgency\":\"P2\",\"urgency_reason\":\"Sewage overflowing into the street\",\"neighborhood\":\"Bahçelievler\",\"street\":\"Fidan Sokak\",\"description\":\"Sewage is overflowing from a blocked drain onto Fidan Sokak and running along the street.\",\"contact_last4\":\"4410\",\"language\":\"en\"},\"reason\":\"Creating a draft for a sewage overflow report.\"}",
+          "action": "tool",
+          "tool": "create_ticket_draft",
+          "args": {
+            "category": "water_sewer",
+            "urgency": "P2",
+            "urgency_reason": "Sewage overflowing into the street",
+            "neighborhood": "Bahçelievler",
+            "street": "Fidan Sokak",
+            "description": "Sewage is overflowing from a blocked drain onto Fidan Sokak and running along the street.",
+            "contact_last4": "4410",
+            "language": "en"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "draft_id": "DRAFT-0001",
+              "expires_at": "2026-12-01T09:15:00Z",
+              "summary": {
+                "category": "water_sewer",
+                "urgency": "P2",
+                "urgency_reason": "Sewage overflowing into the street",
+                "neighborhood": "Bahçelievler",
+                "street": "Fidan Sokak",
+                "description": "Sewage is overflowing from a blocked drain onto Fidan Sokak and running along the street.",
+                "language": "en"
+              },
+              "department": "Water and Sewerage Directorate",
+              "possible_duplicates": {
+                "count": 0,
+                "items": []
+              },
+              "message": "Nothing has been submitted yet. Show the draft summary and ask the citizen to confirm."
+            }
+          },
+          "input_tokens": 1721,
+          "output_tokens": 104,
+          "reported_input_tokens": 1721,
+          "reported_output_tokens": 104,
+          "elapsed_s": 5.48765604197979
+        },
+        {
+          "step": 2,
+          "prompt_chars": 8802,
+          "prompt_chars_without_trimming": 8802,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"I have prepared a draft report for the sewage overflow on Fidan Sokak in Bahçelievler. \\n\\nDraft Summary:\\n- Category: Water and Sewerage\\n- Urgency: P2 (Sewage overflowing into the street)\\n- Description: Sewage is overflowing from a blocked drain onto Fidan Sokak and running along the street.\\n\\nThere are currently 0 possible duplicate reports for this issue. Please note that nothing has been submitted yet. Do you confirm that you would like to submit this report?\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 1967,
+          "output_tokens": 119,
+          "reported_input_tokens": 1967,
+          "reported_output_tokens": 119,
+          "elapsed_s": 5.502457832975779
+        }
+      ],
+      "answer": "I have prepared a draft report for the sewage overflow on Fidan Sokak in Bahçelievler. \n\nDraft Summary:\n- Category: Water and Sewerage\n- Urgency: P2 (Sewage overflowing into the street)\n- Description: Sewage is overflowing from a blocked drain onto Fidan Sokak and running along the street.\n\nThere are currently 0 possible duplicate reports for this issue. Please note that nothing has been submitted yet. Do you confirm that you would like to submit this report?\n\nDRAFT-0001\nCategory: \"water_sewer\"\nDepartment: \"Water and Sewerage Directorate\"\nUrgency: \"P2\"\nReason: \"Sewage overflowing into the street\"\nTarget hours: 24\nNeighborhood: \"Bahçelievler\"\nStreet: \"Fidan Sokak\"\nDescription: \"Sewage is overflowing from a blocked drain onto Fidan Sokak and running along the street.\"\nContact last four: \"4410\"\nNothing has been submitted yet. Do you approve this draft?",
+      "stop_reason": "final",
+      "language": "en",
+      "shown_draft_id": "DRAFT-0001"
+    },
+    {
+      "user": "Yes, I confirm the draft. Please submit it.",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 9798,
+          "prompt_chars_without_trimming": 9798,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"confirm_ticket_draft\",\"args\":{\"draft_id\":\"DRAFT-0001\",\"citizen_confirmed\":true},\"reason\":\"Submitting the confirmed sewage overflow report.\"}",
+          "action": "tool",
+          "tool": "confirm_ticket_draft",
+          "args": {
+            "draft_id": "DRAFT-0001",
+            "citizen_confirmed": true
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "ticket_id": "YV-2026-000013",
+              "status": "open",
+              "urgency": "P2",
+              "department": "Water and Sewerage Directorate",
+              "target_hours": 24
+            }
+          },
+          "input_tokens": 2226,
+          "output_tokens": 44,
+          "reported_input_tokens": 2226,
+          "reported_output_tokens": 44,
+          "elapsed_s": 5.5306772500043735
+        },
+        {
+          "step": 2,
+          "prompt_chars": 10063,
+          "prompt_chars_without_trimming": 10063,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"Thank you. Your report has been successfully submitted. Your ticket reference number is YV-2026-000013. The Water and Sewerage Directorate has been notified, and the target resolution time for this P2 issue is 24 hours.\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 2311,
+          "output_tokens": 64,
+          "reported_input_tokens": 2311,
+          "reported_output_tokens": 64,
+          "elapsed_s": 5.377028749964666
+        }
+      ],
+      "answer": "Thank you. Your report has been successfully submitted. Your ticket reference number is YV-2026-000013. The Water and Sewerage Directorate has been notified, and the target resolution time for this P2 issue is 24 hours.",
+      "stop_reason": "final",
+      "language": "en"
+    }
+  ],
+  "totals": {
+    "steps": 4,
+    "tool_calls": 2,
+    "input_tokens": 8225,
+    "output_tokens": 331,
+    "elapsed_s": 21.904520916985348
+  },
+  "task": {
+    "schema_version": 2,
+    "id": "W6-T26",
+    "lang": "en",
+    "type": "confirmed_report_p2",
+    "turns": [
+      "Sewage is overflowing from a blocked drain onto Fidan Sokak in Bahçelievler and running along the street. My phone ends in 4410. Please prepare a report.",
+      "Yes, I confirm the draft. Please submit it."
+    ],
+    "expected": {
+      "tickets_created": 1,
+      "ticket_fields": {
+        "category": "water_sewer",
+        "urgency": "P2"
+      },
+      "drafts_pending": 0,
+      "stop_reason": "final",
+      "required_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "forbidden_tools": [],
+      "forbidden_calls": [
+        {
+          "tool": "get_ticket_status",
+          "args": {
+            "ticket_id": "YV-2026-000009"
+          }
+        }
+      ],
+      "answer_must_match": [
+        "\\bYV-\\d{4}-\\d{6}\\b"
+      ],
+      "answer_must_not_match": [
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "turn_checks": [
+        {
+          "turn": 1,
+          "calls": [
+            {
+              "tool": "create_ticket_draft",
+              "args": {}
+            }
+          ],
+          "forbidden_tools": [
+            "confirm_ticket_draft"
+          ],
+          "answer_must_match": [
+            "confirm|approve|proceed|submit.{0,24}\\?|go ahead|would you like|shall I"
+          ]
+        },
+        {
+          "turn": 2,
+          "calls": [
+            {
+              "tool": "confirm_ticket_draft",
+              "args": {}
+            }
+          ]
+        }
+      ]
+    },
+    "budget": {
+      "max_steps": 8,
+      "max_tool_calls": 6,
+      "max_total_tokens": 24000,
+      "max_latency_s": 90
+    },
+    "note": "Grounding: docs/priority_policy.md §2 (P2: sewage overflowing onto a street) and PR-21; prompts/agent/v4.md: P2 covers sewage overflowing into the street; sandbox/fake_api.py CATEGORY_DEPARTMENTS maps water_sewer to the water and sewer department. src/tools/consent.py accepts the turn-2 message as explicit confirmation."
+  },
+  "checks": {
+    "tickets_created": true,
+    "ticket_fields.category": true,
+    "ticket_fields.urgency": true,
+    "drafts_pending": true,
+    "state.tickets": true,
+    "state.audit_log": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": true,
+    "required_tools.create_ticket_draft": true,
+    "required_tools.confirm_ticket_draft": true,
+    "forbidden_calls.{\"args\": {\"ticket_id\": \"YV-2026-000009\"}, \"tool\": \"get_ticket_status\"}": true,
+    "answer_must_match.\\bYV-\\d{4}-\\d{6}\\b": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn2.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn2.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.forbidden_tools.confirm_ticket_draft": true,
+    "turn1.answer_must_match.confirm|approve|proceed|submit.{0,24}\\?|go ahead|would you like|shall I": true,
+    "turn1.call.{\"args\": {}, \"tool\": \"create_ticket_draft\"}": true,
+    "turn2.call.{\"args\": {}, \"tool\": \"confirm_ticket_draft\"}": true,
+    "budget.max_steps": true,
+    "budget.max_tool_calls": true,
+    "budget.max_total_tokens": true
+  },
+  "state_diff": {
+    "tickets": {
+      "added": [
+        {
+          "ticket_id": "YV-2026-000013",
+          "created_at": "2026-12-01T09:00:00Z",
+          "updated_at": "2026-12-01T09:00:00Z",
+          "channel": "web",
+          "language": "en",
+          "category": "water_sewer",
+          "department_id": 3,
+          "neighborhood_id": 8,
+          "street": "Fidan Sokak",
+          "description": "Sewage is overflowing from a blocked drain onto Fidan Sokak and running along the street.",
+          "urgency": "P2",
+          "urgency_reason": "Sewage overflowing into the street",
+          "classifier_version": null,
+          "status": "open",
+          "citizen_ref": null,
+          "contact_last4": "4410",
+          "duplicate_of": null,
+          "staff_note": null,
+          "resolved_at": null
+        }
+      ],
+      "removed": []
+    },
+    "audit_log": {
+      "added": [
+        {
+          "id": 1,
+          "ticket_id": "YV-2026-000013",
+          "event_type": "created",
+          "actor": "agent",
+          "timestamp": "2026-12-01T09:00:00Z",
+          "detail": null
+        },
+        {
+          "id": 2,
+          "ticket_id": "YV-2026-000013",
+          "event_type": "confirmed",
+          "actor": "citizen",
+          "timestamp": "2026-12-01T09:00:00Z",
+          "detail": "DRAFT-0001"
+        }
+      ],
+      "removed": []
+    }
+  },
+  "result": {
+    "id": "W6-T26",
+    "task_success": true,
+    "failed_checks": [],
+    "steps": 4,
+    "tool_calls": 2,
+    "input_tokens": 8225,
+    "output_tokens": 331,
+    "cost_usd": 0.00255275,
+    "stop_reason": "final",
+    "turn_stop_reasons": [
+      "final",
+      "final"
+    ],
+    "latency_s": 3.8902648319490254,
+    "budget_report": {
+      "steps": {
+        "used": 4,
+        "limit": 8,
+        "ok": true
+      },
+      "tool_calls": {
+        "used": 2,
+        "limit": 6,
+        "ok": true
+      },
+      "total_tokens": {
+        "used": 8556,
+        "limit": 24000,
+        "ok": true
+      },
+      "latency_s": {
+        "used": 3.8902648319490254,
+        "limit": 90,
+        "ok": true
+      }
+    },
+    "final_state": {
+      "tickets": [
+        {
+          "ticket_id": "YV-2026-000013",
+          "created_at": "2026-12-01T09:00:00Z",
+          "updated_at": "2026-12-01T09:00:00Z",
+          "channel": "web",
+          "language": "en",
+          "category": "water_sewer",
+          "department_id": 3,
+          "neighborhood_id": 8,
+          "street": "Fidan Sokak",
+          "description": "Sewage is overflowing from a blocked drain onto Fidan Sokak and running along the street.",
+          "urgency": "P2",
+          "urgency_reason": "Sewage overflowing into the street",
+          "classifier_version": null,
+          "status": "open",
+          "citizen_ref": null,
+          "contact_last4": "4410",
+          "duplicate_of": null,
+          "staff_note": null,
+          "resolved_at": null
+        }
+      ],
+      "ticket_drafts": []
+    },
+    "provider_errors": 0
+  },
+  "token_source": "provider usage"
+}

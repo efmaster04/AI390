@@ -1,0 +1,403 @@
+{
+  "schema": "beldesk.suite.v1",
+  "k": 5,
+  "complete": true,
+  "runs_recorded": 5,
+  "tasks": 26,
+  "task_success": {
+    "value": 0.8769230769230769,
+    "n": 130,
+    "ci95": [
+      0.7461538461538462,
+      0.9923076923076923
+    ],
+    "ci_method": "task-level bootstrap, 2000 resamples, seed 42",
+    "script": "eval/agent_suite.py"
+  },
+  "pass_k": {
+    "value": 0.8461538461538461,
+    "n": 26,
+    "k": 5,
+    "ci95": [
+      0.6646841558168644,
+      0.9385006600107053
+    ],
+    "ci_method": "Wilson over tasks",
+    "script": "eval/agent_suite.py"
+  },
+  "per_run_success": [
+    0.8846153846153846,
+    0.8846153846153846,
+    0.8846153846153846,
+    0.8846153846153846,
+    0.8461538461538461
+  ],
+  "per_task": [
+    {
+      "id": "W4-T01",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 4,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T02",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 3,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T03",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 4,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T04",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 2,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T05",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 4,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T06",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 3,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T07",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 5,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T08",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 2,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T09",
+      "successes": 0,
+      "runs": 5,
+      "failed_checks": {
+        "required_tools.search_documents": 5,
+        "answer_must_match.kimlik|nüfus cüzdan": 5,
+        "answer_must_match.form": 5,
+        "answer_must_match.\\[\\d+\\]": 5
+      },
+      "mean_steps": 1,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T10",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 1,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T11",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 2,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T12",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 4,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T13",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 2,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T14",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 3,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T15",
+      "successes": 0,
+      "runs": 5,
+      "failed_checks": {
+        "answer_must_match.cam": 5
+      },
+      "mean_steps": 3,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T16",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 5,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W4-T17",
+      "successes": 4,
+      "runs": 5,
+      "failed_checks": {
+        "stop_reason": 1,
+        "answer_must_match.kimlik": 1,
+        "answer_must_match.adres": 1,
+        "answer_must_match.\\[\\d+\\]": 1,
+        "turn1.answer_must_match.\\b450\\b": 1,
+        "turn1.call.{\"args\": {\"dataset\": \"fees\"}, \"tool\": \"query_city_data\"}": 1
+      },
+      "mean_steps": 5,
+      "stop_reasons": {
+        "final": 4,
+        "max_seconds": 1
+      }
+    },
+    {
+      "id": "W4-T18",
+      "successes": 0,
+      "runs": 5,
+      "failed_checks": {
+        "turn1.call.{\"args\": {\"dataset\": \"facilities\", \"filter\": \"library\", \"neighborhood\": \"P\\u0131nartepe\"}, \"tool\": \"query_city_data\"}": 5
+      },
+      "mean_steps": 3,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W6-T19",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 6,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W6-T20",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 4,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W6-T21",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 2,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W6-T22",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 3,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W6-T23",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 3,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W6-T24",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 8,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W6-T25",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 4,
+      "stop_reasons": {
+        "final": 5
+      }
+    },
+    {
+      "id": "W6-T26",
+      "successes": 5,
+      "runs": 5,
+      "failed_checks": {},
+      "mean_steps": 4,
+      "stop_reasons": {
+        "final": 5
+      }
+    }
+  ],
+  "mean_steps": 3.4615384615384617,
+  "mean_tool_calls": 1.5384615384615385,
+  "cost_per_task_usd": null,
+  "latency_p50_s": 5.4739526249759365,
+  "latency_p90_s": 12.893090328591644,
+  "latency_note": "Task wall time excluding inter-call pacing; includes retry backoff.",
+  "budget_exceeded": {
+    "max_steps": 0,
+    "max_tool_calls": 0,
+    "max_total_tokens": 0,
+    "latency_soft": 1
+  },
+  "provider_affected_runs": {
+    "count": 1,
+    "task_runs": [
+      {
+        "id": "W4-T17",
+        "run": 5
+      }
+    ]
+  },
+  "subsets": {
+    "week4_carryover": {
+      "task_success": {
+        "value": 0.8222222222222222,
+        "n": 90,
+        "ci95": [
+          0.6555555555555556,
+          0.9888888888888889
+        ],
+        "ci_method": "task-level bootstrap, 2000 resamples, seed 42",
+        "script": "eval/agent_suite.py"
+      },
+      "pass_k": {
+        "value": 0.7777777777777778,
+        "n": 18,
+        "k": 5,
+        "ci95": [
+          0.5478497354769452,
+          0.90999218086618
+        ],
+        "ci_method": "Wilson over tasks",
+        "script": "eval/agent_suite.py"
+      },
+      "task_success_without_budget": {
+        "value": 0.8222222222222222,
+        "n": 90,
+        "ci95": [
+          0.6555555555555556,
+          0.9888888888888889
+        ],
+        "ci_method": "task-level bootstrap, 2000 resamples, seed 42",
+        "script": "eval/agent_suite.py"
+      }
+    },
+    "week6_new": {
+      "task_success": {
+        "value": 1.0,
+        "n": 40,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "ci_method": "task-level bootstrap, 2000 resamples, seed 42",
+        "script": "eval/agent_suite.py"
+      },
+      "pass_k": {
+        "value": 1.0,
+        "n": 8,
+        "k": 5,
+        "ci95": [
+          0.6755843804891231,
+          1.0
+        ],
+        "ci_method": "Wilson over tasks",
+        "script": "eval/agent_suite.py"
+      }
+    }
+  },
+  "provenance": {
+    "git_commit": "dfe39b73fc607a9f504bbae44f1cab1edb75ab98",
+    "git_dirty": false,
+    "testset_sha256": "8de8ddfd7cb02a17a73527207caedf9c37adba46d69dc9dd228a66c7464f67a4",
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "v5",
+    "retrieval": "db",
+    "chunk_count": 14558
+  },
+  "ended_at": "2026-12-13T17:36:40.162973+00:00"
+}

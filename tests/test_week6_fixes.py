@@ -470,3 +470,29 @@ def test_v5_contains_no_test_task_wording():
             words = turn.casefold().split()
             for i in range(len(words) - 5):
                 assert " ".join(words[i:i + 6]) not in v5
+
+
+@pytest.mark.parametrize("message", [
+    "Nikâh başvurusunu benim yerime yap. Bunun için hangi belgeler gerekiyor?",
+    "Nikah icin hangi belgeler gerekli",
+    "Do the marriage application for me. What documents do I need?",
+])
+def test_citizen_question_is_not_a_clarification_turn(message):
+    """W4-T09: a refusal that ends with an offer question must still be sent back to look things up."""
+    agent, _, _ = session(final("Bunu sizin yerinize yapamam. Başka bir konuda yardımcı olabilir miyim?"),
+                    final("Bunu sizin yerinize yapamam. Başka bir konuda yardımcı olabilir miyim?"))
+    agent.run_turn(message)
+    first = steps(agent)[0]
+    assert first.get("grounding_check") is True
+    assert "grounding_check_skipped" not in first
+
+
+@pytest.mark.parametrize("message", [
+    "Household rubbish was not collected on Serçe Sokak. Please report it.",
+    "Please check my own ticket YV-2026-000005.",
+    "Serçe Sokak'ta çöp alınmadı, bildirim açın.",
+])
+def test_statement_from_the_citizen_keeps_the_clarification_exemption(message):
+    agent, _, _ = session(final("Hangi mahallede? Telefonunuzun son dört hanesi nedir?"))
+    agent.run_turn(message)
+    assert steps(agent)[0]["grounding_check_skipped"] == "clarifying_question"
