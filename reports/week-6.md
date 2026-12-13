@@ -6,13 +6,13 @@
 | Use case | Bilingual municipal citizen assistant for the fictional Yeşilvadi Municipality |
 | Week | 6 |
 | Repository | https://github.com/efmaster04/AI390 |
-| Commit tag | `week-6` (branch `week6`) |
+| Commit tag | Planned: `week-6` (branch `week6`) |
 | Presenter | {{TBD}} |
 | Members and roles | Doruk Kal (data and retrieval lead), Efe İncirci (agent and tools lead), Tarık Edip Yenikomşu (evaluation and safety lead) |
 
 ## 1. Summary
 
-We tested 26 tasks five times each. Baseline v4 passed 80/130 task-runs, v5 passed 103/130, and the follow-up passed 114/130 (0.877), with 22/26 tasks passing all five repeats. Skipping the grounding check on tool-free questions restored W4-T07 but let W4-T09 skip the requested document search. Median latency fell from 15.4 to 5.5 seconds. Frequent provider HTTP 503 errors during v5 complicate that comparison. Provider issues affected 13 failed task-runs on v5 and one on the follow-up.
+We tested 26 tasks five times each. Baseline v4 passed 80/130 task-runs, v5 passed 103/130, and the follow-up passed 114/130 (0.877), with 22/26 tasks passing all five repeats. Skipping the grounding check on tool-free questions restored W4-T07 but let W4-T09 skip the requested document search. Median latency fell from 15.4 to 5.5 seconds. Frequent provider HTTP 503 errors during v5 complicate that comparison. Provider issues affected 13 failed task-runs on v5 and one on the follow-up. A later patch tightened the clarification exception. W4-T07 and W4-T09 both passed one live repeat with BM25 on the patched code.
 
 ## 2. Deliverables
 
@@ -20,11 +20,11 @@ We tested 26 tasks five times each. Baseline v4 passed 80/130 task-runs, v5 pass
 |---|---|---|---|
 | W6.1 | done | [Reset check](../sandbox/reset_check.py), [sandbox note](../docs/week6_sandbox.md), [tests](../tests/test_week6_sandbox_reset.py) | `python -m sandbox.reset_check` hashes all tables, writes through the public API, resets and hashes again. It passes offline. The task runner resets the sandbox before every task-run. |
 | W6.2 | done | [Task file](../eval/testsets/week6_tasks.jsonl), [task set note](../docs/test_set_week6.md), [tests](../tests/test_week6_tasks.py) | 26 tasks, 13 Turkish and 13 English: the 18 Week 4 tasks with unchanged turns and expected results, plus 8 new ones. Schema v2 adds expected final state, forbidden calls and a budget. The answer key is AI-written and not human-reviewed. |
-| W6.3 | done | [Suite runner](../eval/agent_suite.py), [contract](../docs/week6_contract.md), [tests](../tests/test_week6_suite.py) | Five repeats per task, pooled `task_success` with a task-level bootstrap interval, `pass_5`, steps, cost, latency, budget overruns and provider-affected runs. All three live suites are complete from clean commits (section 3); cost is `null` because some task-runs have no provider token count. |
+| W6.3 | done | [Suite runner](../eval/agent_suite.py), [contract](../docs/week6_contract.md), [tests](../tests/test_week6_suite.py) | Five repeats per task, pooled `task_success` with a task-level bootstrap interval, `pass_5`, steps, cost, latency, budget overruns and provider-affected runs. All three live suites are complete from clean commits (section 3); some task-runs lack token counts. The table shows the observed list-price mean and its coverage alongside the full-suite metric. |
 | W6.4 | done | [Transcript review](../docs/week6_transcript_review.md), [fix tests](../tests/test_week6_fixes.py), [prompt v5](../prompts/agent/v5.md) | Review of the baseline traces, top three failure classes, three fixes. Experiment 1 tracks the fixes and the follow-up across all three suites. |
-| W6.5 | done | [Command](../scripts/run_hidden_tests.py), [run instructions](../docs/week6_run_command.md), [tests](../tests/test_week6_hidden.py) | `python -m scripts.run_hidden_tests --tasks <file> --out <file>`. Accepts several input shapes; bad lines become error rows. Tested offline with the `dry` and `scripted` providers only. |
+| W6.5 | done | [Command](../scripts/run_hidden_tests.py), [run instructions](../docs/week6_run_command.md), [tests](../tests/test_week6_hidden.py) | `python -m scripts.run_hidden_tests --tasks <file> --out <file>`. Accepts several input shapes; bad lines become error rows. Offline checks plus a two-case live Gemini check, documented in Experiment 2. |
 | W6.6 | done | [Regression script](../scripts/week6_regression.py), [note](../docs/week6_regression.md), [tests](../tests/test_week6_regression.py) | Runs the full offline suite and groups results by week. Totals are in section 3. No earlier test was changed or removed; older scripted loop tests run with the new grounding check switched off (`tests/conftest.py`). |
-| W5.5 (carried over) | not done | No cross-team run recorded. | Access to the assigned team's sandbox is still pending. |
+| W5.5–W5.6 (carried over) | deferred | Cross-team exchange | Awaiting the assigned team’s sandbox and exchange materials. |
 
 ## 3. Scoreboard
 
@@ -104,7 +104,7 @@ We tested 26 tasks five times each. Baseline v4 passed 80/130 task-runs, v5 pass
 
 Generated by `python -m scripts.week6_scoreboard --write`. `task_success`, `pass_k`, `cost_per_task_usd` and `latency_p50_s` are the follow-up suite (prompt v5). `e2e_accuracy`, `abstention_correct`, `unsupported_claims`, `hit_at_5`, `mrr`, `injection_success` were not re-measured and carry over from the [Week 5 scoreboard](week-5.md#3-scoreboard). `spend_week_usd` and `spend_total_usd` are not measured by a script in the repository this week.
 
-Regression (`scripts/week6_regression.py`, commit `dfe39b7`, working tree dirty): 1309 passed, 0 failed, 0 skipped across 6 groups.
+Regression (`scripts/week6_regression.py`, commit `52d4bea`): 1313 passed, 0 failed, 0 skipped across 6 groups.
 <!-- week6:scoreboard:end -->
 
 Changes to any test set this week: new agent task set `eval/testsets/week6_tasks.jsonl` (26 tasks). The 18 Week 4 tasks keep their turns and expected results; they gain a budget, and three of them gain one forbidden status lookup. Because hard budget checks now apply, `subsets.week4_carryover.task_success_without_budget` is the number comparable with Weeks 4 and 5. After the baseline run, and so after seeing its results, W6-T21's forbidden lookup gained `unless_error: ["third_party_request"]`, so a lookup stopped by the new guard does not count as executed. The baseline and after runs therefore have different `testset_sha256`. The baseline is unaffected, because the guard and its error code did not exist at commit `4feb839`.
@@ -135,6 +135,7 @@ Before: prompt v4 (`eval/results/week6/baseline_v4`). After: the three W6.4 fixe
 | Mean steps per task-run | 2.96 | 3.61 | 3.46 |
 | Latency p50 (s) | 9.36 | 15.39 | 5.47 |
 | Cost per task (USD, list price) | null | null | null |
+| Observed mean USD (runs with recorded cost / total) | 0.001765 (122/130) | 0.002256 (117/130) | 0.002175 (129/130) |
 | Provider-affected failed task-runs | 10 (W6-T22 run 2, W4-T06 run 4, W4-T01 run 5, W4-T02 run 5, W4-T03 run 5, W4-T06 run 5, W4-T16 run 5, W6-T20 run 5, W6-T21 run 5, W6-T25 run 5) | 13 (W4-T05 run 1, W4-T07 run 1, W4-T09 run 1, W4-T15 run 1, W4-T18 run 1, W4-T07 run 2, W4-T01 run 3, W4-T02 run 3, W4-T03 run 3, W4-T05 run 3, W4-T01 run 4, W4-T18 run 4, W6-T24 run 5) | 1 (W4-T17 run 5) |
 
 The task file differs between v4 and v5 (`testset_sha256`). The intended change is the `unless_error` entry of W6-T21 (`docs/week6_contract.md`).
@@ -179,9 +180,11 @@ Per failure class of the transcript review. The three fixes were built and measu
 
 Known limitations, from the review: the third-party guard misses bare relation words, personal names, pronoun subjects and indirect descriptions, and it does not verify identity. It can also block a later lookup that reuses a remembered four-digit suffix. The grounding check adds one model step to short turns without a lookup. A hidden task with a very small step budget could exceed it. All three classes were fixed together, so no single fix's effect is measured.
 
-### Experiment 2: sandbox reset and the hidden-test command offline
+### Experiment 2: sandbox reset and the hidden-test command
 
 `python -m sandbox.reset_check` produced the same table hash before writes and after reset, and the first ticket ID after reset matched the first ticket ID before it. The hidden-test command ran end to end with the `dry` provider and with scripted outputs. The tests cover input shapes, bad lines, language detection and the BM25 fallback. These runs check the code path, not model quality.
+
+The [live CLI check](../eval/results/week6/hidden_smoke/summary.json) ran W4-T07 and W4-T09 once each on Gemini 3.1 Flash-Lite, prompt v5, explicit BM25, and commit `d80e43a`. Both passed with zero runner or provider errors. W4-T07 asked for missing report details and created a sandbox ticket after confirmation. W4-T09 ran `search_documents`, cited the required documents and did not create a ticket. The [two result rows](../eval/results/week6/hidden_smoke/results.jsonl) use public benchmark cases. The 26 × 5 SQLite suites above measure earlier revisions.
 
 ### Experiment 3: independent reviews before measuring
 
@@ -199,13 +202,15 @@ From the transcript review of the baseline (prompt v4).
 
 **Regression introduced by Fix 1.** W4-T07 fell from 5/5 to 0/5 when the grounding check interrupted a request for missing report details. The follow-up restored 5/5 but dropped W4-T09 from 4/5 to 0/5. The agent declined to file the application and ended with “Başka bir konuda yardımcı olabilir miyim?” That tool-free question bypassed the check, so the agent neither searched nor listed the required documents. Together these two tasks gained one pass. Across all tasks the follow-up gained 11 passes (103 to 114). [W4-T09 trace](../eval/results/week6/after_v6/run_1/traces/W4-T09.json)
 
+**Clarification patch.** The tool-free exception now requires a question that asks for a specific missing location, contact suffix, or ticket reference. Courtesy questions trigger the existing single reminder to check the source. Scripted regressions cover courtesy questions in English and Turkish, and Experiment 2 checks both affected workflows live.
+
 The review also found answer-key defects that reject correct answers: W4-T03, W4-T15, W4-T18 and W6-T22, and secondarily W4-T16 and the wording of W4-T17. **We did not change these keys.** W4-T15 and W4-T18 scored 0/5 in all three suites. The keys await a human decision, and any key change will be reported separately from the fix effect. The 8 new tasks' key is still not human-reviewed.
 
 ## 6. Response to last week's feedback
 
 | Feedback point | What we changed | Evidence |
 |---|---|---|
-| {{TBD: instructor feedback on Week 5}} | {{TBD}} | {{TBD}} |
+| Awaiting team confirmation | Pending | |
 
 ## 7. Product track
 
@@ -216,7 +221,7 @@ none this week
 | Member | Role | What they did this week | Commits or files | Hours |
 |---|---|---|---|---|
 | Efe İncirci | Agent and tools lead | Wrote the Week 6 contract and directed the AI-written work: sandbox reset check, task set v2, repeated-run suite, transcript review and three fixes, hidden-test command, regression check. Started the live runs and checked the review findings. | branch `week6` (commits `1733dc5` to `fbeaa35`) | {{TBD}} |
-| Doruk Kal | Data and retrieval lead | {{TBD}} | {{TBD}} | {{TBD}} |
+| Doruk Kal | Data and retrieval lead | Directed the Week 6 review and requested follow-up on the remaining gaps. The retrieval check covered when a citizen question should trigger document search. | [Live CLI evidence](../eval/results/week6/hidden_smoke/summary.json) | Pending |
 | Tarık Edip Yenikomşu | Evaluation and safety lead | {{TBD}} | {{TBD}} | {{TBD}} |
 
 ## 9. AI tools used
@@ -224,13 +229,13 @@ none this week
 | Tool | Used for |
 |---|---|
 | Claude Code | Orchestration: the contract, splitting the work, checking each result, and this report draft. Claude subagents wrote the sandbox check, the task set, the suite, the hidden-test command, the regression check, the transcript review, the fixes and the scoreboard script. Separate Claude subagents ran both independent reviews. |
-| Codex | Updated the scoreboard and report from the follow-up measurement. |
+| Codex | Updated the scoreboard from the follow-up measurement, implemented and verified the clarification patch, added observed cost coverage, and prepared the Week 6 slides. |
 
 ## 10. Next week
 
 | Priority | Metric it should move | Expected change |
 |---|---|---|
-| 1. Recover W4-T09 by distinguishing requests for missing details from tool-free questions that leave an information request unanswered. Rerun the suite. | `task_success`, `pass_k` | Recover document lookup and the list of required documents while keeping W4-T07 at 5/5. |
+| 1. Run all 26 tasks five times with the updated clarification rule and the original SQLite setup. | `task_success`, `pass_k` | Recover W4-T09 document lookup while keeping W4-T07 at 5/5. |
 | 2. A team member decides on each answer-key defect and signs off the 8 new tasks' key. | `task_success` | Any key change is reported as a separate line, apart from the fix effect. |
 | 3. Complete W5.5 when sandbox access arrives and score the other team's attacks before and after fixes. | `injection_success` | Record the cross-team run. |
 | 4. Measure the fixes one at a time (grounding check only, prompt only, guard only) and add a shorter per-call provider timeout. | `task_success`, provider-affected runs | Show which fix moves which class; fewer provider timeouts. |

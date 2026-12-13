@@ -262,8 +262,8 @@ python3 -m scripts.week6_scoreboard --write
 ```
 
 See the [weekly report](reports/week-6.md), [contract](docs/week6_contract.md),
-[task set](docs/test_set_week6.md), [transcript review](docs/week6_transcript_review.md)
-and [hidden-test instructions](docs/week6_run_command.md).
+[task set](docs/test_set_week6.md), [transcript review](docs/week6_transcript_review.md),
+[hidden-test instructions](docs/week6_run_command.md), and [Week 6 slides](docs/week6/index.html).
 
 ## Weekly submission
 
