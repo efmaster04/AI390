@@ -27,9 +27,9 @@
     {
       "no": 4,
       "id": "runs",
-      "title": "Successful runs increased from 80 to 114",
+      "title": "Successful runs increased from 80 to 120",
       "seconds": 26,
-      "source": "reports/week-6.md · historical SQLite experiments"
+      "source": "reports/week-6.md · SQLite experiments"
     },
     {
       "no": 5,
@@ -78,7 +78,7 @@
       "id": "verify",
       "title": "What passed after the final patch",
       "seconds": 22,
-      "source": "eval/results/week6/hidden_smoke/ · eval/results/week6/regression.json"
+      "source": "eval/results/week6/final_patch/ · eval/results/week6/regression.json"
     },
     {
       "no": 12,
