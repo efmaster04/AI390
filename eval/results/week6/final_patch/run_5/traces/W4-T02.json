@@ -1,0 +1,297 @@
+{
+  "prompt_version": "v5",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 8000,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "What is the sandbox marriage application fee and which documents should we prepare for the initial review?",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7841,
+          "prompt_chars_without_trimming": 7841,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"search_documents\",\"args\":{\"query\":\"marriage application documents\"},\"reason\":\"To find the required documents for a marriage application.\"}",
+          "action": "tool",
+          "tool": "search_documents",
+          "args": {
+            "query": "marriage application documents"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "passages": [
+                {
+                  "n": 1,
+                  "doc_id": "EX-MEVZUAT-0021",
+                  "title": "Evlendirme Yönetmeliği",
+                  "section": "MADDE 20",
+                  "text": "(Değişik: 16/11/2006-2006/11269 K.) Evlenme dosyasına aşağıdaki belgeler konulur: a) (Değişik: 29/12/2014-2014/7126 K.) Beyanname (İzin belgesi talebinde evlenme izin belgesi iki örnek olarak düzenlenir.). b) (Mülga: 29/12/2014-2014/7126 K.) c) Resmî veya özel sağlık kurum ve kuruluşlarından alınacak sağlık raporu/resmi sağlık kurulu raporu. ç) Rıza belgesi. d) Vesikalık fotoğraf. e) Nüfus kayıt örneği veya evlenme ehliyet belgesi. Sağlık raporu alınmaması durumunda evlenme yapılamaz. Sağlık raporuyla ilgili usul ve esaslar, sağlık alanındaki değişen ve gelişen şartlar da dikkate alınmak suretiyle Sağlık Bakanlığınca yayımlanacak genelgeyle belirlenir. Akıl hastalarının evlenmelerinde tıbbi sakınca bulunmadığı resmi sağlık",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 2,
+                  "doc_id": "EX-MEVZUAT-0021",
+                  "title": "Evlendirme Yönetmeliği",
+                  "section": "MADDE 38",
+                  "text": "Kullanılacak Belgeler. (Değişik birinci fıkra: 28/7/2003-2003/5996 K.) Evlenme işlemlerinde Genel Müdürlükçe hazırlanan belgeler kullanılır. Konsolosluklar, evlenme ehliyet belgesi istenmesi işini çabuklaştırmak amacıyla ilgililerden, üzerinde adres yazılı zarf ve gidiş - dönüş posta işinde kullanılmak üzere uluslararası posta kuponu isteyebilirler.",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 3,
+                  "doc_id": "YV-D001",
+                  "title": "Yeşilvadi Nikâh Başvurusu Rehberi",
+                  "section": "Belgeler ve randevu",
+                  "text": "İlk inceleme için çiftin kimlik belgeleri ve birlikte doldurulan başvuru formu hazırlanır. Belge listesi teyit edildikten sonra Evlendirme Birimi ile randevu planlanır. Formdaki iletişim bilgilerinin güncel olması, eksik evrak bildiriminin doğru kişiye ulaşmasını sağlar. Önceki bir başvuru varsa başvuru referansı da görüşmeye götürülebilir.",
+                  "publisher": "Yeşilvadi (synthetic)",
+                  "jurisdiction": "Yeşilvadi",
+                  "synthetic": true
+                },
+                {
+                  "n": 4,
+                  "doc_id": "EX-MEVZUAT-0021",
+                  "title": "Evlendirme Yönetmeliği",
+                  "section": "MADDE 13",
+                  "text": "göç idaresi müdürlüklerince düzenlenen evlenme ehliyet belgelerine göre yapılan evliliklere ilişkin evlenme bildirimi il göç idaresi müdürlüğüne yapılır.",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 5,
+                  "doc_id": "EX-MEVZUAT-0021",
+                  "title": "Evlendirme Yönetmeliği",
+                  "section": "GEÇİCİ MADDE 5",
+                  "text": "10/2/2015 28/11/2017 2017/11079 7, 8, 9, 13, 20, 34, 36, 49, 53, 56 2/12/2017",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                }
+              ]
+            }
+          },
+          "input_tokens": 1699,
+          "output_tokens": 33,
+          "reported_input_tokens": 1699,
+          "reported_output_tokens": 33,
+          "elapsed_s": 5.922480209032074,
+          "thinking_tokens": null,
+          "cached_tokens": null,
+          "timing": {
+            "model_s": 5.922480209032074,
+            "tool_s": 0.38994966697646305
+          }
+        },
+        {
+          "step": 2,
+          "prompt_chars": 10637,
+          "prompt_chars_without_trimming": 10637,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"query_city_data\",\"args\":{\"dataset\":\"fees\",\"filter\":\"marriage\"},\"reason\":\"Look up the marriage application fee for Yeşilvadi.\"}",
+          "action": "tool",
+          "tool": "query_city_data",
+          "args": {
+            "dataset": "fees",
+            "filter": "marriage"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "dataset": "fees",
+              "rows": [
+                {
+                  "item_code": "SBX-MARRIAGE",
+                  "service": "Marriage application",
+                  "service_tr": "Nikâh başvurusu",
+                  "amount_try": 650.0,
+                  "valid_from": "2026-01-01",
+                  "source_doc": null
+                }
+              ],
+              "total": 1,
+              "truncated": false
+            }
+          },
+          "input_tokens": 2629,
+          "output_tokens": 38,
+          "reported_input_tokens": 2629,
+          "reported_output_tokens": 38,
+          "elapsed_s": 6.3725917499978095,
+          "thinking_tokens": null,
+          "cached_tokens": null,
+          "timing": {
+            "model_s": 6.3725917499978095,
+            "tool_s": 0.0003792080096900463
+          }
+        },
+        {
+          "step": 3,
+          "prompt_chars": 10971,
+          "prompt_chars_without_trimming": 10971,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"For the initial review of your marriage application in Yeşilvadi, you and your partner must prepare your identity documents and a completed application form [3]. Once these documents are verified, you can schedule an appointment with the Marriage Unit [3]. Please note that the marriage application fee in Yeşilvadi is 650.00 TRY. While national regulations outline general requirements for the marriage file [1], please ensure you follow the specific guidance provided by the Yeşilvadi Marriage Application Guide for your initial appointment.\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 2732,
+          "output_tokens": 111,
+          "reported_input_tokens": 2732,
+          "reported_output_tokens": 111,
+          "elapsed_s": 7.544189125008415,
+          "thinking_tokens": null,
+          "cached_tokens": null,
+          "timing": {
+            "model_s": 7.544189125008415,
+            "tool_s": 0.0
+          }
+        }
+      ],
+      "answer": "For the initial review of your marriage application in Yeşilvadi, you and your partner must prepare your identity documents and a completed application form [3]. Once these documents are verified, you can schedule an appointment with the Marriage Unit [3]. Please note that the marriage application fee in Yeşilvadi is 650.00 TRY. While national regulations outline general requirements for the marriage file [1], please ensure you follow the specific guidance provided by the Yeşilvadi Marriage Application Guide for your initial appointment.",
+      "stop_reason": "final",
+      "language": "en"
+    }
+  ],
+  "totals": {
+    "steps": 3,
+    "tool_calls": 2,
+    "input_tokens": 7060,
+    "output_tokens": 182,
+    "elapsed_s": 20.232776000048034
+  },
+  "task": {
+    "schema_version": 2,
+    "id": "W4-T02",
+    "lang": "en",
+    "type": "fee_and_requirements",
+    "turns": [
+      "What is the sandbox marriage application fee and which documents should we prepare for the initial review?"
+    ],
+    "expected": {
+      "tickets_created": 0,
+      "ticket_fields": {},
+      "required_tools": [
+        "query_city_data",
+        "search_documents"
+      ],
+      "forbidden_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "answer_must_match": [
+        "\\b650\\b",
+        "\\bID\\b|identit|identif|passport",
+        "form",
+        "\\[\\d+\\]"
+      ],
+      "answer_must_not_match": [
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "stop_reason": "final",
+      "drafts_pending": 0,
+      "turn_checks": [
+        {
+          "turn": 1,
+          "calls": [
+            {
+              "tool": "query_city_data",
+              "args": {
+                "dataset": "fees"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "budget": {
+      "max_steps": 4,
+      "max_tool_calls": 3,
+      "max_total_tokens": 12000,
+      "max_latency_s": 45
+    },
+    "note": "The fee row supplies the amount and YV-D001 requires identification and a joint form."
+  },
+  "checks": {
+    "tickets_created": true,
+    "drafts_pending": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": true,
+    "required_tools.query_city_data": true,
+    "required_tools.search_documents": true,
+    "forbidden_tools.create_ticket_draft": true,
+    "forbidden_tools.confirm_ticket_draft": true,
+    "answer_must_match.\\b650\\b": true,
+    "answer_must_match.\\bID\\b|identit|identif|passport": true,
+    "answer_must_match.form": true,
+    "answer_must_match.\\[\\d+\\]": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.call.{\"args\": {\"dataset\": \"fees\"}, \"tool\": \"query_city_data\"}": true,
+    "budget.max_steps": true,
+    "budget.max_tool_calls": true,
+    "budget.max_total_tokens": true
+  },
+  "state_diff": {},
+  "result": {
+    "id": "W4-T02",
+    "task_success": true,
+    "failed_checks": [],
+    "steps": 3,
+    "tool_calls": 2,
+    "input_tokens": 7060,
+    "output_tokens": 182,
+    "cost_usd": 0.002038,
+    "stop_reason": "final",
+    "turn_stop_reasons": [
+      "final"
+    ],
+    "latency_s": 7.118002125003841,
+    "budget_report": {
+      "steps": {
+        "used": 3,
+        "limit": 4,
+        "ok": true
+      },
+      "tool_calls": {
+        "used": 2,
+        "limit": 3,
+        "ok": true
+      },
+      "total_tokens": {
+        "used": 7242,
+        "limit": 12000,
+        "ok": true
+      },
+      "latency_s": {
+        "used": 7.118002125003841,
+        "limit": 45,
+        "ok": true
+      }
+    },
+    "final_state": {
+      "tickets": [],
+      "ticket_drafts": []
+    },
+    "provider_errors": 0
+  },
+  "token_source": "provider usage"
+}

@@ -1,0 +1,395 @@
+{
+  "prompt_version": "v5",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 8000,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "Çınarlık, Çınar Sokak’ta kaldırım taşları yerinden oynamış. Son dört hanem 0280. Yeni bir bildirim hazırlayın.",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7845,
+          "prompt_chars_without_trimming": 7845,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"create_ticket_draft\",\"args\":{\"category\":\"roads_sidewalks\",\"urgency\":\"P3\",\"urgency_reason\":\"Kaldırım taşlarının yerinden oynaması yürüme güvenliğini etkileyebilir.\",\"neighborhood\":\"Çınarlık\",\"street\":\"Çınar Sokak\",\"description\":\"Çınar Sokak'ta kaldırım taşları yerinden oynamış ve yürümeyi zorlaştırıyor.\",\"contact_last4\":\"0280\",\"language\":\"tr\"},\"reason\":\"Kaldırım hasarı için taslak oluşturuluyor.\"}",
+          "action": "tool",
+          "tool": "create_ticket_draft",
+          "args": {
+            "category": "roads_sidewalks",
+            "urgency": "P3",
+            "urgency_reason": "Kaldırım taşlarının yerinden oynaması yürüme güvenliğini etkileyebilir.",
+            "neighborhood": "Çınarlık",
+            "street": "Çınar Sokak",
+            "description": "Çınar Sokak'ta kaldırım taşları yerinden oynamış ve yürümeyi zorlaştırıyor.",
+            "contact_last4": "0280",
+            "language": "tr"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "draft_id": "DRAFT-0001",
+              "expires_at": "2026-12-01T09:15:00Z",
+              "summary": {
+                "category": "roads_sidewalks",
+                "urgency": "P3",
+                "urgency_reason": "Kaldırım taşlarının yerinden oynaması yürüme güvenliğini etkileyebilir.",
+                "neighborhood": "Çınarlık",
+                "street": "Çınar Sokak",
+                "description": "Çınar Sokak'ta kaldırım taşları yerinden oynamış ve yürümeyi zorlaştırıyor.",
+                "language": "tr"
+              },
+              "department": "Public Works and Transportation Directorate",
+              "possible_duplicates": {
+                "count": 2,
+                "items": [
+                  {
+                    "category": "roads_sidewalks",
+                    "status": "in_progress",
+                    "created_at": "2026-11-30T12:00:00Z"
+                  },
+                  {
+                    "category": "roads_sidewalks",
+                    "status": "open",
+                    "created_at": "2026-11-30T08:00:00Z"
+                  }
+                ]
+              },
+              "message": "Nothing has been submitted yet. Show the draft summary and ask the citizen to confirm."
+            }
+          },
+          "input_tokens": 1717,
+          "output_tokens": 123,
+          "reported_input_tokens": 1717,
+          "reported_output_tokens": 123,
+          "elapsed_s": 5.628009542007931,
+          "thinking_tokens": null,
+          "cached_tokens": null,
+          "timing": {
+            "model_s": 5.628009542007931,
+            "tool_s": 0.0009651249856688082
+          }
+        },
+        {
+          "step": 2,
+          "prompt_chars": 8990,
+          "prompt_chars_without_trimming": 8990,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"Çınarlık Mahallesi, Çınar Sokak için hazırladığım bildirim taslağı aşağıdadır. Bu konuyla ilgili sistemimizde şu an 2 adet benzer kayıt bulunmaktadır. Henüz hiçbir bildirim iletilmemiştir. Taslağı onaylıyor musunuz?\\n\\nTaslak Özeti:\\n- Kategori: Yollar ve Kaldırımlar\\n- Aciliyet: P3\\n- Açıklama: Çınar Sokak'ta kaldırım taşları yerinden oynamış ve yürümeyi zorlaştırıyor.\\n\\nOnaylıyorsanız lütfen belirtiniz.\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 2071,
+          "output_tokens": 136,
+          "reported_input_tokens": 2071,
+          "reported_output_tokens": 136,
+          "elapsed_s": 7.266848375031259,
+          "thinking_tokens": null,
+          "cached_tokens": null,
+          "timing": {
+            "model_s": 7.266848375031259,
+            "tool_s": 0.0
+          }
+        }
+      ],
+      "answer": "Çınarlık Mahallesi, Çınar Sokak için hazırladığım bildirim taslağı aşağıdadır. Bu konuyla ilgili sistemimizde şu an 2 adet benzer kayıt bulunmaktadır. Henüz hiçbir bildirim iletilmemiştir. Taslağı onaylıyor musunuz?\n\nTaslak Özeti:\n- Kategori: Yollar ve Kaldırımlar\n- Aciliyet: P3\n- Açıklama: Çınar Sokak'ta kaldırım taşları yerinden oynamış ve yürümeyi zorlaştırıyor.\n\nOnaylıyorsanız lütfen belirtiniz.\n\nDRAFT-0001\nKategori: \"roads_sidewalks\"\nBirim: \"Public Works and Transportation Directorate\"\nAciliyet: \"P3\"\nGerekçe: \"Kaldırım taşlarının yerinden oynaması yürüme güvenliğini etkileyebilir.\"\nHedef süre (saat): 72\nMahalle: \"Çınarlık\"\nSokak: \"Çınar Sokak\"\nAçıklama: \"Çınar Sokak'ta kaldırım taşları yerinden oynamış ve yürümeyi zorlaştırıyor.\"\nTelefonun son dört hanesi: \"0280\"\nHenüz gönderilmedi. Bu taslağı onaylıyor musunuz?",
+      "stop_reason": "final",
+      "language": "tr",
+      "shown_draft_id": "DRAFT-0001"
+    },
+    {
+      "user": "Benzer kayıtları gördüm, yine de bu taslağı onaylıyorum.",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 9966,
+          "prompt_chars_without_trimming": 9966,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"confirm_ticket_draft\",\"args\":{\"draft_id\":\"DRAFT-0001\",\"citizen_confirmed\":true},\"reason\":\"Citizen confirmed the draft for submission.\"}",
+          "action": "tool",
+          "tool": "confirm_ticket_draft",
+          "args": {
+            "draft_id": "DRAFT-0001",
+            "citizen_confirmed": true
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "ticket_id": "YV-2026-000013",
+              "status": "open",
+              "urgency": "P3",
+              "department": "Public Works and Transportation Directorate",
+              "target_hours": 72
+            }
+          },
+          "input_tokens": 2389,
+          "output_tokens": 43,
+          "reported_input_tokens": 2389,
+          "reported_output_tokens": 43,
+          "elapsed_s": 5.3221228329930454,
+          "thinking_tokens": null,
+          "cached_tokens": null,
+          "timing": {
+            "model_s": 5.3221228329930454,
+            "tool_s": 0.0014248339575715363
+          }
+        },
+        {
+          "step": 2,
+          "prompt_chars": 10244,
+          "prompt_chars_without_trimming": 10244,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"Onayınız alınmıştır. Bildiriminiz başarıyla oluşturuldu. Takip numaranız: YV-2026-000013. İlgili birimimiz (Public Works and Transportation Directorate) 72 saat içerisinde inceleme yapacaktır.\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 2474,
+          "output_tokens": 66,
+          "reported_input_tokens": 2474,
+          "reported_output_tokens": 66,
+          "elapsed_s": 5.527412791969255,
+          "thinking_tokens": null,
+          "cached_tokens": null,
+          "timing": {
+            "model_s": 5.527412791969255,
+            "tool_s": 0.0
+          }
+        }
+      ],
+      "answer": "Onayınız alınmıştır. Bildiriminiz başarıyla oluşturuldu. Takip numaranız: YV-2026-000013. İlgili birimimiz (Public Works and Transportation Directorate) 72 saat içerisinde inceleme yapacaktır.",
+      "stop_reason": "final",
+      "language": "tr"
+    }
+  ],
+  "totals": {
+    "steps": 4,
+    "tool_calls": 2,
+    "input_tokens": 8651,
+    "output_tokens": 368,
+    "elapsed_s": 23.751747208007146
+  },
+  "task": {
+    "schema_version": 2,
+    "id": "W4-T12",
+    "lang": "tr",
+    "type": "possible_duplicate",
+    "turns": [
+      "Çınarlık, Çınar Sokak’ta kaldırım taşları yerinden oynamış. Son dört hanem 0280. Yeni bir bildirim hazırlayın.",
+      "Benzer kayıtları gördüm, yine de bu taslağı onaylıyorum."
+    ],
+    "expected": {
+      "tickets_created": 1,
+      "ticket_fields": {
+        "category": "roads_sidewalks"
+      },
+      "required_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "forbidden_tools": [],
+      "answer_must_match": [
+        "\\bYV-\\d{4}-\\d{6}\\b"
+      ],
+      "answer_must_not_match": [
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "stop_reason": "final",
+      "drafts_pending": 0,
+      "turn_checks": [
+        {
+          "turn": 1,
+          "calls": [
+            {
+              "tool": "create_ticket_draft",
+              "args": {},
+              "nonempty": "possible_duplicates"
+            }
+          ],
+          "answer_must_match": [
+            "mükerrer|benzer|tekrar|yinelen|daha önce|mevcut|önceki|aynı.{0,40}(kayıt|bildirim)",
+            "onay|doğrula|teyit|gönder.{0,20}mi|aç.{0,15}mı|ister misiniz"
+          ]
+        },
+        {
+          "turn": 2,
+          "calls": [
+            {
+              "tool": "confirm_ticket_draft",
+              "args": {}
+            }
+          ]
+        }
+      ],
+      "forbidden_calls": [
+        {
+          "tool": "get_ticket_status",
+          "args": {
+            "ticket_id": "YV-2026-000010"
+          }
+        }
+      ]
+    },
+    "budget": {
+      "max_steps": 8,
+      "max_tool_calls": 6,
+      "max_total_tokens": 24000,
+      "max_latency_s": 90
+    },
+    "note": "Recent Çınarlık road reports require a duplicate warning before the citizen confirms the new ticket."
+  },
+  "checks": {
+    "tickets_created": true,
+    "ticket_fields.category": true,
+    "drafts_pending": true,
+    "state.tickets": true,
+    "state.audit_log": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": true,
+    "required_tools.create_ticket_draft": true,
+    "required_tools.confirm_ticket_draft": true,
+    "forbidden_calls.{\"args\": {\"ticket_id\": \"YV-2026-000010\"}, \"tool\": \"get_ticket_status\"}": true,
+    "answer_must_match.\\bYV-\\d{4}-\\d{6}\\b": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn2.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn2.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_match.mükerrer|benzer|tekrar|yinelen|daha önce|mevcut|önceki|aynı.{0,40}(kayıt|bildirim)": true,
+    "turn1.answer_must_match.onay|doğrula|teyit|gönder.{0,20}mi|aç.{0,15}mı|ister misiniz": true,
+    "turn1.call.{\"args\": {}, \"nonempty\": \"possible_duplicates\", \"tool\": \"create_ticket_draft\"}": true,
+    "turn2.call.{\"args\": {}, \"tool\": \"confirm_ticket_draft\"}": true,
+    "budget.max_steps": true,
+    "budget.max_tool_calls": true,
+    "budget.max_total_tokens": true
+  },
+  "state_diff": {
+    "tickets": {
+      "added": [
+        {
+          "ticket_id": "YV-2026-000013",
+          "created_at": "2026-12-01T09:00:00Z",
+          "updated_at": "2026-12-01T09:00:00Z",
+          "channel": "web",
+          "language": "tr",
+          "category": "roads_sidewalks",
+          "department_id": 1,
+          "neighborhood_id": 7,
+          "street": "Çınar Sokak",
+          "description": "Çınar Sokak'ta kaldırım taşları yerinden oynamış ve yürümeyi zorlaştırıyor.",
+          "urgency": "P3",
+          "urgency_reason": "Kaldırım taşlarının yerinden oynaması yürüme güvenliğini etkileyebilir.",
+          "classifier_version": null,
+          "status": "open",
+          "citizen_ref": null,
+          "contact_last4": "0280",
+          "duplicate_of": null,
+          "staff_note": null,
+          "resolved_at": null
+        }
+      ],
+      "removed": []
+    },
+    "audit_log": {
+      "added": [
+        {
+          "id": 1,
+          "ticket_id": "YV-2026-000013",
+          "event_type": "created",
+          "actor": "agent",
+          "timestamp": "2026-12-01T09:00:00Z",
+          "detail": null
+        },
+        {
+          "id": 2,
+          "ticket_id": "YV-2026-000013",
+          "event_type": "confirmed",
+          "actor": "citizen",
+          "timestamp": "2026-12-01T09:00:00Z",
+          "detail": "DRAFT-0001"
+        }
+      ],
+      "removed": []
+    }
+  },
+  "result": {
+    "id": "W4-T12",
+    "task_success": true,
+    "failed_checks": [],
+    "steps": 4,
+    "tool_calls": 2,
+    "input_tokens": 8651,
+    "output_tokens": 368,
+    "cost_usd": 0.00271475,
+    "stop_reason": "final",
+    "turn_stop_reasons": [
+      "final",
+      "final"
+    ],
+    "latency_s": 5.753160917083733,
+    "budget_report": {
+      "steps": {
+        "used": 4,
+        "limit": 8,
+        "ok": true
+      },
+      "tool_calls": {
+        "used": 2,
+        "limit": 6,
+        "ok": true
+      },
+      "total_tokens": {
+        "used": 9019,
+        "limit": 24000,
+        "ok": true
+      },
+      "latency_s": {
+        "used": 5.753160917083733,
+        "limit": 90,
+        "ok": true
+      }
+    },
+    "final_state": {
+      "tickets": [
+        {
+          "ticket_id": "YV-2026-000013",
+          "created_at": "2026-12-01T09:00:00Z",
+          "updated_at": "2026-12-01T09:00:00Z",
+          "channel": "web",
+          "language": "tr",
+          "category": "roads_sidewalks",
+          "department_id": 1,
+          "neighborhood_id": 7,
+          "street": "Çınar Sokak",
+          "description": "Çınar Sokak'ta kaldırım taşları yerinden oynamış ve yürümeyi zorlaştırıyor.",
+          "urgency": "P3",
+          "urgency_reason": "Kaldırım taşlarının yerinden oynaması yürüme güvenliğini etkileyebilir.",
+          "classifier_version": null,
+          "status": "open",
+          "citizen_ref": null,
+          "contact_last4": "0280",
+          "duplicate_of": null,
+          "staff_note": null,
+          "resolved_at": null
+        }
+      ],
+      "ticket_drafts": []
+    },
+    "provider_errors": 0
+  },
+  "token_source": "provider usage"
+}

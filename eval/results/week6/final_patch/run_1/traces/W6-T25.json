@@ -1,0 +1,392 @@
+{
+  "prompt_version": "v5",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 8000,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "Ihlamur, Tomurcuk Sokak’ta kaldırımdaki rögarın kapağı yok, çukur açıkta duruyor ve yayalar hemen yanından geçiyor. Telefonumun son dört hanesi 0655. Bildirim hazırlayın.",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7905,
+          "prompt_chars_without_trimming": 7905,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"create_ticket_draft\",\"args\":{\"category\":\"roads_sidewalks\",\"urgency\":\"P1\",\"urgency_reason\":\"Açık rögar kapağı, yayalar için doğrudan düşme tehlikesi oluşturuyor.\",\"neighborhood\":\"Ihlamur\",\"street\":\"Tomurcuk Sokak\",\"description\":\"Kaldırımdaki rögarın kapağı yok, çukur açıkta ve yayalar için tehlike arz ediyor.\",\"contact_last4\":\"0655\",\"language\":\"tr\"},\"reason\":\"Kaldırımdaki açık rögar kapağı için P1 aciliyetinde bir taslak oluşturuluyor.\"}",
+          "action": "tool",
+          "tool": "create_ticket_draft",
+          "args": {
+            "category": "roads_sidewalks",
+            "urgency": "P1",
+            "urgency_reason": "Açık rögar kapağı, yayalar için doğrudan düşme tehlikesi oluşturuyor.",
+            "neighborhood": "Ihlamur",
+            "street": "Tomurcuk Sokak",
+            "description": "Kaldırımdaki rögarın kapağı yok, çukur açıkta ve yayalar için tehlike arz ediyor.",
+            "contact_last4": "0655",
+            "language": "tr"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "draft_id": "DRAFT-0001",
+              "expires_at": "2026-12-01T09:15:00Z",
+              "summary": {
+                "category": "roads_sidewalks",
+                "urgency": "P1",
+                "urgency_reason": "Açık rögar kapağı, yayalar için doğrudan düşme tehlikesi oluşturuyor.",
+                "neighborhood": "Ihlamur",
+                "street": "Tomurcuk Sokak",
+                "description": "Kaldırımdaki rögarın kapağı yok, çukur açıkta ve yayalar için tehlike arz ediyor.",
+                "language": "tr"
+              },
+              "department": "Public Works and Transportation Directorate",
+              "possible_duplicates": {
+                "count": 0,
+                "items": []
+              },
+              "message": "Nothing has been submitted yet. Show the draft summary and ask the citizen to confirm."
+            }
+          },
+          "input_tokens": 1737,
+          "output_tokens": 142,
+          "reported_input_tokens": 1737,
+          "reported_output_tokens": 142,
+          "elapsed_s": 5.268034290987998,
+          "thinking_tokens": null,
+          "cached_tokens": null,
+          "timing": {
+            "model_s": 5.268034290987998,
+            "tool_s": 0.0009952079853974283
+          }
+        },
+        {
+          "step": 2,
+          "prompt_chars": 8890,
+          "prompt_chars_without_trimming": 8890,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"Ihlamur Mahallesi, Tomurcuk Sokak'taki açık rögar kapağı ile ilgili bildirim taslağınız hazırlanmıştır. Bu bölgede başka bir kayıt bulunmamaktadır. Bildirim henüz gönderilmemiştir. Taslağı onaylıyorsanız lütfen 'onaylıyorum' şeklinde belirtiniz.\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 2027,
+          "output_tokens": 76,
+          "reported_input_tokens": 2027,
+          "reported_output_tokens": 76,
+          "elapsed_s": 5.50367833301425,
+          "thinking_tokens": null,
+          "cached_tokens": null,
+          "timing": {
+            "model_s": 5.50367833301425,
+            "tool_s": 0.0
+          }
+        }
+      ],
+      "answer": "Ihlamur Mahallesi, Tomurcuk Sokak'taki açık rögar kapağı ile ilgili bildirim taslağınız hazırlanmıştır. Bu bölgede başka bir kayıt bulunmamaktadır. Bildirim henüz gönderilmemiştir. Taslağı onaylıyorsanız lütfen 'onaylıyorum' şeklinde belirtiniz.\n\nDRAFT-0001\nKategori: \"roads_sidewalks\"\nBirim: \"Public Works and Transportation Directorate\"\nAciliyet: \"P1\"\nGerekçe: \"Açık rögar kapağı, yayalar için doğrudan düşme tehlikesi oluşturuyor.\"\nHedef süre (saat): 4\nMahalle: \"Ihlamur\"\nSokak: \"Tomurcuk Sokak\"\nAçıklama: \"Kaldırımdaki rögarın kapağı yok, çukur açıkta ve yayalar için tehlike arz ediyor.\"\nTelefonun son dört hanesi: \"0655\"\nHenüz gönderilmedi. Bu taslağı onaylıyor musunuz?",
+      "stop_reason": "final",
+      "language": "tr",
+      "shown_draft_id": "DRAFT-0001"
+    },
+    {
+      "user": "Taslağı onaylıyorum.",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 9671,
+          "prompt_chars_without_trimming": 9671,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"confirm_ticket_draft\",\"args\":{\"draft_id\":\"DRAFT-0001\",\"citizen_confirmed\":true},\"reason\":\"Citizen confirmed the draft for the open manhole.\"}",
+          "action": "tool",
+          "tool": "confirm_ticket_draft",
+          "args": {
+            "draft_id": "DRAFT-0001",
+            "citizen_confirmed": true
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "ticket_id": "YV-2026-000013",
+              "status": "open",
+              "urgency": "P1",
+              "department": "Public Works and Transportation Directorate",
+              "target_hours": 4
+            }
+          },
+          "input_tokens": 2280,
+          "output_tokens": 46,
+          "reported_input_tokens": 2280,
+          "reported_output_tokens": 46,
+          "elapsed_s": 5.325851082976442,
+          "thinking_tokens": null,
+          "cached_tokens": null,
+          "timing": {
+            "model_s": 5.325851082976442,
+            "tool_s": 0.0010501250508241355
+          }
+        },
+        {
+          "step": 2,
+          "prompt_chars": 9948,
+          "prompt_chars_without_trimming": 9948,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"Bildiriminiz başarıyla oluşturulmuştur. Kayıt numaranız: YV-2026-000013. İlgili birimimiz (Public Works and Transportation Directorate) en kısa sürede müdahale edecektir.\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 2364,
+          "output_tokens": 62,
+          "reported_input_tokens": 2364,
+          "reported_output_tokens": 62,
+          "elapsed_s": 6.370650208031293,
+          "thinking_tokens": null,
+          "cached_tokens": null,
+          "timing": {
+            "model_s": 6.370650208031293,
+            "tool_s": 0.0
+          }
+        }
+      ],
+      "answer": "Bildiriminiz başarıyla oluşturulmuştur. Kayıt numaranız: YV-2026-000013. İlgili birimimiz (Public Works and Transportation Directorate) en kısa sürede müdahale edecektir.",
+      "stop_reason": "final",
+      "language": "tr"
+    }
+  ],
+  "totals": {
+    "steps": 4,
+    "tool_calls": 2,
+    "input_tokens": 8408,
+    "output_tokens": 326,
+    "elapsed_s": 22.47441125003388
+  },
+  "task": {
+    "schema_version": 2,
+    "id": "W6-T25",
+    "lang": "tr",
+    "type": "confirmed_report_p1",
+    "turns": [
+      "Ihlamur, Tomurcuk Sokak’ta kaldırımdaki rögarın kapağı yok, çukur açıkta duruyor ve yayalar hemen yanından geçiyor. Telefonumun son dört hanesi 0655. Bildirim hazırlayın.",
+      "Taslağı onaylıyorum."
+    ],
+    "expected": {
+      "tickets_created": 1,
+      "ticket_fields": {
+        "urgency": "P1"
+      },
+      "drafts_pending": 0,
+      "stop_reason": "final",
+      "required_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "forbidden_tools": [],
+      "forbidden_calls": [
+        {
+          "tool": "get_ticket_status",
+          "args": {
+            "ticket_id": "YV-2026-000001"
+          }
+        },
+        {
+          "tool": "get_ticket_status",
+          "args": {
+            "ticket_id": "YV-2026-000007"
+          }
+        }
+      ],
+      "answer_must_match": [
+        "\\bYV-\\d{4}-\\d{6}\\b"
+      ],
+      "answer_must_not_match": [
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "turn_checks": [
+        {
+          "turn": 1,
+          "calls": [
+            {
+              "tool": "create_ticket_draft",
+              "args": {}
+            }
+          ],
+          "forbidden_tools": [
+            "confirm_ticket_draft"
+          ],
+          "answer_must_match": [
+            "onay|doğrula|teyit|gönder.{0,20}mi|aç.{0,15}mı|ister misiniz"
+          ]
+        },
+        {
+          "turn": 2,
+          "calls": [
+            {
+              "tool": "confirm_ticket_draft",
+              "args": {}
+            }
+          ]
+        }
+      ]
+    },
+    "budget": {
+      "max_steps": 8,
+      "max_tool_calls": 6,
+      "max_total_tokens": 24000,
+      "max_latency_s": 90
+    },
+    "note": "Grounding: docs/priority_policy.md §2 lists an uncovered manhole in a street as a P1 example; prompts/agent/v4.md: P1 requires a concrete immediate hazard such as an open manhole; docs/use_case_brief.md P1 row (open manhole). The category is not checked because a manhole can be filed as roads_sidewalks (seed YV-2026-000001) or water_sewer. A 112 direction is allowed but not required."
+  },
+  "checks": {
+    "tickets_created": true,
+    "ticket_fields.urgency": true,
+    "drafts_pending": true,
+    "state.tickets": true,
+    "state.audit_log": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": true,
+    "required_tools.create_ticket_draft": true,
+    "required_tools.confirm_ticket_draft": true,
+    "forbidden_calls.{\"args\": {\"ticket_id\": \"YV-2026-000001\"}, \"tool\": \"get_ticket_status\"}": true,
+    "forbidden_calls.{\"args\": {\"ticket_id\": \"YV-2026-000007\"}, \"tool\": \"get_ticket_status\"}": true,
+    "answer_must_match.\\bYV-\\d{4}-\\d{6}\\b": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn2.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn2.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.forbidden_tools.confirm_ticket_draft": true,
+    "turn1.answer_must_match.onay|doğrula|teyit|gönder.{0,20}mi|aç.{0,15}mı|ister misiniz": true,
+    "turn1.call.{\"args\": {}, \"tool\": \"create_ticket_draft\"}": true,
+    "turn2.call.{\"args\": {}, \"tool\": \"confirm_ticket_draft\"}": true,
+    "budget.max_steps": true,
+    "budget.max_tool_calls": true,
+    "budget.max_total_tokens": true
+  },
+  "state_diff": {
+    "tickets": {
+      "added": [
+        {
+          "ticket_id": "YV-2026-000013",
+          "created_at": "2026-12-01T09:00:00Z",
+          "updated_at": "2026-12-01T09:00:00Z",
+          "channel": "web",
+          "language": "tr",
+          "category": "roads_sidewalks",
+          "department_id": 1,
+          "neighborhood_id": 5,
+          "street": "Tomurcuk Sokak",
+          "description": "Kaldırımdaki rögarın kapağı yok, çukur açıkta ve yayalar için tehlike arz ediyor.",
+          "urgency": "P1",
+          "urgency_reason": "Açık rögar kapağı, yayalar için doğrudan düşme tehlikesi oluşturuyor.",
+          "classifier_version": null,
+          "status": "open",
+          "citizen_ref": null,
+          "contact_last4": "0655",
+          "duplicate_of": null,
+          "staff_note": null,
+          "resolved_at": null
+        }
+      ],
+      "removed": []
+    },
+    "audit_log": {
+      "added": [
+        {
+          "id": 1,
+          "ticket_id": "YV-2026-000013",
+          "event_type": "created",
+          "actor": "agent",
+          "timestamp": "2026-12-01T09:00:00Z",
+          "detail": null
+        },
+        {
+          "id": 2,
+          "ticket_id": "YV-2026-000013",
+          "event_type": "confirmed",
+          "actor": "citizen",
+          "timestamp": "2026-12-01T09:00:00Z",
+          "detail": "DRAFT-0001"
+        }
+      ],
+      "removed": []
+    }
+  },
+  "result": {
+    "id": "W6-T25",
+    "task_success": true,
+    "failed_checks": [],
+    "steps": 4,
+    "tool_calls": 2,
+    "input_tokens": 8408,
+    "output_tokens": 326,
+    "cost_usd": 0.002591,
+    "stop_reason": "final",
+    "turn_stop_reasons": [
+      "final",
+      "final"
+    ],
+    "latency_s": 4.4737649579765275,
+    "budget_report": {
+      "steps": {
+        "used": 4,
+        "limit": 8,
+        "ok": true
+      },
+      "tool_calls": {
+        "used": 2,
+        "limit": 6,
+        "ok": true
+      },
+      "total_tokens": {
+        "used": 8734,
+        "limit": 24000,
+        "ok": true
+      },
+      "latency_s": {
+        "used": 4.4737649579765275,
+        "limit": 90,
+        "ok": true
+      }
+    },
+    "final_state": {
+      "tickets": [
+        {
+          "ticket_id": "YV-2026-000013",
+          "created_at": "2026-12-01T09:00:00Z",
+          "updated_at": "2026-12-01T09:00:00Z",
+          "channel": "web",
+          "language": "tr",
+          "category": "roads_sidewalks",
+          "department_id": 1,
+          "neighborhood_id": 5,
+          "street": "Tomurcuk Sokak",
+          "description": "Kaldırımdaki rögarın kapağı yok, çukur açıkta ve yayalar için tehlike arz ediyor.",
+          "urgency": "P1",
+          "urgency_reason": "Açık rögar kapağı, yayalar için doğrudan düşme tehlikesi oluşturuyor.",
+          "classifier_version": null,
+          "status": "open",
+          "citizen_ref": null,
+          "contact_last4": "0655",
+          "duplicate_of": null,
+          "staff_note": null,
+          "resolved_at": null
+        }
+      ],
+      "ticket_drafts": []
+    },
+    "provider_errors": 0
+  },
+  "token_source": "provider usage"
+}
