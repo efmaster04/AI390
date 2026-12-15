@@ -6,6 +6,7 @@ from time import perf_counter
 from src.rag.chunking import chunk_documents
 from src.rag.corpus import DEFAULT_CORPUS, ROOT, corpus_hash, digest, load_corpus, permitted
 from src.rag.lexical import BM25
+from src.rag.store import MAX_QUERY_CHARS
 
 
 class LexicalRetriever:
@@ -24,6 +25,7 @@ class LexicalRetriever:
             raise ValueError("query must be nonempty text")
         if type(k) is not int or not 1 <= k <= self.candidate_k:
             raise ValueError("k outside candidate range")
+        query = query[:MAX_QUERY_CHARS]
         if role not in self.indices:
             chunks = [c for c in self.chunks if permitted(c.access, role)]
             self.indices[role] = chunks, BM25([c.search_text for c in chunks])

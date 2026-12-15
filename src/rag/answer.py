@@ -117,6 +117,8 @@ def quote_segments(quote, source_text):
 
 def validate_output(output, sources, config):
     """Validate structure, known citations and exact quote provenance, not entailment."""
+    from src.agent.loop import _contacts
+
     try:
         def unique_keys(pairs):
             obj = {}
@@ -149,6 +151,8 @@ def validate_output(output, sources, config):
             raise ValueError(f"Claim {index}: do not put citation numbers in claim text")
         if _claim_action_error(text):
             raise ValueError(f"Claim {index}: external-action claim or promise is not allowed")
+        if _contacts(text):
+            raise ValueError(f"Claim {index}: phone numbers, URLs and email addresses are not allowed")
         citations = claim["citations"]
         if not isinstance(citations, list) or not citations or any(type(c) is not int for c in citations):
             raise ValueError(f"Claim {index}: citations must be nonempty integer array")

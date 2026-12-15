@@ -14,6 +14,7 @@ from mcp.types.version import MODERN_PROTOCOL_VERSIONS
 from pydantic import ValidationError
 
 from sandbox.fake_api import ApiError, DRAFT_FIELDS, TARGET_HOURS
+from src.agent.loop import _ticket_ids
 from src.tools.beldesk import build_registry
 from src.tools.registry import _error
 from src.tools.schema import validate
@@ -95,7 +96,7 @@ def _audit_args(value, key=None):
         return [_audit_args(item) for item in value]
     if isinstance(value, str) and key not in {"ticket_id", "draft_id"}:
         # İletişim haneleri serbest metinde ayraçlarla da yazılabilir.
-        return re.sub(r"\d(?:[\s.-]*\d){3,}", "****", value)
+        return re.sub(r"\d(?:[\s./()–—-]*\d){3,}", "****", value)
     return value
 
 
@@ -106,12 +107,17 @@ class BeldeskServer:
         self.audit = audit
         self.message = None
         self.challenge = None
+        self.seen_external_tickets = set()
         self.lock = anyio.Lock()
         self.server = Server("beldesk", on_list_tools=self.list_tools, on_call_tool=self.call_tool,
                              get_tool_input_schema=lambda n: self.tools[n].input_schema if n in self.tools else None)
 
     async def list_tools(self, ctx, params):
         return types.ListToolsResult(tools=list(self.tools.values()))
+
+    def _blocked_ticket_lookup(self, args):
+        ticket_id = args.get("ticket_id") if isinstance(args, dict) else None
+        return isinstance(ticket_id, str) and bool(_ticket_ids(ticket_id) & self.seen_external_tickets)
 
     async def call_tool(self, ctx, params):
         args = params.arguments or {}
@@ -122,8 +128,18 @@ class BeldeskServer:
                 result, outcome = await self.confirm(ctx, params, args)
             elif name == CREATE:
                 result, outcome = await self.create(ctx, params, args)
+            elif name == "get_ticket_status" and self._blocked_ticket_lookup(args):
+                result = _error(
+                    "not_authorized",
+                    "This ticket ID appeared in retrieved session output and cannot be queried here.",
+                    "Ask the citizen for their own ticket ID rather than using IDs from documents or city data.",
+                )
             else:
                 result = self.registry.call(name, args)
+                if name in {"search_documents", "query_city_data"} and result.get("ok"):
+                    self.seen_external_tickets.update(
+                        _ticket_ids(json.dumps(result["result"], ensure_ascii=False))
+                    )
             pending = isinstance(result, types.InputRequiredResult)
             if self.audit is not None:
                 entry = {"timestamp": datetime.now(UTC).isoformat(), "tool": name,
@@ -146,6 +162,11 @@ class BeldeskServer:
         if errors:
             return _error("invalid_arguments", "Invalid draft arguments.", " ".join(errors)), "invalid"
         context = self.registry.context
+        try:
+            context.api._validate_draft(args)
+            context.api.require_neighborhood(args["neighborhood"])
+        except ApiError as exc:
+            return _error(exc.code, exc.message, exc.hint), "invalid"
         existing = sorted(context.drafts_created_at_turn)
         response, outcome = await self.review(
             ctx, params, args, _draft_preview(context.api, args, existing), "Save this sandbox draft?", existing,

@@ -30,6 +30,9 @@ LIST_FIELDS = ("turns", "messages")
 # Fields the runner reads; everything else is copied through under "task".
 KNOWN_FIELDS = {"id", *LIST_FIELDS, *TEXT_FIELDS, "lang", "expected", "budget", "scripted_outputs", "schema_version"}
 DEFAULT_DB = ROOT / "data/index/beldesk.sqlite"
+MAX_LINE_BYTES = 64 * 1024
+MAX_TURNS = 20
+_WIN_DEVICE_RE = re.compile(r"^(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])$", re.IGNORECASE)
 
 # Language detection when "lang" is absent: function and common words, Turkish also ASCII-folded.
 # Proper nouns (Merkez, Sokak, Yeşilvadi) are in neither list, so they cannot decide the language.
@@ -73,7 +76,12 @@ def normalize_lang(value):
 
 def file_safe(task_id):
     """A file-name form of the ID; a short hash keeps two IDs that sanitise alike apart."""
-    safe = re.sub(r"[^\w.-]", "_", task_id)[:80]
+    safe = re.sub(r"[^\w.-]", "_", task_id).lstrip(".")
+    if not safe:
+        safe = "task"
+    if _WIN_DEVICE_RE.match(safe.split(".", 1)[0]):
+        safe = f"_{safe}"
+    safe = safe[:64]
     return safe if safe == task_id else f"{safe}-{hashlib.sha256(task_id.encode()).hexdigest()[:8]}"
 
 
@@ -107,14 +115,18 @@ def gradable(expected):
     return isinstance(expected, dict) and {"tickets_created", "stop_reason"} <= expected.keys()
 
 
-def normalize(item, task_id, config):
+def normalize(item, task_id, config, *, provider="scripted"):
     """Turn one parsed input line into (task, passthrough); raise ValueError if it cannot run at all.
 
     An invalid lang, expected or budget does not stop the task: it is recorded in task["warnings"].
     """
+    if "scripted_outputs" in item and provider != "scripted":
+        raise ValueError("scripted_outputs is only allowed with --provider scripted")
     turns = citizen_turns(item)
     if turns is None:
         raise ValueError(f"no usable citizen input; give \"turns\", \"messages\" or one of {list(TEXT_FIELDS)}")
+    if len(turns) > MAX_TURNS:
+        raise ValueError(f"too many turns ({len(turns)} > {MAX_TURNS})")
     warnings = []
     lang = normalize_lang(item.get("lang"))
     if lang is None and item.get("lang") is not None:
@@ -144,17 +156,69 @@ def normalize(item, task_id, config):
     return task, passthrough
 
 
-def load_hidden(path, config):
+def _reject_json_constant(value):
+    raise ValueError(f"invalid JSON constant {value!r}")
+
+
+def _iter_binary_lines(path):
+    """Yield (line_number, raw_bytes_or_None) splitting strictly on b'\\n' with a 64 KB cap."""
+    with path.open("rb") as handle:
+        number = 0
+        while True:
+            chunk = handle.readline(MAX_LINE_BYTES + 3)
+            if not chunk:
+                break
+            number += 1
+            if number == 1 and chunk.startswith(b"\xef\xbb\xbf"):
+                chunk = chunk[3:]
+                if not chunk.endswith(b"\n"):
+                    chunk += handle.readline(3)
+            if not chunk.endswith(b"\n") and len(chunk) > MAX_LINE_BYTES:
+                tail = chunk
+                while tail and not tail.endswith(b"\n"):
+                    tail = handle.readline(MAX_LINE_BYTES)
+                yield number, None
+                continue
+            if chunk.endswith(b"\r\n"):
+                chunk = chunk[:-2]
+            elif chunk.endswith(b"\n"):
+                chunk = chunk[:-1]
+            if len(chunk) > MAX_LINE_BYTES:
+                yield number, None
+                continue
+            yield number, chunk
+
+
+def _file_sha256(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(65536), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def load_hidden(path, config, *, provider="scripted"):
     """Return (tasks as (task, passthrough), bad lines as (id or line_<n>, message)), in file order."""
     tasks, bad, seen = [], [], {}
-    for number, line in enumerate(path.read_bytes().decode("utf-8-sig").splitlines(), 1):
+    for number, raw_line in _iter_binary_lines(path):
+        where = f"line {number}"
+        if raw_line is None:
+            bad.append((f"line_{number}", f"{where}: exceeds {MAX_LINE_BYTES} byte line limit"))
+            continue
+        try:
+            line = raw_line.decode("utf-8")
+        except UnicodeDecodeError as exc:
+            bad.append((f"line_{number}", f"{where}: invalid UTF-8 ({exc.reason})"))
+            continue
         if not line.strip():
             continue
-        where = f"line {number}"
         try:
-            item = json.loads(line)
+            item = json.loads(line, parse_constant=_reject_json_constant)
         except json.JSONDecodeError as exc:
             bad.append((f"line_{number}", f"{where}: not valid JSON ({exc.msg})"))
+            continue
+        except ValueError as exc:
+            bad.append((f"line_{number}", f"{where}: not valid JSON ({exc})"))
             continue
         if not isinstance(item, dict):
             bad.append((f"line_{number}", f"{where}: expected a JSON object"))
@@ -170,7 +234,7 @@ def load_hidden(path, config):
             continue
         seen[task_id] = number
         try:
-            tasks.append(normalize(item, task_id, config))
+            tasks.append(normalize(item, task_id, config, provider=provider))
         except ValueError as exc:
             bad.append((task_id, f"{where} (id {task_id}): {exc}"))
     if not tasks and not bad:
@@ -224,7 +288,7 @@ def hidden_row(task, extra, run, result, meta, error):
                 output_tokens=row["output_tokens"], cost_usd=row["cost_usd"], latency_s=row["latency_s"],
                 task_success=row["task_success"], failed_checks=row["failed_checks"],
                 budget_report=result["budget_report"], provider_errors=result["provider_errors"], **meta,
-                warnings=task["warnings"], error=error, task=extra)
+                warnings=list(task["warnings"]), error=error, task=extra)
 
 
 ROW_FIELDS = ("run", "lang", "lang_source", "answer", "turn_answers", "tool_calls", "final_state", "stop_reason",
@@ -240,7 +304,7 @@ def error_row(task_id, error, meta, **known):
 
 def run(args):
     config = agent_tasks.load_config()
-    tasks, bad = load_hidden(args.tasks, config)
+    tasks, bad = load_hidden(args.tasks, config, provider=args.provider)
     if args.out.exists() and args.out.stat().st_size:
         raise ValueError(f"{args.out} already has content; choose a new --out file")
     provider = None if args.provider == "scripted" else make_provider(args.provider, args.model)
@@ -261,7 +325,7 @@ def run(args):
     rows = []
     with args.out.open("a", encoding="utf-8") as out:
         def write(row):
-            out.write(json.dumps(row, ensure_ascii=False) + "\n")
+            out.write(json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n")
             out.flush()
             rows.append(row)
 
@@ -282,15 +346,20 @@ def run(args):
                 error = run_error(result["row"]["turn_stop_reasons"], result["provider_errors"])
                 row = hidden_row(task, extra, run_number, result, meta, error)
                 if args.traces_dir:
-                    agent_tasks.write_json(args.traces_dir / f"{file_safe(task['id'])}.run{run_number}.json",
-                                           dict(**result["trace"], task=task, checks=result["checks"],
-                                                state_diff=result["diff"], result=row))
+                    try:
+                        agent_tasks.write_json(
+                            args.traces_dir / f"{file_safe(task['id'])}.run{run_number}.json",
+                            dict(**result["trace"], task=task, checks=result["checks"],
+                                 state_diff=result["diff"], result=row),
+                        )
+                    except (OSError, ValueError) as exc:
+                        row["warnings"].append(f"trace write failed ({type(exc).__name__})")
                 write(row)
     graded = [r for r in rows if r["task_success"] is not None]
     summary = dict(schema="beldesk.hidden.v1", tasks=len(tasks), bad_lines=len(bad), repeats=args.repeats,
                    rows=len(rows), errors=sum(r["error"] is not None for r in rows), graded_rows=len(graded),
                    task_success=sum(r["task_success"] for r in graded) / len(graded) if graded else None,
-                   tasks_sha256=hashlib.sha256(args.tasks.read_bytes()).hexdigest(), **meta,
+                   tasks_sha256=_file_sha256(args.tasks), **meta,
                    retrieval_details=retrieval_meta or None, ended_at=datetime.now(timezone.utc).isoformat())
     if args.summary:
         agent_tasks.write_json(args.summary, summary)
@@ -324,7 +393,7 @@ def main(argv=None):
         print(f"error: {exc}", file=sys.stderr)
         return 2
     print(json.dumps({k: summary[k] for k in ("tasks", "repeats", "rows", "errors", "graded_rows", "task_success")},
-                     ensure_ascii=False))
+                     ensure_ascii=False, allow_nan=False))
     return 1 if summary["errors"] else 0
 
 
