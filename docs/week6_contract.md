@@ -121,12 +121,13 @@ python -m scripts.run_hidden_tests --tasks <tasks.jsonl> --out <results.jsonl>
 
 ```json
 {"id": "H-01", "run": 1, "lang": "en", "answer": "final citizen-facing answer",
- "turn_answers": ["..."], "tool_calls": [{"turn": 1, "tool": "search_documents", "args": {}, "ok": true, "error": null}],
+ "turn_answers": ["final citizen-facing answer"], "tool_calls": [{"turn": 1, "tool": "search_documents", "args": {}, "ok": true, "error": null}],
  "final_state": {"tickets": [], "ticket_drafts": []}, "stop_reason": "final",
  "steps": 2, "input_tokens": 3100, "output_tokens": 120, "cost_usd": 0.00096, "latency_s": 8.2,
  "task_success": null, "failed_checks": null, "budget_report": null,
  "provider_errors": 0, "lang_source": "detected", "retrieval": "db", "retrieval_fallback": null,
- "model": "gemini-3.1-flash-lite", "prompt_version": "v4", "git_commit": "", "warnings": [], "error": null}
+ "provider": "gemini", "model": "gemini-3.1-flash-lite", "prompt_version": "v5",
+ "git_commit": null, "warnings": [], "error": null, "task": {}}
 ```
 
   `task_success` is `null` when the task carries no valid `expected` (we do not grade what we cannot check). A provider failure after retries writes the row with `error` set and continues with the next task. A task-run that had `provider_errors > 0` and did not end every turn with stop reason `final` gets `error: "provider errors during run (<n>)"`. The exit code is non-zero if any row has an error.

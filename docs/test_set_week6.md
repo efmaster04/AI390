@@ -2,7 +2,7 @@
 
 File: `eval/testsets/week6_tasks.jsonl`, task schema v2 (`docs/week6_contract.md`). Static checks: `tests/test_week6_tasks.py`.
 
-**The answer key was written by an AI model and is not human-reviewed.** It stays marked as such until a team member signs it off. The reference answers in the test file are examples written by the same model.
+**The answer key was written by an AI model and is not human-reviewed.** The [AI-assisted review of all eight new keys](week6_answer_key_review.md) awaits team sign-off. The [five-task review below](#key-changes-after-independent-review) was a separate, earlier review. The reference answers in the test file are examples written by the same model.
 
 ## Summary
 

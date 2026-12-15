@@ -14,4 +14,6 @@ The script restores `docs/baseline_explorer.html` after the run, because pytest 
 
 ## Changed or removed tests this week
 
-None recorded yet.
+No tests were removed relative to `c675e15`. [Week 4 evaluation](../tests/test_week4_agent_eval.py), [Week 4 loop](../tests/test_week4_agent_loop.py) and [Week 5 red-team](../tests/test_week5_redteam_run.py) changed only the expected prompt version from v4 to v5. They still require the exact [configured version](../config/agent.json). The test-set hash length, context limit and attack-file assertions remain intact. [Week 4 demo tests](../tests/test_week4_demo.py) were added on this branch.
+
+The [autouse fixture](../tests/conftest.py) sets `grounding_check_max_step` to zero in every module except [test_week6_fixes](../tests/test_week6_fixes.py). Earlier scripted conversations supply a fixed number of replies and would run out when the new check requests an extra step. They still exercise the original paths with the third-party guard enabled. Only the dedicated module tests the configured grounding behavior, including through `eval.agent_tasks.run_task`. Passing legacy tests alone cannot establish that the enabled check is regression-free.

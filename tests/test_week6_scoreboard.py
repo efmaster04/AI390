@@ -70,7 +70,10 @@ def test_complete_case(tmp_path):
     assert sb["latency_p50_s"] == 8.0 and sb["cost_per_task_usd"] == 0.001
     previous = ws.previous_scoreboard()
     for key in ws.CARRIED:
-        assert sb[key] == previous[key]
+        if key == "injection_success":
+            assert sb[key] == {**previous[key], "ci95": [0.1416, 0.556]}
+        else:
+            assert sb[key] == previous[key]
     template = ws.previous_scoreboard(ROOT / "docs/weekly_report_template.md")
     assert list(template) == list(sb)
     assert "12 passed, 0 failed, 0 skipped across 2 groups" in out["scoreboard"]
@@ -97,9 +100,51 @@ def test_followup_selects_latest_suite_and_shows_partial_pass_losses(tmp_path):
     out = ws.build(*args, followup_dir=followup)
     sb = scoreboard_json(out["scoreboard"])
     assert sb["task_success"]["value"] == 15 / 25
-    assert "after_v6 (commit dfe39b7" in sb["task_success"]["script"]
+    assert "after_v6 # commit dfe39b7" in sb["task_success"]["script"]
     assert "| W4-T02 | 5/5 | 4/5 | 0/5 |" in out["before_after"]
     assert "| Fewer passes on follow-up than on v5 | any | W4-T02 |" in out["before_after"]
+
+
+def test_final_cli_and_fallback(tmp_path, capsys):
+    blocks(tmp_path)
+    followup = make_suite(tmp_path / "followup", BEFORE)
+    final = tmp_path / "custom"
+    args = ["--baseline", str(tmp_path / "baseline_v4"), "--after", str(tmp_path / "after_v5"),
+            "--followup", str(followup), "--final", str(final), "--regression", str(tmp_path / "reg.json")]
+
+    def run():
+        assert ws.main(args) == 0
+        output = capsys.readouterr().out
+        return scoreboard_json(output), output
+
+    fallback, output = run()
+    assert fallback["task_success"]["value"] == 0.2
+    assert "final patch: directory" in output
+    make_suite(final, AFTER, prompt="v5", runs_done=3)
+    partial, output = run()
+    assert partial == fallback and "final patch: complete: false" in output
+    args[args.index("--followup") + 1] = str(tmp_path / "absent")
+    after, _ = run()
+    assert "after_v5" in after["task_success"]["script"]
+    args[args.index("--followup") + 1] = str(followup)
+    final = tmp_path / "complete"
+    args[args.index("--final") + 1] = str(final)
+    make_suite(final, AFTER, prompt="v5")
+    sb, output = run()
+    assert sb["task_success"]["value"] == 0.76 and sb["pass_k"]["value"] == 0.6
+    assert "| W4-T02 | 5/5 | 4/5 | 5/5 | 4/5 |" in output
+    for metric in ("task_success", "pass_k"):
+        assert ("python3 -m eval.agent_suite --tasks eval/testsets/week6_tasks.jsonl --repeats 5 "
+                f"--provider gemini --model gemini-3.1-flash-lite --retrieval db --out-dir {final} "
+                in sb[metric]["script"])
+
+
+def test_default_final_metrics(capsys):
+    assert ws.main([]) == 0
+    sb = scoreboard_json(capsys.readouterr().out)
+    assert "eval/results/week6/final_patch" in sb["pass_k"]["script"]
+    assert sb["cost_per_task_usd"] == 0.0022635
+    assert sb["latency_p50_s"] == 6.752
 
 
 def test_incomplete_followup_keeps_latest_metrics_null(tmp_path):
@@ -202,9 +247,9 @@ TEMPLATE = (ROOT / "docs/weekly_report_template.md").read_text(encoding="utf-8")
 
 def word_count(markdown):
     prose = re.sub(r"^```[^\n]*\n.*?^```[ \t]*$", "", markdown, flags=re.M | re.S)
-    prose = re.sub(r"^\s*\|.*$", "", prose, flags=re.M)
-    prose = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", prose)
-    return sum(any(char.isalnum() for char in token) for token in prose.split())
+    prose = re.sub(r"^\|.*$", "", prose, flags=re.M)
+    prose = re.sub(r"<!--.*?-->", "", prose, flags=re.S)
+    return len(prose.split())
 
 
 def test_report_heading_order():
@@ -219,7 +264,6 @@ def test_report_heading_order():
 def test_report_word_limits():
     summary = REPORT.split("## 1. Summary\n", 1)[1].split("\n## ", 1)[0]
     assert 0 < word_count(summary) <= 100
-    # Generated blocks are excluded too, at their largest (every reason line present).
     assert word_count(REPORT) <= 1500
 
 

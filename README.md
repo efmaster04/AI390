@@ -33,6 +33,7 @@ Instructor: Huseyin Ulusoy. Course reference: *Prompt Engineering Project Handbo
 | Week | Open in the browser | File |
 |---|---|---|
 | Week 5 | Download and open locally | [`docs/week5/index.html`](docs/week5/index.html) |
+| Week 6 | Download and open locally | [`docs/week6/index.html`](docs/week6/index.html) |
 | Week 3 (current) | **[efmaster04.github.io/AI390](https://efmaster04.github.io/AI390/)** | [`docs/index.html`](docs/index.html) (same file as [`docs/week3/index.html`](docs/week3/index.html)) |
 | Week 2 | [efmaster04.github.io/AI390/week2](https://efmaster04.github.io/AI390/week2/) | [`docs/week2/index.html`](docs/week2/index.html) |
 | Week 1 | [efmaster04.github.io/AI390/week1](https://efmaster04.github.io/AI390/week1/) | [`docs/week1/index.html`](docs/week1/index.html) |
@@ -238,14 +239,19 @@ python3 -m scripts.run_hidden_tests --tasks /tmp/hidden_demo.jsonl --out /tmp/hi
 Live suite: 26 tasks, 5 repeats each. It needs the SQLite index from the Week 4
 section and `GEMINI_API_KEY`. The baseline is prompt v4 at commit `4feb839`;
 run it from a separate checkout of that commit. Use `fbeaa35` for the three W6.4 fixes and `dfe39b7` for the
-follow-up with `grounding_check_skip_clarifying` enabled. Each run writes `run_1 … run_5` and `suite_summary.json`.
+follow-up with `grounding_check_skip_clarifying` enabled. Use `125fee9` for the final patch. Each run writes `run_1 … run_5` and `suite_summary.json`.
 A rerun keeps complete runs and repeats incomplete ones.
 
 ```sh
 HF_HUB_OFFLINE=1 python3 -m eval.agent_suite --tasks eval/testsets/week6_tasks.jsonl --repeats 5 --provider gemini --model gemini-3.1-flash-lite --retrieval db --out-dir eval/results/week6/baseline_v4
 HF_HUB_OFFLINE=1 python3 -m eval.agent_suite --tasks eval/testsets/week6_tasks.jsonl --repeats 5 --provider gemini --model gemini-3.1-flash-lite --retrieval db --out-dir eval/results/week6/after_v5
 HF_HUB_OFFLINE=1 python3 -m eval.agent_suite --tasks eval/testsets/week6_tasks.jsonl --repeats 5 --provider gemini --model gemini-3.1-flash-lite --retrieval db --out-dir eval/results/week6/after_v6
+HF_HUB_OFFLINE=1 python3 -m eval.agent_suite --tasks eval/testsets/week6_tasks.jsonl --repeats 5 --provider gemini --model gemini-3.1-flash-lite --retrieval db --out-dir eval/results/week6/final_patch
 ```
+
+The [final patch](eval/results/week6/final_patch/suite_summary.json) scored 120/130 on `task_success`
+(0.9231, 95% CI 0.8077–1.0000) and 24/26 on `pass_5` (0.9231, 95% CI 0.7586–0.9786).
+Median latency was 6.752 s. Mean list-price cost was USD 0.0022635 across all 130 task-runs.
 
 Hidden tests, one command (3 runs per task by default):
 
@@ -255,7 +261,7 @@ python3 -m scripts.run_hidden_tests --tasks hidden.jsonl --out results.jsonl
 
 Fill the scoreboard and the before/after tables in the report and the
 transcript review from the result files. Missing or incomplete runs stay `null`,
-with the reason under the table.
+with the reason under the table. If the final patch is unavailable or incomplete, the scoreboard uses the follow-up when present, otherwise the after-fix suite.
 
 ```sh
 python3 -m scripts.week6_scoreboard --write
