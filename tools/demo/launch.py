@@ -124,18 +124,35 @@ def main(argv=None, *, legacy=False):
     parser.add_argument("--call-interval", type=float, default=2.0)
     parser.add_argument("--code", default=os.getenv("BELDESK_DEMO_CODE", ""))
     parser.add_argument("--lan", action="store_true")
+    parser.add_argument("--login", action="store_true", help="Yerel sunum için kullanıcı adı ve şifre ekranı aç")
     parser.add_argument("--provider", choices=("gemini", "scripted"), default="gemini")
     parser.add_argument("--model", default=server.MODEL)
     args = parser.parse_args(argv)
     if not 0 <= args.port <= 65535 or args.max_calls < 0:
         parser.error("Port 0–65535 arasında, çağrı sınırı sıfır veya daha büyük olmalı.")
+    login = None
+    if args.login:
+        if args.lan or args.code:
+            parser.error("--login yerel demo içindir. --lan veya erişim koduyla birlikte kullanılamaz.")
+        username = os.getenv("BELDESK_DEMO_USERNAME", "beldesk").strip()
+        password = os.getenv("BELDESK_DEMO_PASSWORD", "")
+        if not password and sys.stdin.isatty():
+            try:
+                with warnings.catch_warnings():
+                    warnings.simplefilter("error", getpass.GetPassWarning)
+                    password = getpass.getpass("Sunum için bir şifre belirleyin: ")
+            except (EOFError, getpass.GetPassWarning):
+                pass
+        if not username or not password:
+            parser.error("--login için kullanıcı adı ve şifre gerekli.")
+        login = (username, password)
     code = args.code or (secrets.token_urlsafe(18) if args.lan else "")
     try:
-        httpd = server.Server(args.port, code=code, lan=args.lan)
+        httpd = server.Server(args.port, code=code, lan=args.lan, login=login)
     except ValueError as exc:
         parser.error(str(exc))
     except OSError as exc:
-        if (exc.errno == errno.EADDRINUSE or getattr(exc, "winerror", None) == 10013) and existing_demo(args.port):
+        if (exc.errno == errno.EADDRINUSE or getattr(exc, "winerror", None) == 10013) and not args.login and existing_demo(args.port):
             address = f"http://localhost:{args.port}"
             print(f"Beldesk zaten çalışıyor. {address}")
             if args.open:

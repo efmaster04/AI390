@@ -2,6 +2,7 @@
 from concurrent.futures import Future, ThreadPoolExecutor, TimeoutError as FutureTimeout, wait
 from dataclasses import dataclass, field
 import hmac
+from http.cookies import CookieError, SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import re
@@ -11,7 +12,7 @@ import secrets
 import socket
 import threading
 import time
-from urllib.parse import quote
+from urllib.parse import parse_qs, quote
 
 if __name__ == "__main__":
     from tools.demo.launch import main
@@ -420,13 +421,18 @@ class Demo:
 
 
 class Server(ThreadingHTTPServer):
-    def __init__(self, port, demo=None, code="", *, lan=False):
+    def __init__(self, port, demo=None, code="", *, lan=False, login=None):
+        if login and (lan or code or not all(login)):
+            raise ValueError("Kullanıcı girişi yalnızca yerel demoda erişim kodu olmadan kullanılabilir.")
         if lan and not code.strip():
             raise ValueError("Yerel ağa açmak için erişim kodu gerekli.")
         super().__init__(("0.0.0.0" if lan else "127.0.0.1", port), Handler)
         self.address = f"http://localhost:{self.server_port}"
         self.lan = lan
         self.demo, self.code = demo, code
+        self.login = login
+        self.login_token = secrets.token_urlsafe(32) if login else ""
+        self.login_cookie = f"beldesk_login_{self.server_port}"
         self.connections = threading.BoundedSemaphore(MAX_CONNECTIONS)
         self.last_cleanup = time.monotonic()
 
@@ -479,8 +485,7 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", kind)
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Cache-Control", "no-store")
-        self.send_header("Referrer-Policy", "no-referrer")
-        for name, value in extra.items():
+        for name, value in {"Referrer-Policy": "no-referrer", **extra}.items():
             self.send_header(name, value)
         if getattr(self, "path", None) == "/info":
             self.send_header("X-Beldesk-Demo", "1")
@@ -518,7 +523,50 @@ class Handler(BaseHTTPRequestHandler):
             body = {"error": "server"}
         self.write_event({"event": "result", "body": body})
 
+    def signed_in(self):
+        if not self.server.login:
+            return True
+        try:
+            cookies = SimpleCookie(self.headers.get("Cookie", ""))
+        except CookieError:
+            return False
+        cookie = cookies.get(self.server.login_cookie)
+        return cookie is not None and hmac.compare_digest(cookie.value.encode(), self.server.login_token.encode())
+
+    def login_page(self, status=200, error=""):
+        page = Path(__file__).with_name("login.html").read_text(encoding="utf-8")
+        self.send(status, page.replace("<!-- login-error -->", error).encode(),
+                  {"Referrer-Policy": "same-origin"})
+
+    def post_login(self):
+        if not self.server.login:
+            return self.send(404, {"error": "not_found"})
+        host = self.headers.get("Host", "")
+        allowed = {f"localhost:{self.server.server_port}", f"127.0.0.1:{self.server.server_port}"}
+        origin = self.headers.get("Origin")
+        if host not in allowed or origin not in (None, f"http://{host}"):
+            return self.send(403, {"error": "login"})
+        if self.headers.get_content_type() != "application/x-www-form-urlencoded":
+            return self.send(415, {"error": "form_only"})
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if not 0 < length <= 2048:
+                raise ValueError
+            data = parse_qs(self.rfile.read(length).decode(), max_num_fields=2)
+        except (ValueError, OSError):
+            return self.send(400, {"error": "form"})
+        username, password = self.server.login
+        user_ok = hmac.compare_digest(data.get("username", [""])[0].encode(), username.encode())
+        pass_ok = hmac.compare_digest(data.get("password", [""])[0].encode(), password.encode())
+        if not (user_ok and pass_ok):
+            return self.login_page(401, '<p role="alert">Kullanıcı adı veya şifre hatalı.</p>')
+        cookie = f"{self.server.login_cookie}={self.server.login_token}; Path=/; HttpOnly; SameSite=Strict"
+        self.send(303, b"", {"Location": "/", "Set-Cookie": cookie})
+
     def authorized(self):
+        if not self.signed_in():
+            self.send(403, {"error": "login"})
+            return False
         code = self.server.code
         if code and not hmac.compare_digest(self.headers.get("X-Demo-Code", "").encode(), quote(code, safe="").encode()):
             self.send(403, {"error": "code"})
@@ -527,6 +575,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/":
+            if not self.signed_in():
+                return self.login_page()
             self.send(200, Path(__file__).with_name("index.html").read_bytes())
         elif self.path.startswith("/assets/"):
             # Yalnız demo klasöründeki yazı tipi ve görseller; yol ayracı içeren ad kabul edilmez.
@@ -548,6 +598,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send(404, {"error": "not_found"})
 
     def do_POST(self):
+        if self.path == "/login":
+            return self.post_login()
         if self.path not in {"/session", "/turn", "/reset"}:
             return self.send(404, {"error": "not_found"})
         if self.headers.get_content_type() != "application/json":

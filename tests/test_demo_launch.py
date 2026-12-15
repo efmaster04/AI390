@@ -120,3 +120,41 @@ def test_hidden_prompt_and_optional_save(tmp_path, monkeypatch, capsys):
     assert os.environ["GEMINI_API_KEY"] == "fixture-hidden-marker"
     assert "GEMINI_API_KEY=fixture-hidden-marker" in path.read_text()
     assert "fixture-hidden-marker" not in "".join(capsys.readouterr())
+
+
+def test_presentation_login_gates_demo():
+    from urllib.parse import urlencode
+
+    demo = server.Demo("scripted", "none", None, 30)
+    with server.Server(0, demo, login=("beldesk", "fixture-password")) as srv:
+        thread = threading.Thread(target=srv.serve_forever, kwargs={"poll_interval": 0.01})
+        thread.start()
+        conn = launch.http.client.HTTPConnection("127.0.0.1", srv.server_port, timeout=2)
+
+        def request(method, path, body=None, headers=None):
+            conn.request(method, path, body=body, headers=headers or {})
+            response = conn.getresponse()
+            return response.status, dict(response.getheaders()), response.read()
+
+        form = {"Content-Type": "application/x-www-form-urlencoded"}
+        try:
+            status, _, page = request("GET", "/")
+            assert status == 200 and b'type="password"' in page and b"fixture-password" not in page
+            assert request("GET", "/info")[0] == 403
+            assert request("POST", "/session", "{}", {"Content-Type": "application/json"})[0] == 403
+
+            wrong = urlencode({"username": "beldesk", "password": "wrong"})
+            status, headers, _ = request("POST", "/login", wrong, form)
+            assert status == 401 and "Set-Cookie" not in headers
+
+            correct = urlencode({"username": "beldesk", "password": "fixture-password"})
+            status, headers, _ = request("POST", "/login", correct, form)
+            assert status == 303 and headers["Location"] == "/"
+            assert "HttpOnly" in headers["Set-Cookie"] and "SameSite=Strict" in headers["Set-Cookie"]
+            cookie = {"Cookie": headers["Set-Cookie"].split(";", 1)[0]}
+            assert b'id="message"' in request("GET", "/", headers=cookie)[2]
+            assert request("GET", "/info", headers=cookie)[0] == 200
+        finally:
+            conn.close()
+            srv.shutdown()
+            thread.join()
