@@ -46,7 +46,7 @@ button{cursor:pointer}button:disabled{cursor:default;opacity:.55}
 .marka img{width:46px;height:54px;object-fit:contain}
 .marka b{font:900 34px/1 var(--display);letter-spacing:-.02em;text-shadow:2.5px 2.5px 0 var(--sun)}
 .kurgu{flex:1 1 240px;max-width:48ch;color:var(--ink-2);font-size:14.5px;line-height:1.4}
-.araclar{display:flex;gap:10px;align-items:center;margin-left:auto}
+.araclar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-left:auto}
 .dil{display:flex;border:var(--stroke) solid var(--ink);border-radius:999px;overflow:hidden;background:var(--cream)}
 .dil button{border:0;background:none;padding:6px 13px;font:700 13px var(--mono);letter-spacing:.06em}
 .dil button[aria-pressed=true]{background:var(--ink);color:var(--cream)}
@@ -156,6 +156,7 @@ aside h2{font:900 26px/1.15 var(--display);letter-spacing:-.01em;margin:10px 0 1
   <div class="araclar">
     <div class="dil" role="group" aria-label="Dil / Language"><button type="button" data-lang="tr">TR</button><button type="button" data-lang="en">EN</button></div>
     <button type="button" class="kutu bas duz" id="reset"></button>
+    <form id="logout" method="post" action="/logout" hidden><button class="kutu bas duz" type="submit">Çıkış</button></form>
   </div>
 </header>
 <div class="bildirim" id="notice" hidden><p></p></div>
@@ -327,6 +328,8 @@ function paint(){
   L=TEXT[lang];document.documentElement.lang=lang;
   for(const key of ["muni","fiction","hero","herosub","slips","session"])$("t-"+key).textContent=L[key];
   $("t-label").textContent=L.placeholder;$("message").placeholder=L.placeholder;
+  $("logout").hidden=!info?.login;
+  $("logout").firstElementChild.textContent=lang==="tr"?"Çıkış":"Sign out";
   $("send").textContent=L.send;$("reset").textContent=L.reset;
   for(const b of document.querySelectorAll(".dil button"))b.setAttribute("aria-pressed",b.dataset.lang===lang);
   examples();sessionInfo();panel(sandbox);

@@ -100,6 +100,11 @@ def local_ip():
         return sock.getsockname()[0]
 
 
+def fits_login_field(value):
+    # HTML maxlength UTF-16 birimlerini sayar. Tek satırlık alanlar satır sonlarını siler.
+    return bool(value.strip()) and not re.search(r"[\r\n]", value) and len(value.encode("utf-16-le")) <= 200
+
+
 def browser_url(address, code):
     return address + "/" + ("#" + quote(code, safe="") if code else "")
 
@@ -134,17 +139,19 @@ def main(argv=None, *, legacy=False):
     if args.login:
         if args.lan or args.code:
             parser.error("--login yerel demo içindir. --lan veya erişim koduyla birlikte kullanılamaz.")
-        username = os.getenv("BELDESK_DEMO_USERNAME", "beldesk").strip()
+        username = os.getenv("BELDESK_DEMO_USERNAME", "beldesk")
         password = os.getenv("BELDESK_DEMO_PASSWORD", "")
-        if not password and sys.stdin.isatty():
+        if not fits_login_field(username):
+            parser.error("Kullanıcı adı tek satırda 1–100 karakter olmalı ve yalnızca boşluklardan oluşmamalı.")
+        if "BELDESK_DEMO_PASSWORD" not in os.environ and sys.stdin.isatty():
             try:
                 with warnings.catch_warnings():
                     warnings.simplefilter("error", getpass.GetPassWarning)
                     password = getpass.getpass("Sunum için bir şifre belirleyin: ")
             except (EOFError, getpass.GetPassWarning):
                 pass
-        if not username or not password:
-            parser.error("--login için kullanıcı adı ve şifre gerekli.")
+        if not fits_login_field(password) or len(password) < 8:
+            parser.error("Şifre tek satırda 8–100 karakter olmalı ve yalnızca boşluklardan oluşmamalı.")
         login = (username, password)
     code = args.code or (secrets.token_urlsafe(18) if args.lan else "")
     try:

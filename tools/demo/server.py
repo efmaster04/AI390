@@ -1,4 +1,6 @@
 """Serve the Week 4 agent and a private in-memory sandbox for each tab."""
+from collections import deque
+from math import ceil
 from concurrent.futures import Future, ThreadPoolExecutor, TimeoutError as FutureTimeout, wait
 from dataclasses import dataclass, field
 import hmac
@@ -34,6 +36,11 @@ MODEL = "gemini-3.1-flash-lite"
 SESSION_HEADER = "X-Demo-Session"
 MAX_SESSIONS, IDLE_SECONDS, MAX_TURNS, MAX_CHARS = 40, 1800, 6, 600
 CONTROL_TIMEOUT = 10
+LOGIN_IDLE_SECONDS = 3600
+LOGIN_LIFETIME_SECONDS = 8 * 3600
+MAX_LOGINS = 32
+LOGIN_WINDOW_SECONDS = 60
+MAX_FAILURES = 5
 HEARTBEAT_SECONDS = 10
 EVICT_AFTER_SECONDS = 300   # a full server only replaces sessions idle this long
 MAX_CONNECTIONS = 48        # open sockets, counted before any thread is created
@@ -264,8 +271,16 @@ class Conversation:
         return result
 
 
+@dataclass(eq=False)
+class LoginSession:
+    created: float
+    touched: float
+    revoked: bool = False
+
+
 @dataclass
 class SessionWorker:
+    owner: LoginSession | None = None
     executor: ThreadPoolExecutor = field(default_factory=lambda: ThreadPoolExecutor(max_workers=1))
     touched: float = field(default_factory=time.monotonic)
     pending: int = 0
@@ -306,7 +321,7 @@ class Demo:
         with self.lock:
             cutoff = time.monotonic() - IDLE_SECONDS
             for sid, worker in list(self.sessions.items()):
-                if not worker.pending and worker.touched <= cutoff:
+                if not worker.pending and (worker.touched <= cutoff or (worker.owner and worker.owner.revoked)):
                     self.sessions.pop(sid).shutdown(wait=False)
 
     def close(self):
@@ -324,11 +339,13 @@ class Demo:
         return Conversation(api, AgentSession(provider, build_registry(api, self.search), limits=self.limits),
                             api.snapshot())
 
-    def submit(self, path, sid, message, events=None):
+    def submit(self, path, sid, message, events=None, *, owner=None):
         with self.lock:
             self.expire()
             if self.closed:
                 return 503, {"error": "busy"}, {}
+            if owner and owner.revoked:
+                return 403, {"error": "login"}, {}
             if path == "/session":
                 if len(self.sessions) >= MAX_SESSIONS:
                     idle = [(w.touched, key) for key, w in self.sessions.items() if not w.pending]
@@ -336,10 +353,12 @@ class Demo:
                         return 429, {"error": "busy"}, {}
                     self.sessions.pop(min(idle)[1]).shutdown(wait=False)
                 sid = secrets.token_urlsafe(32)
-                self.sessions[sid] = SessionWorker()
+                self.sessions[sid] = SessionWorker(owner=owner)
             worker = self.sessions.get(sid)
             if worker is None:
                 return 404, {"error": "session"}, {}
+            if worker.owner is not owner:
+                return 403, {"error": "login"}, {}
             if path == "/turn" and not self.slots.acquire(blocking=False):
                 return 429, {"error": "busy"}, {}
             worker.pending += 1
@@ -363,10 +382,10 @@ class Demo:
             if worker:
                 worker.shutdown(wait=False)
 
-    def handle(self, path, sid, message, *, deadline=None):
+    def handle(self, path, sid, message, *, deadline=None, owner=None):
         if path != "/turn" and deadline is None:
             deadline = time.monotonic() + CONTROL_TIMEOUT
-        job = self.submit(path, sid, message)
+        job = self.submit(path, sid, message, owner=owner)
         if not isinstance(job, Future):
             return job
         try:
@@ -381,6 +400,9 @@ class Demo:
             return 503, {"error": "busy"}, {}
 
     def execute(self, worker, path, sid, message, events):
+        # Kuyrukta beklerken giriş iptal edildiyse yeni bir model çağrısı başlatma.
+        if worker.owner and worker.owner.revoked:
+            return 403, {"error": "login"}, {}
         if path in {"/session", "/reset"}:
             conversation = self.new()
             worker.close()
@@ -421,7 +443,7 @@ class Demo:
 
 
 class Server(ThreadingHTTPServer):
-    def __init__(self, port, demo=None, code="", *, lan=False, login=None):
+    def __init__(self, port, demo=None, code="", *, lan=False, login=None, clock=time.monotonic):
         if login and (lan or code or not all(login)):
             raise ValueError("Kullanıcı girişi yalnızca yerel demoda erişim kodu olmadan kullanılabilir.")
         if lan and not code.strip():
@@ -431,10 +453,12 @@ class Server(ThreadingHTTPServer):
         self.lan = lan
         self.demo, self.code = demo, code
         self.login = login
-        self.login_token = secrets.token_urlsafe(32) if login else ""
+        self.clock = clock
+        self.logins = {}
+        self.failures = deque()
         self.login_cookie = f"beldesk_login_{self.server_port}"
         self.connections = threading.BoundedSemaphore(MAX_CONNECTIONS)
-        self.last_cleanup = time.monotonic()
+        self.last_cleanup = self.clock()
 
     def server_bind(self):
         # Windows'ta SO_REUSEADDR ikinci sürecin aynı portu açmasına izin verebilir.
@@ -443,10 +467,55 @@ class Server(ThreadingHTTPServer):
             self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
         super().server_bind()
 
+    # Girişler ve görüşmeler aynı kilidi kullanır. İptal ile iş gönderimi yarışmaz.
+    def expire_logins(self, now):
+        with self.demo.lock:
+            for token, session in list(self.logins.items()):
+                if (now - session.touched >= LOGIN_IDLE_SECONDS
+                        or now - session.created >= LOGIN_LIFETIME_SECONDS):
+                    self.logins.pop(token).revoked = True
+
+    def lookup_login(self, token, *, revoke=False):
+        with self.demo.lock:
+            now = self.clock()
+            self.expire_logins(now)
+            key = next((key for key in self.logins if hmac.compare_digest(key, token)), None)
+            if key is None:
+                return None
+            session = self.logins[key]
+            if revoke:
+                self.logins.pop(key).revoked = True
+                self.demo.expire()
+            else:
+                session.touched = now
+            return session
+
+    def authenticate(self, username, password):
+        with self.demo.lock:
+            now = self.clock()
+            while self.failures and now - self.failures[0] >= LOGIN_WINDOW_SECONDS:
+                self.failures.popleft()
+            if len(self.failures) >= MAX_FAILURES:
+                return None, ceil(LOGIN_WINDOW_SECONDS - (now - self.failures[0]))
+            user_ok = hmac.compare_digest(username.encode(), self.login[0].encode())
+            pass_ok = hmac.compare_digest(password.encode(), self.login[1].encode())
+            if not (user_ok and pass_ok):
+                self.failures.append(now)
+                return None, 0
+            self.expire_logins(now)
+            if len(self.logins) >= MAX_LOGINS:
+                self.logins.pop(next(iter(self.logins))).revoked = True
+            token = secrets.token_urlsafe(32)
+            self.logins[token] = LoginSession(now, now)
+            return token, 0
+
     def service_actions(self):
-        if time.monotonic() - self.last_cleanup >= 30:
+        now = self.clock()
+        if now - self.last_cleanup >= 30:
+            if self.login:
+                self.expire_logins(now)
             self.demo.expire()
-            self.last_cleanup = time.monotonic()
+            self.last_cleanup = now
 
     def process_request(self, request, client_address):
         # Refuse extra sockets before a handler thread exists, so unauthenticated
@@ -484,6 +553,8 @@ class Handler(BaseHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", kind)
         self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("X-Frame-Options", "DENY")
+        self.send_header("Content-Security-Policy", "frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
         self.send_header("Cache-Control", "no-store")
         for name, value in {"Referrer-Policy": "no-referrer", **extra}.items():
             self.send_header(name, value)
@@ -494,11 +565,14 @@ class Handler(BaseHTTPRequestHandler):
     def send(self, status, body, extra=None):
         if (self.command == "POST" and getattr(self, "path", None) == "/turn"
                 and getattr(self, "headers", {}).get("X-Demo-Stream") == "1"):
-            self.headers_for(status, "application/x-ndjson; charset=utf-8", extra or {})
-            return self.write_event({"event": "result", "body": body})
-        html = isinstance(body, bytes)
-        data = body if html else json.dumps(body).encode()
-        self.headers_for(status, ("text/html" if html else "application/json") + "; charset=utf-8",
+            # Tek sonuçlu hata yanıtında istemci bağlantının kapanmasını beklemez.
+            kind = "application/x-ndjson"
+            data = (json.dumps({"event": "result", "body": body}) + "\n").encode()
+        elif isinstance(body, bytes):
+            kind, data = "text/html", body
+        else:
+            kind, data = "application/json", json.dumps(body).encode()
+        self.headers_for(status, kind + "; charset=utf-8",
                          {"Content-Length": str(len(data)), **(extra or {})})
         self.wfile.write(data)
 
@@ -523,7 +597,18 @@ class Handler(BaseHTTPRequestHandler):
             body = {"error": "server"}
         self.write_event({"event": "result", "body": body})
 
-    def signed_in(self):
+    owner = None
+
+    def valid_source(self):
+        if not self.server.login:
+            return True
+        host = self.headers.get("Host")
+        if (self.headers.get_all("Host") != [host]
+                or host not in {f"localhost:{self.server.server_port}", f"127.0.0.1:{self.server.server_port}"}):
+            return False
+        return self.command != "POST" or self.headers.get_all("Origin", []) in ([], [f"http://{host}"])
+
+    def signed_in(self, *, revoke=False):
         if not self.server.login:
             return True
         try:
@@ -531,37 +616,60 @@ class Handler(BaseHTTPRequestHandler):
         except CookieError:
             return False
         cookie = cookies.get(self.server.login_cookie)
-        return cookie is not None and hmac.compare_digest(cookie.value.encode(), self.server.login_token.encode())
+        if not cookie or not re.fullmatch(r"[A-Za-z0-9_-]{43}", cookie.value):
+            return False
+        self.owner = self.server.lookup_login(cookie.value, revoke=revoke)
+        return self.owner is not None
 
-    def login_page(self, status=200, error=""):
+    def login_page(self, status=200, error="", retry=0):
         page = Path(__file__).with_name("login.html").read_text(encoding="utf-8")
-        self.send(status, page.replace("<!-- login-error -->", error).encode(),
-                  {"Referrer-Policy": "same-origin"})
+        headers = {"Referrer-Policy": "same-origin"}
+        if retry:
+            headers["Retry-After"] = str(retry)
+        self.send(status, page.replace("<!-- login-error -->", error).encode(), headers)
+
+    def read_body(self, limit, deadline):
+        size = int(self.headers.get("Content-Length", "0"))
+        if not 0 < size <= limit:
+            raise ValueError
+        if deadline is None:
+            return self.rfile.read(size)
+        raw = bytearray()
+        while len(raw) < size:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise TimeoutError
+            self.connection.settimeout(remaining)
+            chunk = self.rfile.read1(size - len(raw))
+            if not chunk:
+                raise ValueError
+            raw.extend(chunk)
+        return raw
+
+    def redirect_login(self, value):
+        cookie = f"{self.server.login_cookie}={value}; Path=/; HttpOnly; SameSite=Strict"
+        if not value:
+            cookie += "; Max-Age=0"
+        self.send(303, b"", {"Location": "/", "Set-Cookie": cookie})
 
     def post_login(self):
         if not self.server.login:
             return self.send(404, {"error": "not_found"})
-        host = self.headers.get("Host", "")
-        allowed = {f"localhost:{self.server.server_port}", f"127.0.0.1:{self.server.server_port}"}
-        origin = self.headers.get("Origin")
-        if host not in allowed or origin not in (None, f"http://{host}"):
-            return self.send(403, {"error": "login"})
         if self.headers.get_content_type() != "application/x-www-form-urlencoded":
             return self.send(415, {"error": "form_only"})
         try:
-            length = int(self.headers.get("Content-Length", "0"))
-            if not 0 < length <= 2048:
+            raw = self.read_body(2048, time.monotonic() + CONTROL_TIMEOUT)
+            data = parse_qs(raw.decode(), max_num_fields=2, strict_parsing=True, errors="strict")
+            if set(data) != {"username", "password"}:
                 raise ValueError
-            data = parse_qs(self.rfile.read(length).decode(), max_num_fields=2)
         except (ValueError, OSError):
             return self.send(400, {"error": "form"})
-        username, password = self.server.login
-        user_ok = hmac.compare_digest(data.get("username", [""])[0].encode(), username.encode())
-        pass_ok = hmac.compare_digest(data.get("password", [""])[0].encode(), password.encode())
-        if not (user_ok and pass_ok):
+        token, retry = self.server.authenticate(data["username"][0], data["password"][0])
+        if retry:
+            return self.login_page(429, '<p role="alert">Çok fazla hatalı giriş. Lütfen biraz bekleyin.</p>', retry)
+        if not token:
             return self.login_page(401, '<p role="alert">Kullanıcı adı veya şifre hatalı.</p>')
-        cookie = f"{self.server.login_cookie}={self.server.login_token}; Path=/; HttpOnly; SameSite=Strict"
-        self.send(303, b"", {"Location": "/", "Set-Cookie": cookie})
+        self.redirect_login(token)
 
     def authorized(self):
         if not self.signed_in():
@@ -574,10 +682,13 @@ class Handler(BaseHTTPRequestHandler):
         return True
 
     def do_GET(self):
+        if not self.valid_source():
+            return self.send(403, {"error": "login"})
         if self.path == "/":
             if not self.signed_in():
                 return self.login_page()
-            self.send(200, Path(__file__).with_name("index.html").read_bytes())
+            extra = {"Referrer-Policy": "same-origin"} if self.server.login else {}
+            self.send(200, Path(__file__).with_name("index.html").read_bytes(), extra)
         elif self.path.startswith("/assets/"):
             # Yalnız demo klasöründeki yazı tipi ve görseller; yol ayracı içeren ad kabul edilmez.
             name = self.path[len("/assets/"):]
@@ -590,43 +701,36 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write(data)
         elif self.path == "/info":
             if self.authorized():
-                self.send(200, dict(self.server.demo.info, address=self.server.address, lan=self.server.lan))
+                self.send(200, dict(self.server.demo.info, address=self.server.address, lan=self.server.lan,
+                                    login=bool(self.server.login)))
         elif self.path == "/state":
             if self.authorized():
-                self.send(*self.server.demo.handle("/state", self.headers.get(SESSION_HEADER), None))
+                self.send(*self.server.demo.handle("/state", self.headers.get(SESSION_HEADER), None, owner=self.owner))
         else:
             self.send(404, {"error": "not_found"})
 
     def do_POST(self):
+        if not self.valid_source():
+            return self.send(403, {"error": "login"})
+        if self.path == "/logout" and self.server.login:
+            self.signed_in(revoke=True)
+            return self.redirect_login("")
         if self.path == "/login":
             return self.post_login()
         if self.path not in {"/session", "/turn", "/reset"}:
             return self.send(404, {"error": "not_found"})
+        if self.server.login and not self.authorized():
+            return
         if self.headers.get_content_type() != "application/json":
             return self.send(415, {"error": "json_only"})
-        if not self.authorized():
+        if not self.server.login and not self.authorized():
             return
         started = time.monotonic()
         future = None
         deadline = None if self.path == "/turn" else started + CONTROL_TIMEOUT
         try:
             try:
-                size = int(self.headers.get("Content-Length", "0"))
-                if not 0 < size <= 8000:
-                    raise ValueError
-                if deadline is None:
-                    raw = self.rfile.read(size)
-                else:
-                    raw = bytearray()
-                    while len(raw) < size:
-                        remaining = deadline - time.monotonic()
-                        if remaining <= 0:
-                            raise TimeoutError
-                        self.connection.settimeout(remaining)
-                        chunk = self.rfile.read1(size - len(raw))
-                        if not chunk:
-                            raise ValueError
-                        raw.extend(chunk)
+                raw = self.read_body(8000, deadline)
                 data = json.loads(raw)
                 if not isinstance(data, dict):
                     raise ValueError
@@ -638,11 +742,14 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send(503, {"error": "busy"})
             except (ValueError, RecursionError):
                 return self.send(400, {"error": "message"})
+            # Yavaş bir gövde okunurken girişin süresi dolmuş olabilir.
+            if self.server.login and not self.authorized():
+                return
             sid = self.headers.get(SESSION_HEADER)
             if self.path != "/turn":
-                return self.send(*self.server.demo.handle(self.path, sid, message, deadline=deadline))
+                return self.send(*self.server.demo.handle(self.path, sid, message, deadline=deadline, owner=self.owner))
             events = Queue() if self.headers.get("X-Demo-Stream") == "1" else None
-            job = self.server.demo.submit(self.path, sid, message, events)
+            job = self.server.demo.submit(self.path, sid, message, events, owner=self.owner)
             if not isinstance(job, Future):
                 return self.send(*job)
             if events is not None:

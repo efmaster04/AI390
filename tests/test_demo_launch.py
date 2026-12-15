@@ -158,3 +158,32 @@ def test_presentation_login_gates_demo():
             conn.close()
             srv.shutdown()
             thread.join()
+
+
+@pytest.mark.parametrize("user,password,flags", [
+    ("", "x" * 8, []), ("   ", "x" * 8, []), ("x" * 101, "x" * 8, []),
+    ("demo", "", []), ("demo", " " * 8, []), ("demo", "x" * 7, []), ("demo", "x" * 101, []),
+    ("demo", "x" * 8, ["--lan"]), ("demo", "x" * 8, ["--code", "fixture-code"]),
+])
+def test_invalid_login(monkeypatch, tmp_path, user, password, flags):
+    monkeypatch.setattr(launch, "ENV_FILE", tmp_path / "absent")
+    monkeypatch.delenv("BELDESK_DEMO_CODE", raising=False)
+    monkeypatch.setenv("BELDESK_DEMO_USERNAME", user)
+    monkeypatch.setenv("BELDESK_DEMO_PASSWORD", password)
+    monkeypatch.setattr(server, "Server", lambda *a, **kw: pytest.fail("unexpected server"))
+    with pytest.raises(SystemExit) as exc:
+        launch.main(["--login", "--port", "0", *flags])
+    assert exc.value.code == 2
+
+
+def test_login_form_boundaries(monkeypatch, tmp_path):
+    monkeypatch.setattr(launch, "ENV_FILE", tmp_path / "absent")
+    monkeypatch.delenv("BELDESK_DEMO_CODE", raising=False)
+    monkeypatch.setenv("BELDESK_DEMO_USERNAME", "ü" * 100)
+    monkeypatch.setenv("BELDESK_DEMO_PASSWORD", " " + "x" * 98 + " ")
+
+    def inspect(srv):
+        assert srv.login == ("ü" * 100, " " + "x" * 98 + " ")
+
+    monkeypatch.setattr(server.Server, "serve_forever", inspect)
+    assert launch.main(["--login", "--port", "0", "--provider", "scripted", "--retrieval", "none", "--no-open"]) == 0

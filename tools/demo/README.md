@@ -14,6 +14,12 @@ Tarayıcı [http://localhost:8394](http://localhost:8394) adresini açar. Pencer
 
 **Canlı model.** Gizli istemde Gemini anahtarını girin. İsterseniz başlatıcı anahtarı repo kökündeki `.env` dosyasına kaydeder. Dosyayı elle hazırlamak için `.env.example` dosyasını `.env` adıyla kopyalayabilirsiniz. Ortamda tanımlı değerler önceliklidir. Canlı modda mesajlar Gemini'ye gönderilir. Etkileşimsiz çalıştırmada anahtar bulunmazsa çevrimdışı senaryo açılır.
 
+## Yerel sunum girişi
+
+`python -m tools.demo --login` yalnızca bu bilgisayarda (loopback) çalışır. Kullanıcı adını `BELDESK_DEMO_USERNAME` ile belirleyin (varsayılan `beldesk`, en fazla 100 karakter). Şifreyi terminalde gizli isteme girin veya `BELDESK_DEMO_PASSWORD` ortam değişkeninde tanımlayın (8–100 karakter). `--lan`, `--code` ve `BELDESK_DEMO_CODE` ile birlikte kullanılamaz.
+
+Demo düz HTTP ve tek bir ortak hesap kullanır. Gerçek bir kimlik sistemi değildir. Son 60 saniyede toplam beş hatalı giriş olursa en eski deneme bu sürenin dışına çıkana kadar herkes bekler. Her girişin görüşmeleri ayrıdır. **Çıkış** düğmesi o girişe bağlı tüm sekmelerin erişimini sonlandırır. Oturum 60 dakika kullanılmazsa veya girişten 8 saat sonra kapanır. En fazla 32 giriş tutulur.
+
 ## Seçenekler
 
 | Amaç | Komut |
