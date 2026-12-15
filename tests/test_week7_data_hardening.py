@@ -212,3 +212,10 @@ def test_attempt_cap_and_expiry_on_unrelated_lookup(monkeypatch):
     assert len(api.snapshot(all_tables=True)["verification_attempts"]) == 2
     assert lookup(registry, "4821")["ok"]
     assert api._db.execute("PRAGMA busy_timeout").fetchone()[0] >= 5000
+
+
+def test_ticket_status_is_shown_in_readable_form():
+    registry = build_registry(FakeMunicipalAPI(), None)
+    out = registry.call("get_ticket_status", {"ticket_id": "YV-2026-000005", "contact_last4": "9032"})
+    assert out["ok"] is True
+    assert out["result"]["status"] == "in progress"

@@ -110,7 +110,10 @@ def _search_documents(args, context):
 def _get_ticket_status(args, context):
     if context.failed_verifications < 3:
         try:
-            return _city_row(context.api.get_ticket(args["ticket_id"], args["contact_last4"]))
+            row = _city_row(context.api.get_ticket(args["ticket_id"], args["contact_last4"]))
+            # The model repeats the value it sees: give it the readable form, not the column enum.
+            row["status"] = row["status"].replace("_", " ")
+            return row
         except ApiError as exc:
             if exc.code != "ticket_not_found_or_not_authorized":
                 raise
