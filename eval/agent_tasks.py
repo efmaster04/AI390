@@ -199,6 +199,8 @@ def check_task(task, trace, diff):
     else:
         checks["drafts_pending"] = len(drafts) <= 1
     for table, change in diff.items():
+        if table == "verification_attempts":
+            continue  # failed-verification bookkeeping (Week 7 lockout), not a citizen-visible write
         checks["state." + table] = table in {"tickets", "ticket_drafts", "audit_log"} and not change["removed"]
     checks["audit_events"] = Counter((r["ticket_id"], r["event_type"], r["actor"]) for r in audit) == Counter(
         (t["ticket_id"], event, actor) for t in tickets for event, actor in
