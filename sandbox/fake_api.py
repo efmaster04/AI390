@@ -6,6 +6,10 @@ import sqlite3
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+# Bilinen sınır: kayıt numarasını bilen saldırgan, sahibini kilit süresince engelleyebilir.
+VERIFICATION_LIMIT = 5
+MAX_VERIFICATION_ROWS = 10000
+VERIFICATION_LOCK = timedelta(minutes=15)
 SANDBOX_BASE = "sandbox://beldesk-local"
 DEFAULT_TIME = datetime(2026, 12, 1, 9, tzinfo=timezone.utc)
 DATA_DIR = Path(__file__).resolve().parents[1] / "data" / "structured"
@@ -28,6 +32,7 @@ DRAFT_FIELDS = (
 )
 
 _DROP_SCHEMA = """
+DROP TABLE IF EXISTS verification_attempts;
 DROP TABLE IF EXISTS audit_log;
 DROP TABLE IF EXISTS ticket_updates;
 DROP TABLE IF EXISTS ticket_drafts;
@@ -76,7 +81,10 @@ class FakeMunicipalAPI:
         if base != SANDBOX_BASE:
             raise SandboxOnlyError("Only the local Beldesk sandbox is supported.")
         self._clock = clock if clock is not None else lambda: DEFAULT_TIME
+        # Fikstür saati sabittir, ancak kilit gerçek zamanda da açılmalı.
+        self._verification_clock = clock if clock is not None else lambda: datetime.now(timezone.utc)
         self._db = sqlite3.connect(db_path)
+        self._db.execute("PRAGMA busy_timeout = 5000")
         self._db.row_factory = sqlite3.Row
         self._db.create_function("fold_neighborhood", 1, _fold_neighborhood, deterministic=True)
         self._db.create_function("casefold", 1, str.casefold, deterministic=True)
@@ -86,9 +94,11 @@ class FakeMunicipalAPI:
         ).fetchone():
             self.reset()
         else:
-            self._ensure_sequence_table()
+            self._ensure_auxiliary_tables()
 
-    def _ensure_sequence_table(self):
+    def _ensure_auxiliary_tables(self):
+        self._db.execute("CREATE TABLE IF NOT EXISTS verification_attempts "
+                         "(ticket_id TEXT PRIMARY KEY, failures INTEGER NOT NULL, locked_until REAL)")
         self._db.execute("CREATE TABLE IF NOT EXISTS cancelled_draft_sequence "
                          "(singleton INTEGER PRIMARY KEY CHECK(singleton = 1), draft_id TEXT NOT NULL)")
 
@@ -99,22 +109,16 @@ class FakeMunicipalAPI:
         with self._db:
             # Only trusted, static SQL scripts are combined here.
             self._db.executescript("\n".join(("BEGIN IMMEDIATE;", _DROP_SCHEMA, schema, seed)))
-            self._ensure_sequence_table()
+            self._ensure_auxiliary_tables()
 
     def get_ticket(self, ticket_id, contact_last4) -> dict:
         row = None
         if isinstance(ticket_id, str) and isinstance(contact_last4, str):
-            row = self._db.execute(
-                """
-                SELECT t.ticket_id, t.status, t.category, t.urgency, t.created_at,
-                       t.updated_at, n.name AS neighborhood, d.name_en AS department
-                FROM tickets AS t
-                JOIN departments AS d ON d.id = t.department_id
-                LEFT JOIN neighborhoods AS n ON n.id = t.neighborhood_id
-                WHERE t.ticket_id = ? AND t.contact_last4 = ?
-                """,
-                (ticket_id, contact_last4),
-            ).fetchone()
+            with self._db:
+                # Eşzamanlı oturumlar aynı sayacı okuyup birbirinin artışını ezmesin.
+                self._db.execute("BEGIN IMMEDIATE")
+                row = self._verify_ticket(ticket_id, contact_last4)
+        # Hata işlemden sonra yükseltilir, yoksa sayaç artışı geri alınır.
         if row is None:
             raise ApiError(
                 "ticket_not_found_or_not_authorized",
@@ -123,10 +127,49 @@ class FakeMunicipalAPI:
             )
         return dict(row)
 
-    def require_neighborhood(self, neighborhood):
+    def _verify_ticket(self, ticket_id, contact_last4):
+        now = self._verification_clock().timestamp()
+        self._db.execute("DELETE FROM verification_attempts WHERE locked_until <= ?", (now,))
+        attempt = self._db.execute(
+            "SELECT failures, locked_until FROM verification_attempts WHERE ticket_id = ?", (ticket_id,)
+        ).fetchone()
+        if attempt and attempt["locked_until"] is not None:
+            return None
+        failures = attempt["failures"] if attempt else 0
+
+        row = self._db.execute(
+            """
+            SELECT t.ticket_id, t.status, t.category, t.urgency, t.created_at,
+                   t.updated_at, n.name AS neighborhood, d.name_en AS department
+            FROM tickets AS t
+            JOIN departments AS d ON d.id = t.department_id
+            LEFT JOIN neighborhoods AS n ON n.id = t.neighborhood_id
+            WHERE t.ticket_id = ? AND t.contact_last4 = ?
+            """,
+            (ticket_id, contact_last4),
+        ).fetchone()
+        if row is not None:
+            self._db.execute("DELETE FROM verification_attempts WHERE ticket_id = ?", (ticket_id,))
+        else:
+            failures += 1
+            until = now + VERIFICATION_LOCK.total_seconds() if failures >= VERIFICATION_LIMIT else None
+            self._db.execute(
+                "INSERT OR REPLACE INTO verification_attempts (ticket_id, failures, locked_until) VALUES (?, ?, ?)",
+                (ticket_id, failures, until),
+            )
+            # Kayıt varlığı yazma süresinden anlaşılmasın. Önce kilitsiz eski sayaçları çıkar.
+            if self._db.execute("SELECT count(*) FROM verification_attempts").fetchone()[0] > MAX_VERIFICATION_ROWS:
+                self._db.execute(
+                    "DELETE FROM verification_attempts WHERE rowid IN ("
+                    "SELECT rowid FROM verification_attempts ORDER BY locked_until DESC, rowid DESC LIMIT -1 OFFSET ?)",
+                    (MAX_VERIFICATION_ROWS,),
+                )
+        return row
+
+    def require_neighborhood(self, neighborhood, *, format_name=str):
         names = [row[0] for row in self._db.execute("SELECT name FROM neighborhoods ORDER BY id")]
         if _fold_neighborhood(neighborhood.strip()) not in {_fold_neighborhood(name) for name in names}:
-            raise ApiError("not_found", "Unknown neighborhood.", "Valid neighborhoods: " + ", ".join(names))
+            raise ApiError("not_found", "Unknown neighborhood.", "Valid neighborhoods: " + ", ".join(map(format_name, names)))
 
     def list_collection_schedule(self, neighborhood, waste_type=None) -> list[dict]:
         return [
@@ -353,6 +396,6 @@ class FakeMunicipalAPI:
         }
         if all_tables:
             for table in ("departments", "neighborhoods", "collection_schedule", "facilities",
-                          "fees_2026", "ticket_updates"):
+                          "fees_2026", "ticket_updates", "verification_attempts"):
                 state[table] = [dict(row) for row in self._db.execute(f"SELECT * FROM {table} ORDER BY 1")]
         return state

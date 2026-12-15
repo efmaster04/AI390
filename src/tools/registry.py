@@ -8,6 +8,8 @@ from dataclasses import dataclass, field
 from sandbox.fake_api import ApiError, FakeMunicipalAPI
 from src.tools.schema import validate
 
+READ_TOOLS = frozenset({"search_documents", "query_city_data", "get_ticket_status"})
+
 _ERROR_HINTS = {
     "unknown_tool": "Choose a tool by its exact name from the available tools.",
     "invalid_arguments": "Fix the arguments using the tool schema and ask for any missing details.",
@@ -36,6 +38,9 @@ class ToolContext:
     citizen_text: str = ""
     failed_verifications: int = 0
     passage_count: int = 0
+    last_read_turn: int | None = None
+    require_explicit: bool = False
+    observe_city_text: Callable[[str], None] | None = None
     drafts_created_at_turn: dict = field(default_factory=dict)
 
 
@@ -91,6 +96,11 @@ class ToolRegistry:
             errors = validate(spec.input_schema, args)
             if errors:
                 return _error("invalid_arguments", "The tool arguments are invalid.", " ".join(errors))
+            if name in READ_TOOLS:
+                context = self.context
+                context.last_read_turn = context.user_turn_index
+                if context.user_turn_index in context.drafts_created_at_turn.values():
+                    context.require_explicit = True
             return {"ok": True, "result": _concise(spec.handler(args, self.context))}
         except ApiError as exc:
             code = exc.code

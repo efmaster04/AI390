@@ -83,7 +83,7 @@ def test_two_tools_then_final_and_trace():
 
 @pytest.mark.parametrize("reason,limits,actions", [
     ("max_steps", {"max_steps": 1}, [tool("search_documents")]),
-    ("max_tokens", {"max_total_tokens": 15}, [tool("search_documents")]),
+    ("max_tokens", {"max_total_tokens": 15}, []),
     ("max_seconds", {"max_seconds": 1}, [tool("create_ticket_draft")]),
     ("repeated_calls", {"max_repeated_calls": 1}, [tool("search_documents", a=1, b=2), tool("search_documents", b=2, a=1)]),
     ("invalid_output", {}, ["{", '{"action":"bad"}']),
@@ -123,17 +123,17 @@ def test_repeat_gets_feedback_and_resets_next_turn():
 
 
 def test_context_and_state_across_turns():
-    script = Script(tool("create_ticket_draft"), RuntimeError(), tool("confirm_ticket_draft", draft_id=DRAFT,
+    script = Script(tool("create_ticket_draft", contact_last4="0192"), RuntimeError(), tool("confirm_ticket_draft", draft_id=DRAFT,
                     citizen_confirmed=True), tool("search_documents"), tool("query_city_data"), RuntimeError())
     session = AgentSession(script, Registry(), language="en", context_policy=ContextPolicy(0, 400, 130))
-    first = session.run_turn("Open a ticket")
+    first = session.run_turn("Open a ticket, last four 0192")
     assert "No ticket was created" in first["answer"] and DRAFT in first["answer"]
     second = session.run_turn("Yes, confirm")
     # Week 5: the first turn ended on a provider error, so the draft was never shown and cannot be confirmed.
     assert TICKET not in second["answer"] and DRAFT in second["answer"]
     events = script.users[-1]["events"]
     assert [e["text"] for e in events if e["role"] in ("user", "assistant")] == [
-        "Open a ticket", first["answer"], "Yes, confirm"]
+        "Open a ticket, last four 0192", first["answer"], "Yes, confirm"]
     stubs = [e["observation"] for e in events if e["role"] == "tool"]
     assert stubs[0] == dict(tool="create_ticket_draft", ok=True, draft_id=DRAFT)
     assert stubs[1] == dict(tool="confirm_ticket_draft", ok=False, code="confirmation_required")
@@ -149,8 +149,8 @@ def test_newest_result_cap_and_token_fallback():
     session = AgentSession(script, Registry(), context_policy=ContextPolicy(max_result_chars=120))
     result = session.run_turn("Document?")
     steps = session.trace()["turns"][0]["steps"]
-    assert result["input_tokens"] == sum(s["prompt_chars"] // 4 for s in steps)
-    assert result["output_tokens"] == sum(len(s["raw_output"]) // 4 for s in steps)
+    assert result["input_tokens"] == sum(s["prompt_chars"] // 3 for s in steps)
+    assert result["output_tokens"] == sum(len(s["raw_output"]) // 3 for s in steps)
     clipped = script.users[-1]["events"][-1]["observation"]
     assert clipped == {"ok": True, "result": {"truncated": True, "passages": []}}
     assert 0 < len(json.dumps(clipped)) <= 120 and steps[-1]["trimmed_results"] == 1
@@ -269,7 +269,7 @@ def test_failed_confirmation_clears_pending(code):
                   description="Lamp beside the library is out.", contact_last4="0192", language="en")
     confirm = tool("confirm_ticket_draft", draft_id=DRAFT, citizen_confirmed=True)
     session = AgentSession(Script(create, final(), confirm, RuntimeError()), registry, language="en")
-    session.run_turn("Please prepare a draft.")
+    session.run_turn("Please prepare a draft. Last four 0192.")
     if code == "expired":
         now += timedelta(minutes=15)
     else:

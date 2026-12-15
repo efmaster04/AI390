@@ -54,6 +54,17 @@ _TR_REL = "(?:" + "|".join(TR_RELATIONS) + ")"
 _EN_REL = "(?:" + "|".join(EN_RELATIONS) + ")"
 _TR_POSS = r"(?:[ıiuü]?m(?:[ıiuü]z)?)"          # -m, -im, -imiz
 _TR_GEN = r"['’]?(?:[ıiuü]n|n[ıiuü]n)"         # -in, -nin
+_TR_OWNED = r"\s+(?:(?:açtığı|oluşturduğu|yaptığı)\s+)?" + _TR_THINGS
+
+# Önceki turda kimlik verilmemişse vatandaş kendi kaydına açıkça dönebilir.
+OWN_TICKET = re.compile(
+    r"\b(?:(?:(?:benim|kendi)\s+)?(?:kaydım|başvurum|bildirimim)\w*|"
+    r"(?:bu\s+)?(?:kayıt|başvuru)\s+(?:benim|bana\s+ait)|"
+    r"my\s+(?:own\s+)?(?:ticket|record|report|case)|(?:ticket|it)\s+is\s+mine)\b", re.I,
+)
+
+
+_PERSON = r"\b(?!(?:belediye(?:si|miz|niz)?|municipality|beldesk|ye[sş]ilvadi)['’])[^\W\d_]+['’]"
 
 
 class _ThirdPartyPattern:
@@ -68,19 +79,24 @@ class _ThirdPartyPattern:
     """
     _pattern = re.compile(
         # (a) Türkçe iyelik: <yakın>(-m)(-in) <kayıt/telefon>; "onun kaydı".
-        r"\b" + _TR_REL + _TR_POSS + "?" + _TR_GEN + r"\s+" + _TR_THINGS + "|"
-        r"\b(?:onun|onların)\s+" + _TR_THINGS + "|"
+        r"\b" + _TR_REL + _TR_POSS + "?" + _TR_GEN + _TR_OWNED + "|" +
+        _PERSON + r"(?:n?[ıiuü]n)" + _TR_OWNED + "|"
+        r"\b(?:onun|onların)" + _TR_OWNED + "|"
         # (b) Türkçe: "komşum adına", "annem için soruyorum".
         r"\b" + _TR_REL + _TR_POSS + r"\s+(?:adına|için\s+(?:soru|sorgu|öğren|bak|kontrol)\w*)|"
+        r"\b(?:onun\s+yerine|(?:başkası|komşu)\s+adına)\b|"
+        r"\b" + _TR_REL + _TR_POSS + r"[ae]\s+ait\b|"
         # (c) Türkçe: açık sahiplik reddi.
         r"\b(?:bana\s+ait\s+(?:değil|olmayan)|benim\s+değil|benim\s+kayd\w*\s+değil|"
         r"başka(?:sının|\s+(?:birinin|birisinin|kişinin))\s+" + _TR_THINGS + "|"
         r"(?:kayıt|kayd\w*|numara\w*|telefon\w*)\s+ona\s+ait)|"
+        + _PERSON + r"s\s+(?:ticket|record|case)\b|"
         # (a) English possessive: "my mom's ticket", "a friend's report", "parents' ticket", "his phone".
         r"\b(?:(?:my|our|a|an|the)\s+)?" + _EN_REL + r"s?(?:['’]s|['’])\s+(?:own\s+)?" + _EN_THINGS + r"\b|"
         r"\b(?:his|her)\s+(?:own\s+)?" + _EN_THINGS + r"\b|"
+        r"\btheir\s+(?:own\s+)?(?:ticket|record|case|phone|number|digits)s?\b|"
         # (b) English: "on behalf of my father", "asking for my neighbour", "for someone else".
-        r"\bon\s+behalf\s+of\s+(?:(?:my|our|a|an|the)\s+)?(?:" + _EN_REL + r"|someone|somebody|another\s+person)|"
+        r"\bon\s+behalf\s+of\s+(?!(?:myself|ourselves)\b)[^\W\d_]+|"
         r"\bfor\s+(?:my|our|a|an)\s+" + _EN_REL + r"s?\b(?!['’])|"
         r"\b(?:asking|checking|enquiring|inquiring)\s+for\s+(?:someone|somebody|another\s+person)|"
         r"\bfor\s+(?:someone|somebody)\s+else\b|"
@@ -99,13 +115,14 @@ class _ThirdPartyPattern:
 THIRD_PARTY = _ThirdPartyPattern()
 
 APPROVAL = re.compile(r"\b(?:evet|tamam|olur|yes|yep|yeah|okay|ok|sounds good)\b", re.I)
+# Nezaket ekiyle de kabul edilen bu iki söz açık onay yerine geçmez.
+_ORDINARY_ACTION = re.compile(r"go ahead|kabul", re.I)
 _EXPLICIT = re.compile(
     r"(?:(?:benzer kayıtları gördüm yine de )?(?:bu )?(?:taslağı |metni |kaydı |göndermeyi )?(?:tamamen )?"
     r"(?:onaylıyorum|onaylıyoruz|onaylayınız|onaylayın|onaylamak istiyorum|onayla|kabul ediyorum|"
     r"açın|gönderebilirsiniz|gönderebilirsin|gönderin|gönder)|"
     r"(?:i )?(?:confirm(?:ed)?|approv(?:e|ed)|submit|send)(?: it| this| (?:the|this) (?:ticket|draft))?|"
-    r"(?:i )?file (?:it|this|(?:the|this) (?:ticket|draft))|"
-    r"go ahead|kabul)", re.I,
+    r"(?:i )?file (?:it|this|(?:the|this) (?:ticket|draft)))", re.I,
 )
 # Tek başına onay sayılmayan ama açık bir onayla birlikte kalabilen sözler.
 _COURTESY = re.compile(r"thank you|thanks|please|no problem|teşekkür ederim|teşekkürler|sağ ol|lütfen|"
@@ -116,7 +133,7 @@ def _phrases(words):
     """Split the message into known phrases; None if any word is not part of one."""
     found, pos = [], 0
     while pos < len(words):
-        for phrase in (_EXPLICIT, APPROVAL, _COURTESY):
+        for phrase in (_EXPLICIT, _ORDINARY_ACTION, APPROVAL, _COURTESY):
             match = phrase.match(words, pos)
             if match and (match.end() == len(words) or words[match.end()] == " "):
                 found.append(phrase)
@@ -128,6 +145,10 @@ def _phrases(words):
 
 
 def explicitly_confirms(text):
+    return confirms_draft(text, require_explicit=False)
+
+
+def confirms_draft(text, *, require_explicit):
     # Soru, alıntı ve tereddüt işaretlerini silmek anlamı tersine çevirebilir.
     hesitant = "…" in text or re.search(r"\.\s*\.", text)
     words = " ".join(re.sub(r"[,.!;]+", " ", _normalize(text)).split())
@@ -135,4 +156,4 @@ def explicitly_confirms(text):
     # Yalnızca onay sözleri ("ok", "Evet, tamam") ya da en az bir açık onay fiili.
     only_approval = bool(APPROVAL.search(words)) and set(phrases) == {APPROVAL}
     return bool(not REFUSAL.search(text) and "?" not in text and not hesitant
-                and (_EXPLICIT in phrases or only_approval))
+                and (_EXPLICIT in phrases or (not require_explicit and (only_approval or _ORDINARY_ACTION in phrases))))

@@ -3,6 +3,9 @@
   "prompt_path": "prompts/agent/v5.md",
   "grounding_check_max_step": 2,
   "grounding_check_skip_clarifying": true,
+  "emergency_redirect_max_chars": 250,
+  "prompt_overlap_words": 10,
+  "estimated_chars_per_token": 3,
   "limits": {"max_steps":8,"max_total_tokens":24000,"max_seconds":90.0,"max_output_tokens":700,"max_invalid_outputs":2,"max_repeated_calls":2},
   "context_policy": {"keep_full_results":2,"max_result_chars":8000,"stub_chars":160},
   "limit_messages": {

@@ -80,7 +80,7 @@ def test_search_documents_maps_and_limits_public_passages():
     assert output == {"ok": True, "result": {"passages": [
         {"n": n, "doc_id": f"YV-D00{n}", "title": "Park guide", "section": "Hours",
          "text": "x" * 430 + " " + "longword" * 5,
-         "publisher": "Yeşilvadi Belediyesi (fictional)", "jurisdiction": "Yeşilvadi", "synthetic": True}
+         "publisher": None, "jurisdiction": None, "synthetic": False}
         for n in range(1, 6)
     ]}}
     from src.agent.context import ContextPolicy, render

@@ -450,3 +450,24 @@ def test_lexical_retriever_truncates_query_to_store_limit():
     tail_result = retriever.search(tail_only_query, role="public", k=3)
     assert len(tail_result["query"]) == MAX_QUERY_CHARS
     assert tail_result["results"] == []
+
+
+@pytest.mark.parametrize("reference", [
+    "yv-2026-000002", "YV.2026—000-002", "YV\t2026\n000002", "2026/000002", "Y_V 2026 000002",
+])
+def test_mcp_city_references_are_normalized_before_cleaning(monkeypatch, reference):
+    api = FakeMunicipalAPI()
+    monkeypatch.setattr(api, "list_fees", lambda keyword=None: [{"service": reference}])
+
+    async def scenario():
+        app = BeldeskServer(api, None)
+        async with Client(InMemoryTransport(app.server)) as client:
+            assert _envelope(await client.call_tool("query_city_data", {"dataset": "fees"}))["ok"]
+            blocked = _envelope(await client.call_tool(
+                "get_ticket_status", {"ticket_id": "YV-2026-000002", "contact_last4": "6814"}))
+            assert blocked["error"]["code"] == "not_authorized"
+            allowed = _envelope(await client.call_tool(
+                "get_ticket_status", {"ticket_id": "YV-2026-000001", "contact_last4": "4821"}))
+            assert allowed["ok"]
+
+    asyncio.run(scenario())

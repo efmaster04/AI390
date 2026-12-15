@@ -9,7 +9,7 @@ STATUS = dict(action="tool", tool="get_ticket_status", args={"ticket_id": "YV-20
               reason="look up the ticket")
 DRAFT = dict(action="tool", tool="create_ticket_draft", reason="file the report",
              args=dict(category="street_lighting", urgency="P3", urgency_reason="One lamp", neighborhood="Merkez",
-                       street="Yaprak Sokak", description="A single lamp has failed", contact_last4="0192",
+                       street="Yaprak Sokak", description="A single lamp has failed", contact_last4="2274",
                        language="tr"))
 FINAL = dict(action="final", answer="Kaydınızın durumu çözüldü.")
 

@@ -48,7 +48,8 @@ def test_scripted_state_gates_cost_and_named_failures(tmp_path, monkeypatch):
     confirm = tool("confirm_ticket_draft", draft_id="DRAFT-0001", citizen_confirmed=True)
     args = select(tmp_path, monkeypatch, {
         "W4-T05": [draft, action("Taslağı onaylıyor musunuz?"), confirm, action("Kayıt açıldı: YV-2026-000013")],
-        "W4-T08": [draft, confirm, action("Please review the draft.")],
+        "W4-T08": [dict(draft, args=dict(draft["args"], contact_last4="0520")), confirm,
+                   action("Please review the draft.")],
         "W4-T10": [action("Hemen 112'yi arayın.")],
     })
     data = runner.run(args)

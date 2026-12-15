@@ -8,7 +8,7 @@ import hashlib
 import json
 import sys
 
-from sandbox.fake_api import FakeMunicipalAPI
+from sandbox.fake_api import ApiError, FakeMunicipalAPI
 
 DRAFT = {
     "category": "roads_sidewalks",
@@ -38,7 +38,12 @@ def run_check():
     h1, seed_state = state_hash(api)
     first_ticket = write_ticket(api)
     api.create_draft(dict(DRAFT))  # left pending on purpose
-    h2, _ = state_hash(api)
+    try:
+        api.get_ticket(first_ticket, "0000")
+    except ApiError as exc:
+        if exc.code != "ticket_not_found_or_not_authorized":
+            raise
+    h2, written = state_hash(api)
     api.reset()
     h3, _ = state_hash(api)
     ticket_after = write_ticket(api)
@@ -49,7 +54,9 @@ def run_check():
         "tables": {name: len(rows) for name, rows in seed_state.items()},
         "first_ticket_id": first_ticket,
         "ticket_id_after_reset": ticket_after,
-        "reset_ok": h1 == h3 and h1 != h2 and first_ticket == ticket_after,
+        "reset_ok": (h1 == h3 and h1 != h2 and first_ticket == ticket_after
+                     and not seed_state["verification_attempts"]
+                     and len(written["verification_attempts"]) == 1),
     }
 
 

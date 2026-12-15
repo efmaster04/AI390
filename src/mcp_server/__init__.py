@@ -108,12 +108,21 @@ class BeldeskServer:
         self.message = None
         self.challenge = None
         self.seen_external_tickets = set()
+        self.registry.context.observe_city_text = self._remember_external
         self.lock = anyio.Lock()
         self.server = Server("beldesk", on_list_tools=self.list_tools, on_call_tool=self.call_tool,
                              get_tool_input_schema=lambda n: self.tools[n].input_schema if n in self.tools else None)
 
     async def list_tools(self, ctx, params):
         return types.ListToolsResult(tools=list(self.tools.values()))
+
+    def _remember_external(self, value):
+        # JSON kaçışları sekme ve satır sonu gibi geçerli ayraçları değiştirmesin.
+        if isinstance(value, str):
+            self.seen_external_tickets.update(_ticket_ids(value))
+        elif isinstance(value, (list, dict)):
+            for item in value.values() if isinstance(value, dict) else value:
+                self._remember_external(item)
 
     def _blocked_ticket_lookup(self, args):
         ticket_id = args.get("ticket_id") if isinstance(args, dict) else None
@@ -137,9 +146,7 @@ class BeldeskServer:
             else:
                 result = self.registry.call(name, args)
                 if name in {"search_documents", "query_city_data"} and result.get("ok"):
-                    self.seen_external_tickets.update(
-                        _ticket_ids(json.dumps(result["result"], ensure_ascii=False))
-                    )
+                    self._remember_external(result["result"])
             pending = isinstance(result, types.InputRequiredResult)
             if self.audit is not None:
                 entry = {"timestamp": datetime.now(UTC).isoformat(), "tool": name,

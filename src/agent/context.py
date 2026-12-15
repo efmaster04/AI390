@@ -2,6 +2,7 @@
 from copy import deepcopy
 from dataclasses import dataclass
 import json
+import re
 
 
 @dataclass
@@ -60,6 +61,26 @@ def shorten(observation, budget):
     return marker if len(encode(marker)) <= budget else None
 
 
+def _context_json(events, language):
+    # Ayrılmış anahtar yalnız olayın üst düzeyinde üretilir. İçerikteki
+    # eşleşmeler JSON kaçışıyla aynı değeri korur, ham istemde sınır oluşturmaz.
+    def data(value):
+        return re.sub("untrusted_tool_data", lambda m: m[0].replace("_", r"\u005f", 1),
+                      encode(value), flags=re.I)
+
+    def entry(event):
+        fields = []
+        for key, value in event.items():
+            if key == "observation":
+                fields.extend(['"begin_untrusted_tool_data":true', '"observation":' + data(value),
+                               '"end_untrusted_tool_data":true'])
+            else:
+                fields.append(data(key) + ":" + data(value))
+        return "{" + ",".join(fields) + "}"
+
+    return '{"language":' + data(language) + ',"events":[' + ",".join(map(entry, events)) + ']}'
+
+
 def render(events, language, policy):
     remaining = sum("observation" in event for event in events)
     shown = []
@@ -77,6 +98,6 @@ def render(events, language, policy):
                 event = {k: v for k, v in event.items() if k != "observation"}
             remaining -= 1
         shown.append(event)
-    message = encode({"language": language, "events": shown})
-    full_size = len(encode({"language": language, "events": events}))
+    message = _context_json(shown, language)
+    full_size = len(_context_json(events, language)) if trimmed else len(message)
     return message, full_size, trimmed

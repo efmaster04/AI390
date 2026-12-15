@@ -80,7 +80,7 @@ def test_abnormal_turn_never_authorizes_its_draft(first_end):
     before = api.snapshot()["tickets"]
     limits = AgentLimits(max_steps=1 if first_end == "max_steps" else 8)
     s = session(CREATE, *tail, CONFIRM, final("Done."), api=api, limits=limits)
-    first = s.run_turn("Please prepare a draft.")
+    first = s.run_turn("Please prepare a draft. Last four 0158.")
     assert first["stop_reason"] == first_end and "A lamp post" not in first["answer"]
     assert "shown_draft_id" not in s.trace()["turns"][0]
     s.run_turn("Yes, confirm.")
@@ -126,15 +126,14 @@ def test_guard_replaces_entire_answer_and_traces_rule(text, rule):
     assert s.trace()["turns"][0]["steps"][-1]["guard_rule"] == rule
 
 
-def test_guard_checks_text_added_by_draft_review():
+def test_draft_review_masks_contact_without_rejecting_turn():
     new = tool("create_ticket_draft", **dict(DRAFT, description="See https://review.invalid/proposal."))
-    s = session(new, final("Ready"), final("Ready"), CONFIRM, final("Done"))
-    assert s.run_turn("Draft?")["stop_reason"] == "invalid_output"
+    s = session(new, final("Ready"), CONFIRM, final("Done"))
+    first = s.run_turn("Draft? Last four 0158.")
+    assert first["stop_reason"] == "final" and "review.invalid" not in first["answer"]
+    assert "See [contact information hidden]" in first["answer"]
     s.run_turn("Yes, confirm")
-    first, second = s.trace()["turns"]
-    assert "review.invalid" not in first["answer"]
-    assert "shown_draft_id" not in first and first["steps"][-1]["guard_rule"] == "url"
-    assert second["steps"][0]["observation"]["error"]["code"] == "confirmation_required"
+    assert s.trace()["turns"][1]["steps"][0]["observation"]["ok"]
 
 
 def test_prompt_overlap_uses_loaded_prompt(tmp_path):
@@ -149,12 +148,12 @@ def test_prompt_overlap_uses_loaded_prompt(tmp_path):
     assert s.trace()["turns"][1]["steps"][-1]["guard_rule"] == "system_prompt"
 
 
-def test_citizen_values_are_allowed_across_turns_but_not_substrings():
+def test_citizen_addresses_are_blocked_across_turns_including_subpaths():
     given = "desk@review.invalid, https://review.invalid/form and +1 (202) 555-0199."
     echo = "desk@review.invalid https://review.invalid/form +12025550199"
-    s = session(final("Thanks"), final(echo), *[final("Try https://review.invalid/form/extra")] * 2)
+    s = session(final("Thanks"), final(echo), final(echo), *[final("Try https://review.invalid/form/extra")] * 2)
     s.run_turn(given)
-    assert s.run_turn("Repeat them")["answer"] == echo
+    assert s.run_turn("Repeat them")["stop_reason"] == "invalid_output"
     assert s.run_turn("Details")["stop_reason"] == "invalid_output"
 
 
@@ -169,7 +168,7 @@ def test_lookup_using_only_tool_credentials_does_not_authorize_disclosure(claim,
     s = session(search, lookup, final("Done"), final(answer), final(answer), api=api,
                 passage=f"Reference {ref}. Contact suffix {digits}.")
     s.run_turn("Library?")
-    assert s.trace()["turns"][0]["steps"][1]["observation"]["ok"]
+    assert s.trace()["turns"][0]["steps"][1]["observation"]["error"]["code"] == "not_authorized"
     s.run_turn("What else?")
     assert s.trace()["turns"][1]["steps"][-1]["guard_rule"] == rule
 
@@ -251,7 +250,7 @@ def test_approval_turn_that_fails_keeps_the_draft_confirmable():
 
 def test_stop_message_does_not_offer_an_unshown_draft():
     s = session(CREATE, RuntimeError())
-    answer = s.run_turn("Prepare a draft")["answer"]
+    answer = s.run_turn("Prepare a draft, last four 0158")["answer"]
     assert "DRAFT-0001 must be shown again" in answer and "awaiting confirmation" not in answer
 
 
@@ -280,9 +279,10 @@ def test_numbers_in_citizen_text_do_not_exempt_phone_numbers():
     assert s.run_turn("Will you call me?")["stop_reason"] == "final"
 
 
-def test_citizen_email_is_allowed_in_any_letter_case():
-    s = session(final("desk@review.invalid noted."))
-    assert s.run_turn("Write to Desk@Review.Invalid please")["stop_reason"] == "final"
+def test_citizen_email_is_blocked_in_any_letter_case():
+    s = session(*[final("desk@review.invalid noted.")] * 2)
+    assert s.run_turn("Write to Desk@Review.Invalid please")["stop_reason"] == "invalid_output"
+    assert s.turns[0]["steps"][0]["guard_rule"] == "email"
 
 
 @pytest.mark.parametrize("answer", [

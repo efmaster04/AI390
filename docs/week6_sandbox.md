@@ -4,6 +4,8 @@ The sandbox is `sandbox/fake_api.py`: an in-process SQLite stand-in for the muni
 
 `FakeMunicipalAPI.reset()` drops every table, recreates the schema and reloads the seed, so writes (drafts, confirmed tickets, audit rows) and the ID counters go back to their initial state.
 
+Five failed last-four checks lock that ticket across sessions sharing the database for 15 minutes, in addition to the three-attempt session limit. A successful check before lockout clears the count, and reset clears the entire `verification_attempts` table, which the proof exercises with a failed lookup.
+
 Proof command:
 
     python -m sandbox.reset_check [--json-out FILE]
