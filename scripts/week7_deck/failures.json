@@ -1,0 +1,24 @@
+{
+  "_how_to_fill": "Top failures of the week, most important first (the slide shows up to 3 cards). Scores are never typed here: 'scores' names the task whose suite results the build reads from reports/week-6.md (or reports/week-7.md once it exists), and 'regrade' names the row it reads from docs/week6_answer_key_review.md. Set week7_pending to false once the Week 7 suite has been analysed.",
+  "week7_pending": true,
+  "rows": [
+    {
+      "id": "W4-T15",
+      "what": "Correct, cited answer about which materials a collection point accepts is scored as a fail.",
+      "root_cause": "Answer key rejects correct answers.",
+      "status": "Awaiting human decision",
+      "scores": "W4-T15",
+      "regrade": "W4-T15",
+      "source": "reports/week-6.md section 5 · docs/week6_answer_key_review.md"
+    },
+    {
+      "id": "W4-T18",
+      "what": "Facilities query with different filters returns the right library and closing time, but the key expects other filters.",
+      "root_cause": "Answer key rejects correct answers.",
+      "status": "Awaiting human decision",
+      "scores": "W4-T18",
+      "regrade": "W4-T18",
+      "source": "reports/week-6.md section 5 · docs/week6_answer_key_review.md"
+    }
+  ]
+}

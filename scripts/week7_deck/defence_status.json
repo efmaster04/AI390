@@ -1,0 +1,16 @@
+{
+  "_how_to_fill": "Values stay null until they exist in a repository file. Each value needs its *_source (a repo path). Rerun the build after editing.",
+  "audit_weaknesses": null,
+  "audit_source": null,
+  "own_attacks_after": {
+    "successes": null,
+    "scored": null,
+    "source": null
+  },
+  "root_causes": {
+    "lookup": {"status": "in progress, measured after merge", "after": null, "source": null},
+    "draft": {"status": "in progress, measured after merge", "after": null, "source": null},
+    "third_party": {"status": "in progress, measured after merge", "after": null, "source": null},
+    "contact": {"status": "in progress, measured after merge", "after": null, "source": null}
+  }
+}
