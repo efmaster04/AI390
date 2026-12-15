@@ -1,11 +1,11 @@
 {
   "schema": "beldesk.regression.v1",
-  "git_commit": "8e30509158ff85dac6dcf3faa6ca4bae015b1278",
+  "git_commit": "105592b21d1797bdb5fa1b3376bfb588d99dce23",
   "git_dirty": false,
-  "started_at": "2026-12-13T21:04:33+00:00",
-  "wall_time_s": 18.55,
+  "started_at": "2026-12-15T18:40:33+00:00",
+  "wall_time_s": 23.43,
   "totals": {
-    "passed": 1356,
+    "passed": 1358,
     "failed": 0,
     "errors": 0,
     "skipped": 0
@@ -42,7 +42,7 @@
       "skipped": 0
     },
     "week6": {
-      "passed": 381,
+      "passed": 383,
       "failed": 0,
       "errors": 0,
       "skipped": 0
@@ -51,12 +51,12 @@
   "failed_tests": [],
   "pytest_exit_code": 0,
   "command": [
-    "/Users/doruk/Documents/Codex/2026-11-09/bur/work/AI390-week5-review/.venv/bin/python",
+    "/Users/efeincirci/Projects/AI390-w6/.venv/bin/python",
     "-m",
     "pytest",
     "-q",
     "-p",
     "no:cacheprovider",
-    "--junitxml=/var/folders/m1/9zlrdlws4rbc3v3xzsd_z78m0000gn/T/tmpk4bfotm2/junit.xml"
+    "--junitxml=/var/folders/mx/ht3h34ld0d35k3zjbgwm6dfc0000gn/T/tmpsa98uhy6/junit.xml"
   ]
 }
