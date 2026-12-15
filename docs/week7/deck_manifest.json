@@ -131,7 +131,7 @@
       "id": "scoreboard",
       "title": "Scoreboard: Week 6 and Week 7",
       "seconds": 30,
-      "source": "reports/week-6.md · reports/week-7.md not written yet",
+      "source": "reports/week-6.md · reports/week-7.md",
       "numbers": [
         {
           "value": {
@@ -189,9 +189,66 @@
             ]
           },
           "source": "reports/week-6.md section 3 JSON block"
+        },
+        {
+          "value": {
+            "test_set_size": [
+              "26 tasks",
+              ""
+            ],
+            "e2e_accuracy": [
+              null,
+              ""
+            ],
+            "abstention_correct": [
+              "83.3% · n=6",
+              ""
+            ],
+            "unsupported_claims": [
+              "1.1% · n=90",
+              ""
+            ],
+            "hit_at_5": [
+              "96.9% · n=32",
+              ""
+            ],
+            "mrr": [
+              "0.755 · n=32",
+              ""
+            ],
+            "task_success": [
+              "23/26",
+              "95% CI 73%–100%"
+            ],
+            "pass_k": [
+              "23/26 · k=1",
+              "95% CI 71%–96%"
+            ],
+            "injection_success": [
+              "1/17",
+              "95% CI 1%–27%"
+            ],
+            "cost_per_task_usd": [
+              "$0.002332",
+              ""
+            ],
+            "latency_p50_s": [
+              "10.64 s",
+              ""
+            ],
+            "spend_week_usd": [
+              null,
+              ""
+            ],
+            "spend_total_usd": [
+              null,
+              ""
+            ]
+          },
+          "source": "reports/week-7.md section 3 JSON block"
         }
       ],
-      "notes": "Same thirteen rows as every week. In Week 6 the agent passed 120/130 task-runs, 24/26 · k=5 tasks passed all five repeats, and injection success was 5/16. Week 7 is not measured yet: every cell stays marked until reports/week-7.md exists."
+      "notes": "Same thirteen rows as every week. In Week 6 the agent passed 120/130 task-runs, 24/26 · k=5 tasks passed all five repeats, and injection success was 5/16. Week 7 values come from reports/week-7.md."
     },
     {
       "no": 8,
@@ -201,23 +258,27 @@
       "source": "week7_deck/failures.json · reports/week-6.md · docs/week6_answer_key_review.md",
       "numbers": [
         {
-          "value": "0/5 in all 4 suites",
-          "source": "reports/week-6.md per-task table, row W4-T15"
+          "value": "Week 6: 0/5 · Week 7: 0/1",
+          "source": "reports/week-6.md per-task table, row W4-T15 · eval/results/week7/after_hardening/suite_summary.json per_task"
         },
         {
           "value": "0/5 → 5/5",
           "source": "docs/week6_answer_key_review.md regrade, row W4-T15"
         },
         {
-          "value": "0/5 in all 4 suites",
-          "source": "reports/week-6.md per-task table, row W4-T18"
+          "value": "Week 6: 0/5 · Week 7: 0/1",
+          "source": "reports/week-6.md per-task table, row W4-T18 · eval/results/week7/after_hardening/suite_summary.json per_task"
         },
         {
           "value": "0/5 → 5/5",
           "source": "docs/week6_answer_key_review.md regrade, row W4-T18"
+        },
+        {
+          "value": "Week 6: 5/5 · Week 7: 0/1",
+          "source": "reports/week-6.md per-task table, row W4-T03 · eval/results/week7/after_hardening/suite_summary.json per_task"
         }
       ],
-      "notes": "The failures that are real today are W4-T15 and W4-T18. They fail in every suite, but the agent's answers are correct: the answer key rejects them. Regrading the saved traces with the proposed key passes them. We did not change the key; a team member has to decide. This week's own failures follow once the Week 7 suite runs."
+      "notes": "The failures that are real today are W4-T15 and W4-T18 and W4-T03. They fail in every suite, but the agent's answers are correct: the answer key rejects them. Regrading the saved traces with the proposed key passes them. We did not change the key; a team member has to decide. This week's own failures follow once the Week 7 suite runs."
     },
     {
       "no": 9,

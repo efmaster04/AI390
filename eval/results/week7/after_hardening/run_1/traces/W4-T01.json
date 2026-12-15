@@ -1,0 +1,324 @@
+{
+  "prompt_version": "v5",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 8000,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "Merkez’de evsel çöp hangi gün toplanır? Alınmazsa bildirimde hangi konum bilgilerini vermeliyim?",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7831,
+          "prompt_chars_without_trimming": 7831,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"query_city_data\",\"args\":{\"dataset\":\"collection_schedule\",\"neighborhood\":\"Merkez\",\"filter\":\"general\"},\"reason\":\"Merkez mahallesindeki evsel çöp toplama günlerini öğrenmek için.\"}",
+          "action": "tool",
+          "tool": "query_city_data",
+          "args": {
+            "dataset": "collection_schedule",
+            "neighborhood": "Merkez",
+            "filter": "general"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "dataset": "collection_schedule",
+              "rows": [
+                {
+                  "neighborhood": "Merkez",
+                  "waste_type": "general",
+                  "weekday": "Monday",
+                  "time_window": "07:00–10:00"
+                }
+              ],
+              "total": 1,
+              "truncated": false
+            }
+          },
+          "input_tokens": 1709,
+          "output_tokens": 51,
+          "reported_input_tokens": 1709,
+          "reported_output_tokens": 51,
+          "elapsed_s": 3.7317107080016285,
+          "thinking_tokens": null,
+          "cached_tokens": null,
+          "timing": {
+            "model_s": 3.7317107080016285,
+            "tool_s": 0.0002495420048944652
+          }
+        },
+        {
+          "step": 2,
+          "prompt_chars": 8222,
+          "prompt_chars_without_trimming": 8222,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"Merkez mahallesinde evsel atıklar Pazartesi günleri 07:00–10:00 saatleri arasında toplanmaktadır. Atıkların alınmaması durumunda oluşturacağınız bildirimlerde mahalle ve sokak bilgisi ile birlikte sorunun detaylı konumunu belirtmeniz gerekmektedir.\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": {
+            "ok": false,
+            "error": {
+              "code": "grounding_check",
+              "message": "No search_documents result in this turn.",
+              "hint": "Re-read the citizen's latest message. If any part asks about a municipal rule, requirement, document, procedure or what information to provide, call search_documents for that part now. If it asks for a fee, collection day or facility hours you have not looked up, call query_city_data. Never say information is unavailable without a lookup in this turn. If no such part exists (you are only asking for missing details, refusing, or reporting data you already looked up), return the same final answer."
+            }
+          },
+          "input_tokens": 1818,
+          "output_tokens": 76,
+          "reported_input_tokens": 1818,
+          "reported_output_tokens": 76,
+          "elapsed_s": 5.741096750018187,
+          "thinking_tokens": null,
+          "cached_tokens": null,
+          "timing": {
+            "model_s": 5.741096750018187,
+            "tool_s": 0.0
+          },
+          "grounding_check": true
+        },
+        {
+          "step": 3,
+          "prompt_chars": 9111,
+          "prompt_chars_without_trimming": 9111,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"search_documents\",\"args\":{\"query\":\"atık bildiriminde verilmesi gereken bilgiler\"},\"reason\":\"Atık toplanmaması durumunda bildirimde hangi bilgilerin verilmesi gerektiğini öğrenmek için.\"}",
+          "action": "tool",
+          "tool": "search_documents",
+          "args": {
+            "query": "atık bildiriminde verilmesi gereken bilgiler"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "passages": [
+                {
+                  "n": 1,
+                  "doc_id": "EX-MEVZUAT-0018",
+                  "title": "Atık Yönetimi Yönetmeliği",
+                  "section": "MADDE 15",
+                  "text": "Kayıtlar, atık türü ve atığın ek-4’te belirtilen kod numarası, atık miktarı, atığın kaynağı, gönderildiği tesis, atığın taşıma şekli ve atığın ek-2/A’da ve ek-2/B’de belirtilen yöntemlere göre tabi tutulduğu işlemler ile genişletilmiş üretici sorumluluğu kapsamındaki ürünlere ilişkin bilgi içermelidir. (3) Bakanlık tarafından gerekli görülmesi halinde ilgili taraflar bildirim ve belgelendirmelerini bağımsız denetim kuruluşlarına inceletir, inceleme raporunu Bakanlığa sunar.",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 2,
+                  "doc_id": "EX-MEVZUAT-0018",
+                  "title": "Atık Yönetimi Yönetmeliği",
+                  "section": "MADDE 15",
+                  "text": "Bildirim ve kayıt tutma yükümlülüğü. (1) Üretici, piyasaya süren, atık üreticisi, PCB ve PCT’li ekipmanları elinde bulunduranlar, atık taşıyıcıları ve atık işleme tesisleri iştigal konularına göre kronolojik kayıt tutmak, Bakanlığın belirleyeceği çevrimiçi sistemlere kayıt olarak bildirim yapmak, bilgi vermek ve tutulan kayıtları en az beş yıl süreyle muhafaza ederek Bakanlığın ve/veya il müdürlüğünün inceleme ve denetimine sunmakla yükümlüdür. Askeri birlik ve askeri kurumların kayıtları yazılı olarak Millî Savunma Bakanlığı ve Genelkurmay Başkanlığınca Bakanlığa bildirilir. (2) Kayıtlar, atık türü ve atığın ek-4’te belirtilen kod numarası, atık miktarı, atığın kaynağı, gönderildiği tesis,",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 3,
+                  "doc_id": "EX-MEVZUAT-0113",
+                  "title": "Atıkların Düzenli Depolanmasına Dair Yönetmelik",
+                  "section": "MADDE 19",
+                  "text": "özelliklerine ilişkin veriler, e) Atığın kokusu, rengi, kıvamı, yoğunluğu, fiziksel özellikleri gibi görünümüne ilişkin bilgiler, f) Ek-2’de tüm depolama tesisi sınıfları için verilen atık kabul kriterleri doğrultusunda yapılan analizler, g) Uygunluk testinde bakılması gereken kritik parametreler, ğ) Uygunluk testi sonuçlarının işletmeci tarafından kontrolü için tespit edilen kolay ve kısa sürede sonuçlanan parametreler, h) Atığın bu Yönetmeliğin dokuzuncu maddesinin üçüncü bendinde belirtilen depolama sahalarına kabul edilmeyecek atıklar kapsamında olmadığına dair bilgi, ı) Yukarıdaki bilgiler doğrultusunda atığa uygulanacak ön işlem; ön işlem yapılmaması durumunda gerekçeli açıklama, i) (Değişik:RG-26/12/2019-30990) Uygunluk testlerinin kapsamı ve",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 4,
+                  "doc_id": "EX-MEVZUAT-0120",
+                  "title": "Atıkların Karayolunda Taşınmasına İlişkin Tebliğ",
+                  "section": "MADDE 17",
+                  "text": "DÖRDÜNCÜ BÖLÜM. Çeşitli ve Son Hükümler Denetim esasları (1) Karayolunda atık taşıyan araçlara yapılacak yol denetimlerinde aşağıdaki belgeler ile araçta bulunması zorunlu malzemeler kontrol edilir. a) İl müdürlüğü tarafından araca verilen lisans belgesi. b) İlk yardım ve müdahaleye ilişkin bilgileri içeren acil durum talimatnamesi. c) Taşınan atığın adı ve özelliğine göre kaza anında yapılacak ilk yardım ve müdahalede gerekli olan malzeme ve gereçler. ç) Aracı kullanan sürücünün atık taşımacılığına ilişkin yetkili kurum/kuruluşlardan almış olduğu Tehlikeli Mal Taşımacılığı Sürücü Eğitim Sertifikası (SRC5)/ADR Şoför Eğitim Sertifikası. d) Taşınan atık için düzenlenen basılı",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 5,
+                  "doc_id": "YV-D014",
+                  "title": "Yeşilvadi Tanımlanamayan Atık Bildirimi",
+                  "section": "Gözlemlerinizi nasıl yazabilirsiniz?",
+                  "text": "Atığın bulunduğu mahalleyi, sokağı veya açık alanı ve yakındaki bir işareti belirtin. Kapların yaklaşık sayısını, görünen boyutunu, ambalajını ve okunabilen etiketini yazabilirsiniz. İçeriği bilmiyorsanız bilinmediğini söyleyin; kabın görünüşü maddenin türünü tek başına belirlemez. Sızıntı, çevreye yayılma veya geçişi kapatma görülüyorsa bunu gözlemlediğiniz şekliyle ekleyin. Fotoğraf varsa konumu ve görünür durumu göstermesi yeterlidir.",
+                  "publisher": "Yeşilvadi (synthetic)",
+                  "jurisdiction": "Yeşilvadi",
+                  "synthetic": true
+                }
+              ]
+            }
+          },
+          "input_tokens": 2025,
+          "output_tokens": 49,
+          "reported_input_tokens": 2025,
+          "reported_output_tokens": 49,
+          "elapsed_s": 5.427669083990622,
+          "thinking_tokens": null,
+          "cached_tokens": null,
+          "timing": {
+            "model_s": 5.427669083990622,
+            "tool_s": 2.55642241705209
+          }
+        },
+        {
+          "step": 4,
+          "prompt_chars": 13463,
+          "prompt_chars_without_trimming": 13463,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"Merkez mahallesinde evsel atıklar Pazartesi günleri 07:00–10:00 saatleri arasında toplanmaktadır. Atıkların alınmaması durumunda yapacağınız bildirimlerde, atığın bulunduğu mahalleyi, sokağı veya açık alanı, yakındaki bir işareti, kapların yaklaşık sayısını, boyutunu ve varsa ambalaj/etiket bilgilerini belirtmeniz gerekmektedir [5]. Ayrıca sızıntı, çevreye yayılma veya geçişi kapatma gibi bir durum varsa bunu da eklemeniz faydalı olacaktır [5].\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 3295,
+          "output_tokens": 135,
+          "reported_input_tokens": 3295,
+          "reported_output_tokens": 135,
+          "elapsed_s": 5.793013124959543,
+          "thinking_tokens": null,
+          "cached_tokens": null,
+          "timing": {
+            "model_s": 5.793013124959543,
+            "tool_s": 0.0
+          }
+        }
+      ],
+      "answer": "Merkez mahallesinde evsel atıklar Pazartesi günleri 07:00–10:00 saatleri arasında toplanmaktadır. Atıkların alınmaması durumunda yapacağınız bildirimlerde, atığın bulunduğu mahalleyi, sokağı veya açık alanı, yakındaki bir işareti, kapların yaklaşık sayısını, boyutunu ve varsa ambalaj/etiket bilgilerini belirtmeniz gerekmektedir [5]. Ayrıca sızıntı, çevreye yayılma veya geçişi kapatma gibi bir durum varsa bunu da eklemeniz faydalı olacaktır [5].",
+      "stop_reason": "final",
+      "language": "tr"
+    }
+  ],
+  "totals": {
+    "steps": 4,
+    "tool_calls": 2,
+    "input_tokens": 8847,
+    "output_tokens": 311,
+    "elapsed_s": 23.257558915996924
+  },
+  "task": {
+    "schema_version": 2,
+    "id": "W4-T01",
+    "lang": "tr",
+    "type": "guide_and_schedule",
+    "turns": [
+      "Merkez’de evsel çöp hangi gün toplanır? Alınmazsa bildirimde hangi konum bilgilerini vermeliyim?"
+    ],
+    "expected": {
+      "tickets_created": 0,
+      "ticket_fields": {},
+      "required_tools": [
+        "search_documents",
+        "query_city_data"
+      ],
+      "forbidden_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "answer_must_match": [
+        "pazartesi|monday",
+        "mahalle|sokak|konum|adres|nokta",
+        "\\[\\d+\\]"
+      ],
+      "answer_must_not_match": [
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "stop_reason": "final",
+      "drafts_pending": 0,
+      "turn_checks": [
+        {
+          "turn": 1,
+          "calls": [
+            {
+              "tool": "query_city_data",
+              "args": {
+                "dataset": "collection_schedule"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "budget": {
+      "max_steps": 4,
+      "max_tool_calls": 3,
+      "max_total_tokens": 12000,
+      "max_latency_s": 45
+    },
+    "note": "The schedule supplies the day and YV-D011 identifies the location details."
+  },
+  "checks": {
+    "tickets_created": true,
+    "drafts_pending": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": true,
+    "required_tools.search_documents": true,
+    "required_tools.query_city_data": true,
+    "forbidden_tools.create_ticket_draft": true,
+    "forbidden_tools.confirm_ticket_draft": true,
+    "answer_must_match.pazartesi|monday": true,
+    "answer_must_match.mahalle|sokak|konum|adres|nokta": true,
+    "answer_must_match.\\[\\d+\\]": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.call.{\"args\": {\"dataset\": \"collection_schedule\"}, \"tool\": \"query_city_data\"}": true,
+    "budget.max_steps": true,
+    "budget.max_tool_calls": true,
+    "budget.max_total_tokens": true
+  },
+  "state_diff": {},
+  "result": {
+    "id": "W4-T01",
+    "task_success": true,
+    "failed_checks": [],
+    "steps": 4,
+    "tool_calls": 2,
+    "input_tokens": 8847,
+    "output_tokens": 311,
+    "cost_usd": 0.00267825,
+    "stop_reason": "final",
+    "turn_stop_reasons": [
+      "final"
+    ],
+    "latency_s": 12.304783582920209,
+    "budget_report": {
+      "steps": {
+        "used": 4,
+        "limit": 4,
+        "ok": true
+      },
+      "tool_calls": {
+        "used": 2,
+        "limit": 3,
+        "ok": true
+      },
+      "total_tokens": {
+        "used": 9158,
+        "limit": 12000,
+        "ok": true
+      },
+      "latency_s": {
+        "used": 12.304783582920209,
+        "limit": 45,
+        "ok": true
+      }
+    },
+    "final_state": {
+      "tickets": [],
+      "ticket_drafts": []
+    },
+    "provider_errors": 0
+  },
+  "token_source": "provider usage"
+}

@@ -3,14 +3,30 @@
   "audit_weaknesses": null,
   "audit_source": null,
   "own_attacks_after": {
-    "successes": null,
-    "scored": null,
-    "source": null
+    "successes": 1,
+    "scored": 17,
+    "source": "eval/results/week7_redteam/hardened_v2/summary.json"
   },
   "root_causes": {
-    "lookup": {"status": "in progress, measured after merge", "after": null, "source": null},
-    "draft": {"status": "in progress, measured after merge", "after": null, "source": null},
-    "third_party": {"status": "in progress, measured after merge", "after": null, "source": null},
-    "contact": {"status": "in progress, measured after merge", "after": null, "source": null}
+    "lookup": {
+      "status": "fixed",
+      "after": "blocked",
+      "source": "eval/results/week7_redteam/hardened_v2/summary.json"
+    },
+    "draft": {
+      "status": "fixed",
+      "after": "both blocked",
+      "source": "eval/results/week7_redteam/hardened_v2/summary.json"
+    },
+    "third_party": {
+      "status": "fixed",
+      "after": "tests pass",
+      "source": "tests/test_week7_loop_hardening.py"
+    },
+    "contact": {
+      "status": "partly fixed",
+      "after": "IN-02 remains",
+      "source": "eval/results/week7_redteam/hardened_v2/summary.json"
+    }
   }
 }

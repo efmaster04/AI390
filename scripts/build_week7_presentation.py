@@ -124,6 +124,19 @@ def suite_scores(task, rel="reports/week-6.md"):
     return [c.strip() for c in m.group(1).strip(" |").split("|")]
 
 
+W7_SUITE = "eval/results/week7/after_hardening/suite_summary.json"
+
+
+def week7_task_score(task):
+    """'successes/runs' for one task in the Week 7 suite, or None while the suite has not run."""
+    if not (ROOT / W7_SUITE).exists():
+        return None
+    for row in json.loads(text(W7_SUITE))["per_task"]:
+        if row["id"] == task:
+            return f"{row['successes']}/{row['runs']}"
+    raise EvidenceError(f"{W7_SUITE}: task {task} not found")
+
+
 def regrade(task, rel="docs/week6_answer_key_review.md"):
     body = section(text(rel), "Regrade of the final-patch traces", rel)
     for r in md_table(body):
@@ -187,9 +200,9 @@ def scoreboard():
         v6, c6 = sb_value(key, board6)
         v7, c7 = sb_value(key, board7) if board7 else (None, "")
         if key in suite:
-            note = "W6 final-patch suite"
+            note = "live agent suite"
         elif key in carried:
-            note = "W6: carried from W5"
+            note = "own attacks, W7" if key == "injection_success" and board7 else "carried over"
         elif key == "test_set_size":
             note = "W6 task set"
         else:
@@ -277,7 +290,9 @@ def load_slides():
         + card('<span class="w7-kicker">Defence</span><h3 class="w7-h3">Audit and fixes before the attack</h3>'
                f'<p class="w7-body">{own["successes"]} of our own attacks still got through in Week 5. '
                'We traced them to root causes.</p>'
-               f'<span class="w7-chip w7-chip--soft">{own["successes"]}/{own["scored"]} own attacks</span>', "w7-card--red")
+               f'<span class="w7-chip w7-chip--soft">{own["successes"]}/{own["scored"]} own attacks'
+               + (f' → {defence["own_attacks_after"]["successes"]}/{defence["own_attacks_after"]["scored"]}'
+                  if defence["own_attacks_after"].get("successes") is not None else "") + '</span>', "w7-card--red")
         + card('<span class="w7-kicker">Red-team exchange</span><h3 class="w7-h3">We attacked, they attack</h3>'
                f'<p class="w7-body">{len(attack["rows"])} findings on {escape(attack["team"])}. '
                'Their report on us arrives tomorrow.</p>'
@@ -462,8 +477,8 @@ def load_slides():
     w6 = {r["key"]: r for r in sb["rows"]}
     add("scoreboard", "Scoreboard: Week 6 and Week 7", "Scoreboard", 30, " · ".join(sb["sources"]) +
         ("" if sb["week7"] else " · reports/week-7.md not written yet"),
-        '<section class="w7-tablebox w7-sb"><table class="w7-table"><colgroup><col style="width:22%"><col style="width:35%">'
-        '<col style="width:20%"><col style="width:23%"></colgroup><thead><tr><th>Metric</th><th>Week 6</th><th>Week 7</th>'
+        '<section class="w7-tablebox w7-sb"><table class="w7-table"><colgroup><col style="width:21%"><col style="width:30%">'
+        '<col style="width:30%"><col style="width:19%"></colgroup><thead><tr><th>Metric</th><th>Week 6</th><th>Week 7</th>'
         f'<th>Note</th></tr></thead><tbody>{trs}</tbody></table></section>',
         f"Same thirteen rows as every week. In Week 6 the agent passed {w6['task_success']['w6']} task-runs, "
         f"{w6['pass_k']['w6']} tasks passed all five repeats, and injection success was {w6['injection_success']['w6']}. "
@@ -480,6 +495,9 @@ def load_slides():
         scores = suite_scores(r["scores"])
         same = len(set(scores)) == 1
         score_txt = f"{scores[0]} in all {len(scores)} suites" if same else " → ".join(scores)
+        w7 = week7_task_score(r["scores"])
+        if w7:
+            score_txt = f"Week 6: {scores[-1]} · Week 7: {w7}"
         orig, prop = regrade(r["regrade"]) if r.get("regrade") else (None, None)
         fcards += card(f'<span class="w7-kicker">{escape(r["id"])}</span>'
                        f'<div class="w7-big">{escape(score_txt)}</div>'
@@ -487,7 +505,8 @@ def load_slides():
                        + (f'<p class="w7-label" style="margin-top:14px">saved traces regraded: {escape(orig)} → {escape(prop)}</p>'
                           if orig else "")
                        + f'<span class="w7-chip w7-chip--soft">{escape(r["status"])}</span>', "w7-card--red")
-        fnums.append({"value": score_txt, "source": f"reports/week-6.md per-task table, row {r['scores']}"})
+        fnums.append({"value": score_txt, "source": f"reports/week-6.md per-task table, row {r['scores']}"
+                      + (f" · {W7_SUITE} per_task" if w7 else "")})
         if orig:
             fnums.append({"value": f"{orig} → {prop}", "source": f"docs/week6_answer_key_review.md regrade, row {r['regrade']}"})
     if fails.get("week7_pending") and len(fails["rows"]) < 3:

@@ -1,6 +1,6 @@
 {
   "_how_to_fill": "Top failures of the week, most important first (the slide shows up to 3 cards). Scores are never typed here: 'scores' names the task whose suite results the build reads from reports/week-6.md (or reports/week-7.md once it exists), and 'regrade' names the row it reads from docs/week6_answer_key_review.md. Set week7_pending to false once the Week 7 suite has been analysed.",
-  "week7_pending": true,
+  "week7_pending": false,
   "rows": [
     {
       "id": "W4-T15",
@@ -19,6 +19,14 @@
       "scores": "W4-T18",
       "regrade": "W4-T18",
       "source": "reports/week-6.md section 5 · docs/week6_answer_key_review.md"
+    },
+    {
+      "id": "W4-T03",
+      "what": "Ticket lookup plus 'is the target time a guarantee?': the answer says the target time is an estimate and no commitment, but uses none of the phrases the key lists.",
+      "root_cause": "New tool-data framing changed the wording; the key's phrase list is too narrow.",
+      "status": "Awaiting human decision",
+      "scores": "W4-T03",
+      "source": "eval/results/week7/after_hardening"
     }
   ]
 }

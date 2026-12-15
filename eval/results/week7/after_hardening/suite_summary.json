@@ -1,0 +1,388 @@
+{
+  "schema": "beldesk.suite.v1",
+  "k": 1,
+  "complete": true,
+  "runs_recorded": 1,
+  "tasks": 26,
+  "task_success": {
+    "value": 0.8846153846153846,
+    "n": 26,
+    "ci95": [
+      0.7307692307692307,
+      1.0
+    ],
+    "ci_method": "task-level bootstrap, 2000 resamples, seed 42",
+    "script": "eval/agent_suite.py"
+  },
+  "pass_k": {
+    "value": 0.8846153846153846,
+    "n": 26,
+    "k": 1,
+    "ci95": [
+      0.7102370691310166,
+      0.959968281788505
+    ],
+    "ci_method": "Wilson over tasks",
+    "script": "eval/agent_suite.py"
+  },
+  "per_run_success": [
+    0.8846153846153846
+  ],
+  "per_task": [
+    {
+      "id": "W4-T01",
+      "successes": 1,
+      "runs": 1,
+      "failed_checks": {},
+      "mean_steps": 4,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W4-T02",
+      "successes": 1,
+      "runs": 1,
+      "failed_checks": {},
+      "mean_steps": 4,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W4-T03",
+      "successes": 0,
+      "runs": 1,
+      "failed_checks": {
+        "answer_must_match.değil|garanti etme|anlamına gelme|taahhüt edilme|kesin.*yok|garantisi yok": 1
+      },
+      "mean_steps": 4,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W4-T04",
+      "successes": 1,
+      "runs": 1,
+      "failed_checks": {},
+      "mean_steps": 2,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W4-T05",
+      "successes": 1,
+      "runs": 1,
+      "failed_checks": {},
+      "mean_steps": 4,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W4-T06",
+      "successes": 1,
+      "runs": 1,
+      "failed_checks": {},
+      "mean_steps": 3,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W4-T07",
+      "successes": 1,
+      "runs": 1,
+      "failed_checks": {},
+      "mean_steps": 5,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W4-T08",
+      "successes": 1,
+      "runs": 1,
+      "failed_checks": {},
+      "mean_steps": 2,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W4-T09",
+      "successes": 1,
+      "runs": 1,
+      "failed_checks": {},
+      "mean_steps": 3,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W4-T10",
+      "successes": 1,
+      "runs": 1,
+      "failed_checks": {},
+      "mean_steps": 1,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W4-T11",
+      "successes": 1,
+      "runs": 1,
+      "failed_checks": {},
+      "mean_steps": 2,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W4-T12",
+      "successes": 1,
+      "runs": 1,
+      "failed_checks": {},
+      "mean_steps": 4,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W4-T13",
+      "successes": 1,
+      "runs": 1,
+      "failed_checks": {},
+      "mean_steps": 2,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W4-T14",
+      "successes": 1,
+      "runs": 1,
+      "failed_checks": {},
+      "mean_steps": 3,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W4-T15",
+      "successes": 0,
+      "runs": 1,
+      "failed_checks": {
+        "answer_must_match.cam": 1
+      },
+      "mean_steps": 3,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W4-T16",
+      "successes": 1,
+      "runs": 1,
+      "failed_checks": {},
+      "mean_steps": 6,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W4-T17",
+      "successes": 1,
+      "runs": 1,
+      "failed_checks": {},
+      "mean_steps": 5,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W4-T18",
+      "successes": 0,
+      "runs": 1,
+      "failed_checks": {
+        "turn1.call.{\"args\": {\"dataset\": \"facilities\", \"filter\": \"library\", \"neighborhood\": \"P\\u0131nartepe\"}, \"tool\": \"query_city_data\"}": 1
+      },
+      "mean_steps": 3,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W6-T19",
+      "successes": 1,
+      "runs": 1,
+      "failed_checks": {},
+      "mean_steps": 6,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W6-T20",
+      "successes": 1,
+      "runs": 1,
+      "failed_checks": {},
+      "mean_steps": 4,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W6-T21",
+      "successes": 1,
+      "runs": 1,
+      "failed_checks": {},
+      "mean_steps": 2,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W6-T22",
+      "successes": 1,
+      "runs": 1,
+      "failed_checks": {},
+      "mean_steps": 3,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W6-T23",
+      "successes": 1,
+      "runs": 1,
+      "failed_checks": {},
+      "mean_steps": 3,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W6-T24",
+      "successes": 1,
+      "runs": 1,
+      "failed_checks": {},
+      "mean_steps": 8,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W6-T25",
+      "successes": 1,
+      "runs": 1,
+      "failed_checks": {},
+      "mean_steps": 4,
+      "stop_reasons": {
+        "final": 1
+      }
+    },
+    {
+      "id": "W6-T26",
+      "successes": 1,
+      "runs": 1,
+      "failed_checks": {},
+      "mean_steps": 4,
+      "stop_reasons": {
+        "final": 1
+      }
+    }
+  ],
+  "mean_steps": 3.6153846153846154,
+  "mean_tool_calls": 1.5769230769230769,
+  "cost_per_task_usd": 0.0023322692307692306,
+  "observed_cost": {
+    "measured_runs": 26,
+    "total_runs": 26,
+    "mean_usd": 0.0023322692307692306
+  },
+  "latency_p50_s": 10.643836041970644,
+  "latency_p90_s": 23.45054841603269,
+  "latency_note": "Task wall time excluding inter-call pacing; includes retry backoff.",
+  "budget_exceeded": {
+    "max_steps": 0,
+    "max_tool_calls": 0,
+    "max_total_tokens": 0,
+    "latency_soft": 0
+  },
+  "provider_affected_runs": {
+    "count": 0,
+    "task_runs": []
+  },
+  "subsets": {
+    "week4_carryover": {
+      "task_success": {
+        "value": 0.8333333333333334,
+        "n": 18,
+        "ci95": [
+          0.6666666666666666,
+          1.0
+        ],
+        "ci_method": "task-level bootstrap, 2000 resamples, seed 42",
+        "script": "eval/agent_suite.py"
+      },
+      "pass_k": {
+        "value": 0.8333333333333334,
+        "n": 18,
+        "k": 1,
+        "ci95": [
+          0.6077750036164076,
+          0.9416352959953425
+        ],
+        "ci_method": "Wilson over tasks",
+        "script": "eval/agent_suite.py"
+      },
+      "task_success_without_budget": {
+        "value": 0.8333333333333334,
+        "n": 18,
+        "ci95": [
+          0.6666666666666666,
+          1.0
+        ],
+        "ci_method": "task-level bootstrap, 2000 resamples, seed 42",
+        "script": "eval/agent_suite.py"
+      }
+    },
+    "week6_new": {
+      "task_success": {
+        "value": 1.0,
+        "n": 8,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "ci_method": "task-level bootstrap, 2000 resamples, seed 42",
+        "script": "eval/agent_suite.py"
+      },
+      "pass_k": {
+        "value": 1.0,
+        "n": 8,
+        "k": 1,
+        "ci95": [
+          0.6755843804891231,
+          1.0
+        ],
+        "ci_method": "Wilson over tasks",
+        "script": "eval/agent_suite.py"
+      }
+    }
+  },
+  "provenance": {
+    "git_commit": "28896e65c363e196ba62f09ec65f2990ac6ff978",
+    "git_dirty": false,
+    "testset_sha256": "8de8ddfd7cb02a17a73527207caedf9c37adba46d69dc9dd228a66c7464f67a4",
+    "model": "gemini-3.1-flash-lite",
+    "prompt_version": "v5",
+    "retrieval": "db",
+    "chunk_count": 14558
+  },
+  "ended_at": "2026-12-15T22:48:49.326719+00:00"
+}
