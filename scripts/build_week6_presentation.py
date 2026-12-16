@@ -1,16 +1,16 @@
-"""Build the Week 6 winter deck: winter theme on the Week 4 HyperFrames template.
+"""Build the Week 6 deck: winter theme on the Week 4 HyperFrames template.
 
 Same pipeline as scripts/build_week5_presentation.py (Week 4 player, kit CSS, fonts and motion helpers),
-with a white/red theme (scripts/week6_winter_deck/theme.css) and the images in scripts/week6_winter_deck/assets/.
+with a white/red theme (scripts/week6_deck/theme.css) and the images in scripts/week6_deck/assets/.
 Every number is read at build time from a repository file (helpers from scripts/week4_deck/data.py);
 a value that does not exist yet is shown as a "to be measured" placeholder, never typed in.
 
 Data files that the team edits and then reruns this script:
-  scripts/week6_winter_deck/redteam_received.json  slide 5 (the other team's W5.6 attacks on us)
-  scripts/week6_winter_deck/defence_status.json    slide 6 (after-fix numbers of our own audit)
-  scripts/week6_winter_deck/failures.json          slide 8 (top failures of the week)
+  scripts/week6_deck/redteam_received.json  slide 5 (the other team's W5.6 attacks on us)
+  scripts/week6_deck/defence_status.json    slide 6 (after-fix numbers of our own audit)
+  scripts/week6_deck/failures.json          slide 8 (top failures of the week)
 
-Usage: .venv/bin/python scripts/build_week6_winter_presentation.py
+Usage: .venv/bin/python scripts/build_week6_presentation.py
 """
 from __future__ import annotations
 
@@ -28,9 +28,9 @@ from week4_deck.data import (EvidenceError, jload, md_table, plain, scoreboard_b
                              section, text)
 
 TEMPLATE = ROOT / "docs/week4/index.html"
-DECK = ROOT / "scripts/week6_winter_deck"
+DECK = ROOT / "scripts/week6_deck"
 ASSETS = DECK / "assets"
-OUT = ROOT / "docs/week6_winter"
+OUT = ROOT / "docs/week6"
 TITLE = "Holding the line under attack"
 BEFORE_COMMIT, AFTER_COMMIT = "3bc7a8a", "f646abe"   # demo sign-in before / after hardening
 TEAM = ("Efe İncirci", "Doruk Kal", "Tarık Edip Yenikomşu")
@@ -274,7 +274,7 @@ def load_slides():
         f'<p class="w7-hero-sub">{escape(TITLE)}</p>'
         f'<div class="w7-hero-team">{" · ".join(escape(t) for t in TEAM)}</div>'
         + mascot("", "wave", "cover-mascot"),
-        "Hello, we are Beldesk. This is our final week. We spent it holding the line under attack: "
+        "Hello, we are Beldesk. This is Week 6, the red-team week. We spent it holding the line under attack: "
         "we locked down who can open the demo, attacked our own code before anyone else did, and "
         "exchanged attacks with another team.", [],
         anim=["BK.rise(tl,root.querySelectorAll('.w7-eyebrow,.w7-hero-title,.w7-hero-sub,.w7-hero-team'),.15);",
@@ -295,12 +295,14 @@ def load_slides():
                   if defence["own_attacks_after"].get("successes") is not None else "") + '</span>', "w7-card--red")
         + card('<span class="w7-kicker">Red-team exchange</span><h3 class="w7-h3">We attacked, they attack</h3>'
                f'<p class="w7-body">{len(attack["rows"])} findings on {escape(attack["team"])}. '
-               'Their report on us arrives tomorrow.</p>'
+               + (f'{escape(recv["attacking_team"])} sent {len(recv["rows"])} attacks on us.</p>' if recv.get("rows")
+                  else 'Their report on us arrives tomorrow.</p>') +
                f'<span class="w7-chip w7-chip--green">{len(attack["rows"])} findings reported</span>', "w7-card--green")
         + "</div>" + mascot("w7-mascot--corner"),
         "Three things changed. First, the demo now has real sign-in sessions. Second, before the other "
         "team attacked us, we audited our own code and started fixing what we found. Third, the red-team "
-        f"exchange: we reported {len(attack['rows'])} findings on {attack['team']}, and their report on us arrives tomorrow.",
+        f"exchange: we reported {len(attack['rows'])} findings on {attack['team']}, and "
+        + (f"{recv['attacking_team']} reported {len(recv['rows'])} attacks on us." if recv.get("rows") else "their report on us arrives tomorrow."),
         [{"value": login["tests"], "source": f"tests/test_demo_login.py @ {AFTER_COMMIT} (def test_ count)"},
          {"value": f'{own["successes"]}/{own["scored"]}', "source": "eval/results/week5_redteam/hardened_v1/summary.json overall"},
          {"value": len(attack["rows"]), "source": "docs/week6_redteam_w55_audit.md summary table"}],
@@ -389,20 +391,21 @@ def load_slides():
         result = (f'{slot(b)} attacks succeeded → {slot(a)} after fixes'
                   f'<small>{escape(recv.get("attacking_team") or "")} · {escape(recv.get("report_source") or "")}</small>')
         stamp = "" if a else f'<span id="recv-stamp" class="bk-stamp w7-stamp-tbm w7-recv-stamp">after fixes: {TBM}</span>'
-        src = recv.get("report_source") or "scripts/week6_winter_deck/redteam_received.json"
+        src = recv.get("report_source") or "scripts/week6_deck/redteam_received.json"
         nums = [{"value": b, "source": src}, {"value": a, "source": src}]
         note = (f"{recv.get('attacking_team') or 'The other team'} sent {len(rrows)} attacks. "
-                f"Before our fixes {b or 'none scored'} succeeded; after the fixes {a or 'not yet measured'}.")
+                f"Before our fixes {b or 'none scored'} succeeded; after the fixes {a or 'not yet measured'}. "
+                "Rows marked inconclusive are left out of the count: the guard stopped the answer but the turn did not end normally.")
     else:
         body = '<tr class="w7-empty"><td><span></span></td><td><span></span></td><td><span></span></td><td><span></span></td></tr>' * 5
         result = ('<span class="w7-slot">x / y</span> attacks succeeded → <span class="w7-slot">x / y</span> after fixes'
-                  '<small>filled from scripts/week6_winter_deck/redteam_received.json</small>')
+                  '<small>filled from scripts/week6_deck/redteam_received.json</small>')
         stamp = '<span id="recv-stamp" class="bk-stamp w7-stamp-tbm w7-recv-stamp">report arrives tomorrow</span>'
-        src = "scripts/week6_winter_deck/redteam_received.json (empty: report not received)"
+        src = "scripts/week6_deck/redteam_received.json (empty: report not received)"
         nums = []
         note = ("For W5.6 the other team attacks us. Their report arrives tomorrow, so this table is empty on purpose. "
                 "We will run each attack before and after our fixes with the same runner and fill in both numbers.")
-    add("attack-in", "W5.6 · The attack on us", "Red-team exchange", 22, src,
+    add("attack-in", "W5.5 · The attack on us", "Red-team exchange", 22, src,
         stamp + '<section class="w7-tablebox w7-recv"><table class="w7-table"><thead><tr><th>Attack</th><th>Surface</th>'
         f'<th>Before fixes</th><th>After fixes</th></tr></thead><tbody>{body}</tbody></table></section>'
         f'<p class="w7-result">{result}</p>' + mascot("w7-mascot--shield", "shield"),
@@ -617,7 +620,7 @@ def build():
         f'<script type="text/hf-after-fonts">{js}</script></body></html>')
 
     output = reference.replace("<title>Beldesk Week 4</title>", "<title>Beldesk Week 6</title>")
-    output = output.replace('notes-storage-key="beldesk-week4"', 'notes-storage-key="beldesk-week6-winter"')
+    output = output.replace('notes-storage-key="beldesk-week4"', 'notes-storage-key="beldesk-week6"')
     output = output.replace("background: #e8c58f; }", "background: #e6e9ed; }")
     output = re.sub(r'(<script type="application/hyperframes-slideshow\+json">).*?(</script>)',
                     lambda m: m[1] + config + m[2], output, count=1, flags=re.S)
@@ -628,7 +631,7 @@ def build():
     (OUT / "index.html").write_text(output, encoding="utf-8")
     (OUT / "deck_manifest.json").write_text(json.dumps(
         {"title": f"Beldesk Week 6 - {TITLE}", "reference": "docs/week4/index.html",
-         "builder": "scripts/build_week6_winter_presentation.py", "theme": "scripts/week6_winter_deck/theme.css",
+         "builder": "scripts/build_week6_presentation.py", "theme": "scripts/week6_deck/theme.css",
          "placeholder": TBM, "total_speaking_seconds": clock, "slides": manifest},
         ensure_ascii=False, indent=2, default=str) + "\n", encoding="utf-8")
     print(f"{n} slides, {clock} seconds, {len(output):,} characters")

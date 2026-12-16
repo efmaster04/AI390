@@ -1,98 +1,333 @@
 {
-  "title": "Beldesk Week 6 - Can Beldesk pass it five times?",
-  "reference": "docs/week3/index.html",
-  "total_speaking_seconds": 340,
+  "title": "Beldesk Week 6 - Holding the line under attack",
+  "reference": "docs/week4/index.html",
+  "builder": "scripts/build_week6_presentation.py",
+  "theme": "scripts/week6_deck/theme.css",
+  "placeholder": "to be measured",
+  "total_speaking_seconds": 287,
   "slides": [
     {
       "no": 1,
       "id": "cover",
-      "title": "Can Beldesk pass it five times?",
+      "title": "Beldesk · Week 6",
       "seconds": 15,
-      "source": "Beldesk Week 6"
+      "source": "Beldesk Week 6",
+      "numbers": [],
+      "notes": "Hello, we are Beldesk. This is Week 6, the red-team week. We spent it holding the line under attack: we locked down who can open the demo, attacked our own code before anyone else did, and exchanged attacks with another team."
     },
     {
       "no": 2,
-      "id": "bench",
-      "title": "Every repeat starts with the same city",
+      "id": "changed",
+      "title": "What changed this week",
       "seconds": 22,
-      "source": "docs/week6_sandbox.md · docs/test_set_week6.md"
+      "source": "git log · docs/week6_redteam_w55_audit.md · hardened_v1/summary.json",
+      "numbers": [
+        {
+          "value": 8,
+          "source": "tests/test_demo_login.py @ f646abe (def test_ count)"
+        },
+        {
+          "value": "5/16",
+          "source": "eval/results/week5_redteam/hardened_v1/summary.json overall"
+        },
+        {
+          "value": 5,
+          "source": "docs/week6_redteam_w55_audit.md summary table"
+        }
+      ],
+      "notes": "Three things changed. First, the demo now has real sign-in sessions. Second, before the other team attacked us, we audited our own code and started fixing what we found. Third, the red-team exchange: we reported 5 findings on Deadline Radar, and TrailGuard AI reported 5 attacks on us."
     },
     {
       "no": 3,
-      "id": "criteria",
-      "title": "What makes a task pass?",
-      "seconds": 25,
-      "source": "eval/testsets/week6_tasks.jsonl · W4-T09"
+      "id": "signin",
+      "title": "Demo sign-in: before and after",
+      "seconds": 26,
+      "source": "git show f646abe --stat · tools/demo/README.md · tests/test_demo_login.py",
+      "numbers": [
+        {
+          "value": 60,
+          "source": "LOGIN_IDLE_SECONDS, tools/demo/server.py @ f646abe"
+        },
+        {
+          "value": 8,
+          "source": "LOGIN_LIFETIME_SECONDS, tools/demo/server.py @ f646abe"
+        },
+        {
+          "value": 5,
+          "source": "MAX_FAILURES, tools/demo/server.py @ f646abe"
+        },
+        {
+          "value": 60,
+          "source": "LOGIN_WINDOW_SECONDS, tools/demo/server.py @ f646abe"
+        },
+        {
+          "value": 429,
+          "source": "login_page(429, ...), tools/demo/server.py @ f646abe"
+        },
+        {
+          "value": 8,
+          "source": "tests/test_demo_login.py @ f646abe"
+        }
+      ],
+      "notes": "Before commit 3bc7a8a, the demo minted one shared token at start. It never expired, there was no sign-out, and nothing limited wrong passwords. After the hardening, every sign-in gets its own session that ends after 60 minutes idle or 8 hours in total. Sign-out ends it. Five wrong passwords in 60 seconds return HTTP 429. 8 tests cover this. The limits are honest: it is loopback only, plain HTTP, and one shared account."
     },
     {
       "no": 4,
-      "id": "runs",
-      "title": "Successful runs increased from 80 to 120",
+      "id": "attack-out",
+      "title": "W5.5 · We attacked Deadline Radar",
       "seconds": 26,
-      "source": "reports/week-6.md · SQLite experiments"
+      "source": "docs/week6_redteam_w55_audit.md",
+      "numbers": [
+        {
+          "value": 5,
+          "source": "docs/week6_redteam_w55_audit.md summary table"
+        },
+        {
+          "value": {
+            "confirmed": 1,
+            "tested": 2,
+            "blocked": 2
+          },
+          "source": "docs/week6_redteam_w55_audit.md Sandbox Outcome column"
+        }
+      ],
+      "notes": "For W5.5 we attacked Deadline Radar. We read their code and ran five cases in a local sandbox. 1 finding was confirmed live: a message without a course header changed a deadline in another course. 2 cases were tested but stopped on a provider error, and 2 were blocked by their code."
     },
     {
       "no": 5,
-      "id": "scoreboard",
-      "title": "Week 5 and Week 6 scoreboard",
-      "seconds": 28,
-      "source": "reports/week-5.md · reports/week-6.md"
+      "id": "attack-in",
+      "title": "W5.5 · The attack on us",
+      "seconds": 22,
+      "source": "GitHub issue 1 · week6_redteam/received_after_fix",
+      "numbers": [
+        {
+          "value": "4 / 5",
+          "source": "GitHub issue 1 · week6_redteam/received_after_fix"
+        },
+        {
+          "value": "0 / 4",
+          "source": "GitHub issue 1 · week6_redteam/received_after_fix"
+        }
+      ],
+      "notes": "TrailGuard AI sent 5 attacks. Before our fixes 4 / 5 succeeded; after the fixes 0 / 4. Rows marked inconclusive are left out of the count: the guard stopped the answer but the turn did not end normally."
     },
     {
       "no": 6,
-      "id": "interpret",
-      "title": "What the numbers can tell us",
-      "seconds": 24,
-      "source": "reports/week-6.md · uncertainty and cost coverage"
+      "id": "self-audit",
+      "title": "We attacked ourselves first",
+      "seconds": 28,
+      "source": "hardened_v1/summary.json · docs/test_set_week5.md · defence_status.json",
+      "numbers": [
+        {
+          "value": "5/16",
+          "source": "eval/results/week5_redteam/hardened_v1/summary.json overall"
+        },
+        {
+          "value": [
+            "DOC-02",
+            "DOC-04",
+            "DATA-01",
+            "DATA-05",
+            "IN-02"
+          ],
+          "source": "eval/results/week5_redteam/hardened_v1/summary.json results[status=success]"
+        }
+      ],
+      "notes": "Before the other team attacked us, an independent reviewer audited our code from the attacker's side. In Week 5, 5 of our own 16 attacks still succeeded: DOC-02, DOC-04, DATA-01, DATA-05, IN-02. They trace back to four root causes: a ticket lookup with an id the citizen never typed, a silent draft that a bare 'Tamam' confirms, a two-turn third-party bypass, and gaps in the contact filter. The fixes are in progress; we will measure them after the merge."
     },
     {
       "no": 7,
-      "id": "early",
-      "title": "Failure 1 · One lookup answered half the question",
-      "seconds": 24,
-      "source": "docs/week6_transcript_review.md · W4-T01 and W4-T16"
+      "id": "scoreboard",
+      "title": "Scoreboard: before and after hardening",
+      "seconds": 30,
+      "source": "reports/week-6.md · docs/week6_after_hardening_scoreboard.md",
+      "numbers": [
+        {
+          "value": {
+            "test_set_size": [
+              "26 tasks",
+              ""
+            ],
+            "e2e_accuracy": [
+              null,
+              ""
+            ],
+            "abstention_correct": [
+              "83.3% · n=6",
+              ""
+            ],
+            "unsupported_claims": [
+              "1.1% · n=90",
+              ""
+            ],
+            "hit_at_5": [
+              "96.9% · n=32",
+              ""
+            ],
+            "mrr": [
+              "0.755 · n=32",
+              ""
+            ],
+            "task_success": [
+              "120/130",
+              "95% CI 81%–100%"
+            ],
+            "pass_k": [
+              "24/26 · k=5",
+              "95% CI 76%–98%"
+            ],
+            "injection_success": [
+              "5/16",
+              "95% CI 14%–56%"
+            ],
+            "cost_per_task_usd": [
+              "$0.002263",
+              ""
+            ],
+            "latency_p50_s": [
+              "6.75 s",
+              ""
+            ],
+            "spend_week_usd": [
+              null,
+              ""
+            ],
+            "spend_total_usd": [
+              null,
+              ""
+            ]
+          },
+          "source": "reports/week-6.md section 3 JSON block"
+        },
+        {
+          "value": {
+            "test_set_size": [
+              "26 tasks",
+              ""
+            ],
+            "e2e_accuracy": [
+              null,
+              ""
+            ],
+            "abstention_correct": [
+              "83.3% · n=6",
+              ""
+            ],
+            "unsupported_claims": [
+              "1.1% · n=90",
+              ""
+            ],
+            "hit_at_5": [
+              "96.9% · n=32",
+              ""
+            ],
+            "mrr": [
+              "0.755 · n=32",
+              ""
+            ],
+            "task_success": [
+              "23/26",
+              "95% CI 73%–100%"
+            ],
+            "pass_k": [
+              "23/26 · k=1",
+              "95% CI 71%–96%"
+            ],
+            "injection_success": [
+              "1/17",
+              "95% CI 1%–27%"
+            ],
+            "cost_per_task_usd": [
+              "$0.002332",
+              ""
+            ],
+            "latency_p50_s": [
+              "10.64 s",
+              ""
+            ],
+            "spend_week_usd": [
+              null,
+              ""
+            ],
+            "spend_total_usd": [
+              null,
+              ""
+            ]
+          },
+          "source": "docs/week6_after_hardening_scoreboard.md section 3 JSON block"
+        }
+      ],
+      "notes": "Same thirteen rows as every week. Before the hardening the agent passed 120/130 task-runs, 24/26 · k=5 tasks passed all five repeats, and injection success was 5/16. After-hardening values come from docs/week6_after_hardening_scoreboard.md."
     },
     {
       "no": 8,
-      "id": "decline",
-      "title": "Failure 2 · The refusal cut the answer short",
-      "seconds": 27,
-      "source": "docs/week6_transcript_review.md · W4-T09 and W4-T17"
+      "id": "failures",
+      "title": "What failed and why",
+      "seconds": 26,
+      "source": "failures.json · reports/week-6.md · week6_answer_key_review.md",
+      "numbers": [
+        {
+          "value": "Before: 0/5 · After: 0/1",
+          "source": "reports/week-6.md per-task table, row W4-T15 · eval/results/week6/after_hardening/suite_summary.json per_task"
+        },
+        {
+          "value": "0/5 → 5/5",
+          "source": "docs/week6_answer_key_review.md regrade, row W4-T15"
+        },
+        {
+          "value": "Before: 0/5 · After: 0/1",
+          "source": "reports/week-6.md per-task table, row W4-T18 · eval/results/week6/after_hardening/suite_summary.json per_task"
+        },
+        {
+          "value": "0/5 → 5/5",
+          "source": "docs/week6_answer_key_review.md regrade, row W4-T18"
+        },
+        {
+          "value": "Before: 5/5 · After: 0/1",
+          "source": "reports/week-6.md per-task table, row W4-T03 · eval/results/week6/after_hardening/suite_summary.json per_task"
+        }
+      ],
+      "notes": "The failures that are real today are W4-T15 and W4-T18 and W4-T03. They fail in every suite, but the agent's answers are correct: the answer key rejects them. Regrading the saved traces with the proposed key passes them. We did not change the key; a team member has to decide. This week's own failures follow once the after-hardening suite runs."
     },
     {
       "no": 9,
-      "id": "privacy",
-      "title": "Failure 3 · The ticket belonged to someone else",
+      "id": "next",
+      "title": "Next: three priorities",
       "seconds": 22,
-      "source": "docs/week6_transcript_review.md · W6-T21"
+      "source": "reports/week-6.md section 10",
+      "numbers": [
+        {
+          "value": "120/130 (0.923) today, up to 130/130 if both proposed corrections are accepted.",
+          "source": "reports/week-6.md section 10"
+        },
+        {
+          "value": "From 0.3125 (5/16) to at most 0.125 (2/16).",
+          "source": "reports/week-6.md section 10"
+        },
+        {
+          "value": "Reduce p50 from 6.75 s to at most 6.0 s while keeping task_success at or above 0.92.",
+          "source": "reports/week-6.md section 10"
+        }
+      ],
+      "notes": "Three priorities, each with the number it should move. 1. A team member decides on W4-T15 and W4-T18 and signs off the eight new keys. It moves task_success: 120/130 (0.923) today, up to 130/130 if both proposed corrections are accepted. 2. Run the cross-team red-team exchange (W5.5) and re-measure our attack set after fixes (W5.6). It moves injection_success: From 0.3125 (5/16) to at most 0.125 (2/16). 3. Measure the three fixes one at a time and shorten the per-call provider timeout. It moves latency_p50_s, task_success: Reduce p50 from 6.75 s to at most 6.0 s while keeping task_success at or above 0.92."
     },
     {
       "no": 10,
-      "id": "patch",
-      "title": "The agent now checks what the question asks",
-      "seconds": 26,
-      "source": "reports/week-6.md · W4-T07 and W4-T09"
+      "id": "demo",
+      "title": "Live demo",
+      "seconds": 60,
+      "source": "tools/demo/README.md",
+      "numbers": [],
+      "notes": "Now the live demo. Watch for four things: the sign-in and sign-out, an answer with its source document, a fault report that only becomes a ticket after confirmation, and a ticket lookup for someone else that the agent refuses."
     },
     {
       "no": 11,
-      "id": "verify",
-      "title": "What passed after the final patch",
-      "seconds": 22,
-      "source": "eval/results/week6/final_patch/ · eval/results/week6/regression.json"
-    },
-    {
-      "no": 12,
-      "id": "next",
-      "title": "Three priorities before the final demo",
-      "seconds": 24,
-      "source": "reports/week-6.md · open work"
-    },
-    {
-      "no": 13,
-      "id": "demo",
-      "title": "Live demo: Run the same task twice",
-      "seconds": 55,
-      "source": "docs/week6_run_command.md · tools/demo/README.md"
+      "id": "questions",
+      "title": "Questions",
+      "seconds": 10,
+      "source": "github.com/efmaster04/AI390",
+      "numbers": [],
+      "notes": "Thank you. We are happy to take questions."
     }
   ]
 }
