@@ -11,3 +11,4 @@ __pycache__/
 deck/
 .claude/
 data/index/
+sandbox/.state/

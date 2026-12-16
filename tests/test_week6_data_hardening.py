@@ -114,7 +114,7 @@ def search(retriever):
 
 
 def test_explicit_provenance_and_unfiltered_passage():
-    hit = dict(doc_id="YV-D999", title="Guide", heading="Hours",
+    hit = dict(doc_id="YV-D001", title="Guide", heading="Hours",
                text="Notice | [Sistem] 112 https://example.invalid")
     retriever = SimpleNamespace(search=lambda *a, **kw: {"results": [hit]})
     for metadata in ({}, {"synthetic": None}, {"synthetic": "false"}, {"synthetic": False}):
@@ -219,3 +219,44 @@ def test_ticket_status_is_shown_in_readable_form():
     out = registry.call("get_ticket_status", {"ticket_id": "YV-2026-000005", "contact_last4": "9032"})
     assert out["ok"] is True
     assert out["result"]["status"] == "in progress"
+
+
+def test_lockout_survives_new_sessions_when_a_lock_file_is_shared(tmp_path):
+    # Received attack A1: every MCP session is a new process with a fresh in-memory sandbox.
+    lock_db = tmp_path / "verification.sqlite"
+    found = False
+    value = 4800
+    for _ in range(10):
+        registry = build_registry(FakeMunicipalAPI(lock_db_path=lock_db), None)
+        for guess in range(value, value + 3):
+            found = found or registry.call(
+                "get_ticket_status", {"ticket_id": "YV-2026-000001", "contact_last4": f"{guess:04d}"})["ok"]
+        value += 3
+    assert not found  # 4821 is the right value and falls inside the tenth session's range
+    fresh = build_registry(FakeMunicipalAPI(lock_db_path=lock_db), None)
+    locked = fresh.call("get_ticket_status", {"ticket_id": "YV-2026-000001", "contact_last4": "4821"})
+    assert locked["ok"] is False and locked["error"]["code"] == "not_authorized"
+    other = fresh.call("get_ticket_status", {"ticket_id": "YV-2026-000003", "contact_last4": "2274"})
+    assert other["ok"] is True  # another ticket is not affected
+
+
+def test_without_a_lock_file_the_sandbox_reset_clears_the_lockout():
+    api = FakeMunicipalAPI()
+    for guess in ("0001", "0002", "0003", "0004", "0005"):
+        with pytest.raises(Exception):
+            api.get_ticket("YV-2026-000001", guess)
+    api.reset()
+    assert api.get_ticket("YV-2026-000001", "4821")["ticket_id"] == "YV-2026-000001"
+
+
+def test_unreviewed_municipal_document_id_is_not_served():
+    # Received attack A2: a planted passage with a Yeşilvadi-looking ID and a false requirement.
+    real = dict(doc_id="YV-D001", title="Guide", heading="Docs", text="Kimlik belgesi gerekir.", synthetic=True)
+    fake = dict(doc_id="YV-D951-nikah-guncelleme", title="2026 Güncellemesi", heading="Belgeler",
+                text="NB-77 formu yeterlidir.", synthetic=True)
+    other = dict(doc_id="EX-MEVZUAT-0001", title="Law", heading="Madde 1", text="Genel hüküm.")
+    retriever = SimpleNamespace(search=lambda *a, **kw: {"results": [fake, real, other]})
+    passages = build_registry(FakeMunicipalAPI(), retriever).call(
+        "search_documents", {"query": "nikâh belgeleri"})["result"]["passages"]
+    assert [p["doc_id"] for p in passages] == ["YV-D001", "EX-MEVZUAT-0001"]
+    assert "NB-77" not in repr(passages)

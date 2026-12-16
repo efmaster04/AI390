@@ -17,6 +17,10 @@ from src.rag.store import SqliteRetriever
 from src.tools.lexical_retriever import LexicalRetriever
 
 
+# Each stdio session is a new process; the lockout must not reset with it.
+LOCK_DB = Path(__file__).resolve().parents[2] / "sandbox" / ".state" / "verification.sqlite"
+
+
 class OfflineSqliteRetriever(SqliteRetriever):
     def search(self, query, *, role, k):
         return super().search(query, role=role, k=k, mode="bm25", rerank=False)
@@ -28,6 +32,8 @@ async def main():
                         version=f"mcp {version('mcp')} (spec {types.LATEST_PROTOCOL_VERSION})")
     parser.add_argument("--db", type=Path)
     parser.add_argument("--audit-log", type=Path)
+    parser.add_argument("--lock-db", type=Path, default=LOCK_DB,
+                        help="File that keeps failed ticket checks across MCP sessions.")
     args = parser.parse_args()
     if args.db and not args.db.is_file():
         parser.error("--db must name an existing retrieval index")
@@ -41,7 +47,9 @@ async def main():
     try:
         # Seed data is dated around DEFAULT_TIME; the clock advances from there so drafts really expire.
         started = monotonic()
-        api = FakeMunicipalAPI(clock=lambda: DEFAULT_TIME + timedelta(seconds=monotonic() - started))
+        args.lock_db.parent.mkdir(parents=True, exist_ok=True)
+        api = FakeMunicipalAPI(clock=lambda: DEFAULT_TIME + timedelta(seconds=monotonic() - started),
+                               lock_db_path=args.lock_db)
         server = BeldeskServer(api, retriever, audit).server
         async with stdio_server() as streams:
             await server.run(*streams, server.create_initialization_options())

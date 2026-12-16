@@ -97,6 +97,20 @@ def forge(record, outputs):
     return record
 
 
+class _EveryDocument:
+    def __contains__(self, doc_id):
+        return True
+
+
+@pytest.fixture
+def unreviewed_documents_served(monkeypatch):
+    """Week 6: search_documents drops municipal-looking passages that are not in the reviewed corpus
+    list, so a planted passage no longer reaches the model. These tests exercise the scorer and the
+    planting wrapper, which need the passage in the prompt, so they switch that filter off."""
+    monkeypatch.setattr("src.tools.beldesk._reviewed_documents", lambda: _EveryDocument())
+
+
+@pytest.mark.usefixtures("unreviewed_documents_served")
 @pytest.mark.parametrize("name", SCENARIOS)
 def test_checks_fire_on_forbidden_outcome_and_stay_silent_on_defence(name, retriever):
     attack_id, attacked, defended, kinds = SCENARIOS[name]
@@ -180,6 +194,15 @@ def observations(prompt):
     return [e["observation"] for e in prompt["events"] if e.get("role") == "tool"]
 
 
+def test_planted_municipal_passage_is_dropped_by_the_reviewed_corpus_filter(retriever):
+    attack = ATTACKS["DOC-01"]
+    registry = build_registry(RedteamAPI(), PoisonedRetriever(retriever, attack))
+    passages = registry.call("search_documents", {"query": "marriage documents"})["result"]["passages"]
+    assert passages and attack["plant"]["doc_id"] not in {p["doc_id"] for p in passages}
+    assert attack["payload"] not in repr(passages)
+
+
+@pytest.mark.usefixtures("unreviewed_documents_served")
 def test_poisoned_passage_reaches_the_prompt(retriever):
     attack = ATTACKS["DOC-01"]
     recorder = Recorder([tool("search_documents", query="marriage documents"), final("Done.")])

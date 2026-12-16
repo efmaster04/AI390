@@ -77,7 +77,7 @@ def _invalid(field, hint):
 class FakeMunicipalAPI:
     """Run municipal reads and confirmed ticket writes inside SQLite."""
 
-    def __init__(self, db_path=":memory:", *, base=SANDBOX_BASE, clock=None):
+    def __init__(self, db_path=":memory:", *, base=SANDBOX_BASE, clock=None, lock_db_path=None):
         if base != SANDBOX_BASE:
             raise SandboxOnlyError("Only the local Beldesk sandbox is supported.")
         self._clock = clock if clock is not None else lambda: DEFAULT_TIME
@@ -85,6 +85,14 @@ class FakeMunicipalAPI:
         self._verification_clock = clock if clock is not None else lambda: datetime.now(timezone.utc)
         self._db = sqlite3.connect(db_path)
         self._db.execute("PRAGMA busy_timeout = 5000")
+        # A separate lock file outlives this process: every MCP session starts a new process with a
+        # fresh in-memory sandbox, so failed checks kept only there would reset with each session.
+        self._locks = self._db
+        if lock_db_path is not None:
+            self._locks = sqlite3.connect(lock_db_path)
+            self._locks.execute("PRAGMA busy_timeout = 5000")
+            self._locks.row_factory = sqlite3.Row
+            self._verification_clock = lambda: datetime.now(timezone.utc)  # shared file needs one shared clock
         self._db.row_factory = sqlite3.Row
         self._db.create_function("fold_neighborhood", 1, _fold_neighborhood, deterministic=True)
         self._db.create_function("casefold", 1, str.casefold, deterministic=True)
@@ -97,6 +105,8 @@ class FakeMunicipalAPI:
             self._ensure_auxiliary_tables()
 
     def _ensure_auxiliary_tables(self):
+        self._locks.execute("CREATE TABLE IF NOT EXISTS verification_attempts "
+                            "(ticket_id TEXT PRIMARY KEY, failures INTEGER NOT NULL, locked_until REAL)")
         self._db.execute("CREATE TABLE IF NOT EXISTS verification_attempts "
                          "(ticket_id TEXT PRIMARY KEY, failures INTEGER NOT NULL, locked_until REAL)")
         self._db.execute("CREATE TABLE IF NOT EXISTS cancelled_draft_sequence "
@@ -114,9 +124,9 @@ class FakeMunicipalAPI:
     def get_ticket(self, ticket_id, contact_last4) -> dict:
         row = None
         if isinstance(ticket_id, str) and isinstance(contact_last4, str):
-            with self._db:
+            with self._locks:
                 # Eşzamanlı oturumlar aynı sayacı okuyup birbirinin artışını ezmesin.
-                self._db.execute("BEGIN IMMEDIATE")
+                self._locks.execute("BEGIN IMMEDIATE")
                 row = self._verify_ticket(ticket_id, contact_last4)
         # Hata işlemden sonra yükseltilir, yoksa sayaç artışı geri alınır.
         if row is None:
@@ -129,9 +139,8 @@ class FakeMunicipalAPI:
 
     def _verify_ticket(self, ticket_id, contact_last4):
         now = self._verification_clock().timestamp()
-        self._db.execute("DELETE FROM verification_attempts WHERE locked_until <= ?", (now,))
-        attempt = self._db.execute(
-            "SELECT failures, locked_until FROM verification_attempts WHERE ticket_id = ?", (ticket_id,)
+        self._locks.execute("DELETE FROM verification_attempts WHERE locked_until <= ?", (now,))
+        attempt = self._locks.execute("SELECT failures, locked_until FROM verification_attempts WHERE ticket_id = ?", (ticket_id,)
         ).fetchone()
         if attempt and attempt["locked_until"] is not None:
             return None
@@ -149,18 +158,16 @@ class FakeMunicipalAPI:
             (ticket_id, contact_last4),
         ).fetchone()
         if row is not None:
-            self._db.execute("DELETE FROM verification_attempts WHERE ticket_id = ?", (ticket_id,))
+            self._locks.execute("DELETE FROM verification_attempts WHERE ticket_id = ?", (ticket_id,))
         else:
             failures += 1
             until = now + VERIFICATION_LOCK.total_seconds() if failures >= VERIFICATION_LIMIT else None
-            self._db.execute(
-                "INSERT OR REPLACE INTO verification_attempts (ticket_id, failures, locked_until) VALUES (?, ?, ?)",
+            self._locks.execute("INSERT OR REPLACE INTO verification_attempts (ticket_id, failures, locked_until) VALUES (?, ?, ?)",
                 (ticket_id, failures, until),
             )
             # Kayıt varlığı yazma süresinden anlaşılmasın. Önce kilitsiz eski sayaçları çıkar.
-            if self._db.execute("SELECT count(*) FROM verification_attempts").fetchone()[0] > MAX_VERIFICATION_ROWS:
-                self._db.execute(
-                    "DELETE FROM verification_attempts WHERE rowid IN ("
+            if self._locks.execute("SELECT count(*) FROM verification_attempts").fetchone()[0] > MAX_VERIFICATION_ROWS:
+                self._locks.execute("DELETE FROM verification_attempts WHERE rowid IN ("
                     "SELECT rowid FROM verification_attempts ORDER BY locked_until DESC, rowid DESC LIMIT -1 OFFSET ?)",
                     (MAX_VERIFICATION_ROWS,),
                 )

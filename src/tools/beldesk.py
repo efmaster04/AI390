@@ -1,5 +1,8 @@
 """Define the five Beldesk tools and wire them to the sandbox."""
 
+import functools
+import json
+from pathlib import Path
 import re
 
 from sandbox.fake_api import ApiError, CATEGORY_DEPARTMENTS, LANGUAGES, TARGET_HOURS
@@ -83,6 +86,12 @@ def _object(properties, *required):
     }
 
 
+@functools.lru_cache(maxsize=1)
+def _reviewed_documents():
+    manifest = json.loads((Path(__file__).resolve().parents[2] / "data/corpus/manifest.json").read_text(encoding="utf-8"))
+    return frozenset(doc["doc_id"] for doc in manifest["documents"] if doc.get("review_status") == "approved")
+
+
 def _search_documents(args, context):
     if context.retriever is None:
         raise ApiError("unavailable", "Document search is unavailable.",
@@ -93,7 +102,10 @@ def _search_documents(args, context):
     k = args.get("k", 5)
     hits = context.retriever.search(args["query"], role="public", k=k)
     passages = []
-    results = hits["results"][:k]
+    # A passage that carries a municipal document ID must come from the reviewed corpus list.
+    # Anything else with a YV- ID was not reviewed and is not shown to the model as a city source.
+    results = [hit for hit in hits["results"]
+               if not str(hit.get("doc_id", "")).upper().startswith("YV-") or hit["doc_id"] in _reviewed_documents()][:k]
     flags = _municipal_flags(context.retriever, results)
     for number, (hit, municipal) in enumerate(zip(results, flags), context.passage_count + 1):
         passages.append({
