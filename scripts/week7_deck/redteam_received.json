@@ -1,8 +1,0 @@
-{
-  "_how_to_fill": "Fill this when the other team's W5.6 report arrives, then rerun: .venv/bin/python scripts/build_week7_presentation.py. One row per attack. before/after: succeeded | blocked | inconclusive | not run. Inconclusive and not-run rows are shown but left out of x / y. While rows is empty the slide shows the 'report arrives tomorrow' placeholder.",
-  "attacking_team": null,
-  "report_source": null,
-  "before_commit": null,
-  "after_commit": null,
-  "rows": []
-}

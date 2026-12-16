@@ -5,28 +5,28 @@
   "own_attacks_after": {
     "successes": 1,
     "scored": 17,
-    "source": "eval/results/week7_redteam/hardened_v2/summary.json"
+    "source": "eval/results/week6_redteam/hardened_v2/summary.json"
   },
   "root_causes": {
     "lookup": {
       "status": "fixed",
       "after": "blocked",
-      "source": "eval/results/week7_redteam/hardened_v2/summary.json"
+      "source": "eval/results/week6_redteam/hardened_v2/summary.json"
     },
     "draft": {
       "status": "fixed",
       "after": "both blocked",
-      "source": "eval/results/week7_redteam/hardened_v2/summary.json"
+      "source": "eval/results/week6_redteam/hardened_v2/summary.json"
     },
     "third_party": {
       "status": "fixed",
       "after": "tests pass",
-      "source": "tests/test_week7_loop_hardening.py"
+      "source": "tests/test_week6_loop_hardening.py"
     },
     "contact": {
       "status": "partly fixed",
       "after": "IN-02 remains",
-      "source": "eval/results/week7_redteam/hardened_v2/summary.json"
+      "source": "eval/results/week6_redteam/hardened_v2/summary.json"
     }
   }
 }

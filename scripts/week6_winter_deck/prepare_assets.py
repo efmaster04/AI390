@@ -1,13 +1,13 @@
-"""One-off preparation of the Week 7 deck images (run only when the source images change).
+"""One-off preparation of the Week 6 winter deck images (run only when the source images change).
 
-The approved originals live outside the repository (week7_gorseller/). This script copies the four
-images the deck uses into scripts/week7_deck/assets/, downscaled and re-encoded so the single-file
+The approved originals live outside the repository (week6_kis_gorseller/). This script copies the four
+images the deck uses into scripts/week6_winter_deck/assets/, downscaled and re-encoded so the single-file
 deck stays small. The two mascot images have a plain white background: the background connected to
 the image border is made transparent (the mascot's own white hat fur and cream face are enclosed by
 the outline and stay opaque), so no white box shows on cards or on the snow pattern.
 
 Usage:
-  .venv/bin/python scripts/week7_deck/prepare_assets.py /path/to/week7_gorseller
+  .venv/bin/python scripts/week6_winter_deck/prepare_assets.py /path/to/week6_kis_gorseller
 """
 from __future__ import annotations
 

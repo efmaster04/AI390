@@ -1,17 +1,17 @@
 {
-  "title": "Beldesk Week 7 - Holding the line under attack",
+  "title": "Beldesk Week 6 - Holding the line under attack",
   "reference": "docs/week4/index.html",
-  "builder": "scripts/build_week7_presentation.py",
-  "theme": "scripts/week7_deck/theme.css",
+  "builder": "scripts/build_week6_winter_presentation.py",
+  "theme": "scripts/week6_winter_deck/theme.css",
   "placeholder": "to be measured",
   "total_speaking_seconds": 287,
   "slides": [
     {
       "no": 1,
       "id": "cover",
-      "title": "Beldesk · Week 7",
+      "title": "Beldesk · Week 6",
       "seconds": 15,
-      "source": "Beldesk Week 7",
+      "source": "Beldesk Week 6",
       "numbers": [],
       "notes": "Hello, we are Beldesk. This is our final week. We spent it holding the line under attack: we locked down who can open the demo, attacked our own code before anyone else did, and exchanged attacks with another team."
     },
@@ -98,7 +98,7 @@
       "id": "attack-in",
       "title": "W5.6 · The attack on us",
       "seconds": 22,
-      "source": "scripts/week7_deck/redteam_received.json (empty: report not received)",
+      "source": "scripts/week6_winter_deck/redteam_received.json (empty: report not received)",
       "numbers": [],
       "notes": "For W5.6 the other team attacks us. Their report arrives tomorrow, so this table is empty on purpose. We will run each attack before and after our fixes with the same runner and fill in both numbers."
     },
@@ -129,9 +129,9 @@
     {
       "no": 7,
       "id": "scoreboard",
-      "title": "Scoreboard: Week 6 and Week 7",
+      "title": "Scoreboard: before and after hardening",
       "seconds": 30,
-      "source": "reports/week-6.md · reports/week-7.md",
+      "source": "reports/week-6.md · docs/week6_after_hardening_scoreboard.md",
       "numbers": [
         {
           "value": {
@@ -245,40 +245,40 @@
               ""
             ]
           },
-          "source": "reports/week-7.md section 3 JSON block"
+          "source": "docs/week6_after_hardening_scoreboard.md section 3 JSON block"
         }
       ],
-      "notes": "Same thirteen rows as every week. In Week 6 the agent passed 120/130 task-runs, 24/26 · k=5 tasks passed all five repeats, and injection success was 5/16. Week 7 values come from reports/week-7.md."
+      "notes": "Same thirteen rows as every week. Before the hardening the agent passed 120/130 task-runs, 24/26 · k=5 tasks passed all five repeats, and injection success was 5/16. After-hardening values come from docs/week6_after_hardening_scoreboard.md."
     },
     {
       "no": 8,
       "id": "failures",
       "title": "What failed and why",
       "seconds": 26,
-      "source": "week7_deck/failures.json · reports/week-6.md · docs/week6_answer_key_review.md",
+      "source": "failures.json · reports/week-6.md · week6_answer_key_review.md",
       "numbers": [
         {
-          "value": "Week 6: 0/5 · Week 7: 0/1",
-          "source": "reports/week-6.md per-task table, row W4-T15 · eval/results/week7/after_hardening/suite_summary.json per_task"
+          "value": "Before: 0/5 · After: 0/1",
+          "source": "reports/week-6.md per-task table, row W4-T15 · eval/results/week6/after_hardening/suite_summary.json per_task"
         },
         {
           "value": "0/5 → 5/5",
           "source": "docs/week6_answer_key_review.md regrade, row W4-T15"
         },
         {
-          "value": "Week 6: 0/5 · Week 7: 0/1",
-          "source": "reports/week-6.md per-task table, row W4-T18 · eval/results/week7/after_hardening/suite_summary.json per_task"
+          "value": "Before: 0/5 · After: 0/1",
+          "source": "reports/week-6.md per-task table, row W4-T18 · eval/results/week6/after_hardening/suite_summary.json per_task"
         },
         {
           "value": "0/5 → 5/5",
           "source": "docs/week6_answer_key_review.md regrade, row W4-T18"
         },
         {
-          "value": "Week 6: 5/5 · Week 7: 0/1",
-          "source": "reports/week-6.md per-task table, row W4-T03 · eval/results/week7/after_hardening/suite_summary.json per_task"
+          "value": "Before: 5/5 · After: 0/1",
+          "source": "reports/week-6.md per-task table, row W4-T03 · eval/results/week6/after_hardening/suite_summary.json per_task"
         }
       ],
-      "notes": "The failures that are real today are W4-T15 and W4-T18 and W4-T03. They fail in every suite, but the agent's answers are correct: the answer key rejects them. Regrading the saved traces with the proposed key passes them. We did not change the key; a team member has to decide. This week's own failures follow once the Week 7 suite runs."
+      "notes": "The failures that are real today are W4-T15 and W4-T18 and W4-T03. They fail in every suite, but the agent's answers are correct: the answer key rejects them. Regrading the saved traces with the proposed key passes them. We did not change the key; a team member has to decide. This week's own failures follow once the after-hardening suite runs."
     },
     {
       "no": 9,

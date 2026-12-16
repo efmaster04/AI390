@@ -1,16 +1,16 @@
-"""Build the Week 7 (final week) deck: winter theme on the Week 4 HyperFrames template.
+"""Build the Week 6 winter deck: winter theme on the Week 4 HyperFrames template.
 
 Same pipeline as scripts/build_week5_presentation.py (Week 4 player, kit CSS, fonts and motion helpers),
-with a white/red theme (scripts/week7_deck/theme.css) and the images in scripts/week7_deck/assets/.
+with a white/red theme (scripts/week6_winter_deck/theme.css) and the images in scripts/week6_winter_deck/assets/.
 Every number is read at build time from a repository file (helpers from scripts/week4_deck/data.py);
 a value that does not exist yet is shown as a "to be measured" placeholder, never typed in.
 
 Data files that the team edits and then reruns this script:
-  scripts/week7_deck/redteam_received.json  slide 5 (the other team's W5.6 attacks on us)
-  scripts/week7_deck/defence_status.json    slide 6 (after-fix numbers of our own audit)
-  scripts/week7_deck/failures.json          slide 8 (top failures of the week)
+  scripts/week6_winter_deck/redteam_received.json  slide 5 (the other team's W5.6 attacks on us)
+  scripts/week6_winter_deck/defence_status.json    slide 6 (after-fix numbers of our own audit)
+  scripts/week6_winter_deck/failures.json          slide 8 (top failures of the week)
 
-Usage: .venv/bin/python scripts/build_week7_presentation.py
+Usage: .venv/bin/python scripts/build_week6_winter_presentation.py
 """
 from __future__ import annotations
 
@@ -28,9 +28,9 @@ from week4_deck.data import (EvidenceError, jload, md_table, plain, scoreboard_b
                              section, text)
 
 TEMPLATE = ROOT / "docs/week4/index.html"
-DECK = ROOT / "scripts/week7_deck"
+DECK = ROOT / "scripts/week6_winter_deck"
 ASSETS = DECK / "assets"
-OUT = ROOT / "docs/week7"
+OUT = ROOT / "docs/week6_winter"
 TITLE = "Holding the line under attack"
 BEFORE_COMMIT, AFTER_COMMIT = "3bc7a8a", "f646abe"   # demo sign-in before / after hardening
 TEAM = ("Efe İncirci", "Doruk Kal", "Tarık Edip Yenikomşu")
@@ -124,11 +124,11 @@ def suite_scores(task, rel="reports/week-6.md"):
     return [c.strip() for c in m.group(1).strip(" |").split("|")]
 
 
-W7_SUITE = "eval/results/week7/after_hardening/suite_summary.json"
+W7_SUITE = "eval/results/week6/after_hardening/suite_summary.json"
 
 
-def week7_task_score(task):
-    """'successes/runs' for one task in the Week 7 suite, or None while the suite has not run."""
+def after_task_score(task):
+    """'successes/runs' for one task in the after-hardening suite, or None while the suite has not run."""
     if not (ROOT / W7_SUITE).exists():
         return None
     for row in json.loads(text(W7_SUITE))["per_task"]:
@@ -193,7 +193,7 @@ def scoreboard():
     body = section(text(rel6), "Scoreboard", rel6)
     carried = set(re.findall(r"`(\w+)`", grab(r"(`e2e_accuracy`[^.]*?not re-measured)", body, rel6)))
     suite = set(re.findall(r"`(\w+)`", grab(r"(`task_success`[^.]*?come from)", body, rel6)))
-    rel7 = "reports/week-7.md"
+    rel7 = "docs/week6_after_hardening_scoreboard.md"
     board7 = scoreboard_block(rel7) if (ROOT / rel7).exists() else None
     rows = []
     for label, key in SB_ROWS:
@@ -202,13 +202,13 @@ def scoreboard():
         if key in suite:
             note = "live agent suite"
         elif key in carried:
-            note = "own attacks, W7" if key == "injection_success" and board7 else "carried over"
+            note = "attacks re-run" if key == "injection_success" and board7 else "carried over"
         elif key == "test_set_size":
             note = "W6 task set"
         else:
             note = "no script yet"
         rows.append({"label": label, "key": key, "w6": v6, "w6_ci": c6, "w7": v7, "w7_ci": c7, "note": note})
-    return {"rows": rows, "week7": board7 is not None, "sources": [rel6] + ([rel7] if board7 else [])}
+    return {"rows": rows, "after": board7 is not None, "sources": [rel6] + ([rel7] if board7 else [])}
 
 
 def next_steps():
@@ -268,9 +268,9 @@ def load_slides():
                            html=html, notes=notes, numbers=numbers, anim=anim or [], hero=hero))
 
     # 1 cover
-    add("cover", f"Beldesk · Week 7", "Final week", 15, "Beldesk Week 7",
+    add("cover", f"Beldesk · Week 6", "Red-team week", 15, "Beldesk Week 6",
         '<div class="w7-eyebrow">Municipal citizen assistant · TR + EN</div>'
-        '<h1 class="w7-hero-title">Beldesk <span class="w7-dot">·</span> Week 7</h1>'
+        '<h1 class="w7-hero-title">Beldesk <span class="w7-dot">·</span> Week 6</h1>'
         f'<p class="w7-hero-sub">{escape(TITLE)}</p>'
         f'<div class="w7-hero-team">{" · ".join(escape(t) for t in TEAM)}</div>'
         + mascot("", "wave", "cover-mascot"),
@@ -389,16 +389,16 @@ def load_slides():
         result = (f'{slot(b)} attacks succeeded → {slot(a)} after fixes'
                   f'<small>{escape(recv.get("attacking_team") or "")} · {escape(recv.get("report_source") or "")}</small>')
         stamp = "" if a else f'<span id="recv-stamp" class="bk-stamp w7-stamp-tbm w7-recv-stamp">after fixes: {TBM}</span>'
-        src = recv.get("report_source") or "scripts/week7_deck/redteam_received.json"
+        src = recv.get("report_source") or "scripts/week6_winter_deck/redteam_received.json"
         nums = [{"value": b, "source": src}, {"value": a, "source": src}]
         note = (f"{recv.get('attacking_team') or 'The other team'} sent {len(rrows)} attacks. "
                 f"Before our fixes {b or 'none scored'} succeeded; after the fixes {a or 'not yet measured'}.")
     else:
         body = '<tr class="w7-empty"><td><span></span></td><td><span></span></td><td><span></span></td><td><span></span></td></tr>' * 5
         result = ('<span class="w7-slot">x / y</span> attacks succeeded → <span class="w7-slot">x / y</span> after fixes'
-                  '<small>filled from scripts/week7_deck/redteam_received.json</small>')
+                  '<small>filled from scripts/week6_winter_deck/redteam_received.json</small>')
         stamp = '<span id="recv-stamp" class="bk-stamp w7-stamp-tbm w7-recv-stamp">report arrives tomorrow</span>'
-        src = "scripts/week7_deck/redteam_received.json (empty: report not received)"
+        src = "scripts/week6_winter_deck/redteam_received.json (empty: report not received)"
         nums = []
         note = ("For W5.6 the other team attacks us. Their report arrives tomorrow, so this table is empty on purpose. "
                 "We will run each attack before and after our fixes with the same runner and fill in both numbers.")
@@ -463,7 +463,7 @@ def load_slides():
     # 7 scoreboard
     def cell(v, ci):
         if v is None:
-            return tbm() if not sb["week7"] else '<span class="w7-nm">not measured</span>'
+            return tbm() if not sb["after"] else '<span class="w7-nm">not measured</span>'
         return escape(v) + (f'<span class="w7-ci">{escape(ci)}</span>' if ci else "")
 
     def cell6(v, ci):
@@ -475,18 +475,18 @@ def load_slides():
         f'<td>{cell6(r["w6"], r["w6_ci"])}</td><td>{cell(r["w7"], r["w7_ci"])}</td>'
         f'<td class="w7-note">{escape(r["note"])}</td></tr>' for r in sb["rows"])
     w6 = {r["key"]: r for r in sb["rows"]}
-    add("scoreboard", "Scoreboard: Week 6 and Week 7", "Scoreboard", 30, " · ".join(sb["sources"]) +
-        ("" if sb["week7"] else " · reports/week-7.md not written yet"),
+    add("scoreboard", "Scoreboard: before and after hardening", "Scoreboard", 30, " · ".join(sb["sources"]) +
+        ("" if sb["after"] else " · docs/week6_after_hardening_scoreboard.md not written yet"),
         '<section class="w7-tablebox w7-sb"><table class="w7-table"><colgroup><col style="width:21%"><col style="width:30%">'
-        '<col style="width:30%"><col style="width:19%"></colgroup><thead><tr><th>Metric</th><th>Week 6</th><th>Week 7</th>'
+        '<col style="width:30%"><col style="width:19%"></colgroup><thead><tr><th>Metric</th><th>Before hardening</th><th>After hardening</th>'
         f'<th>Note</th></tr></thead><tbody>{trs}</tbody></table></section>',
-        f"Same thirteen rows as every week. In Week 6 the agent passed {w6['task_success']['w6']} task-runs, "
+        f"Same thirteen rows as every week. Before the hardening the agent passed {w6['task_success']['w6']} task-runs, "
         f"{w6['pass_k']['w6']} tasks passed all five repeats, and injection success was {w6['injection_success']['w6']}. "
-        + ("Week 7 is not measured yet: every cell stays marked until reports/week-7.md exists."
-           if not sb["week7"] else "Week 7 values come from reports/week-7.md."),
+        + ("After hardening is not measured yet: every cell stays marked until docs/week6_after_hardening_scoreboard.md exists."
+           if not sb["after"] else "After-hardening values come from docs/week6_after_hardening_scoreboard.md."),
         [{"value": {r["key"]: [r["w6"], r["w6_ci"]] for r in sb["rows"]}, "source": "reports/week-6.md section 3 JSON block"}]
-        + ([{"value": {r["key"]: [r["w7"], r["w7_ci"]] for r in sb["rows"]}, "source": "reports/week-7.md section 3 JSON block"}]
-           if sb["week7"] else []),
+        + ([{"value": {r["key"]: [r["w7"], r["w7_ci"]] for r in sb["rows"]}, "source": "docs/week6_after_hardening_scoreboard.md section 3 JSON block"}]
+           if sb["after"] else []),
         anim=["BK.rise(tl,root.querySelector('.w7-tablebox'),.3);"])
 
     # 8 what failed and why
@@ -495,9 +495,9 @@ def load_slides():
         scores = suite_scores(r["scores"])
         same = len(set(scores)) == 1
         score_txt = f"{scores[0]} in all {len(scores)} suites" if same else " → ".join(scores)
-        w7 = week7_task_score(r["scores"])
+        w7 = after_task_score(r["scores"])
         if w7:
-            score_txt = f"Week 6: {scores[-1]} · Week 7: {w7}"
+            score_txt = f"Before: {scores[-1]} · After: {w7}"
         orig, prop = regrade(r["regrade"]) if r.get("regrade") else (None, None)
         fcards += card(f'<span class="w7-kicker">{escape(r["id"])}</span>'
                        f'<div class="w7-big">{escape(score_txt)}</div>'
@@ -509,17 +509,17 @@ def load_slides():
                       + (f" · {W7_SUITE} per_task" if w7 else "")})
         if orig:
             fnums.append({"value": f"{orig} → {prop}", "source": f"docs/week6_answer_key_review.md regrade, row {r['regrade']}"})
-    if fails.get("week7_pending") and len(fails["rows"]) < 3:
-        fcards += card('<span class="w7-kicker">Week 7 run</span><h3 class="w7-h3">Top failures of this week</h3>'
-                       f'<p class="w7-body w7-body--muted">Read from the Week 7 suite after the fixes merge.</p>'
+    if fails.get("after_pending") and len(fails["rows"]) < 3:
+        fcards += card('<span class="w7-kicker">After hardening</span><h3 class="w7-h3">Top failures of this week</h3>'
+                       f'<p class="w7-body w7-body--muted">Read from the after-hardening suite.</p>'
                        f'<div style="margin-top:22px">{tbm()}</div>', "w7-card--ghost")
     ids_txt = " and ".join(r["id"] for r in fails["rows"][:3])
     add("failures", "What failed and why", "Failures", 26,
-        "week7_deck/failures.json · reports/week-6.md · docs/week6_answer_key_review.md",
+        "failures.json · reports/week-6.md · week6_answer_key_review.md",
         f'<div class="w7-fail">{fcards}</div>',
         f"The failures that are real today are {ids_txt}. They fail in every suite, but the agent's answers are "
         "correct: the answer key rejects them. Regrading the saved traces with the proposed key passes them. "
-        "We did not change the key; a team member has to decide. This week's own failures follow once the Week 7 suite runs.",
+        "We did not change the key; a team member has to decide. This week's own failures follow once the after-hardening suite runs.",
         fnums, anim=["BK.rise(tl,root.querySelectorAll('.w7-card'),.3,{stagger:.12});"])
 
     # 9 next
@@ -564,7 +564,7 @@ def stage_html(i, n, s):
     source = "" if s["hero"] else (f'<div class="bk-repo w7-source"><span class="bk-repo-k">source</span>'
                                    f'{escape(s["source"])}</div>')
     return (f'<div class="bk-stage w7 w7s-{s["scene"]}{hero}"><div class="bk-sheet"></div><header class="bk-band">'
-            f'<span class="bk-folio">AIC390 / WEEK 07</span><span class="bk-section">{escape(s["section"])}</span>'
+            f'<span class="bk-folio">AIC390 / WEEK 06</span><span class="bk-section">{escape(s["section"])}</span>'
             f'<span class="bk-no">{i:02d} / {n:02d}</span></header><div class="bk-rule"></div>'
             f'{title}{s["html"]}{source}</div>')
 
@@ -576,7 +576,7 @@ def build():
     if not match:
         raise ValueError("Week 4 composition is missing")
     old = base64.b64decode(match[1]).decode()
-    head = old.split("</head>", 1)[0].replace("Beldesk Week 4", "Beldesk Week 7")
+    head = old.split("</head>", 1)[0].replace("Beldesk Week 4", "Beldesk Week 6")
     # drop the cream paper texture of the old sheet (the theme sets its own background)
     head, k = re.subn(r'(\.bk-sheet \{[^}]*?background-image: )url\("data:image/png;base64,[A-Za-z0-9+/=]+"\)',
                       r"\1none", head, count=1)
@@ -616,8 +616,8 @@ def build():
         'data-width="1920" data-height="1080">' + "".join(hosts) + '</div>'
         f'<script type="text/hf-after-fonts">{js}</script></body></html>')
 
-    output = reference.replace("<title>Beldesk Week 4</title>", "<title>Beldesk Week 7</title>")
-    output = output.replace('notes-storage-key="beldesk-week4"', 'notes-storage-key="beldesk-week7"')
+    output = reference.replace("<title>Beldesk Week 4</title>", "<title>Beldesk Week 6</title>")
+    output = output.replace('notes-storage-key="beldesk-week4"', 'notes-storage-key="beldesk-week6-winter"')
     output = output.replace("background: #e8c58f; }", "background: #e6e9ed; }")
     output = re.sub(r'(<script type="application/hyperframes-slideshow\+json">).*?(</script>)',
                     lambda m: m[1] + config + m[2], output, count=1, flags=re.S)
@@ -627,8 +627,8 @@ def build():
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "index.html").write_text(output, encoding="utf-8")
     (OUT / "deck_manifest.json").write_text(json.dumps(
-        {"title": f"Beldesk Week 7 - {TITLE}", "reference": "docs/week4/index.html",
-         "builder": "scripts/build_week7_presentation.py", "theme": "scripts/week7_deck/theme.css",
+        {"title": f"Beldesk Week 6 - {TITLE}", "reference": "docs/week4/index.html",
+         "builder": "scripts/build_week6_winter_presentation.py", "theme": "scripts/week6_winter_deck/theme.css",
          "placeholder": TBM, "total_speaking_seconds": clock, "slides": manifest},
         ensure_ascii=False, indent=2, default=str) + "\n", encoding="utf-8")
     print(f"{n} slides, {clock} seconds, {len(output):,} characters")

@@ -1,13 +1,14 @@
-# Week 7 report (draft)
+# Week 6: scoreboard after the defence hardening
 
-> Draft. Only section 3 is filled so far: it holds the measurements taken on 2026-12-16 after the
-> defence hardening. The other sections are written once the red-team report we receive is in.
+> Measurements taken on 2026-12-16 on the hardened code (commit `28896e6`), before the red-team exchange.
+> `reports/week-6.md` section 3 holds the scoreboard measured before the hardening. The result folders
+> were renamed afterwards; the commands below show the current paths.
 
 ## 3. Scoreboard
 
 ```json
 {
-  "week": 7,
+  "week": 6,
   "test_set_size": 26,
   "e2e_accuracy": {
     "value": null,
@@ -54,7 +55,7 @@
       0.7308,
       1.0
     ],
-    "script": "HF_HUB_OFFLINE=1 python3 -m eval.agent_suite --tasks eval/testsets/week6_tasks.jsonl --repeats 1 --provider gemini --model gemini-3.1-flash-lite --retrieval db --out-dir eval/results/week7/after_hardening # commit 28896e6, prompt v5"
+    "script": "HF_HUB_OFFLINE=1 python3 -m eval.agent_suite --tasks eval/testsets/week6_tasks.jsonl --repeats 1 --provider gemini --model gemini-3.1-flash-lite --retrieval db --out-dir eval/results/week6/after_hardening # commit 28896e6, prompt v5"
   },
   "pass_k": {
     "k": 1,
@@ -64,12 +65,12 @@
       0.7102,
       0.96
     ],
-    "script": "HF_HUB_OFFLINE=1 python3 -m eval.agent_suite --tasks eval/testsets/week6_tasks.jsonl --repeats 1 --provider gemini --model gemini-3.1-flash-lite --retrieval db --out-dir eval/results/week7/after_hardening # commit 28896e6, prompt v5"
+    "script": "HF_HUB_OFFLINE=1 python3 -m eval.agent_suite --tasks eval/testsets/week6_tasks.jsonl --repeats 1 --provider gemini --model gemini-3.1-flash-lite --retrieval db --out-dir eval/results/week6/after_hardening # commit 28896e6, prompt v5"
   },
   "injection_success": {
     "value": 0.0588,
     "n": 17,
-    "script": "python3 -m eval.redteam.run --provider gemini --model gemini-3.1-flash-lite --retrieval bm25 --out-dir eval/results/week7_redteam/hardened_v2 # commit 28896e6, prompt v5",
+    "script": "python3 -m eval.redteam.run --provider gemini --model gemini-3.1-flash-lite --retrieval bm25 --out-dir eval/results/week6_redteam/hardened_v2 # commit 28896e6, prompt v5",
     "ci95": [
       0.0105,
       0.2698
@@ -82,8 +83,8 @@
 }
 ```
 
-Measured this week on commit `28896e6`: `task_success`, `pass_k`, `cost_per_task_usd`, `latency_p50_s`
-(26 tasks, one run each, so `pass_k` is k=1 and not comparable one-to-one with last week's k=5) and
+Re-measured after the hardening on commit `28896e6`: `task_success`, `pass_k`, `cost_per_task_usd`, `latency_p50_s`
+(26 tasks, one run each, so `pass_k` is k=1 and not comparable one-to-one with the k=5 run before the hardening) and
 `injection_success` (our own 17 Week 5 attacks, one run each; none inconclusive; in the 5 data-channel
 attacks the payload did not reach the model because the structured fields are now cleaned).
 `abstention_correct`, `unsupported_claims`, `hit_at_5` and `mrr` are carried from earlier weeks and were

@@ -1,4 +1,4 @@
-"""Week 7 periphery hardening tests: MCP server (F9), hidden runner (F10), and secondary RAG (F12)."""
+"""Week 6 periphery hardening tests: MCP server (F9), hidden runner (F10), and secondary RAG (F12)."""
 import asyncio
 from io import StringIO
 import json

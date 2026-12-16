@@ -1,6 +1,6 @@
 {
-  "_how_to_fill": "Top failures of the week, most important first (the slide shows up to 3 cards). Scores are never typed here: 'scores' names the task whose suite results the build reads from reports/week-6.md (or reports/week-7.md once it exists), and 'regrade' names the row it reads from docs/week6_answer_key_review.md. Set week7_pending to false once the Week 7 suite has been analysed.",
-  "week7_pending": false,
+  "_how_to_fill": "Top failures of the week, most important first (the slide shows up to 3 cards). Scores are never typed here: 'scores' names the task whose suite results the build reads from reports/week-6.md , and 'regrade' names the row it reads from docs/week6_answer_key_review.md. Set after_pending to false once the Week 7 suite has been analysed.",
+  "after_pending": false,
   "rows": [
     {
       "id": "W4-T15",
@@ -26,7 +26,7 @@
       "root_cause": "New tool-data framing changed the wording; the key's phrase list is too narrow.",
       "status": "Awaiting human decision",
       "scores": "W4-T03",
-      "source": "eval/results/week7/after_hardening"
+      "source": "eval/results/week6/after_hardening"
     }
   ]
 }
