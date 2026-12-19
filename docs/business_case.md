@@ -26,12 +26,12 @@ Using `$0.0023323/task` (`week6_after_hardening_scoreboard.md`) and **assumption
 Model-cost-only gross margin; hosting and support are excluded (`pricing_hypothesis.md`).
 
 ## Risks
-- **Identity/privacy:** Ticket ID + phone last-4 digits does not prove ownership (`use_case_brief.md`); third-party guard misses names, pronouns, and bare relation words (`reports/week-6.md`); lockout is session-only (`security_week5.md`).
-- **Security:** `injection_success` dropped from 5/16 (31.25%, `reports/week-6.md`) to 1/17 (5.88%, `week6_after_hardening_scoreboard.md`), but cross-team attacks are untested (`reports/week-6.md`) and agent-loop drafts lack code-level consent (`security_week5.md`).
+- **Identity/privacy:** Ticket ID + phone last-4 digits does not prove ownership (`use_case_brief.md`); third-party guard misses names, pronouns, and bare relation words (`reports/week-6.md`).
+- **Security:** `injection_success` dropped from 5/16 (31.25%, `reports/week-6.md`) to 1/17 (5.88%, `week6_after_hardening_scoreboard.md`), and the attacks received from another team were re-run after fixes at 0/9 with 3 inconclusive runs (`eval/results/week6_redteam/received_after_fix/summary.json`); agent-loop drafts still lack code-level consent (`security_week5.md`).
 - **Quality/latency:** Post-hardening `task_success` is 88.46% (23/26; 3 key defects/wording) with **10.644 s** p50 latency vs. 92.31% and **6.752 s** pre-hardening (`week6_after_hardening_scoreboard.md`, `reports/week-6.md`); abstention is 83.33% (n=6) and unsupported claims 1.11% (n=90, `reports/week-6.md`).
 - **Commercial:** Price, 20,000-conversation cap, and 2 tasks/conversation are untested **assumptions**; $400 exceeds the $150–$300 anchor (`pricing_hypothesis.md`, `product_interviews_week3.md`).
 
 ## Next Steps
 1. Measure one desk's real monthly volume, FAQ share, and hosting/support costs (`pricing_hypothesis.md`).
 2. Run a 4-week shadow/copilot FAQ pilot targeting ≥30% time reduction, zero fabricated commitments, and zero unauthorized disclosures (`product_interviews_week3.md`).
-3. Finish cross-team red-teaming (`reports/week-6.md`), add SMS/OTP or e-Devlet verification and KVKK/ticketing integration (`use_case_brief.md`), and add persistent auth/rate-limiting (`security_week5.md`).
+3. Add SMS/OTP or e-Devlet verification and KVKK/ticketing integration (`use_case_brief.md`), and add persistent auth/rate-limiting (`security_week5.md`).
