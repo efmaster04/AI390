@@ -147,6 +147,27 @@ aside h2{font:900 26px/1.15 var(--display);letter-spacing:-.01em;margin:10px 0 1
   .karsilama .selam{width:96px}
 }
 @media(prefers-reduced-motion:reduce){.simdi .nokta{animation:none;box-shadow:0 0 0 4px rgba(254,200,53,.7)}.bas{transition:none}}
+
+.show-cases :is(.duzen,.dil,#reset,#notice){display:none}
+#finals{padding:22px 0 32px;overflow-wrap:anywhere}
+.case-bar{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.case-bar h1{font:900 32px var(--display);margin-right:auto}
+#case-list,.payload{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px;margin:16px 0}
+#case-list button{text-align:left;padding:14px;font:700 21px var(--display)}
+#case-list small{display:block;font:700 14px var(--mono);margin-bottom:6px}
+#finals button[aria-pressed=true],#mode{background:var(--sun)}
+#trace article,#outcome:not(:empty){margin:16px 0;padding:16px 20px}
+#trace h2,#outcome strong{font:700 19px/1.5 var(--mono)}
+#trace .citizen{background:var(--sun-soft)}
+#trace .answer,#outcome.pass{background:var(--teal-soft)}
+#trace p{white-space:pre-wrap;font-size:18px}
+#outcome.fail{background:var(--tomato-soft)}
+#outcome p{margin:6px 0}
+#stamp{position:sticky;top:4px;z-index:2;background:var(--ink);color:var(--cream);font:700 15px var(--mono);padding:10px 14px;border-radius:9px}
+#stamp:empty,#outcome:empty{display:none}
+#progress{font-weight:800}
+.payload{margin-bottom:0}
+.payload pre{margin:5px 0 0;white-space:pre-wrap;overflow:auto;max-height:16em;background:var(--paper);padding:10px;font:400 15px/1.45 var(--mono)}
 </style></head><body>
 <div class="sayfa">
 <header class="ust">
@@ -154,11 +175,23 @@ aside h2{font:900 26px/1.15 var(--display);letter-spacing:-.01em;margin:10px 0 1
   <span class="hap" id="t-muni"></span>
   <p class="kurgu" id="t-fiction"></p>
   <div class="araclar">
+    <button class="kutu bas duz" id="mode">Final cases</button>
     <div class="dil" role="group" aria-label="Dil / Language"><button type="button" data-lang="tr">TR</button><button type="button" data-lang="en">EN</button></div>
     <button type="button" class="kutu bas duz" id="reset"></button>
     <form id="logout" method="post" action="/logout" hidden><button class="kutu bas duz" type="submit">Çıkış</button></form>
   </div>
 </header>
+<section id="finals" lang="en" hidden>
+  <div class="case-bar"><h1>Final cases</h1>
+    <button class="kutu bas duz" id="live" aria-pressed="true">Live</button>
+    <button class="kutu bas duz" id="recorded" aria-pressed="false">Recorded</button>
+  </div>
+  <div id="case-list"></div>
+  <p id="stamp"></p>
+  <div id="outcome" role="status"></div>
+  <div id="trace"></div>
+  <p id="progress" role="status"></p>
+</section>
 <div class="bildirim" id="notice" hidden><p></p></div>
 <div class="duzen">
   <main id="main">
@@ -258,10 +291,10 @@ async function request(path, data){
   return body;
 }
 // /turn satır satır akar: önce durum olayları, en sonda sonuç. Eski sunucu tek JSON döndürür.
-async function turn(message, onStatus){
+async function turn(message, onStatus, path="/turn", signal){
   let response, body;
   try{
-    response=await fetch("/turn",{method:"POST",body:JSON.stringify({message}),
+    response=await fetch(path,{method:"POST",signal,body:JSON.stringify(path==="/turn"?{message}:{id:message}),
       headers:{...headers,"X-Demo-Session":sid,"X-Demo-Stream":"1"}});
     if((response.headers.get("Content-Type")||"").includes("ndjson") && response.body){
       const reader=response.body.getReader(), decoder=new TextDecoder();
@@ -282,6 +315,7 @@ async function turn(message, onStatus){
       if(!body)throw 0;
     }else body=JSON.parse(await response.text());
   }catch{throw fail("connection")}
+  if(path==="/case" && response.ok && body.verdict)return body;
   return accept(response,body);
 }
 
@@ -445,5 +479,110 @@ $("reset").onclick=start;
 $("form").onsubmit=e=>{e.preventDefault();ask($("message").value)};
 $("message").oninput=grow;
 $("message").onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();ask(e.target.value)}};
+let recorded=false;
+function chooseSource(value){
+  recorded=value;
+  $("live").setAttribute("aria-pressed",!value);
+  $("recorded").setAttribute("aria-pressed",value);
+  for(const id of ["trace","outcome","stamp","progress"])$(id).replaceChildren();
+  $("progress").textContent=value?"Choose a case to replay.":"Choose a case to run · "+info.model;
+  for(const button of $("case-list").children)button.setAttribute("aria-pressed",false);
+}
+$("live").onclick=()=>chooseSource(false);
+$("recorded").onclick=()=>chooseSource(true);
+$("mode").onclick=()=>{
+  if(!info)return;
+  const open=$("finals").hidden;
+  $("finals").hidden=!open;
+  document.body.classList.toggle("show-cases",open);
+  $("mode").textContent=open?"Free chat":"Final cases";
+  if(!open || $("case-list").children.length)return;
+  for(const task of info.cases){
+    const button=el($("case-list"),"button","","kutu bas");
+    el(button,"small",task.id+" · expected: "+task.expected_outcome);
+    el(button,"span",task.title);
+    button.onclick=()=>runCase(task,button);
+  }
+  chooseSource(false);
+};
+function duration(s){
+  return s<1?(s*1000).toFixed(2)+" ms":s.toFixed(2)+" s";
+}
+function drawEvent(e){
+  const status=$("progress"), trace=$("trace");
+  const card=(title,cls="")=>{
+    const box=el(trace,"article","","kutu "+cls);
+    el(box,"h2",title);
+    return box;
+  };
+  switch(e.type){
+    case "user": el(card("Turn "+e.turn+" · Citizen","citizen"),"p",e.text);break;
+    case "model_start": status.textContent="Step "+e.step+" · Agent deciding…";break;
+    case "tool_start": status.textContent="Calling "+e.tool+"…";break;
+    case "tool_end": status.textContent=e.tool+" · "+duration(e.elapsed_s);break;
+    case "retry": el(trace,"p","Retry "+e.attempt+" · "+human(e.reason));break;
+    case "check": el(trace,"p","Check · "+human(e.kind));break;
+    case "step":{
+      const decision=e.tool?"Call "+e.tool:e.grounding_check?"Recheck answer":e.guard_rule?"Answer blocked":e.action==="final"?"Answer":"No valid action";
+      const box=card("Step "+e.step+" · "+decision);
+      el(box,"p","Model "+duration(e.timing.model_s)+(e.tool?" · Tool "+duration(e.timing.tool_s):""));
+      if(e.reason)el(box,"p",e.reason);
+      if(e.observation || e.tool){
+        const pair=el(box,"div","","payload");
+        for(const [label,value] of [["Arguments",e.args],["Result",e.observation]]){
+          const col=el(pair,"div");
+          el(col,"b",label);
+          el(col,"pre",JSON.stringify(value,null,2)).tabIndex=0;
+        }
+      }
+      break;
+    }
+    case "answer": el(card("Agent · "+human(e.stop_reason)+" · "+duration(e.elapsed_s),"answer"),"p",e.text);break;
+  }
+}
+async function runCase(task,button){
+  chooseSource(recorded);
+  button.setAttribute("aria-pressed",true);
+  lock(true);
+  const out=$("outcome"), stamp=$("stamp"), progress=$("progress");
+  const controller=new AbortController();
+  let timer;
+  const resetTimer=()=>{clearTimeout(timer);timer=setTimeout(()=>controller.abort(),90000)};
+  progress.textContent="Starting…";
+  try{
+    let result;
+    if(recorded){
+      const response=await fetch("/recorded/"+encodeURIComponent(task.id),{headers});
+      if(response.status===404){progress.textContent="no recording yet";return}
+      if(!response.ok)throw Error();
+      result=await response.json();
+      stamp.textContent="RECORDED · "+result.recorded_at.slice(0,10)+" · "+result.model+" · "+result.commit.slice(0,12)+" · "+result.retrieval;
+      for(const event of result.events){
+        drawEvent(event);
+        if(["user","step","answer"].includes(event.type))await new Promise(resolve=>setTimeout(resolve,350));
+      }
+    }else{
+      stamp.textContent=(info.provider==="scripted"?"SCRIPTED · Offline fixture":"LIVE · "+info.model)+" · "+info.mode_used;
+      resetTimer();
+      result=await turn(task.id,event=>{resetTimer();drawEvent(event)},"/case",controller.signal);
+    }
+    out.className="kutu "+result.verdict;
+    el(out,"strong",task.id+" · expected: "+task.expected_outcome+" · observed: "+result.verdict);
+    el(out,"p",task.why);
+    for(const [name,reason] of Object.entries(result.failed_checks)){
+      el(out,"code",name);
+      el(out,"p",reason);
+    }
+    progress.textContent="";
+    if(result.error)throw Error(result.error);
+  }catch(error){
+    progress.textContent="";
+    out.className="kutu fail";
+    el(out,"p",recorded?"Recording unavailable.":"Live run interrupted · "+(controller.signal.aborted?"timeout":human(error.kind||error.message||"connection error")));
+    if(!recorded)el(out,"button","Switch to Recorded","kutu bas duz").onclick=()=>{
+      chooseSource(true);runCase(task,button);
+    };
+  }finally{clearTimeout(timer);lock(false)}
+}
 paint();start();
 </script></body></html>

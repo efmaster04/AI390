@@ -22,7 +22,8 @@ if __name__ == "__main__":
 
 from requests.exceptions import Timeout as RequestTimeout
 
-from eval.agent_tasks import snapshot_diff
+from eval.agent_tasks import ScriptedProvider, snapshot_diff
+from tools.demo import cases
 from sandbox.fake_api import FakeMunicipalAPI, TARGET_HOURS
 from src.agent.loop import AgentLimits, AgentSession, ROOT, TurnDeadlineExceeded, report_retry
 from src.baseline.providers import make_provider, ProviderError
@@ -105,6 +106,8 @@ def configure_search(mode, path):
 
 class Scripted(threading.local):
     def generate(self, system, user, *args, **kwargs):
+        if getattr(self, "fixture", None):
+            return self.fixture.generate()
         history = json.loads(user)
         tr = history["language"] == "tr"
         last = history["events"][-1]
@@ -311,6 +314,10 @@ class Demo:
                          limits=dict(**config["limits"], label="demo limit", max_calls=max_calls, max_chars=MAX_CHARS,
                                      max_sessions=MAX_SESSIONS, idle_seconds=IDLE_SECONDS,
                                      max_waiting=MAX_TURNS, max_concurrent_turns=MAX_TURNS))
+        self.cases = cases.load_cases()
+        self.recordings = cases.RECORDINGS
+        self.info["cases"] = [select_fields(t, ("id", "title", "expected_outcome", "why", "source_task"))
+                              for t in self.cases.values()]
         self.sessions = {}
 
         self.lock = threading.RLock()
@@ -331,6 +338,17 @@ class Demo:
             self.sessions.clear()
         for worker in workers:
             worker.shutdown(wait=True)
+
+    def run_case(self, task, publish=None):
+        if self.script:
+            self.script.fixture = ScriptedProvider(task.get("scripted_outputs", []))
+        try:
+            provider = self.counted if self.script else QuickRetryProvider(self.counted)
+            return cases.run_case(task, provider, self.search, self.limits, self.info["model"],
+                                  self.info["mode_used"], publish)
+        finally:
+            if self.script:
+                self.script.fixture = None
 
     def new(self):
         api = FakeMunicipalAPI()
@@ -359,7 +377,7 @@ class Demo:
                 return 404, {"error": "session"}, {}
             if worker.owner is not owner:
                 return 403, {"error": "login"}, {}
-            if path == "/turn" and not self.slots.acquire(blocking=False):
+            if path in ("/turn", "/case") and not self.slots.acquire(blocking=False):
                 return 429, {"error": "busy"}, {}
             worker.pending += 1
             future = worker.executor.submit(self.execute, worker, path, sid, message, events)
@@ -368,7 +386,7 @@ class Demo:
                 with self.lock:
                     worker.pending -= 1
                     worker.touched = time.monotonic()
-                    if path == "/turn":
+                    if path in ("/turn", "/case"):
                         self.slots.release()
                     if path == "/session" and (done.cancelled() or done.exception()):
                         self.discard(sid)
@@ -383,7 +401,7 @@ class Demo:
                 worker.shutdown(wait=False)
 
     def handle(self, path, sid, message, *, deadline=None, owner=None):
-        if path != "/turn" and deadline is None:
+        if path not in ("/turn", "/case") and deadline is None:
             deadline = time.monotonic() + CONTROL_TIMEOUT
         job = self.submit(path, sid, message, owner=owner)
         if not isinstance(job, Future):
@@ -412,6 +430,11 @@ class Demo:
         session = worker.conversation
         if path in {"/reset", "/state"}:
             return 200, {"sandbox": session.panel()}, {}
+        if path == "/case":
+            result = self.run_case(self.cases[message], events.put if events is not None else None)
+            if events is not None:
+                result.pop("events")
+            return 200, result, {}
         if self.counted.at_limit():
             return 429, {"error": "budget", "sandbox": session.panel()}, {}
         if self.script:
@@ -703,6 +726,14 @@ class Handler(BaseHTTPRequestHandler):
             if self.authorized():
                 self.send(200, dict(self.server.demo.info, address=self.server.address, lan=self.server.lan,
                                     login=bool(self.server.login)))
+        elif self.path.startswith("/recorded/"):
+            if self.authorized():
+                demo = self.server.demo
+                task = demo.cases.get(self.path[len("/recorded/"):])
+                data = cases.read_recording(task, demo.recordings) if task else None
+                if data is None:
+                    return self.send(404, {"error": "no_recording"})
+                self.send(200, data)
         elif self.path == "/state":
             if self.authorized():
                 self.send(*self.server.demo.handle("/state", self.headers.get(SESSION_HEADER), None, owner=self.owner))
@@ -717,7 +748,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.redirect_login("")
         if self.path == "/login":
             return self.post_login()
-        if self.path not in {"/session", "/turn", "/reset"}:
+        if self.path not in {"/session", "/turn", "/reset", "/case"}:
             return self.send(404, {"error": "not_found"})
         if self.server.login and not self.authorized():
             return
@@ -735,6 +766,10 @@ class Handler(BaseHTTPRequestHandler):
                 if not isinstance(data, dict):
                     raise ValueError
                 message = data.get("message")
+                if self.path == "/case":
+                    message = data.get("id")
+                    if not isinstance(message, str) or message not in self.server.demo.cases:
+                        raise ValueError
                 if self.path == "/turn" and (not isinstance(message, str) or not message.strip()
                                               or len(message) > MAX_CHARS):
                     raise ValueError
@@ -746,7 +781,7 @@ class Handler(BaseHTTPRequestHandler):
             if self.server.login and not self.authorized():
                 return
             sid = self.headers.get(SESSION_HEADER)
-            if self.path != "/turn":
+            if self.path not in ("/turn", "/case"):
                 return self.send(*self.server.demo.handle(self.path, sid, message, deadline=deadline, owner=self.owner))
             events = Queue() if self.headers.get("X-Demo-Stream") == "1" else None
             job = self.server.demo.submit(self.path, sid, message, events, owner=self.owner)
@@ -765,7 +800,7 @@ class Handler(BaseHTTPRequestHandler):
         except OSError:
             pass
         except Exception:
-            if self.path == "/turn" and future is not None:
+            if self.path in ("/turn", "/case") and future is not None:
                 self.wfile.write(b'{"error":"server"}')
             else:
                 self.send(500, {"error": "server"})
