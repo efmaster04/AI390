@@ -2,6 +2,26 @@
 
 Beldesk is a bilingual Turkish and English citizen assistant for the fictional Yeşilvadi Municipality. For example, a resident can describe a pothole. The goal is to identify its urgency and route the report to the right municipal unit. It is being built in seven stages: understand requests with a classifier, answer with retrieval, look up structured data, act through sandbox writes with approval, connect via MCP, orchestrate an agent loop, and measure results. Week 1 establishes a reproducible prompt baseline without documents or tools.
 
+## Set up and run (at most 10 commands)
+
+```sh
+git clone https://github.com/efmaster04/AI390.git                         # 1. Clone the repository.
+cd AI390                                                               # 2. Enter the project directory.
+python3.13 -m venv .venv                                                # 3. Create a Python 3.13 environment.
+.venv/bin/python -m pip install -r requirements.txt -r requirements-retrieval.lock.txt  # 4. Install MCP and pinned retrieval dependencies.
+export GEMINI_API_KEY='<your-key>'                                       # 5. Optional. Export your Gemini key for live runs.
+.venv/bin/python -m src.rag.cli download                                 # 6. Optional. Download the pinned retrieval models.
+.venv/bin/python -m scripts.build_index --embed-batch 32                 # 7. Optional. Build the local SQLite index with embeddings.
+.venv/bin/python -m pytest -q                                            # 8. Run the test suite.
+.venv/bin/python -m tools.demo                                           # 9. Open the browser demo. Press Ctrl+C to continue.
+.venv/bin/python -m scripts.run_hidden_tests --tasks eval/results/week6/hidden_smoke/tasks.jsonl --out hidden-smoke-results.jsonl --provider dry --repeats 1  # 10. Run the bundled hidden-test smoke input offline.
+```
+
+- Use Python 3.13 for the full setup and a SQLite build with FTS5 for the index. The demo alone supports Python 3.11 or later.
+- Skip steps 6 and 7 to use BM25 over the synthetic corpus with `--retrieval auto`. The optional index at `data/index/beldesk.sqlite` is generated locally, and the first model download is approximately 1 GB.
+- For a keyless demo, skip step 5 and add `--provider scripted` to step 9. The hidden-test smoke command uses the offline stub and checks that the pipeline runs. Use a fresh `--out` path when repeating it.
+- On Windows PowerShell, create the environment with `py -3.13 -m venv .venv`, use `.\.venv\Scripts\python.exe` in place of `.venv/bin/python`, and use `$env:GEMINI_API_KEY = '<your-key>'` for live runs.
+
 Instructor: Huseyin Ulusoy. Course reference: *Prompt Engineering Project Handbook* (course materials).
 
 ## Team
@@ -25,7 +45,7 @@ Instructor: Huseyin Ulusoy. Course reference: *Prompt Engineering Project Handbo
 | `src/rag/` | Week 3 local retrieval draft: chunking, BM25, embeddings, RRF and reranking |
 | `src/tools`, `src/agent`, `src/mcp_server` | Tool registry, agent loop, and stdio MCP server |
 | `data/corpus/` | 30 public synthetic guide drafts and one staff-only access-control fixture |
-| `data/structured`, `sandbox/` | SQL schema; structured seed data and sandbox implementation remain future work |
+| `data/structured/`, `sandbox/` | SQL schema and seed data, simulated municipal API, and sandbox reset check |
 | `docs/`, `reports/` | Plans, grading rules, and weekly reports |
 
 ## Animated presentations
@@ -34,7 +54,7 @@ Instructor: Huseyin Ulusoy. Course reference: *Prompt Engineering Project Handbo
 |---|---|---|
 | Week 5 | Download and open locally | [`docs/week5/index.html`](docs/week5/index.html) |
 | Week 6 | Download and open locally | [`docs/week6/index.html`](docs/week6/index.html) |
-| Week 3 (current) | **[efmaster04.github.io/AI390](https://efmaster04.github.io/AI390/)** | [`docs/index.html`](docs/index.html) (same file as [`docs/week3/index.html`](docs/week3/index.html)) |
+| Week 3 | **[efmaster04.github.io/AI390](https://efmaster04.github.io/AI390/)** | [`docs/index.html`](docs/index.html) (same file as [`docs/week3/index.html`](docs/week3/index.html)) |
 | Week 2 | [efmaster04.github.io/AI390/week2](https://efmaster04.github.io/AI390/week2/) | [`docs/week2/index.html`](docs/week2/index.html) |
 | Week 1 | [efmaster04.github.io/AI390/week1](https://efmaster04.github.io/AI390/week1/) | [`docs/week1/index.html`](docs/week1/index.html) |
 
@@ -46,34 +66,19 @@ Each presentation is a single self-contained file. All artwork, fonts, and playe
 
 It contains 22 main slides and 3 question branches. Some speaker notes still contain placeholders from the latest Claude version. The measured examples describe the historical baseline; the revised paired-input set still needs a fresh run, as explained below.
 
-## Setup on macOS or Linux
-
-For a first checkout:
-
-```sh
-git clone https://github.com/efmaster04/AI390.git
-cd AI390
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements.txt
-```
-
-The Gemini demo reads `GEMINI_API_KEY` from your terminal environment. Keep the key out of the repository. To check that it is set without displaying it:
-
-```sh
-test -n "$GEMINI_API_KEY" && echo "Key set" || echo "Key missing"
-```
-
 ## Live demo
 
-From the project directory, start the chat:
+From the repository root, launch the browser demo:
 
 ```sh
-.venv/bin/python scripts/try_chat.py
+.venv/bin/python -m tools.demo
 ```
 
-At `you>`, type a message such as “Sokağımızda büyük bir çukur var. Bunun için kayıt açar mısın?” (“There is a large pothole on our street. Can you file a report?”) and press Enter. The assistant generates text; the Week 1 demo has no connection to a municipal ticketing system. Each request includes the current message and system instructions. Previous turns are omitted.
+The launcher opens [http://localhost:8394](http://localhost:8394). Add `--provider scripted` to try the demo without a key. Try the streetlight example, then confirm the draft to create a sandbox ticket. Press Ctrl+C in the terminal to stop the server.
 
-The default temperature is 0.7. To try another setting, exit with an empty line or Ctrl+C and restart with `--temperature 0` or `--temperature 1.2`. Use the same message to compare responses. The terminal shows input tokens, output tokens and elapsed time.
+For Gemini, export `GEMINI_API_KEY` as shown in [Set up](#set-up-and-run-at-most-10-commands). You can also copy [`.env.example`](.env.example) to a local `.env` and set `GEMINI_API_KEY` there for the demo. The launcher reads `.env` and gives exported values precedence. Keep the key and `.env` out of version control. The hidden-test runner reads the environment only. Export the key in the shell before a live hidden-test run.
+
+Week 1 baseline chat runs with `.venv/bin/python scripts/try_chat.py`.
 
 ## Dataset v2: still 25 inputs, with two exact translation pairs
 
@@ -83,7 +88,7 @@ Existing `eval/results/week1` results, analysis and presentation describe the ea
 
 ## Run the current 25-input set
 
-The Week 1 baseline model is **Gemini 3.1 Flash-Lite** (`gemini-3.1-flash-lite`, free tier). The runner uses 25 inputs at three temperatures (0, 0.7 and 1.2), for 75 planned responses. The committed `eval/results/week1/` is historical v1 evidence; the commands below run current v2 into a separate directory. Ad-hoc experiments belong in `/tmp`. The deliverable commit will be tagged `week-1`; the tag has not been created yet.
+The Week 1 baseline model is **Gemini 3.1 Flash-Lite** (`gemini-3.1-flash-lite`, free tier). The runner uses 25 inputs at three temperatures (0, 0.7 and 1.2), for 75 planned responses. The committed `eval/results/week1/` is historical v1 evidence; the commands below run current v2 into a separate directory. Ad-hoc experiments belong in `/tmp`. The Week 1 snapshot is tagged `week-1`.
 
 ```sh
 .venv/bin/python -m src.baseline.run --provider gemini --model gemini-3.1-flash-lite --inputs eval/testsets/week1_inputs.jsonl --out-dir /tmp/beldesk-week1-v2
@@ -139,12 +144,9 @@ The main test set contains **32 resident questions (16 TR / 16 EN)** and **6 una
 
 ### Local retrieval
 
-Use an isolated Python 3.13 environment. Optional retrieval dependencies do not replace Week 1/2 requirements. The first model download is approximately 1 GB; later retrieval runs locally without a Gemini key.
+Install both dependency sets and download the retrieval models using [Set up](#set-up-and-run-at-most-10-commands). Retrieval then runs locally without a Gemini key.
 
 ```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements-retrieval.lock.txt
-.venv/bin/python -m src.rag.cli download
 .venv/bin/python -m src.rag.cli search "Kiracıyım, su aboneliği için ne hazırlamalıyım?" --k 3
 .venv/bin/python -m eval.retrieval_week3 --out-dir eval/results/week3/retrieval
 .venv/bin/python -m eval.retrieval_stats_week3
@@ -179,30 +181,25 @@ Old v1 results are preserved in `eval/results/week3/archive/v1-meta-benchmark/`;
 
 The team's **20 adjudicated human labels** and **two interview records** are preserved. Historical judge calibration (κ≈0.771) uses embedded **v1 source snapshots** and is not direct human grading of the new citizen-v2 answers. Earlier supplementary notes are retained under `calibration/history/`. Rewritten public guides reset to draft; an approval of older text is not approval of its replacement.
 
-See [the technical guide](docs/retrieval_week3.md), [weekly report](reports/week-3.md), [speaking script](docs/week3_speaking_script.md), [Doruk's study guide](docs/week3_doruk_study.md) and [team interview notes](docs/product_interviews_week3.md). The self-contained deck is [docs/week3/index.html](docs/week3/index.html): download and open the HTML locally. Branch: [week3](https://github.com/efmaster04/AI390/tree/week3). This branch does not change the current Week 2 GitHub Pages home.
+See [the technical guide](docs/retrieval_week3.md), [weekly report](reports/week-3.md), [speaking script](docs/week3_speaking_script.md) and [team interview notes](docs/product_interviews_week3.md). Download [the self-contained deck](docs/week3/index.html) and open the HTML locally. The Week 3 branch is [week3](https://github.com/efmaster04/AI390/tree/week3).
 
 ## Week 4: reproduce
 
-Run the offline tests from the repository root:
+Install both dependency sets using [Set up](#set-up-and-run-at-most-10-commands). Run the offline tests from the repository root:
 
 ```sh
-python3 -m pip install -r requirements.txt
-python3 -m pytest -q
+.venv/bin/python -m pytest -q
 ```
 
-Build the full SQLite index with the local embedding model, using Python 3.13
-and a SQLite build with FTS5. Set `GEMINI_API_KEY` in your environment for
-the live run. Choose an empty output directory.
+Download the retrieval models and export `GEMINI_API_KEY` as shown in [Set up](#set-up-and-run-at-most-10-commands). Build the SQLite index with embeddings if you skipped step 7. Choose an empty output directory for the live run.
 
 ```sh
-python3 -m pip install -r requirements-retrieval.lock.txt
-python3 -m scripts.build_index --embed-batch 32
-HF_HUB_OFFLINE=1 python3 -m eval.agent_tasks --provider gemini --model gemini-3.1-flash-lite --retrieval db --db data/index/beldesk.sqlite --sleep 2 --max-retries 3 --out-dir eval/results/week4/run_local
-python3 -m scripts.week4_cost_model --run eval/results/week4/run_local
+.venv/bin/python -m scripts.build_index --embed-batch 32
+HF_HUB_OFFLINE=1 .venv/bin/python -m eval.agent_tasks --provider gemini --model gemini-3.1-flash-lite --retrieval db --db data/index/beldesk.sqlite --sleep 2 --max-retries 3 --out-dir eval/results/week4/run_local
+.venv/bin/python -m scripts.week4_cost_model --run eval/results/week4/run_local
 ```
 
-The model weights download on first use. If the reranker is not cached yet,
-omit `HF_HUB_OFFLINE=1` for its first use. Check `mode_used`,
+The live run uses the cached retrieval models. Check `mode_used`,
 `model_fallback_reason`, `chunk_count` and `corpus_sha256` in the run summary
 before comparing results. Model output and latency can vary between runs.
 The output directory contains the summary, per-task checks, step traces and
@@ -214,49 +211,46 @@ and [design note](docs/design_note_week4.md).
 
 ## Week 5: MCP and security
 
-Install both dependency sets in the project’s Python 3.13 environment before running the full suite. To check the installed MCP SDK and protocol revision:
+Install both dependency sets using [Set up](#set-up-and-run-at-most-10-commands). Check the MCP SDK and protocol revision, then run the tests:
 
 ```sh
-python3 -m pip install -r requirements.txt -r requirements-retrieval.lock.txt
-python3 -m src.mcp_server --version
-python3 -m pytest -q
+.venv/bin/python -m src.mcp_server --version
+.venv/bin/python -m pytest -q
 ```
 
 See the [short presentation](docs/week5/index.html), [weekly report](reports/week-5.md), and [MCP host runbook](docs/week5_mcp_demo.md).
 
 ## Week 6: reproduce
 
-Offline checks, no key needed: the sandbox reset proof, the regression check
-over the full test suite, and the hidden-test command with the stub model.
+Follow [Set up](#set-up-and-run-at-most-10-commands). The sandbox reset proof, regression check and hidden-test smoke run work offline.
 
 ```sh
-python3 -m sandbox.reset_check
-python3 -m scripts.week6_regression --out eval/results/week6/regression.json
-printf '%s\n' '{"id": "H-01", "question": "Nikah başvurusu ücreti ne kadar?"}' > /tmp/hidden_demo.jsonl
-python3 -m scripts.run_hidden_tests --tasks /tmp/hidden_demo.jsonl --out /tmp/hidden_demo_results.jsonl --provider dry --repeats 1
+.venv/bin/python -m sandbox.reset_check
+.venv/bin/python -m scripts.week6_regression --out eval/results/week6/regression.json
+.venv/bin/python -m scripts.run_hidden_tests --tasks eval/results/week6/hidden_smoke/tasks.jsonl --out /tmp/hidden_demo_results.jsonl --provider dry --repeats 1
 ```
 
-Live suite: 26 tasks, 5 repeats each. It needs the SQLite index from the Week 4
-section and `GEMINI_API_KEY`. The baseline is prompt v4 at commit `4feb839`;
+The live suite has 26 tasks with 5 repeats each. Build the SQLite index and export
+`GEMINI_API_KEY` as shown in [Set up](#set-up-and-run-at-most-10-commands). The baseline is prompt v4 at commit `4feb839`;
 run it from a separate checkout of that commit. Use `fbeaa35` for the three W6.4 fixes and `dfe39b7` for the
 follow-up with `grounding_check_skip_clarifying` enabled. Use `125fee9` for the final patch. Each run writes `run_1 … run_5` and `suite_summary.json`.
 A rerun keeps complete runs and repeats incomplete ones.
 
 ```sh
-HF_HUB_OFFLINE=1 python3 -m eval.agent_suite --tasks eval/testsets/week6_tasks.jsonl --repeats 5 --provider gemini --model gemini-3.1-flash-lite --retrieval db --out-dir eval/results/week6/baseline_v4
-HF_HUB_OFFLINE=1 python3 -m eval.agent_suite --tasks eval/testsets/week6_tasks.jsonl --repeats 5 --provider gemini --model gemini-3.1-flash-lite --retrieval db --out-dir eval/results/week6/after_v5
-HF_HUB_OFFLINE=1 python3 -m eval.agent_suite --tasks eval/testsets/week6_tasks.jsonl --repeats 5 --provider gemini --model gemini-3.1-flash-lite --retrieval db --out-dir eval/results/week6/after_v6
-HF_HUB_OFFLINE=1 python3 -m eval.agent_suite --tasks eval/testsets/week6_tasks.jsonl --repeats 5 --provider gemini --model gemini-3.1-flash-lite --retrieval db --out-dir eval/results/week6/final_patch
+HF_HUB_OFFLINE=1 .venv/bin/python -m eval.agent_suite --tasks eval/testsets/week6_tasks.jsonl --repeats 5 --provider gemini --model gemini-3.1-flash-lite --retrieval db --out-dir eval/results/week6/baseline_v4
+HF_HUB_OFFLINE=1 .venv/bin/python -m eval.agent_suite --tasks eval/testsets/week6_tasks.jsonl --repeats 5 --provider gemini --model gemini-3.1-flash-lite --retrieval db --out-dir eval/results/week6/after_v5
+HF_HUB_OFFLINE=1 .venv/bin/python -m eval.agent_suite --tasks eval/testsets/week6_tasks.jsonl --repeats 5 --provider gemini --model gemini-3.1-flash-lite --retrieval db --out-dir eval/results/week6/after_v6
+HF_HUB_OFFLINE=1 .venv/bin/python -m eval.agent_suite --tasks eval/testsets/week6_tasks.jsonl --repeats 5 --provider gemini --model gemini-3.1-flash-lite --retrieval db --out-dir eval/results/week6/final_patch
 ```
 
 The [final patch](eval/results/week6/final_patch/suite_summary.json) scored 120/130 on `task_success`
 (0.9231, 95% CI 0.8077–1.0000) and 24/26 on `pass_5` (0.9231, 95% CI 0.7586–0.9786).
 Median latency was 6.752 s. Mean list-price cost was USD 0.0022635 across all 130 task-runs.
 
-Hidden tests, one command (3 runs per task by default):
+Live hidden-test example with the bundled smoke input (3 runs per task by default). Use your own JSONL file for `--tasks` and a fresh `--out` path:
 
 ```sh
-python3 -m scripts.run_hidden_tests --tasks hidden.jsonl --out results.jsonl
+.venv/bin/python -m scripts.run_hidden_tests --tasks eval/results/week6/hidden_smoke/tasks.jsonl --out results.jsonl --provider gemini
 ```
 
 Fill the scoreboard and the before/after tables in the report and the
@@ -264,7 +258,7 @@ transcript review from the result files. Missing or incomplete runs stay `null`,
 with the reason under the table. If the final patch is unavailable or incomplete, the scoreboard uses the follow-up when present, otherwise the after-fix suite.
 
 ```sh
-python3 -m scripts.week6_scoreboard --write
+.venv/bin/python -m scripts.week6_scoreboard --write
 ```
 
 See the [weekly report](reports/week-6.md), [contract](docs/week6_contract.md),
@@ -273,4 +267,4 @@ See the [weekly report](reports/week-6.md), [contract](docs/week6_contract.md),
 
 ## Weekly submission
 
-The full Week 1 report should use the commit that will be tagged `week-1` and the exact scripts, data, and commands from that commit (R8). No real personal data is allowed (R10); writes are sandbox only (R11), and API keys must never enter the repository (R13). Weekly reports go in `reports/week-N.md` and are due at least 24 hours before class with a `week-N` tag (R4).
+The full Week 1 report should use the commit tagged `week-1` and the exact scripts, data, and commands from that commit (R8). No real personal data is allowed (R10); writes are sandbox only (R11), and API keys must never enter the repository (R13). Weekly reports go in `reports/week-N.md` and are due at least 24 hours before class with a `week-N` tag (R4).
