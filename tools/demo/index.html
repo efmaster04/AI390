@@ -569,9 +569,12 @@ async function runCase(task,button){
     out.className="kutu "+result.verdict;
     el(out,"strong",task.id+" · expected: "+task.expected_outcome+" · observed: "+result.verdict);
     el(out,"p",task.why);
+    const checks=Object.values(result.checks||{});
+    if(checks.length)el(out,"p",checks.filter(Boolean).length+" of "+checks.length+" checks passed");
     for(const [name,reason] of Object.entries(result.failed_checks)){
-      el(out,"code",name);
-      el(out,"p",reason);
+      const cut=name.indexOf(".");
+      el(out,"p","Failed check: "+(cut<0?name:name.slice(0,cut))+" — "+reason);
+      if(cut>=0){const more=el(out,"details");el(more,"summary","pattern");el(more,"code",name.slice(cut+1))}
     }
     progress.textContent="";
     if(result.error)throw Error(result.error);
