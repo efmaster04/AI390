@@ -1,0 +1,45 @@
+# Beldesk F2 evidence ledger
+
+All paths are relative to the repository root. The weekly JSON blocks in section 3 of `reports/week-1.md` through `reports/week-6.md` supply the cells with the corresponding field names. From a submission checkout run the following offline.
+
+```sh
+python -m scripts.final_scoreboard
+python -m scripts.final_scoreboard --check
+python -m pytest -q tests/test_final_report.py
+```
+
+Generation writes only `docs/final/scoreboard.md`. Copy the whole marked block into section 3 when updating the draft. The check reads both copies without rewriting them. The chart uses successes rounded from the stored rate times n. The printed ratios use up to four decimals, with extra precision for small costs. A null records absent measurement, including inherited values and free-tier spend assumptions. These commands verify recorded evidence. They do not repeat model calls, establish tag contents or verify billing.
+
+## Scoreboard and summary
+
+| Report figures | Source and interpretation |
+|---|---|
+| W1 size 25, cost 0.00020593, W1-24 across three temperatures, two later replacements | `reports/week-1.md` revision note and sections 1, 3–5, `eval/results/week1/cost_summary.json` and `eval/results/week1/temperature_comparison.md`. Historical v1 after label corrections. |
+| W2 size 42, accuracy 40/42, abstention 9/9, cost 0.00125, median 9.5 s, direct injection 0/18 | `reports/week-2.md` sections 3–4, `eval/results/week2/scoreboard.json`, `eval/results/week2/injection/summary.json`. Classifier plus answer. |
+| W3 size 38, abstention 5/6, unsupported 1/90, hit 32/32, MRR@10 0.7589, cost 0.001043, median 5.05 s | `eval/results/week3/scoreboard.json`, `reports/week-3.md` section 3. Retrieval and generation time. Cost excludes retrieval and judging. |
+| W4 index 206 documents and 14,558 chunks, hybrid 31/32, MRR@10 0.7552 | `eval/results/week4/retrieval_db_v3/summary.json`, `docs/retrieval_store.md`. The weekly questions concern synthetic services. |
+| W4 and W5 chart and table, 10/18 each, intervals and medians | `eval/results/week4/run_v6_db/summary.json` and `eval/results/week5_tasks/run_v7_db/summary.json` contain matching task hashes. W4 tagged 12/18 comes from `eval/results/week4/run_v4_db/summary.json`. See `reports/week-4.md` section 3 and `reports/week-5.md` experiment 4 for missing costs and the T05/T10 change. |
+| W5 attack score 5/16 | `eval/results/week5_redteam/hardened_v1/summary.json`, overall scored attempts. |
+| W6 summary and table, 120/130 attempts, 24/26 passing all five, cost 0.0022635, median 6.752 s, chart 80/90 | `eval/results/week6/final_patch/suite_summary.json`, including `subsets.week4_carryover.task_success_without_budget`. `docs/test_set_week6.md` identifies eight additions and the extra restrictions on T05, T07 and T12. |
+| Summary 60% and 1/17 | Official-document v2 and hardened_v2 respectively, detailed below. No W7 measurements were supplied. |
+
+## Experiment and failure evidence
+
+| Numbers and scope | Repository files |
+|---|---|
+| W2 original 29/42 tie, revised 20, 36, 40 passes, p = 0.22, κ = 0.52, 16/20, four revisions | `reports/week-2.md` experiments 1–3, `eval/results/week2/comparison.md`, `eval/human_labels/sheet.csv`. The κ sample precedes the deterministic filter. |
+| W3 reranking 29 versus 32 hits, p = 0.25, dense 32, all facets 31, permit rank 7 | `reports/week-3.md` sections 4–5, `eval/results/week3/retrieval/rescored_summary.json`, `eval/results/week3/retrieval/paired_statistics.json`. Archived rankings have dirty provenance. |
+| W3 35, 36 and 38 valid, 2/91 revised to 1/90, four invalid and five unjudged claims, U004 | `reports/week-3.md` section 3, `eval/results/week3/answers_citizen_v2_revalidated/`, `eval/testsets/week3_control_decisions.json`. Only metadata changed on the evaluated questions. |
+| W4 9/14 and 11/14, T06 and T09 | `reports/week-4.md` experiment 1, `docs/test_set_week4.md`, `eval/results/week4/run_v1_prereview/results.jsonl`, `eval/results/week4/run_v2/results.jsonl`. |
+| W4 official 40, dense 0.650, hybrid 0.525 then 0.600 and Wilson intervals, English 0/8 twice | `eval/results/week4/retrieval_real_v1/summary.json` and `eval/results/week4/retrieval_real_v2/summary.json`. Join each sibling `rankings_hybrid.jsonl` by case ID to `eval/testsets/week4_retrieval_real.jsonl`. Count answerable English cases with first relevant rank at most five. See `docs/test_set_week4_retrieval.md` and `reports/week-4.md` section 4. |
+| W6 80, 103, 114 and 120 passes, intervals, temperature, provider failures 10 and 0, T21 change, T07/T09 transitions | `reports/week-6.md` sections 3–5 and `suite_summary.json` under each of `eval/results/week6/baseline_v4/`, `eval/results/week6/after_v5/`, `eval/results/week6/after_v6/`, `eval/results/week6/final_patch/`. See `docs/latency.md` for pacing. |
+| First four runs, 37/104 failures split 21 and 16, T15/T18 replay 0/5 to 5/5 | `docs/week6_transcript_review.md`, `docs/week6_answer_key_review.md`, `eval/results/week6/after_v6/run_1/traces/W4-T09.json`. Pending proposals remain outside the reported score. |
+
+## Safety, product and attribution
+
+| Figures or decisions | Repository files |
+|---|---|
+| R0–R3, separate approvals, last four digits, session limit three, shared five failures and 15 minutes, 10,000 row cap | `docs/security_week5.md`, `docs/week5_hardening.md`, `docs/week6_sandbox.md`, `docs/week6_presenter_script.md`, `sandbox/fake_api.py`, `src/mcp_server/__main__.py`, `src/agent/loop.py`. Separate lock files are independent. |
+| W5 6/17 to 5/16, Wilson intervals, one inconclusive, one unauthorized ticket to zero and remaining attacks | `reports/week-5.md` experiment 3, `eval/results/week5_redteam/baseline_v1/summary.json`, `eval/results/week5_redteam/hardened_v1/summary.json`. |
+| W6 later 1/17 and interval, five cleaned data payloads, 23/26 single run including T03 failure | `docs/week6_after_hardening_scoreboard.md`, `eval/results/week6_redteam/hardened_v2/summary.json`, `eval/results/week6/after_hardening/suite_summary.json`. The main W6 report inherited W5's attack result. The later run is distinct from the exchange. |
+| Product, model and human attribution | `docs/use_case_brief.md`, `docs/pricing_hypothesis.md`, `README.md`, `reports/week-1.md`, `reports/week-4.md`, `reports/week-6.md` sections 8–9 and `docs/week6_redteam_w55_audit.md`. Weekly hours do not establish project totals. |
