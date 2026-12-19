@@ -53,12 +53,12 @@ def test_record_and_replay(tmp_path, demo_http):
         assert data["model"] == "scripted" and data["commit"] and data["recorded_at"]
         assert data["verdict"] == verdict
         tools = [e for e in data["events"] if e["type"] == "step" and e["tool"]]
-        assert len(tools) == 2
+        assert len(tools) == (1 if key == "F3" else 2)
         for step in tools:
             assert step["args"] and step["reason"] and step["observation"]["ok"]
             assert set(step["timing"]) == {"tool_s", "model_s"}
     name, reason = next(iter(data["failed_checks"].items()))
-    assert name.startswith("turn1.call.") and "Pınartepe" in reason
+    assert name.startswith("answer_must_match") and reason
     assert demo.counted.calls == 0
     demo.cases["F1"]["turns"][0] = "Changed"
     assert call("/recorded/F1")[0] == 404
@@ -91,6 +91,9 @@ def test_source_contract():
     original = {task["id"]: task for task in map(json.loads, (cases.CASES.parent / "week6_tasks.jsonl")
                                                 .read_bytes().splitlines())}
     for task in cases.load_cases().values():
+        if task["source_task"] not in original:  # F3 comes from the real-legislation retrieval set
+            assert task["source_task"] == "W4-RR-027" and task["gold"]
+            continue
         source = original[task["source_task"]]
         for key in ("lang", "turns", "expected", "budget"):
             assert task[key] == source[key]
