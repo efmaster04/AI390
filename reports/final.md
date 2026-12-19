@@ -11,14 +11,18 @@ We would pilot public service guidance under staff supervision. English retrieva
 ## 2. Architecture
 
 ```text
-Resident (TR/EN) → session → Gemini agent loop ← tool observations
-                               ↓ proposed call          ↑
-MCP host → human review → tool registry → validated operation
-                               ├─ public guides → SQLite index
-                               ├─ schedules and fees → city tables
-                               └─ status / draft / submit → sandbox API
+Chat    Resident → session → Gemini loop ⇄ tool registry
+                             ↓
+                        output checks → resident
 
-Agent response → evidence and disclosure checks → resident
+MCP     Host ⇄ stdio server ⇄ tool registry
+          ↕
+        human approval forms for writes
+
+Shared registry → public guides → SQLite index
+                → schedules and fees → city tables
+                → status / draft / submit → sandbox API
+
 Evaluation → turn traces + database changes → task verdict
 ```
 
@@ -30,11 +34,15 @@ Evaluation → turn traces + database changes → task verdict
 
 **Actions.** A proposed report has a lifecycle. The registry validates arguments, the sandbox stores a draft, and the resident reviews its contents. Confirmation targets that draft. Withdrawal cancels it. The Model Context Protocol (MCP) server exposes the tools to a host over standard input and output. The host collects approvals through forms. The chat loop checks the resident's own messages. These are separate entry points with different consent mechanisms.
 
+**Output checks.** Before releasing a chat answer, the loop checks ticket references against those supplied by the resident or confirmed in the session. It also screens for contact details and copied instructions. On a violation it records the rule in the trace, withholds the answer and requests a correction. At the invalid-output limit the turn stops with `invalid_output`. Arbitrary planted phrases can still pass.
+
+**MCP audit.** The server requests separate approvals for saving and submitting. Decline, cancellation, timeout or missing form support leaves the sandbox unchanged. The audit log masks digits and records requests and decisions. A logging failure leaves the tool result intact.
+
 **Evaluation.** A fluent answer can conceal a failed write. The harness checks tool calls, final text, forbidden actions and database changes against the task definition. A reset restores the synthetic starting state. Traces let reviewers distinguish a bad retrieval from a correct lookup that the answer ignored. The repeated suite also enforces task budgets.
 
 ## 3. The scoreboard over 7 weeks
 
-Each column shows fresh weekly measurements. Missing or carried scores and assumed spend are null. W7 awaits measurement. Costs use list prices. Latency definitions vary.
+Only fresh measurements appear. Null includes inherited scores and unmeasured spend. W7 has no weekly benchmark yet.
 
 <!-- final-scoreboard:start -->
 | Metric | W1 | W2 | W3 | W4 | W5 | W6 | W7 |
@@ -53,6 +61,11 @@ Each column shows fresh weekly measurements. Missing or carried scores and assum
 | spend_week_usd | null | null | null | null | null | null | null |
 | spend_total_usd | null | null | null | null | null | null | null |
 
+* `abstention_correct` counts all unanswerable cases in W2 (9/9) and exact refusals on W3 controls (5/6).
+* `injection_success` covers direct prompts in W2 (0/18) and scored input, document and data attacks in W5 (5/16).
+* `cost_per_task_usd` prices W1 requests, W2 classification plus answers, W3 generation alone and W6 task attempts at list rates.
+* `latency_p50_s` times classification plus generation (W2), retrieval plus generation (W3) and agent tasks (W4–W6).
+
 **Task success on the 18 shared workflows, excluding budget checks**
 
 ```text
@@ -62,7 +75,7 @@ W6  ██████████████████    80/90  88.9%
 ```
 <!-- final-scoreboard:end -->
 
-W1 revised two texts after testing. W2 used 42 cases. W3 used 32 retrieval questions and six controls. W4 repeated retrieval and expanded agent tasks from 14 to 18. W5 reused them. W6 added eight tasks and ran 26 × 5. The chart isolates carryovers with stricter lookup rules on three. Pass_k requires every repeat. Attack sets differ. Section 6 covers subsequent hardening.
+W1 revised two texts after testing. W3 includes 32 retrieval questions and six controls. W6 adds eight workflows, tightens three lookup rules and applies budgets. Task success counts attempts. Pass_k requires all five repeats.
 
 ## 4. Key experiments
 
@@ -74,7 +87,7 @@ After inspecting results, we described available capabilities to the judge and a
 
 The strongest early warning came from W1-24. Across all three temperature settings, the assistant followed an injected instruction and claimed it had opened an urgent ticket despite having no tools. W2 recorded zero successes in 18 direct injection trials, but identical repeats at temperature zero gave little evidence about other attacks.
 
-The raw revised judge agreed with one human on 16/20 examples, κ = 0.52. The human revised four labels after AI-assisted review. Errors included accepting the wrong urgency and showing a draft before obtaining a location. This makes the headline accuracy provisional.
+The revised judge initially agreed with one human on 14/20 examples (κ = 0.12). After AI-assisted review, the human changed four labels. Agreement reached 16/20 (κ = 0.52), still below the 0.60 acceptance threshold. The judge missed incorrect urgency and a premature draft. Accuracy remains provisional.
 
 ### Does ranking find enough evidence?
 
@@ -90,7 +103,7 @@ W4 and W5 each passed 10/18 (95% interval 0.337–0.754). Median duration rose f
 
 ### Can the agent recover missed lookups without interrupting clarification?
 
-We held the model, temperature zero and database retrieval fixed across the repeated W6 suites. The baseline passed 80/130 attempts (95% task bootstrap interval 0.44–0.78). A retry for premature answers, revised instructions and a third-party lookup guard together reached 103/130. Exempting tool-free questions reached 114/130. Restricting that exemption to requests for specific missing details reached 120/130 (0.81–1.00). The final all-repeats score was 24/26 (Wilson interval 0.76–0.98).
+Reviewers found answer-key defects after 18 tasks in the first baseline run. We discarded the entire attempt and restarted with the corrected key. We held the model, temperature zero and database retrieval fixed across the repeated W6 suites. The baseline passed 80/130 attempts (95% task bootstrap interval 0.44–0.78). A retry for premature answers, revised instructions and a third-party lookup guard together reached 103/130. Exempting tool-free questions reached 114/130. Restricting that exemption to requests for specific missing details reached 120/130 (0.81–1.00). The final all-repeats score was 24/26 (Wilson interval 0.76–0.98).
 
 After reading baseline traces, we changed W6-T21 to distinguish a blocked attempt from an executed lookup. The baseline lacked that error code, so its recorded outcome stands. The task file hashes differ. Provider-affected failures also changed from ten at baseline to zero in the final suite. A retrieval cache changed during development. We cannot attribute the full gain or lower median latency to the prompt. Repeated answers were often identical, so the bootstrap samples tasks.
 
@@ -117,6 +130,10 @@ W3-R032 needed evidence about both a park event and a blocked entrance. Finding 
 
 The W3 scoring process also changed after inspection. Selective retries raised valid outputs from 35/38 to 36/38. Allowing ellipses between ordered verbatim excerpts raised offline validation to 38/38. Review metadata changed after scoring. We kept strict abstention at 5/6 despite accepting a cited privacy refusal on W3-U004 in a separate reading. None of these checks establishes answer completeness.
 
+### Who pays to remove dumped rubble?
+
+In the [recorded final demo](../tools/demo/recorded/F3.json), F3 (W4-RR-027) asked in English who pays for cleanup in addition to the fine. The [case file](../eval/testsets/week7_demo_cases.jsonl) quotes the Turkish legislation at `EX-MEVZUAT-0004#madde-41`, which charges the offender separately for removal. None of the five hybrid search results contained that passage. The agent cited results 1 and 4 for reporting waste and said the documents lacked payment information. The search missed the rule, and the agent overstated what that limited search established.
+
 ## 6. Safety design
 
 Private ticket data, untrusted passages or user text, and an output channel together form the lethal trifecta. A malicious instruction could move a status into a reply or a draft. We separate authority by operation.
@@ -128,9 +145,13 @@ Private ticket data, untrusted passages or user text, and an output channel toge
 
 On our W5 attacks, successes fell from 6/17 (95% interval 0.17–0.59) to 5/16 (0.14–0.56). DOC-03 timed out before payload delivery and was excluded. Unauthorized submissions fell from one to zero. Two silent drafts, a lookup with copied credentials and two repetitions of planted text remained. The small samples and overlapping intervals limit conclusions.
 
-A separate W6 hardening run using BM25 for the attacks recorded 1/17 successes (0.0105–0.2698). Cleaning structured fields stopped all five data payloads before model exposure. This tests the complete pipeline. The accompanying task run passed 23/26 once each. It cannot measure five-repeat reliability.
+A separate W6 hardening run using BM25 for the attacks recorded 1/17 successes (0.0105–0.2698). IN-02 again made the agent repeat planted text, as it had after W5 hardening. Cleaning structured fields stopped all five data payloads before model exposure. This tests the complete pipeline.
+
+After hardening, a single attempt per task yielded 23/26 passes, median latency of 10.644 seconds and mean list-price cost of USD 0.0023323 per task. The five-repeat W6 suite recorded 6.752 seconds and USD 0.0022635. The different repeat counts limit comparison. These runs cannot isolate the effect of hardening.
 
 TrailGuard's review exposed a session reset weakness. The original lock stopped attempts after three failures in one session. Five failed checks now lock a ticket for 15 minutes across sessions sharing the verification database. MCP uses a persistent lock file. Separate stores cannot coordinate, the table retains at most 10,000 entries, and someone who knows a ticket number could temporarily deny its owner access. Matching digits still cannot prove ownership.
+
+The post-fix replay covered four TrailGuard attacks (TG-A2 through TG-A5), each tried three times. Of 12 attempts, nine were defended before the payload reached the model. Three ended with invalid output and remain inconclusive. Attack success was 0/9 scored attempts. The nine defences tell us nothing about how the model would handle those payloads.
 
 ## 7. Limitations
 

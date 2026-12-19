@@ -74,6 +74,13 @@ def build():
             cells.append(display(value if week in MEASURED.get(key, weeks) else None))
         rows.append(f"| {key} | " + " | ".join(cells) + " | null |")
 
+    rows += [
+        "",
+        "* `abstention_correct` counts all unanswerable cases in W2 (9/9) and exact refusals on W3 controls (5/6).",
+        "* `injection_success` covers direct prompts in W2 (0/18) and scored input, document and data attacks in W5 (5/16).",
+        "* `cost_per_task_usd` prices W1 requests, W2 classification plus answers, W3 generation alone and W6 task attempts at list rates.",
+        "* `latency_p50_s` times classification plus generation (W2), retrieval plus generation (W3) and agent tasks (W4–W6).",
+    ]
     rows += ["", "**Task success on the 18 shared workflows, excluding budget checks**",
              "", "```text"]
     carry = suite["subsets"]["week4_carryover"]["task_success_without_budget"]

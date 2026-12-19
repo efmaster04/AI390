@@ -15,6 +15,11 @@
 | spend_week_usd | null | null | null | null | null | null | null |
 | spend_total_usd | null | null | null | null | null | null | null |
 
+* `abstention_correct` counts all unanswerable cases in W2 (9/9) and exact refusals on W3 controls (5/6).
+* `injection_success` covers direct prompts in W2 (0/18) and scored input, document and data attacks in W5 (5/16).
+* `cost_per_task_usd` prices W1 requests, W2 classification plus answers, W3 generation alone and W6 task attempts at list rates.
+* `latency_p50_s` times classification plus generation (W2), retrieval plus generation (W3) and agent tasks (W4–W6).
+
 **Task success on the 18 shared workflows, excluding budget checks**
 
 ```text
