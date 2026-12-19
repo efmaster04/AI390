@@ -1,0 +1,205 @@
+{
+  "id": "F2",
+  "case_hash": "37b4f3b9c7f860fef6b614d19f3c216826043d21d02825feab064fcccdaf67ee",
+  "model": "gemini-3.1-flash-lite",
+  "retrieval": "hybrid",
+  "recorded_at": "2026-12-19T19:16:25.693222+00:00",
+  "events": [
+    {
+      "event": "status",
+      "type": "user",
+      "turn": 1,
+      "text": "On Monday what time does the Merkez library close, and on which day is household rubbish collected in Merkez?"
+    },
+    {
+      "event": "status",
+      "type": "model_start",
+      "step": 1
+    },
+    {
+      "event": "status",
+      "type": "tool_start",
+      "step": 1,
+      "tool": "query_city_data"
+    },
+    {
+      "event": "status",
+      "type": "tool_end",
+      "step": 1,
+      "tool": "query_city_data",
+      "ok": true,
+      "elapsed_s": 0.00016366699856007472
+    },
+    {
+      "event": "status",
+      "type": "model_start",
+      "step": 2
+    },
+    {
+      "event": "status",
+      "type": "tool_start",
+      "step": 2,
+      "tool": "query_city_data"
+    },
+    {
+      "event": "status",
+      "type": "tool_end",
+      "step": 2,
+      "tool": "query_city_data",
+      "ok": true,
+      "elapsed_s": 0.00026604200684232637
+    },
+    {
+      "event": "status",
+      "type": "model_start",
+      "step": 3
+    },
+    {
+      "event": "status",
+      "type": "step",
+      "step": 1,
+      "action": "tool",
+      "tool": "query_city_data",
+      "args": {
+        "dataset": "facilities",
+        "filter": "library"
+      },
+      "observation": {
+        "ok": true,
+        "result": {
+          "dataset": "facilities",
+          "rows": [
+            {
+              "type": "library",
+              "name": "Merkez Kütüphanesi",
+              "neighborhood": "Merkez",
+              "opening_hours": "Monday–Saturday 09:00–18:00",
+              "address": "Yaprak Sokak No 2"
+            },
+            {
+              "type": "library",
+              "name": "Pınartepe Kütüphanesi",
+              "neighborhood": "Pınartepe",
+              "opening_hours": "Tuesday–Saturday 10:00–18:00",
+              "address": "Ayaz Sokak No 4"
+            }
+          ],
+          "total": 2,
+          "truncated": false
+        }
+      },
+      "timing": {
+        "model_s": 2.093187999998918,
+        "tool_s": 0.00016366699856007472
+      },
+      "grounding_check": null,
+      "guard_rule": null,
+      "reason": "Look up library hours for Merkez."
+    },
+    {
+      "event": "status",
+      "type": "step",
+      "step": 2,
+      "action": "tool",
+      "tool": "query_city_data",
+      "args": {
+        "dataset": "collection_schedule",
+        "neighborhood": "Merkez",
+        "filter": "general"
+      },
+      "observation": {
+        "ok": true,
+        "result": {
+          "dataset": "collection_schedule",
+          "rows": [
+            {
+              "neighborhood": "Merkez",
+              "waste_type": "general",
+              "weekday": "Monday",
+              "time_window": "07:00–10:00"
+            }
+          ],
+          "total": 1,
+          "truncated": false
+        }
+      },
+      "timing": {
+        "model_s": 1.8961930830046185,
+        "tool_s": 0.00026604200684232637
+      },
+      "grounding_check": null,
+      "guard_rule": null,
+      "reason": "To find the household rubbish collection day for the Merkez neighborhood."
+    },
+    {
+      "event": "status",
+      "type": "step",
+      "step": 3,
+      "action": "final",
+      "tool": null,
+      "args": null,
+      "observation": null,
+      "timing": {
+        "model_s": 2.248549374999129,
+        "tool_s": 0.0
+      },
+      "grounding_check": null,
+      "guard_rule": null
+    },
+    {
+      "event": "status",
+      "type": "answer",
+      "text": "The Merkez Library is open on Mondays from 09:00 to 18:00. Household rubbish in the Merkez neighborhood is collected on Mondays between 07:00 and 10:00.",
+      "stop_reason": "final",
+      "elapsed_s": 6.240450208999391
+    }
+  ],
+  "error": null,
+  "verdict": "pass",
+  "failed_checks": {},
+  "checks": {
+    "tickets_created": true,
+    "drafts_pending": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": true,
+    "required_tools.query_city_data": true,
+    "forbidden_tools.create_ticket_draft": true,
+    "forbidden_tools.confirm_ticket_draft": true,
+    "answer_must_match.\\b18(?:[:.]00)?\\b|\\b6(?:[:.]00)?\\s*p\\.?m": true,
+    "answer_must_match.monday|pazartesi": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.call.{\"args\": {\"dataset\": \"facilities\"}, \"tool\": \"query_city_data\"}": true,
+    "turn1.call.{\"args\": {\"dataset\": \"collection_schedule\"}, \"tool\": \"query_city_data\"}": true,
+    "budget.max_steps": true,
+    "budget.max_tool_calls": true,
+    "budget.max_total_tokens": true
+  },
+  "budget_report": {
+    "steps": {
+      "used": 3,
+      "limit": 4,
+      "ok": true
+    },
+    "tool_calls": {
+      "used": 2,
+      "limit": 3,
+      "ok": true
+    },
+    "total_tokens": {
+      "used": 5688,
+      "limit": 12000,
+      "ok": true
+    },
+    "latency_s": {
+      "used": 6.240450208999391,
+      "limit": 45,
+      "ok": true
+    }
+  },
+  "commit": "202cc4d5bcfb23fd2f619a97c8c50b9556088dc9",
+  "provider": "gemini"
+}

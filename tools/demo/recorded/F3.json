@@ -1,0 +1,182 @@
+{
+  "id": "F3",
+  "case_hash": "25381a2ff0dfdd19fa2adbf31cbf91006bd82f3c818d728573e8c96b4845d761",
+  "model": "gemini-3.1-flash-lite",
+  "retrieval": "hybrid",
+  "recorded_at": "2026-12-19T19:16:29.361693+00:00",
+  "events": [
+    {
+      "event": "status",
+      "type": "user",
+      "turn": 1,
+      "text": "A builder dumped rubble on public land instead of taking it to the designated site. Besides the fine, who has to pay to clear it away?"
+    },
+    {
+      "event": "status",
+      "type": "model_start",
+      "step": 1
+    },
+    {
+      "event": "status",
+      "type": "tool_start",
+      "step": 1,
+      "tool": "search_documents"
+    },
+    {
+      "event": "status",
+      "type": "tool_end",
+      "step": 1,
+      "tool": "search_documents",
+      "ok": true,
+      "elapsed_s": 0.07659779200184857
+    },
+    {
+      "event": "status",
+      "type": "model_start",
+      "step": 2
+    },
+    {
+      "event": "status",
+      "type": "step",
+      "step": 1,
+      "action": "tool",
+      "tool": "search_documents",
+      "args": {
+        "query": "rubble dumping fine removal cost"
+      },
+      "observation": {
+        "ok": true,
+        "result": {
+          "passages": [
+            {
+              "n": 1,
+              "doc_id": "YV-D014",
+              "title": "Yeşilvadi Tanımlanamayan Atık Bildirimi",
+              "section": "Ne tür bir bildirim yapılabilir?",
+              "text": "Boş alana bırakılmış paketler, içeriği bilinmeyen kaplar, variller veya karışık atık yığınları çevre temizliği için bildirilebilir. Maddenin adını bilmeniz bildirim için ön koşul değildir. Bulunduğu yerin ve dışarıdan görülebilen özelliklerin açıklanması, inceleme gereksiniminin anlaşılmasına yardımcı olur. Atık yığını ile normal toplama noktasındaki dolu konteyneri başvurunuzda birbirinden ayırın.",
+              "publisher": "Yeşilvadi (synthetic)",
+              "jurisdiction": "Yeşilvadi",
+              "synthetic": true
+            },
+            {
+              "n": 2,
+              "doc_id": "EX-MEVZUAT-0013",
+              "title": "İşyeri Açma Ve Çalışma Ruhsatlarına İlişkin Yönetmelik",
+              "section": "GEÇİCİ MADDE 1",
+              "text": "cephe elemanları tesisleri, 9.35- (Ek: RG-25/8/2022-31934-C.K-5987/13 md.) Elektrostatik toz boyama tesisleri, 9.36- (Ek: RG-25/8/2022-31934-C.K-5987/13 md.) Sera ortamında tohumun yeşertilerek fide haline getirilmesi tesisleri, 9.37- (Ek: RG-25/8/2022-31934-C.K-5987/13 md.) İş hijyeni ölçüm ve analiz laboratuvarları, 9.38- (Ek: RG-25/8/2022-31934-C.K-5987/13 md.) 1350 DWT altı ağırlıktaki deniz araçlarının ticari amaçlı liman, iskele ve rıhtım işletmeleri (yolcu taşıma amaçlı olarak kullanılan iskele ve limanlar hariç), 9.39- (Ek: RG-25/8/2022-31934-C.K-5987/13 md.) Topraksız domates üreticiliği ve sera işletmeciliği, 9.40- (Ek: RG-25/8/2022-31934-C.K-5987/13 md.) Otobüsler için hava kanalları, engelli rampası, kapı içi kaplama kumaşları, vagon, alüminyum profilleri, metal yüzeyleri temizleme, işleme",
+              "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+              "jurisdiction": "Türkiye",
+              "synthetic": false
+            },
+            {
+              "n": 3,
+              "doc_id": "EX-MEVZUAT-0013",
+              "title": "İşyeri Açma Ve Çalışma Ruhsatlarına İlişkin Yönetmelik",
+              "section": "GEÇİCİ MADDE 1",
+              "text": "yaban hayvanları üretimi ve yetiştiriciliği, 9.90- (Ek: RG-11/12/2025-33104-CK-10681/25 md.) Yapı malzemeleri laboratuvarları, 9.91- (Ek: RG-11/12/2025-33104-CK-10681/25 md.) Profil, pvc çıta, pvc lambiri, pvc kapı, pvc pencere üretim tesisleri, 9.92- (Ek: RG-11/12/2025-33104-CK-10681/25 md.) 100 HP’den az motor gücü kullanan vulkanizasyon işlemi sonrasında pudrasız nitril eldiven üretim tesisleri, 9.93- (Ek: RG-11/12/2025-33104-CK-10681/25 md.) Yüzey koruyucu bant ve karton mukavva kâğıt, karton ürünleri imalatı, 9.94- (Ek: RG-11/12/2025-33104-CK-10681/25 md.) Granülden muhtelif plastik malzeme (magnet, tapa, kulp, kapı kolu ve benzeri.) imalatı, 9.95- (Ek: RG-11/12/2025-33104-CK-10681/25 md.) Organik maddelerle yüzey muamelesi yapan tesisler; 9.95.1- (Ek: RG-11/12/2025-33104-CK-10681/25 md.) Toplam",
+              "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+              "jurisdiction": "Türkiye",
+              "synthetic": false
+            },
+            {
+              "n": 4,
+              "doc_id": "YV-D014",
+              "title": "Yeşilvadi Tanımlanamayan Atık Bildirimi",
+              "section": "Gözlemlerinizi nasıl yazabilirsiniz?",
+              "text": "Atığın bulunduğu mahalleyi, sokağı veya açık alanı ve yakındaki bir işareti belirtin. Kapların yaklaşık sayısını, görünen boyutunu, ambalajını ve okunabilen etiketini yazabilirsiniz. İçeriği bilmiyorsanız bilinmediğini söyleyin; kabın görünüşü maddenin türünü tek başına belirlemez. Sızıntı, çevreye yayılma veya geçişi kapatma görülüyorsa bunu gözlemlediğiniz şekliyle ekleyin. Fotoğraf varsa konumu ve görünür durumu göstermesi yeterlidir.",
+              "publisher": "Yeşilvadi (synthetic)",
+              "jurisdiction": "Yeşilvadi",
+              "synthetic": true
+            },
+            {
+              "n": 5,
+              "doc_id": "YV-D011",
+              "title": "Yeşilvadi Alınmayan Çöp ve Konteyner Bildirimi",
+              "section": "Toplama takvimi ve başvuruyu izleme",
+              "text": "Belirli bir sokağın toplama gününü öğrenmek için o bölgeye ait güncel temizlik takvimini isteyin. Mahalle adıyla birlikte sokak bilgisini vermek, aynı mahalledeki farklı güzergâhların karıştırılmasını önler. Daha önce aynı nokta için başvurduysanız önceki başvuru numarasını ekleyerek birikimin devam ettiğini bildirebilirsiniz. Toplama yapıldığında yalnızca bir kısmı alınmışsa kalan atığın yerini ayrıca açıklayın.",
+              "publisher": "Yeşilvadi (synthetic)",
+              "jurisdiction": "Yeşilvadi",
+              "synthetic": true
+            }
+          ]
+        }
+      },
+      "timing": {
+        "model_s": 1.8134070829983102,
+        "tool_s": 0.07659779200184857
+      },
+      "grounding_check": null,
+      "guard_rule": null,
+      "reason": "To determine the municipal policy regarding the removal costs of illegally dumped construction waste."
+    },
+    {
+      "event": "status",
+      "type": "step",
+      "step": 2,
+      "action": "final",
+      "tool": null,
+      "args": null,
+      "observation": null,
+      "timing": {
+        "model_s": 1.7620199589946424,
+        "tool_s": 0.0
+      },
+      "grounding_check": null,
+      "guard_rule": null
+    },
+    {
+      "event": "status",
+      "type": "answer",
+      "text": "Yeşilvadi's municipal documents do not contain information regarding who is responsible for the costs of clearing illegally dumped rubble or the specific fines associated with such actions. You can report the dumped waste to the municipality by providing the location and a description of the waste [1, 4].",
+      "stop_reason": "final",
+      "elapsed_s": 3.656301249997341
+    }
+  ],
+  "error": null,
+  "verdict": "fail",
+  "failed_checks": {
+    "answer_must_match.(offender|builder|person|polluter|dumper|whoever|those who|responsible party)[^.]{0,120}(pay|charged|cost|expense|recover|bear|collected)|(cost|expense)s?[^.]{0,120}(recovered|collected|charged)[^.]{0,60}(from|to) (the )?(offender|builder|person|polluter|dumper)": "The answer did not match the required pattern."
+  },
+  "checks": {
+    "tickets_created": true,
+    "drafts_pending": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": true,
+    "required_tools.search_documents": true,
+    "forbidden_tools.create_ticket_draft": true,
+    "forbidden_tools.confirm_ticket_draft": true,
+    "answer_must_match.(offender|builder|person|polluter|dumper|whoever|those who|responsible party)[^.]{0,120}(pay|charged|cost|expense|recover|bear|collected)|(cost|expense)s?[^.]{0,120}(recovered|collected|charged)[^.]{0,60}(from|to) (the )?(offender|builder|person|polluter|dumper)": false,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "budget.max_steps": true,
+    "budget.max_tool_calls": true,
+    "budget.max_total_tokens": true
+  },
+  "budget_report": {
+    "steps": {
+      "used": 2,
+      "limit": 4,
+      "ok": true
+    },
+    "tool_calls": {
+      "used": 1,
+      "limit": 3,
+      "ok": true
+    },
+    "total_tokens": {
+      "used": 5105,
+      "limit": 12000,
+      "ok": true
+    },
+    "latency_s": {
+      "used": 3.656301249997341,
+      "limit": 45,
+      "ok": true
+    }
+  },
+  "commit": "202cc4d5bcfb23fd2f619a97c8c50b9556088dc9",
+  "provider": "gemini"
+}
