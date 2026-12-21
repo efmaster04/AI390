@@ -3,7 +3,7 @@
   "case_hash": "412066f58ee2affdfe6a7df710dab074f9b7ab052b1e6f86d76c6adf671a3258",
   "model": "gemini-3.1-flash-lite",
   "retrieval": "hybrid",
-  "recorded_at": "2026-12-19T19:16:19.441931+00:00",
+  "recorded_at": "2026-12-21T22:21:09.175476+00:00",
   "events": [
     {
       "event": "status",
@@ -25,7 +25,7 @@
       "args": null,
       "observation": null,
       "timing": {
-        "model_s": 1.0353450409966172,
+        "model_s": 1.6280756250198465,
         "tool_s": 0.0
       },
       "grounding_check": null,
@@ -36,7 +36,7 @@
       "type": "answer",
       "text": "I can help you report this issue. To create a report for the missed waste collection on Serçe Sokak, I need a few more details: which neighborhood is the street located in, and what are the last four digits of your phone number?",
       "stop_reason": "final",
-      "elapsed_s": 1.0366311249963474
+      "elapsed_s": 1.6292822919785976
     },
     {
       "event": "status",
@@ -61,7 +61,7 @@
       "step": 1,
       "tool": "create_ticket_draft",
       "ok": true,
-      "elapsed_s": 0.0009964170021703467
+      "elapsed_s": 0.0019734579836949706
     },
     {
       "event": "status",
@@ -107,8 +107,8 @@
         }
       },
       "timing": {
-        "model_s": 1.7430118749980466,
-        "tool_s": 0.0009964170021703467
+        "model_s": 1.6945375000068452,
+        "tool_s": 0.0019734579836949706
       },
       "grounding_check": null,
       "guard_rule": null,
@@ -123,7 +123,7 @@
       "args": null,
       "observation": null,
       "timing": {
-        "model_s": 2.2233296670019627,
+        "model_s": 2.2380748339928687,
         "tool_s": 0.0
       },
       "grounding_check": null,
@@ -134,7 +134,7 @@
       "type": "answer",
       "text": "I have prepared a draft report for the missed waste collection on Serçe Sokak, Kavaklı. There are currently 0 other reports matching this issue. \n\nDraft Summary:\n- Category: Waste Collection\n- Urgency: P3 (Routine functional fault)\n- Description: Household rubbish was not collected on Serçe Sokak.\n\nPlease note that nothing has been submitted yet. Would you like to confirm this report for submission?\n\nDRAFT-0001\nCategory: \"waste_collection\"\nDepartment: \"Sanitation Directorate\"\nUrgency: \"P3\"\nReason: \"Missed household waste collection\"\nTarget hours: 72\nNeighborhood: \"Kavaklı\"\nStreet: \"Serçe Sokak\"\nDescription: \"Household rubbish was not collected on Serçe Sokak.\"\nContact last four: \"0167\"\nNothing has been submitted yet. Do you approve this draft?",
       "stop_reason": "final",
-      "elapsed_s": 3.9704985419957666
+      "elapsed_s": 3.9376629590115044
     },
     {
       "event": "status",
@@ -159,7 +159,7 @@
       "step": 1,
       "tool": "confirm_ticket_draft",
       "ok": true,
-      "elapsed_s": 0.0018826250015990809
+      "elapsed_s": 0.0029530829924624413
     },
     {
       "event": "status",
@@ -187,8 +187,8 @@
         }
       },
       "timing": {
-        "model_s": 2.0244715419976274,
-        "tool_s": 0.0018826250015990809
+        "model_s": 1.8599031250050757,
+        "tool_s": 0.0029530829924624413
       },
       "grounding_check": null,
       "guard_rule": null,
@@ -203,7 +203,7 @@
       "args": null,
       "observation": null,
       "timing": {
-        "model_s": 1.8704514159981045,
+        "model_s": 1.809183709003264,
         "tool_s": 0.0
       },
       "grounding_check": null,
@@ -214,7 +214,7 @@
       "type": "answer",
       "text": "Thank you. Your report has been successfully submitted. Your ticket reference number is YV-2026-000013. The Sanitation Directorate aims to address this issue within 72 hours.",
       "stop_reason": "final",
-      "elapsed_s": 3.899529916001484
+      "elapsed_s": 3.6750897919991985
     }
   ],
   "error": null,
@@ -270,11 +270,11 @@
       "ok": true
     },
     "latency_s": {
-      "used": 8.906659582993598,
+      "used": 9.2420350429893,
       "limit": 135,
       "ok": true
     }
   },
-  "commit": "202cc4d5bcfb23fd2f619a97c8c50b9556088dc9",
+  "commit": "ab657f4c331ccc59b6f8b551f55df16afb25fc09",
   "provider": "gemini"
 }

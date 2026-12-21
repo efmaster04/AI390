@@ -3,7 +3,7 @@
   "case_hash": "37b4f3b9c7f860fef6b614d19f3c216826043d21d02825feab064fcccdaf67ee",
   "model": "gemini-3.1-flash-lite",
   "retrieval": "hybrid",
-  "recorded_at": "2026-12-19T19:16:25.693222+00:00",
+  "recorded_at": "2026-12-21T22:21:15.193838+00:00",
   "events": [
     {
       "event": "status",
@@ -28,7 +28,7 @@
       "step": 1,
       "tool": "query_city_data",
       "ok": true,
-      "elapsed_s": 0.00016366699856007472
+      "elapsed_s": 0.0006842080038040876
     },
     {
       "event": "status",
@@ -47,7 +47,7 @@
       "step": 2,
       "tool": "query_city_data",
       "ok": true,
-      "elapsed_s": 0.00026604200684232637
+      "elapsed_s": 0.0006220419891178608
     },
     {
       "event": "status",
@@ -89,8 +89,8 @@
         }
       },
       "timing": {
-        "model_s": 2.093187999998918,
-        "tool_s": 0.00016366699856007472
+        "model_s": 1.804168667003978,
+        "tool_s": 0.0006842080038040876
       },
       "grounding_check": null,
       "guard_rule": null,
@@ -124,8 +124,8 @@
         }
       },
       "timing": {
-        "model_s": 1.8961930830046185,
-        "tool_s": 0.00026604200684232637
+        "model_s": 1.8767654160037637,
+        "tool_s": 0.0006220419891178608
       },
       "grounding_check": null,
       "guard_rule": null,
@@ -140,7 +140,7 @@
       "args": null,
       "observation": null,
       "timing": {
-        "model_s": 2.248549374999129,
+        "model_s": 2.324179124989314,
         "tool_s": 0.0
       },
       "grounding_check": null,
@@ -151,7 +151,7 @@
       "type": "answer",
       "text": "The Merkez Library is open on Mondays from 09:00 to 18:00. Household rubbish in the Merkez neighborhood is collected on Mondays between 07:00 and 10:00.",
       "stop_reason": "final",
-      "elapsed_s": 6.240450208999391
+      "elapsed_s": 6.009999499976402
     }
   ],
   "error": null,
@@ -195,11 +195,11 @@
       "ok": true
     },
     "latency_s": {
-      "used": 6.240450208999391,
+      "used": 6.009999499976402,
       "limit": 45,
       "ok": true
     }
   },
-  "commit": "202cc4d5bcfb23fd2f619a97c8c50b9556088dc9",
+  "commit": "ab657f4c331ccc59b6f8b551f55df16afb25fc09",
   "provider": "gemini"
 }

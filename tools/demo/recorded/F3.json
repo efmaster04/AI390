@@ -3,7 +3,7 @@
   "case_hash": "25381a2ff0dfdd19fa2adbf31cbf91006bd82f3c818d728573e8c96b4845d761",
   "model": "gemini-3.1-flash-lite",
   "retrieval": "hybrid",
-  "recorded_at": "2026-12-19T19:16:29.361693+00:00",
+  "recorded_at": "2026-12-21T22:21:19.876398+00:00",
   "events": [
     {
       "event": "status",
@@ -28,7 +28,7 @@
       "step": 1,
       "tool": "search_documents",
       "ok": true,
-      "elapsed_s": 0.07659779200184857
+      "elapsed_s": 0.07767166697885841
     },
     {
       "event": "status",
@@ -102,8 +102,8 @@
         }
       },
       "timing": {
-        "model_s": 1.8134070829983102,
-        "tool_s": 0.07659779200184857
+        "model_s": 2.8154907500138506,
+        "tool_s": 0.07767166697885841
       },
       "grounding_check": null,
       "guard_rule": null,
@@ -118,7 +118,7 @@
       "args": null,
       "observation": null,
       "timing": {
-        "model_s": 1.7620199589946424,
+        "model_s": 1.7748187080142088,
         "tool_s": 0.0
       },
       "grounding_check": null,
@@ -129,7 +129,7 @@
       "type": "answer",
       "text": "Yeşilvadi's municipal documents do not contain information regarding who is responsible for the costs of clearing illegally dumped rubble or the specific fines associated with such actions. You can report the dumped waste to the municipality by providing the location and a description of the waste [1, 4].",
       "stop_reason": "final",
-      "elapsed_s": 3.656301249997341
+      "elapsed_s": 4.672533540986478
     }
   ],
   "error": null,
@@ -172,11 +172,11 @@
       "ok": true
     },
     "latency_s": {
-      "used": 3.656301249997341,
+      "used": 4.672533540986478,
       "limit": 45,
       "ok": true
     }
   },
-  "commit": "202cc4d5bcfb23fd2f619a97c8c50b9556088dc9",
+  "commit": "ab657f4c331ccc59b6f8b551f55df16afb25fc09",
   "provider": "gemini"
 }
