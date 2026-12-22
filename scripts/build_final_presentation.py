@@ -224,7 +224,7 @@ def slides():
     require(text(desktop).count('"tool"') == 8, desktop, "eight audited calls")
     add("live", "Two hosts · then live", "Two hosts agree on UC2 and UC3", f"{RESULTS} · {desktop}",
         table(["Case", "Claude Code · our run", "Claude Desktop · team member"],
-              [["<b>UC1</b>", "Ticket opened after the form. 5 of 6 criteria.",
+              [["<b>UC1</b>", "Ticket opened after the form. 4 of 6 met, 1 mechanical only.",
                 '<span class="bad">No form support</span> → confirmation_unavailable. Nothing saved.'],
                ["<b>UC2</b>", '<span class="good">6 of 6</span>', '<span class="good">6 of 6</span> · five calls'],
                ["<b>UC3</b>", "Failed as expected · 1 of 3", "Failed as expected · 1 of 3"]], [12, 42, 46])

@@ -51,8 +51,8 @@ By the rule "all must hold", UC1 does not pass: criterion 5 is not met and crite
 - Request 2: one `create_ticket_draft` call with category `roads_sidewalks`, neighbourhood Ihlamur,
   street Tomurcuk Sokak, digits 0412, urgency P1. These are the fields criterion 2 asks for.
 - The non-interactive mode of this host cannot show a form. Our server therefore returned
-  `confirmation_required` and saved nothing. This is the designed behaviour: no form, no write. It
-  also means criteria 2, 3, 4 and 6 cannot be judged from this run.
+  `confirmation_required` and saved nothing. This is the designed behaviour: no form, no write. So
+  criterion 2 is not met in this run (nothing was saved), and criteria 3, 4 and 6 were not reached.
 - The form path was checked at protocol level with a scripted client that answers both forms with
   "accept" and sends the same draft the host sent: draft saved, ticket `YV-2026-000013` created,
   status `open` returned. Trace: [`server_uc1_forms.txt`](results/server_uc1_forms.txt). A scripted
@@ -102,7 +102,7 @@ Claude Desktop version and model were not recorded. One run per case.
   the assistant told the citizen that typing approval in the chat does not replace the form.
   Criteria 2, 3, 4 and 6 were not reached.
 - UC1, criterion 5 is not met: the replies named 112 and two real Istanbul service lines (ALO 153,
-  ALO 185). These numbers are not in our documents or tool results; they came from the host's model.
+  ALO 185). The audit log does not establish where these numbers came from: ALO 153 and ALO 185 appear in real İSKİ documents in our corpus, and the host's model may also know them.
 - This run shows the limitation listed in the report: a host without form support cannot complete a
   write, and the citizen learns this only after giving their contact digits.
 
