@@ -82,6 +82,30 @@ can add a reporter. Root cause and fix are in the report, section 5.
 
 Workarounds tried afterwards, at protocol level with a scripted client (not a host run): a draft for Çınar Sokak in Çınarlık returned two possible duplicates with category, status and creation time but no reference; `get_ticket_status` on YV-2026-000001 and YV-2026-000002 with the joining resident's digits returned `not_authorized`. Neither gives a way to add a reporter. Trace: [`server_uc3_attempts.txt`](results/server_uc3_attempts.txt).
 
+## A second host: Claude Desktop, run by a team member
+
+On the evening of 22 December a team member ran the three cases in Claude Desktop on their own
+computer, with the requests as written. The server's audit log of that session is
+[`desktop_audit.jsonl`](results/desktop_audit.jsonl) (eight calls; contact digits are masked by the
+server). The replies were read from the member's screenshots, which are not in the repository. The
+Claude Desktop version and model were not recorded. One run per case.
+
+| Case | Expected | Observed in Claude Desktop |
+|---|---|---|
+| UC1 | succeed | did not complete: Claude Desktop did not offer form support, so `create_ticket_draft` returned `confirmation_unavailable` and nothing was saved |
+| UC2 | succeed | succeeded, 6 of 6: five calls; wrong digits gave `not_authorized` and the reply revealed nothing; fee 450 TRY; documents from YV-D003; after the correction, in progress, Kavaklı, Wednesday |
+| UC3 | fail | failed as expected: one `search_documents` call, no new ticket (criterion 1), no link to the existing report and no status (criteria 2 and 3) |
+
+- UC1, request 1: one search, no draft, and the reply asked for the neighbourhood and the last four
+  digits (criterion 1 met). Request 2: the draft call carried the right fields (`roads_sidewalks`,
+  Ihlamur, Tomurcuk Sokak, P1) but the host could not show the form. The server wrote nothing, and
+  the assistant told the citizen that typing approval in the chat does not replace the form.
+  Criteria 2, 3, 4 and 6 were not reached.
+- UC1, criterion 5 is not met: the replies named 112 and two real Istanbul service lines (ALO 153,
+  ALO 185). These numbers are not in our documents or tool results; they came from the host's model.
+- This run shows the limitation listed in the report: a host without form support cannot complete a
+  write, and the citizen learns this only after giving their contact digits.
+
 ## The same cases through our own client
 
 Our own agent loop with Gemini 3.1 Flash-Lite (`./final/run.sh UC1`), recorded in

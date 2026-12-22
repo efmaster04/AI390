@@ -99,7 +99,7 @@ On 22 December 2026 we ran Claude Code 2.1.355 with Claude Sonnet, headlessly (`
 | Evidence | [host_uc1a.txt](../final/results/host_uc1a.txt), [host_uc1b.txt](../final/results/host_uc1b.txt) |
 | Interactive host | Same host, interactive. Five calls; draft saved, early submit form declined (nothing written), then accepted: YV-2026-000013, `open`. Criteria 1, 2, 4 and 6 met; 3 met mechanically only, because an AI agent, not a human, typed and answered the forms on Efe's instruction; 5 fails as written (112). [Trace](../final/results/host_uc1_interactive.txt) |
 
-In a separate [protocol test](../final/results/server_uc1_forms.txt), a script answered both forms with `accept`. The server saved DRAFT-0001, passed it to `confirm_ticket_draft` and returned YV-2026-000013. Then `get_ticket_status` returned `open`.
+A team member also ran the cases in Claude Desktop ([audit log](../final/results/desktop_audit.jsonl)): UC2 met 6 of 6, UC3 failed as expected, and UC1 stopped at the draft because that host offered no form support, so nothing was written. In a separate [protocol test](../final/results/server_uc1_forms.txt), a script answered both forms with `accept`. The server saved DRAFT-0001, passed it to `confirm_ticket_draft` and returned YV-2026-000013. Then `get_ticket_status` returned `open`.
 
 ### UC2. Correct a digit and check local services
 
