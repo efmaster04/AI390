@@ -7,7 +7,7 @@
 | Week | 7 |
 | Repository | https://github.com/efmaster04/AI390 |
 | Commit tag | final |
-| Presenter | {{TBD:presenter}} |
+| Presenter | Efe İncirci, Doruk Kal, Tarık Edip Yenikomşu (shared; each member presents a part) |
 | Members and roles | Doruk Kal (data and retrieval lead), Efe İncirci (agent and tools lead), Tarık Edip Yenikomşu (evaluation and safety lead) |
 
 ## 1. Summary
@@ -172,7 +172,7 @@ Sandbox results cannot establish performance in a municipal deployment. The Week
 
 ## 6. Response to last week's feedback
 
-{{TBD:w6-feedback}}
+No instructor feedback on Week 6 is recorded in the repository, so we list no change made in response to it. The final requirements document was treated as the brief for this week.
 
 ## 7. Product track
 
@@ -182,9 +182,9 @@ The [business case](../docs/business_case.md) evaluates a pilot for district mun
 
 | Member | Role | Parts owned | Evidence | Approximate project hours | AI use |
 |---|---|---|---|---:|---|
-| Efe İncirci | Agent and tools lead | Agent loop, sandbox, MCP forms and repeated runs | [Week 5](week-5.md), [Week 6](week-6.md) | {{TBD:hours-efe}} | Directed AI implementation and verified review findings. |
-| Doruk Kal | Data and retrieval lead | Corpus, SQLite index, retrieval and citation checks | [Week 3](week-3.md), [Week 4](week-4.md) | {{TBD:hours-doruk}} | Used Codex to rebuild the index and validate workflows. |
-| Tarık Edip Yenikomşu | Evaluation and safety lead | Human labels, security review, attack tests and task budgets | [Week 3](week-3.md), [Week 5](week-5.md), [Week 6](week-6.md) | {{TBD:hours-tarik}} | {{TBD:ai-tarik}} |
+| Efe İncirci | Agent and tools lead | Agent loop, sandbox, MCP forms and repeated runs | [Week 5](week-5.md), [Week 6](week-6.md) | 22 recorded (weeks 1, 5, 6); other weeks not recorded | Directed AI implementation and verified review findings. |
+| Doruk Kal | Data and retrieval lead | Corpus, SQLite index, retrieval and citation checks | [Week 3](week-3.md), [Week 4](week-4.md) | 22 recorded (weeks 1, 5, 6); other weeks not recorded | Used Codex to rebuild the index and validate workflows. |
+| Tarık Edip Yenikomşu | Evaluation and safety lead | Human labels, security review, attack tests and task budgets | [Week 3](week-3.md), [Week 5](week-5.md), [Week 6](week-6.md) | 28 recorded (weeks 1, 4, 5, 6); other weeks not recorded | Not recorded in the weekly reports. |
 
 ## 9. AI tools used
 
