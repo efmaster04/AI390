@@ -26,6 +26,8 @@ Open **Settings → Developer → Edit Config** in Claude Desktop. Add the `beld
 
 Quit and relaunch Claude Desktop. Check that `beldesk` is connected and its five tools are available in the chat.
 
+In a team member's run on 22 December, Claude Desktop did not offer form support: `create_ticket_draft` returned `confirmation_unavailable` and nothing was saved. Use Claude Desktop for the read-only cases (UC2, UC3) and interactive Claude Code for UC1. See [the results](../final/results.md).
+
 ## MCP Inspector
 
 From the repository root, with Node.js and `npx` available, start the Inspector. Replace the absolute paths with your own. [MCP Inspector guide](https://github.com/modelcontextprotocol/docs/blob/main/docs/tools/inspector.mdx)
