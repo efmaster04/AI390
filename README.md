@@ -2,6 +2,24 @@
 
 Beldesk is a bilingual Turkish and English citizen assistant for the fictional Yeşilvadi Municipality. For example, a resident can describe a pothole. The goal is to identify its urgency and route the report to the right municipal unit. It is being built in seven stages: understand requests with a classifier, answer with retrieval, look up structured data, act through sandbox writes with approval, connect via MCP, orchestrate an agent loop, and measure results. Week 1 establishes a reproducible prompt baseline without documents or tools.
 
+## Final: one command
+
+With Python 3.11+ installed, clone the final release and run UC2 on macOS or Linux.
+
+```sh
+git clone --branch final https://github.com/efmaster04/AI390.git && cd AI390 && ./final/run.sh
+```
+
+- Creates `.venv` and installs the lightweight `requirements.txt` on first run.
+- Uses Gemini when `GEMINI_API_KEY` is set in the environment or a local `.env`. Copy [`.env.example`](.env.example) to create that file. Environment values take precedence. Without a key, the runner uses the offline scripted provider.
+- Searches the bundled fictional guides with in-memory BM25 when the SQLite index is absent.
+
+Run another case with `./final/run.sh UC1`. To try a live variation with Gemini, replace a citizen turn by number, for example `./final/run.sh UC2 --turn '2=I typed the wrong digits. They should be 9032.'`.
+
+On PowerShell, run `.\final\run.ps1` from the clone (untested on Windows).
+
+See the [final use cases](final/usecases.md), [final report](reports/final.md), and [live MCP host setup](docs/final_mcp_host.md).
+
 ## Set up and run (at most 10 commands)
 
 ```sh
