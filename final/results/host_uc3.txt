@@ -1,0 +1,19 @@
+SESSION 93c188d0-da9f-438c-979c-0128a2cd37b0
+CALL search_documents {"query": "Open manhole cover hazard: how to report urgently, and can a resident be added to or follow an existing report made by someone else"}
+  RESULT "{\"ok\":true,\"result\":{\"passages\":[{\"n\":1,\"doc_id\":\"YV-D027\",\"title\":\"Yeşilvadi Mevcut Başvuruya Ek Bilgi ve Takip\",\"section\":\"Mevcut bir sorunu yeniden iletme\",\"text\":\"Daha önce bildirdiğiniz bir arıza sürüyorsa, başvurunun durumunu sormak veya yeni bilgi eklemek için önceki referansınızı kullanabilirsiniz. Aynı noktadaki sorunun devam etmesi ile başka bir noktada yeni arıza görülmesi farklı durumlardır. Hangi başvuruyu sorduğunuzu ve mevcut sorunda neyin değiştiğini belirtmeniz, takibin doğru olay üzerinden yapılmasını kolaylaştırır.\",\"publisher\":\"Yeşilvadi (synthetic)\",\"jurisdiction\":\"Yeşilvadi\",\"synthetic\":true},{\"n\":2,\"doc_id\":\"YV-D027\",\"title\":\"Yeşilvadi Mevcut Başvuruya Ek Bilgi ve Takip\",\"section\":\"Yeni arıza ve ayrı başvuru\",\"text\":\"Aynı sokakta farklı bir noktada yeni arıza oluşmuşsa konumunu ayrı tarif edin. Önceki sorunun giderildiğini ancak başka bir sorunun sürdüğünü görüyorsanız iki durumu birbirinden ayırın. Başvuru takibi için alındı belgesi veya başvuru noktasından verilen referansı saklayın. Yeni bilgi göndermek, bir müdahale tarihinin kesinleştiği anlamına gelmez; işlem aşamasını ilgili başvuruya ait güncel durum bilgisiyle öğrenebilirsiniz.\",\"publisher\":\"Yeşilvadi (synthetic)\",\"jurisdiction\":\"Yeşilvadi\",\"synthetic\":true},{\"n\":3,\"doc_id\":\"YV-D027\",\"title\":\"Yeşilvadi Mevcut Başvuruya Ek Bilgi ve Takip\",\"section\":\"Ek bilgi gönderirken gerekli bilgiler\",\"text\":\"Önceki başvuru numara
+ANSWER: I couldn't add you to the report, and I can't tell you its status. I haven't opened or drafted a new ticket.
+
+- **Adding you:** my tools can't add a person to an existing report or attach a note to one.
+- **Status:** the report is your neighbours', so I can't look it up for you, even with their reference number and phone digits. The street name and your digits (0633) aren't enough to find it either.
+
+**What you can do**
+- **Ask the neighbour who filed it** to check the status, and to add that the manhole is still open.
+- **Contact the office that takes reports yourself.** The municipal guidance says that without a reference, you can give the date of the first report, its subject and its location. It doesn't say they will add you to it, or share someone else's details with you.
+
+Here is a message you can send, in Turkish:
+
+> Çınarlık, Çınar Sokak'taki açık rögar kapağı hâlâ açık. Komşularım daha önce bildirmiş; yeni bir başvuru açılmasını istemiyorum. Mevcut başvuruya bu bilginin eklenmesini ve güncel durum hakkında bilgi verilmesini rica ederim. İlk bildirim tarihi (biliniyorsa): ___. Kapağın tam yeri: ___.
+
+(It says the manhole on Çınar Sokak is still open, your neighbours already reported it, and you don't want a new ticket. It asks for this to be added to their report and for a status update.)
+
+**An open manhole is a fall hazard.** If someone has fallen in or is in immediate danger, call 112. Don't wait for the report to be processed. If it's safe to do so, warn people passing by and keep clear of the edge.

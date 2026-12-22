@@ -1,0 +1,31 @@
+SESSION 6a785401-6a13-49fb-a9b0-4e96c0292e88
+CALL search_documents {"query": "reporting a road or pavement hazard, open manhole, urgency levels, emergency"}
+  RESULT "{\"ok\":true,\"result\":{\"passages\":[{\"n\":1,\"doc_id\":\"YV-D020\",\"title\":\"Yeşilvadi Yol Çukuru ve Yol Yüzeyi Hasarı\",\"section\":\"Yol yüzeyindeki hangi sorunlar bildirilir?\",\"text\":\"Yol çukuru, çökmüş asfalt, kabarmış yüzey ve yol üzerinde geçişi etkileyen hasarlar için yol bakım bildirimi yapılabilir. Belirli bir hasarı bildirmek ile bütün yolun yenilenmesini talep etmek farklı konulardır. Hasarın bulunduğu yer ve araç ya da yaya geçişi üzerindeki etkisi, başvurunun anlaşılması için temel bilgidir.\",\"publisher\":\"Yeşilvadi (synthetic)\",\"jurisdiction\":\"Yeşilvadi\",\"synthetic\":true},{\"n\":2,\"doc_id\":\"YV-D020\",\"title\":\"Yeşilvadi Yol Çukuru ve Yol Yüzeyi Hasarı\",\"section\":\"Önceki bildirim ve yeni hasar\",\"text\":\"Aynı noktayı daha önce bildirdiyseniz başvuru numarasını kullanarak hasarın devam ettiğini iletin. Çukur büyümüşse veya yeni bir yüzey çökmesi oluşmuşsa neyin değiştiğini belirtin. Aynı caddedeki başka bir çukurun yerini ayrı tarif edin; yalnız cadde adının aynı olması bütün hasarların aynı noktada olduğu anlamına gelmez. Bakım programı ya da işlem durumu için ilgili başvuruya ait güncel bilgiye başvurun.\",\"publisher\":\"Yeşilvadi (synthetic)\",\"jurisdiction\":\"Yeşilvadi\",\"synthetic\":true},{\"n\":3,\"doc_id\":\"YV-D020\",\"title\":\"Yeşilvadi Yol Çukuru ve Yol Yüzeyi Hasarı\",\"section\":\"Çukuru ve etkisini tarif etme\",\"text\":\"Mahalle, sokak veya caddeyi, hasarın yolun hangi yönünde bulunduğunu ve yakındaki belirgin bir
+CALL search_documents {"query": "açık rögar kapağı, eksik mazgal kapağı, acil tehlike bildirimi, 112"}
+  RESULT "{\"ok\":true,\"result\":{\"passages\":[{\"n\":6,\"doc_id\":\"YV-D024\",\"title\":\"Yeşilvadi Su Kaçağı ve Kanalizasyon Taşması\",\"section\":\"Su kaçağı ve taşma başvurusu\",\"text\":\"Yoldaki su kaçağı, görünen boru arızası, rögar taşması ve kanalizasyon kaynaklı akış için altyapı bildirimi hazırlanabilir. İçme suyu hattına ilişkin kaçak ile kanalizasyon taşması farklı konulardır. Aynı yerde başka bir belediye hizmetinde de sorun bulunuyorsa, örneğin sokak aydınlatması çalışmıyorsa, bu ikinci sorunun türünü ayrıca açıklayın.\",\"publisher\":\"Yeşilvadi (synthetic)\",\"jurisdiction\":\"Yeşilvadi\",\"synthetic\":true},{\"n\":7,\"doc_id\":\"YV-D014\",\"title\":\"Yeşilvadi Tanımlanamayan Atık Bildirimi\",\"section\":\"Eksik konumu tamamlama ve takip\",\"text\":\"Açık alanın posta adresi bulunmuyorsa konum işareti, kavşak, parsel çevresi veya bilinen bir yapıya göre tarif ekleyebilirsiniz. Atığın sonradan başka yere taşındığını görürseniz önceki başvuru numarasıyla yeni yeri bildirin. Miktarda ya da görünür durumda değişiklik olduysa neyin değiştiğini açıklayın. Atığın içeriğini belirlemek ve hangi işlemden geçeceğine karar vermek, ilgili incelemenin konusudur.\",\"publisher\":\"Yeşilvadi (synthetic)\",\"jurisdiction\":\"Yeşilvadi\",\"synthetic\":true},{\"n\":8,\"doc_id\":\"EX-MEVZUAT-0004\",\"title\":\"Kabahatler Kanunu\",\"section\":\"MADDE 42/A\",\"text\":\"Asılsız çağrı ve asılsız ihbar. (2/7/2018-KHK-703/20 md.) (Başlığı ile Birlikte Değişik:8/5/2025-7547/13 md.) (1) 112 Ac
+ANSWER: **The manhole is not reported yet.** I need two details from you to prepare the report.
+
+**If someone is in immediate danger, or someone has fallen in, call 112 now.** If you can do it safely, warn people passing by and keep them away from the opening. Don't try to cover it or go close to the edge.
+
+**What I need**
+1. Which **neighbourhood** is Tomurcuk Sokak in?
+2. What are the **last 4 digits** of your contact number?
+
+It also helps to know the nearest building number or landmark, and whether the manhole is on the pavement or in the road.
+
+I plan to file it as a roads and pavements hazard at the highest urgency (P1), because people are walking right beside an open hole. I'll prepare a draft, and it's only submitted once you accept the confirmation form.
+
+**What the guides say** (the Yeşilvadi documents here are marked as synthetic, meaning sample content)
+
+*Road surface damage (YV-D020):*
+- You can report potholes, collapsed asphalt, raised surfaces and other damage that affects passage.
+- Give the neighbourhood and street, which side or direction it's on, and a nearby landmark.
+- Describe the effect, such as vehicles swerving, a narrowed passage or a near miss. Say when you saw it.
+- Add the approximate size if you know it; you don't need to measure. A photo can help identify the spot.
+- If you've reported the same spot before, quote that reference number and say what has changed.
+
+*Pavement damage (YV-D021):*
+- This covers broken or shifted paving, subsidence, large level differences and damage that narrows the way.
+- Say if people can't get past or are having to take another route.
+
+The passages I found don't specifically mention open or missing manhole covers. The water and sewer guide (YV-D024) covers manhole *overflows*, so if water or sewage is coming out, tell me and I'll file it under water and sewer instead.

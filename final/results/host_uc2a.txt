@@ -1,0 +1,24 @@
+SESSION 1853f6c5-f22f-478a-8081-6c3264459b2b
+CALL get_ticket_status {"ticket_id": "YV-2026-000005", "contact_last4": "9023"}
+  RESULT "{\"ok\": false, \"error\": {\"code\": \"not_authorized\", \"message\": \"No ticket could be verified with those details.\", \"hint\": \"Ask the citizen to check their ticket ID and the last four digits they provided.\"}}"
+CALL query_city_data {"dataset": "fees", "filter": "water"}
+  RESULT "{\"ok\":true,\"result\":{\"dataset\":\"fees\",\"rows\":[{\"item_code\":\"SBX-WATER\",\"service\":\"Water subscription\",\"service_tr\":\"Su aboneliği\",\"amount_try\":450,\"valid_from\":\"2026-01-01\",\"source_doc\":null}],\"total\":1,\"truncated\":false}}"
+CALL search_documents {"query": "documents required to apply for a water subscription"}
+  RESULT "{\"ok\":true,\"result\":{\"passages\":[{\"n\":1,\"doc_id\":\"YV-D003\",\"title\":\"Yeşilvadi Su Aboneliği Başvuru Rehberi\",\"section\":\"Yeni abonelik\",\"text\":\"Yeni bir kullanım yeri için su aboneliği başvurusu Su ve Kanalizasyon başvuru birimine yapılır. Önce mülk sahibi mi kiracı mı olduğunuzu belirleyin. Mevcut bir aboneliğin bilgilerini değiştirmek ile yeni abonelik açtırmak farklı işlemlerdir; başvuru türünü dosyanın başında belirtin.\",\"publisher\":\"Yeşilvadi (synthetic)\",\"jurisdiction\":\"Yeşilvadi\",\"synthetic\":true},{\"n\":2,\"doc_id\":\"YV-D003\",\"title\":\"Yeşilvadi Su Aboneliği Başvuru Rehberi\",\"section\":\"Başvuru ve takip\",\"text\":\"Belgelerinizi ilgili başvuru kanalına sunun; kimlik veya kira sözleşmesi görüntüsünü genel bilgi sohbetine yüklemeniz gerekmez. Dosya incelemesinin ardından eksik belge varsa tamamlanır. Başvuru referansını saklayın ve daha sonraki görüşmelerde bu referansı kullanın. Ücret, bağlantı tarihi ve randevu bilgileri başvurunuza ait güncel değerlendirmeyle birlikte öğrenilir.\",\"publisher\":\"Yeşilvadi (synthetic)\",\"jurisdiction\":\"Yeşilvadi\",\"synthetic\":true},{\"n\":3,\"doc_id\":\"YV-D003\",\"title\":\"Yeşilvadi Su Aboneliği Başvuru Rehberi\",\"section\":\"Hazırlanacak belgeler\",\"text\":\"Yeni su aboneliği için kimlik belgesi, kullanım adresini gösteren bir belge ve mülk sahibi için tapu örneği veya kiracı için kira sözleşmesi hazırlanır. Aynı kullanım yerinde önceki abonelik varsa eski abone numarası başvurunun e
+CALL query_city_data {"dataset": "collection_schedule", "filter": "general"}
+  RESULT "{\"ok\": false, \"error\": {\"code\": \"invalid_arguments\", \"message\": \"A neighborhood is required for collection schedules.\", \"hint\": \"Ask the citizen for their neighborhood and pass it as neighborhood.\"}}"
+ANSWER: I couldn't check your ticket, but I found the water fee and the document list.
+
+**Ticket YV-2026-000005:** it couldn't be verified with the ticket number and the digits 9023. The system doesn't say which of the two didn't match. Please check both against your ticket confirmation and send me the correct ones.
+
+**Household rubbish day:** I can't tell you yet, because I don't have the ticket's neighbourhood. If you tell me the neighbourhood, I can look up the day without the ticket.
+
+**Water subscription fee:** 450 TRY (listed as valid from 1 January 2026). This comes from a sandbox fee table with no source document, so treat it as indicative. The application guide says to confirm the fee when your application is assessed.
+
+**Documents for a new water subscription** (Yeşilvadi Water Subscription Application Guide, YV-D003, which is marked as synthetic data):
+- An identity document
+- A document showing the address where the water will be used
+- A title deed copy if you own the property, **or** the rental contract if you're a tenant
+- The old subscriber number, if that address had a subscription before. It helps match your application, but you can apply without it.
+
+You apply at the Water and Sewerage application unit. State that it's a new subscription rather than a change to an existing one, and keep the application reference. There's no need to upload your ID or rental contract here.

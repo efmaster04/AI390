@@ -1,0 +1,17 @@
+SESSION 6a785401-6a13-49fb-a9b0-4e96c0292e88
+CALL create_ticket_draft {"category": "roads_sidewalks", "urgency": "P1", "urgency_reason": "Open manhole with people walking right next to it; risk of a fall and serious injury.", "neighborhood": "Ihlamur", "street": "Tomurcuk Sokak", "description": "Open manhole on Tomurcuk Sokak. People are walking right next to it. Please secure the opening and cover it urgently.", "contact_last4": "0412", "language": "en"}
+  RESULT "{\"ok\": false, \"error\": {\"code\": \"confirmation_required\", \"message\": \"No changes were made.\", \"hint\": \"Request a new review to try again.\"}}"
+ANSWER: **The manhole still isn't reported.** Saving the draft needs your approval in a form on your screen, and that approval didn't come through, so nothing was saved or sent. I don't know whether you declined it or it didn't appear.
+
+**If you want me to try again, just say so,** and accept the form when it appears. This is what I would save:
+
+- **Location:** Tomurcuk Sokak, Ihlamur
+- **Category:** Roads and pavements
+- **Urgency:** P1, because of the risk of someone falling in
+- **Description:** "Open manhole on Tomurcuk Sokak. People are walking right next to it. Please secure the opening and cover it urgently."
+- **Contact:** number ending 0412
+- **Language:** English
+
+After the draft is saved, there's a second confirmation form to actually submit it.
+
+**Don't wait on this if the danger is immediate:** call 112. If you didn't see a form at all, report the manhole to the municipality directly by phone or in person.
