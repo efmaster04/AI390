@@ -9,6 +9,8 @@ Host: Claude Code 2.1.355 in non-interactive mode (`claude -p`), model Claude So
 stdio with the full index (206 documents, 14,558 chunks). Date: 22 December 2026. One run per case, plus one interactive run of UC1 (described under UC1).
 Each request was typed exactly as written in `usecases.md`.
 
+Correction to `usecases.md`, which we leave unedited: it describes `search_documents` as hybrid BM25 + embeddings + reranker. Through the MCP server the search is SQLite BM25 without embeddings or a reranker, over the same 206 documents and 14,558 chunks.
+
 | Case | Expected | Observed | Criteria met | Trace |
 |---|---|---|---|---|
 | UC1 | succeed | interactive run: one draft, one ticket `YV-2026-000013` after the accepted form, status `open`; the reply also names the emergency line 112 | 1, 2, 3, 4 and 6 met; 5 not met as written (see below) | [`host_uc1_interactive.txt`](results/host_uc1_interactive.txt); headless: [`host_uc1a.txt`](results/host_uc1a.txt), [`host_uc1b.txt`](results/host_uc1b.txt) |

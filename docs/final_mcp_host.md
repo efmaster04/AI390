@@ -1,8 +1,8 @@
 # Run the final use cases in an MCP host
 
-Use the Python environment from the [README](../README.md#final-one-command). The host launches `src.mcp_server` over stdio. Beldesk's MCP server needs no API key. The host supplies its own model for chat-based runs.
+Use the Python environment from the [README](../README.md#final-one-command), or create it directly: `python3 -m venv .venv && .venv/bin/python -m pip install -r requirements.txt`. The host launches `src.mcp_server` over stdio. Beldesk's MCP server needs no API key. The host supplies its own model for chat-based runs.
 
-To use the SQLite corpus, follow the retrieval setup in the [README](../README.md#set-up-and-run-at-most-10-commands), including `python -m scripts.build_index`. Building the index can take a while. The MCP server uses SQLite BM25 without a reranker when `--db` names an existing index. If you have no index, remove `--db` and its path. The server then searches the bundled fictional guides with in-memory BM25. An explicit missing `--db` path prevents startup.
+To use the SQLite corpus, follow the retrieval setup in the [README](../README.md#set-up-and-run-at-most-10-commands), including `python -m scripts.build_index`. The MCP server needs only the text index: `.venv/bin/python -m scripts.build_index --no-embed` builds it in a few seconds without downloading models. Building with embeddings can take a while. The MCP server uses SQLite BM25 without a reranker when `--db` names an existing index. If you have no index, remove `--db` and its path. The server then searches the bundled fictional guides with in-memory BM25. An explicit missing `--db` path prevents startup.
 
 ## Claude Desktop
 
@@ -56,7 +56,7 @@ Start Claude Code from the repository root. Approve the project server and open 
 
 ## Review forms and sandbox state
 
-With a host that supports MCP form elicitation, `create_ticket_draft` displays the proposed draft with a **Save this sandbox draft?** form. Select the `submit` checkbox and accept to save the draft. `confirm_ticket_draft` opens a separate **Submit this sandbox ticket?** form with the draft details. Select `submit` and accept again to create the ticket. Declining either form returns `confirmation_declined`. When the host does not advertise form elicitation, the tool returns `confirmation_unavailable` before writing. The Week 5 guide records form behavior verified in interactive Claude Code.
+With a host that supports MCP form elicitation, `create_ticket_draft` displays the proposed draft with a **Save this sandbox draft?** form. Select the `submit` checkbox and accept to save the draft. `confirm_ticket_draft` opens a separate **Submit this sandbox ticket?** form with the draft details. Select `submit` and accept again to create the ticket. Declining either form returns `confirmation_declined`. When the host does not advertise form elicitation, the tool returns `confirmation_unavailable` or `confirmation_required` before writing (the headless Claude Code run returned `confirmation_required`). The Week 5 guide records form behavior verified in interactive Claude Code.
 
 Each new MCP server process starts a fresh sandbox with the seed tickets and no saved drafts. Keep the same server process for all turns of a case. Restart the server before switching cases to reset the sandbox. Verification lockouts persist across restarts in `sandbox/.state/verification.sqlite` by default. Use `--lock-db /absolute/path/to/verification.sqlite` to choose a separate lockout database. The optional JSONL audit log is appended across sessions.
 

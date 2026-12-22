@@ -2,7 +2,7 @@
 
 ## Connect Claude Code
 
-1. Open a shell in the repository root. Select the Python environment containing the project dependencies and `mcp==2.3.0`. On the course Mac, run `source /Users/efeincirci/Projects/AI390-w4/.venv/bin/activate`.
+1. Open a shell in the repository root. Select the Python environment containing the project dependencies and `mcp==2.3.0`. On the course Mac, run `source /absolute/path/to/AI390/.venv/bin/activate`.
 2. Run `python -m src.mcp_server --version` to see the installed SDK version and its latest specification revision. The host negotiates the protocol when it connects.
 3. Put the following project configuration in a local `.mcp.json` at the repository root. The `python` command uses the host's PATH. If the host inherits a different PATH, set `command` to the absolute path of the interpreter from step 1. For the demo, the optional audit log is outside the project.
 
