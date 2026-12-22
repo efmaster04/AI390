@@ -81,6 +81,8 @@ does hold matching reports: `YV-2026-000001` (open) and `YV-2026-000002` (in pro
 `roads_sidewalks` on Çınar Sokak in Çınarlık. No tool can reach them from a location, and no tool
 can add a reporter. Root cause and fix are in the report, section 5.
 
+Workarounds tried afterwards, at protocol level with a scripted client (not a host run): a draft for Çınar Sokak in Çınarlık returned two possible duplicates with category, status and creation time but no reference; `get_ticket_status` on YV-2026-000001 and YV-2026-000002 with the joining resident's digits returned `not_authorized`. Neither gives a way to add a reporter. Trace: [`server_uc3_attempts.txt`](results/server_uc3_attempts.txt).
+
 ## The same cases through our own client
 
 Our own agent loop with Gemini 3.1 Flash-Lite (`./final/run.sh UC1`), recorded in
