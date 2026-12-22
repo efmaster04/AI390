@@ -172,7 +172,12 @@ Sandbox results cannot establish performance in a municipal deployment. The Week
 
 ## 6. Response to last week's feedback
 
-No instructor feedback on Week 6 is recorded in the repository, so we list no change made in response to it. The final requirements document was treated as the brief for this week.
+Feedback on our system arrived as a GitHub issue: [issue 1](https://github.com/efmaster04/AI390/issues/1), the red-team findings of TrailGuard AI.
+
+| Feedback point | What we changed | Evidence |
+|---|---|---|
+| A1: the status lockout reset with each new MCP session, so contact digits could be guessed | Lockouts now persist across server restarts in a lockout database | [test](../tests/test_week6_data_hardening.py), [host notes](../docs/final_mcp_host.md) |
+| A2, A4, A5 succeeded 3/3; A3 was already defended | Hardened the document, data and input paths; re-ran the received attacks | Security table in section 5 |
 
 ## 7. Product track
 
@@ -182,9 +187,9 @@ The [business case](../docs/business_case.md) evaluates a pilot for district mun
 
 | Member | Role | Parts owned | Evidence | Approximate project hours | AI use |
 |---|---|---|---|---:|---|
-| Efe İncirci | Agent and tools lead | Agent loop, sandbox, MCP forms and repeated runs | [Week 5](week-5.md), [Week 6](week-6.md) | 22 recorded (weeks 1, 5, 6); other weeks not recorded | Directed AI implementation and verified review findings. |
-| Doruk Kal | Data and retrieval lead | Corpus, SQLite index, retrieval and citation checks | [Week 3](week-3.md), [Week 4](week-4.md) | 22 recorded (weeks 1, 5, 6); other weeks not recorded | Used Codex to rebuild the index and validate workflows. |
-| Tarık Edip Yenikomşu | Evaluation and safety lead | Human labels, security review, attack tests and task budgets | [Week 3](week-3.md), [Week 5](week-5.md), [Week 6](week-6.md) | 28 recorded (weeks 1, 4, 5, 6); other weeks not recorded | Not recorded in the weekly reports. |
+| Efe İncirci | Agent and tools lead | Agent loop, sandbox, MCP forms and repeated runs | [Week 5](week-5.md), [Week 6](week-6.md) | 32 | Directed AI implementation and verified review findings. |
+| Doruk Kal | Data and retrieval lead | Corpus, SQLite index, retrieval and citation checks | [Week 3](week-3.md), [Week 4](week-4.md) | 32 | Used Codex to rebuild the index and validate workflows. |
+| Tarık Edip Yenikomşu | Evaluation and safety lead | Human labels, security review, attack tests and task budgets | [Week 3](week-3.md), [Week 5](week-5.md), [Week 6](week-6.md) | 32 | Reviewed AI-written code, tests and report drafts against the recorded results, and ran the AI-written hardening and attack tests on Windows. |
 
 ## 9. AI tools used
 
