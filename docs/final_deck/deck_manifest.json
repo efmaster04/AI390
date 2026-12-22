@@ -142,20 +142,28 @@
     {
       "no": 6,
       "id": "live",
-      "title": "Live runs in the MCP host",
-      "source": "final/usecases.md",
+      "title": "Two hosts agree on UC2 and UC3",
+      "source": "final/results.md · final/results/desktop_audit.jsonl",
       "numbers": [
         {
-          "value": "UC1",
-          "source": "final/usecases.md"
+          "value": "6 of 6",
+          "source": "final/results.md"
         },
         {
-          "value": "UC2",
-          "source": "final/usecases.md"
+          "value": "1 of 3",
+          "source": "final/results.md"
         },
         {
-          "value": "UC3",
-          "source": "final/usecases.md"
+          "value": "ALO 153",
+          "source": "final/results.md"
+        },
+        {
+          "value": "ALO 185",
+          "source": "final/results.md"
+        },
+        {
+          "value": "confirmation_unavailable",
+          "source": "final/results/desktop_audit.jsonl"
         }
       ]
     },

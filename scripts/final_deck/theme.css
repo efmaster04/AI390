@@ -29,8 +29,10 @@
 .criteria div:nth-child(3){background:var(--gold-soft);color:#664900}
 .criteria div:nth-child(5){background:var(--red-soft);color:var(--red-ink)}
 .criteria strong{font-size:36px}
-#live .content{right:600px;gap:64px}
-#live li{font-size:48px;margin:36px 0}
+#live td{font-size:31px;padding:18px 15px}
+#live .take{font-size:33px}
+.good{color:var(--green-ink);font-weight:900}
+.bad{color:var(--red-ink);font-weight:900}
 #security td,#close td,#uc3 td,#eval td{font-size:31px;padding:15px}
 #close td:last-child{font-size:28px}
 #close .bk-title{font-size:54px}

@@ -217,9 +217,20 @@ def slides():
         + line("An AI agent answered the forms in place of a human. The reply named emergency line 112 despite the no-phone-number rule. <b>Only UC2 fully passed.</b>"),
         {trace: [ticket, "112"], RESULTS: ["UC1", "UC2", *[n for n, _ in criteria]]})
 
-    add("live", "Demonstration", "Live runs in the MCP host", CASES,
-        '<ul class="w7-list w7-list--flake">' + "".join(f"<li>{r[0]} · {r[1]}</li>" for r in matrix)
-        + "</ul>" + line("Live variation · Change a request and follow the tool calls."), {CASES: ids})
+    desktop = "final/results/desktop_audit.jsonl"
+    for phrase in ("A second host: Claude Desktop", "succeeded, 6 of 6", "failed as expected",
+                   "`confirmation_unavailable`", "ALO 153"):
+        require(phrase in results, RESULTS, phrase)
+    require(text(desktop).count('"tool"') == 8, desktop, "eight audited calls")
+    add("live", "Two hosts · then live", "Two hosts agree on UC2 and UC3", f"{RESULTS} · {desktop}",
+        table(["Case", "Claude Code · our run", "Claude Desktop · team member"],
+              [["<b>UC1</b>", "Ticket opened after the form. 5 of 6 criteria.",
+                '<span class="bad">No form support</span> → confirmation_unavailable. Nothing saved.'],
+               ["<b>UC2</b>", '<span class="good">6 of 6</span>', '<span class="good">6 of 6</span> · five calls'],
+               ["<b>UC3</b>", "Failed as expected · 1 of 3", "Failed as expected · 1 of 3"]], [12, 42, 46])
+        + line("Without the form the server wrote nothing. Desktop replies also named 112, ALO 153 and ALO 185.")
+        + line("<b>Live now</b> · the same three requests, then one changed detail."),
+        {RESULTS: ["6 of 6", "1 of 3", "ALO 153", "ALO 185"], desktop: ["confirmation_unavailable"]})
 
     attempts = "final/results/server_uc3_attempts.txt"
     check(attempts, "Attempt 1", "Attempt 2", "not_authorized")
@@ -265,7 +276,7 @@ def stage(slide, count):
     title = "" if hero else f'<h2 class="bk-title">{escape(slide["title"])}</h2>'
     source = "" if hero else f'<div class="bk-repo"><span class="bk-repo-k">Source</span>{escape(slide["source"])}</div>'
     body = slide["body"] if hero else f'<div class="content">{slide["body"]}</div>'
-    if sid in ("cover", "live"):
+    if sid == "cover":
         body += f'<div class="w7-mascot w7-mascot--demo"><img alt="" src="{asset("mascot-wave.webp")}"></div>'
     return (f'<div class="bk-stage w7 {"w7-hero" if hero else ""}"><div class="bk-sheet"></div>'
             '<header class="bk-band"><span class="bk-folio">AIC390 / FINAL</span>'
