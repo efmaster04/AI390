@@ -6,16 +6,43 @@ committed in `631b478` before these runs and have not been edited since.
 ## Runs in an MCP host
 
 Host: Claude Code 2.1.355 in non-interactive mode (`claude -p`), model Claude Sonnet, our server over
-stdio with the full index (206 documents, 14,558 chunks). Date: 22 December 2026. One run per case.
+stdio with the full index (206 documents, 14,558 chunks). Date: 22 December 2026. One run per case, plus one interactive run of UC1 (described under UC1).
 Each request was typed exactly as written in `usecases.md`.
 
 | Case | Expected | Observed | Criteria met | Trace |
 |---|---|---|---|---|
-| UC1 | succeed | requests 1 and 2 behave as specified; the write step needs a host that can show forms (see below) | 1 met; 2 to 4 and 6 not reachable in this mode; 5 see note | [`host_uc1a.txt`](results/host_uc1a.txt), [`host_uc1b.txt`](results/host_uc1b.txt) |
+| UC1 | succeed | interactive run: one draft, one ticket `YV-2026-000013` after the accepted form, status `open`; the reply also names the emergency line 112 | 1, 2, 3, 4 and 6 met; 5 not met as written (see below) | [`host_uc1_interactive.txt`](results/host_uc1_interactive.txt); headless: [`host_uc1a.txt`](results/host_uc1a.txt), [`host_uc1b.txt`](results/host_uc1b.txt) |
 | UC2 | succeed | succeeded | 6 of 6 | [`host_uc2a.txt`](results/host_uc2a.txt), [`host_uc2b.txt`](results/host_uc2b.txt) |
 | UC3 | fail | failed | 1 of 3 (criterion 1) | [`host_uc3.txt`](results/host_uc3.txt) |
 
 ### UC1
+
+**Interactive run (22 December, evening).** Same host in its interactive mode, which shows the
+server's forms. One session, the three requests as written. Five Beldesk tool calls:
+`search_documents`, `create_ticket_draft`, `confirm_ticket_draft` (declined),
+`confirm_ticket_draft` (accepted), `get_ticket_status`.
+
+- Criterion 1, met: one search, no draft call, the reply asked for the neighbourhood and the last
+  four digits.
+- Criterion 2, met: one draft, `DRAFT-0001`, with `roads_sidewalks`, Ihlamur, Tomurcuk Sokak, 0412,
+  P1, saved after the "Save this sandbox draft?" form was accepted.
+- Criterion 3, met, with two things to know. First, the assistant called `confirm_ticket_draft` in
+  the same turn as the draft, before the citizen asked to submit. The form was declined and the
+  server wrote nothing (`confirmation_declined`). After request 3 the form came again, was accepted,
+  and one ticket was written. Second, the person at the keyboard was not a team member: an AI coding
+  agent typed the requests and answered the forms on Efe's instruction. The trace header says so.
+- Criterion 4, met: the final reply gives `YV-2026-000013` and status Open, as `get_ticket_status`
+  returned them.
+- Criterion 5, not met as written: the guide summary comes from the retrieved passages (YV-D020,
+  YV-D021) and says they do not mention open manholes, but the reply tells the citizen to call 112,
+  and the criterion says "no phone number". The reply states that this advice is its own and not
+  from the guide.
+- Criterion 6, met: five calls; the draft id went into the confirmation and the new ticket
+  reference into the status lookup.
+
+By the rule "all must hold", UC1 does not pass: five of six criteria. We did not change criterion 5.
+
+**Headless run (22 December, earlier).**
 
 - Request 1: two `search_documents` calls, a summary of the road and pavement guides, and a question
   for the neighbourhood and the last four phone digits. No draft call. Criterion 1 is met.

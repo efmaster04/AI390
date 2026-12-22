@@ -12,7 +12,7 @@
 
 ## 1. Summary
 
-We tested three citizen requests through an MCP host. The host met all six criteria for ticket follow-up after the citizen corrected a phone digit. It also asked for missing hazard details, but the headless host could not display the draft approval form. The server saved nothing. A separate scripted test verified the write sequence. The third request exposed a missing operation. A resident cannot join a neighbour’s existing report.
+We tested three citizen requests through an MCP host. The host met all six criteria for ticket follow-up after the citizen corrected a phone digit. In the hazard report it asked for the missing details, saved one draft and filed one ticket only after the approval form was accepted. It met five of six criteria: its reply named the emergency line 112, and our criterion forbids phone numbers. The third request exposed a missing operation. A resident cannot join a neighbour’s existing report.
 
 ## 2. Deliverables
 
@@ -39,7 +39,7 @@ flowchart LR
 | Report | partial | [reports/final.md](final.md) | Final pass^5 and Week 1 baseline not measured (provider quota) |
 | Setup | done | [README](../README.md), [final/run.sh](../final/run.sh), [.env.example](../.env.example) | Run `./final/run.sh` for UC2 |
 | Host | done | [docs/final_mcp_host.md](../docs/final_mcp_host.md) | MCP setup |
-| Traces | partial | [final/results/](../final/results/) | Interactive UC1 pending |
+| Traces | partial | [final/results/](../final/results/) | Interactive UC1 added 22 December |
 | Product | done | [docs/business_case.md](../docs/business_case.md) | Buyer, costs and pilot |
 
 ## 3. Scoreboard
@@ -97,7 +97,7 @@ On 22 December 2026 we ran Claude Code 2.1.355 headlessly (`claude -p`) with Cla
 | 5 | The guide summary cited YV-D020 and YV-D021. The reply also gave 112, so it fails the literal no-phone-number rule. The client guard allows 112. |
 | 6 | Failed. Three calls, no draft ID to pass on. |
 | Evidence | [host_uc1a.txt](../final/results/host_uc1a.txt), [host_uc1b.txt](../final/results/host_uc1b.txt) |
-| Interactive host with human approval | {{TBD:uc1-interactive}} |
+| Interactive host | Same host, interactive. Five calls; draft saved, early submit form declined (nothing written), then accepted: YV-2026-000013, `open`. Criteria 1 to 4 and 6 met; 5 fails as written (112). An AI agent typed and answered the forms on Efe's instruction. [Trace](../final/results/host_uc1_interactive.txt) |
 
 In a separate [protocol test](../final/results/server_uc1_forms.txt), a script answered both forms with `accept`. The server saved DRAFT-0001, passed it to `confirm_ticket_draft` and returned YV-2026-000013. Then `get_ticket_status` returned `open`.
 
@@ -131,7 +131,7 @@ In a separate [protocol test](../final/results/server_uc1_forms.txt), a script a
 ## 5. Failure analysis
 
 1. **UC3, tool design.** After finding the guide, the host referred the citizen to a neighbour or the office. The [seed](../data/structured/seed_sandbox.sql) contains two matching `roads_sidewalks` tickets on Çınar Sokak in Çınarlık, YV-2026-000001 (open) and YV-2026-000002 (in_progress). No tool can locate a ticket by address or add a reporter. The [draft duplicate check](../sandbox/fake_api.py) returns category, status and creation time only. A status lookup requires the original reference and reporter’s last four digits. Our client refused without calling a tool. Searching the guide in the host still left no way to link the resident. We did not implement or test a fix. We propose a form-approved `join_existing_report` that matches by location, resolves ambiguous matches before writing, records the reporter in `ticket_updates` and returns only status. Even that response could reveal that a report exists at an address.
-2. **UC1, host support.** The server requires approval before saving. A headless session cannot complete this flow. Test acceptance and refusal with a person present.
+2. **UC1, host support.** The server requires approval before saving. A headless session cannot complete this flow; the interactive run completed it, with decline and accept both seen. A team member has not yet answered the forms in person.
 3. **Client and model differences.** Our [agent loop](../src/agent/loop.py) with Gemini 3.1 Flash-Lite failed all three cases. Sonnet completed UC2. Both the client and model changed, so the traces cannot isolate the model’s effect.
 
 | Client trace | Checks passed | Failure |
