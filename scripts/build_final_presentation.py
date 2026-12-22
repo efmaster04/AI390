@@ -86,9 +86,10 @@ def evaluation(report):
     require(final[3] == f"{passed}/{len(runs[0])} (pass^4)" and
             final[4] == f"{successes}/{4 * len(runs[0])}", suite, "same scores as report")
     failures = []
-    for task in ("W4-T03", "W4-T18", "W4-T15"):
+    check(REPORT, "W4-T17 failed four of five")
+    for task in ("W4-T03", "W4-T18", "W4-T15", "W4-T17"):
         failed = sum(get(run, task, suite) is False for run in runs)
-        require(failed == (4 if task == "W4-T15" else 5), suite, f"{task} failures per report")
+        require(failed == (4 if task in ("W4-T15", "W4-T17") else 5), suite, f"{task} failures per report")
         failures.append(f"{task} {failed}/{len(runs)}")
     limit = f"at most {bound} of {baseline[1]}"
     rows = [[final[0], *final[2:]], [f"Week 6 · earlier commit {commit}", *prior[2:]],
