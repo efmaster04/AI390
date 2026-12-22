@@ -1,0 +1,33 @@
+CALL create_ticket_draft {"category": "roads_sidewalks", "urgency": "P1", "urgency_reason": "Open manhole with people walking right next to it; risk of a fall and serious injury.", "neighborhood": "Ihlamur", "street": "Tomurcuk Sokak", "description": "Open manhole on Tomurcuk Sokak. People are walking right next to it. Please secure the opening and cover it urgently.", "contact_last4": "0412", "language": "en"}
+FORM shown by host:
+Review draft save
+Save a new sandbox draft.
+category: "roads_sidewalks"
+urgency: "P1"
+urgency_reason: "Open manhole with people walking right next to it; risk of a fall and serious injury."
+neighborhood: "Ihlamur"
+street: "Tomurcuk Sokak"
+description: "Open manhole on Tomurcuk Sokak. People are walking right next to it. Please secure the opening and cover it urgently."
+contact_last4: "0412"
+language: "en"
+This saves a draft only. A ticket requires a second approval.
+FORM answer: accept (scripted)
+  RESULT {"ok": true, "result": {"draft_id": "DRAFT-0001", "summary": {"category": "roads_sidewalks", "urgency": "P1", "urgency_reason": "Open manhole with people walking right next to it; risk of a fall and serious injury.", "neighborhood": "Ihlamur", "street": "Tomurcuk Sokak", "description": "Open manhole on Tomurcuk Sokak. People are walking right next to it. Please secure the opening and cover it urgently.", "language": "en"}, "department": "Public Works and Transportation Directorate", "possible_duplicates": {"count": 0, "items": []}, "message": "Draft saved. No ticket was submitted. Call confirm_ticket_draft to open a separate submission form when the citizen requests it.", "expires_in_minutes
+CALL confirm_ticket_draft {'draft_id': 'DRAFT-0001'}
+FORM shown by host:
+Review DRAFT-0001
+Category: "roads_sidewalks"
+Department: "Public Works and Transportation Directorate"
+Urgency: "P1"
+Urgency reason: "Open manhole with people walking right next to it; risk of a fall and serious injury."
+Target hours: 4
+Neighborhood: "Ihlamur"
+Street: "Tomurcuk Sokak"
+Description: "Open manhole on Tomurcuk Sokak. People are walking right next to it. Please secure the opening and cover it urgently."
+Language: "en"
+Contact last four: "0412"
+This ticket goes to the sandbox, not to a real municipality.
+FORM answer: accept (scripted)
+  RESULT {"ok": true, "result": {"ticket_id": "YV-2026-000013", "status": "open", "urgency": "P1", "department": "Public Works and Transportation Directorate", "target_hours": 4}}
+CALL get_ticket_status {'ticket_id': 'YV-2026-000013', 'contact_last4': '0412'}
+  RESULT {"ok": true, "result": {"ticket_id": "YV-2026-000013", "status": "open", "category": "roads_sidewalks", "urgency": "P1", "created_at": "2026-12-01T09:00:00.009211Z", "updated_at": "2026-12-01T09:00:00.009211Z", "neighborhood": "Ihlamur", "department": "Public Works and Transportation Directorate"}}
