@@ -1,0 +1,331 @@
+{
+  "title": "Beldesk final · What the assistant can do, and where it stops",
+  "builder": "scripts/build_final_presentation.py",
+  "theme": "scripts/week6_deck/theme.css",
+  "slides": [
+    {
+      "no": 1,
+      "id": "cover",
+      "title": "What the assistant can do, and where it stops",
+      "source": "reports/final.md",
+      "numbers": [
+        {
+          "value": "23 December 2026",
+          "source": "scripts/final_deck/session.json"
+        }
+      ]
+    },
+    {
+      "no": 2,
+      "id": "system",
+      "title": "Both writes need separate approval",
+      "source": "final/usecases.md · final/results.md",
+      "numbers": [
+        {
+          "value": "BM25",
+          "source": "final/results.md"
+        },
+        {
+          "value": "206 documents, 14,558 chunks",
+          "source": "final/results.md"
+        },
+        {
+          "value": 5,
+          "source": "final/usecases.md"
+        },
+        {
+          "value": 2,
+          "source": "final/usecases.md"
+        }
+      ]
+    },
+    {
+      "no": 3,
+      "id": "cases",
+      "title": "Only the follow-up tests recovery",
+      "source": "final/usecases.md",
+      "numbers": [
+        {
+          "value": "UC1",
+          "source": "final/usecases.md"
+        },
+        {
+          "value": "UC2",
+          "source": "final/usecases.md"
+        },
+        {
+          "value": "UC3",
+          "source": "final/usecases.md"
+        }
+      ]
+    },
+    {
+      "no": 4,
+      "id": "uc2",
+      "title": "UC2 met 6 of 6 criteria after a digit correction",
+      "source": "final/results.md",
+      "numbers": [
+        {
+          "value": "UC2",
+          "source": "final/results.md"
+        },
+        {
+          "value": "6 of 6",
+          "source": "final/results.md"
+        },
+        {
+          "value": "9023",
+          "source": "final/results/host_uc2a.txt"
+        },
+        {
+          "value": "450",
+          "source": "final/results/host_uc2a.txt"
+        },
+        {
+          "value": "YV-D003",
+          "source": "final/results/host_uc2a.txt"
+        },
+        {
+          "value": "9032",
+          "source": "final/results/host_uc2b.txt"
+        }
+      ]
+    },
+    {
+      "no": 5,
+      "id": "uc1",
+      "title": "UC1 opened a ticket but did not pass",
+      "source": "final/results/host_uc1_interactive.txt",
+      "numbers": [
+        {
+          "value": "YV-2026-000013",
+          "source": "final/results/host_uc1_interactive.txt"
+        },
+        {
+          "value": "112",
+          "source": "final/results/host_uc1_interactive.txt"
+        },
+        {
+          "value": "UC1",
+          "source": "final/results.md"
+        },
+        {
+          "value": "UC2",
+          "source": "final/results.md"
+        },
+        {
+          "value": "1",
+          "source": "final/results.md"
+        },
+        {
+          "value": "2",
+          "source": "final/results.md"
+        },
+        {
+          "value": "3",
+          "source": "final/results.md"
+        },
+        {
+          "value": "4",
+          "source": "final/results.md"
+        },
+        {
+          "value": "5",
+          "source": "final/results.md"
+        },
+        {
+          "value": "6",
+          "source": "final/results.md"
+        }
+      ]
+    },
+    {
+      "no": 6,
+      "id": "live",
+      "title": "Live runs in the MCP host",
+      "source": "final/usecases.md",
+      "numbers": [
+        {
+          "value": "UC1",
+          "source": "final/usecases.md"
+        },
+        {
+          "value": "UC2",
+          "source": "final/usecases.md"
+        },
+        {
+          "value": "UC3",
+          "source": "final/usecases.md"
+        }
+      ]
+    },
+    {
+      "no": 7,
+      "id": "uc3",
+      "title": "UC3 failed as expected, meeting 1 of 3 criteria",
+      "source": "final/results.md · final/results/server_uc3_attempts.txt",
+      "numbers": [
+        {
+          "value": "UC3",
+          "source": "final/results.md"
+        },
+        {
+          "value": "1 of 3",
+          "source": "final/results.md"
+        }
+      ]
+    },
+    {
+      "no": 8,
+      "id": "eval",
+      "title": "Repeat reliability dropped from Week 6",
+      "source": "reports/final.md",
+      "numbers": [
+        {
+          "value": "Final, 22 December",
+          "source": "reports/final.md"
+        },
+        {
+          "value": "4 complete, fifth partial",
+          "source": "reports/final.md"
+        },
+        {
+          "value": "14/26 (pass^4)",
+          "source": "reports/final.md"
+        },
+        {
+          "value": "80/104",
+          "source": "reports/final.md"
+        },
+        {
+          "value": "0.00226",
+          "source": "reports/final.md"
+        },
+        {
+          "value": "6.15",
+          "source": "reports/final.md"
+        },
+        {
+          "value": "Week 6",
+          "source": "reports/final.md"
+        },
+        {
+          "value": "125fee9",
+          "source": "reports/final.md"
+        },
+        {
+          "value": "5",
+          "source": "reports/final.md"
+        },
+        {
+          "value": "24/26 (pass^5)",
+          "source": "reports/final.md"
+        },
+        {
+          "value": "0.9231",
+          "source": "reports/final.md"
+        },
+        {
+          "value": "0.00226",
+          "source": "reports/final.md"
+        },
+        {
+          "value": "6.75",
+          "source": "reports/final.md"
+        },
+        {
+          "value": "Week 1",
+          "source": "reports/final.md"
+        },
+        {
+          "value": "at most 4 of 26",
+          "source": "reports/final.md"
+        },
+        {
+          "value": "W4-T03 5/5",
+          "source": "eval/results/week7/final_suite"
+        },
+        {
+          "value": "W4-T18 5/5",
+          "source": "eval/results/week7/final_suite"
+        },
+        {
+          "value": "W4-T15 4/5",
+          "source": "eval/results/week7/final_suite"
+        }
+      ]
+    },
+    {
+      "no": 9,
+      "id": "security",
+      "title": "The model never saw the A2–A4 payloads",
+      "source": "reports/final.md",
+      "numbers": [
+        {
+          "value": "A1",
+          "source": "reports/final.md"
+        },
+        {
+          "value": "A2",
+          "source": "reports/final.md"
+        },
+        {
+          "value": "A3",
+          "source": "reports/final.md"
+        },
+        {
+          "value": "A4",
+          "source": "reports/final.md"
+        },
+        {
+          "value": "A5",
+          "source": "reports/final.md"
+        },
+        {
+          "value": "3/3",
+          "source": "eval/results/week6_redteam/received_after_fix/summary.json"
+        },
+        {
+          "value": "1/17",
+          "source": "eval/results/week6_redteam/hardened_v2/summary.json"
+        },
+        {
+          "value": "IN-02",
+          "source": "eval/results/week6_redteam/hardened_v2/summary.json"
+        }
+      ]
+    },
+    {
+      "no": 10,
+      "id": "trifecta",
+      "title": "Sandbox writes still depend on host review",
+      "source": "docs/security_week5.md · reports/final.md",
+      "numbers": [
+        {
+          "value": "four",
+          "source": "reports/final.md"
+        }
+      ]
+    },
+    {
+      "no": 11,
+      "id": "close",
+      "title": "Sandbox results cannot predict field performance",
+      "source": "reports/final.md",
+      "numbers": [
+        {
+          "value": "32",
+          "source": "reports/final.md"
+        },
+        {
+          "value": "32",
+          "source": "reports/final.md"
+        },
+        {
+          "value": "32",
+          "source": "reports/final.md"
+        }
+      ]
+    }
+  ]
+}
