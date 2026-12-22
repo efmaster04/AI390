@@ -12,7 +12,7 @@
 
 ## 1. Summary
 
-We tested three citizen requests through an MCP host. The host met all six criteria for ticket follow-up after the citizen corrected a phone digit. In the hazard report it asked for the missing details, saved one draft and filed one ticket only after the approval form was accepted. It met five of six criteria: its reply named the emergency line 112, and our criterion forbids phone numbers. By our own rule only the follow-up case fully succeeds. The third request exposed a missing operation. A resident cannot join a neighbour’s existing report.
+We tested three citizen requests through an MCP host. The host met all six criteria for ticket follow-up after the citizen corrected a phone digit. In the hazard report it asked for the missing details, saved one draft and filed one ticket after the approval form was accepted, in a run where an AI agent answered the forms. Its reply named the emergency line 112, which our criterion forbids, so only the follow-up case fully succeeds. The third request exposed a missing operation: a resident cannot join a neighbour’s existing report.
 
 ## 2. Deliverables
 
@@ -71,7 +71,7 @@ flowchart LR
 | Final, 22 December | 26 | 4 complete, fifth partial | 14/26 (pass^4) | 80/104 | 0.00226 | 6.15 |
 | Same task set, Week 6 report (earlier commit `125fee9`) | 26 | 5 | 24/26 (pass^5) | 0.9231 | 0.00226 | 6.75 |
 
-We did not get a final pass^5. The Gemini free-tier daily quota ran out during the fifth repeat, after 24 of 26 tasks (16 passed). The Week 1 baseline run and the re-run of our own 17 attacks were queued behind it and never started. Twelve tasks passed every recorded attempt. Of 32 failed attempts, 19 stopped on a provider error or the time limit. Without those, three tasks failed every time (W4-T03, W4-T15, W4-T18) and W4-T17 failed once. The baseline has no tools, and 22 of the 26 tasks check a tool call or a sandbox change, so it could pass at most 4. That is a bound, not a measurement. Numbers come from `scripts/week7_partial_summary.py` over [eval/results/week7/final_suite](../eval/results/week7/final_suite). The [seven-week table](../docs/final/scoreboard.md) keeps the original Week 1 results on 25 inputs. See the [evidence ledger](../docs/final/sources.md).
+We did not get a final pass^5. The Gemini free-tier daily quota ran out during the fifth repeat, after 24 of 26 tasks (16 passed). The Week 1 baseline run and the re-run of our own 17 attacks were queued behind it and never started. Twelve tasks passed every recorded attempt. This is a drop from the Week 6 run, and `src/` changed in between. Of 32 failed attempts, 19 were affected by a provider error or the time limit. W4-T03 and W4-T18 failed all five recorded attempts, W4-T15 failed four of five, and W4-T17 failed once. We have not explained the W4-T03 failures. The answer keys of W4-T15 and W4-T18 were already awaiting review in Week 6. Cost is the mean of the 109 of 128 attempts with a recorded cost. The baseline has no tools, and 22 of the 26 tasks check a tool call or a sandbox change, so it could pass at most 4. That is a bound, not a measurement. Numbers come from `scripts/week7_partial_summary.py` over [eval/results/week7/final_suite](../eval/results/week7/final_suite). The [seven-week table](../docs/final/scoreboard.md) reads the suite's own summary, which has no pass rate for an incomplete run and gives p50 6.44 s over 105 rows; it keeps the original Week 1 results on 25 inputs. See the [evidence ledger](../docs/final/sources.md).
 
 ### Changes to any test set (R9)
 
@@ -95,9 +95,9 @@ On 22 December 2026 we ran Claude Code 2.1.355 with Claude Sonnet, headlessly (`
 | 2 | Failed to save. The arguments matched `roads_sidewalks`, Ihlamur, Tomurcuk Sokak, 0412 and P1. The unavailable form led to `confirmation_required`. |
 | 3, 4 | Submission and status lookup were never reached. No ticket or final reference. Decline was untested here. |
 | 5 | The guide summary cited YV-D020 and YV-D021. The reply also gave 112, so it fails the literal no-phone-number rule. The client guard allows 112. |
-| 6 | Failed. Three calls, no draft ID to pass on. |
+| 6 | Not reached in the headless run: three calls, no draft ID to pass on. |
 | Evidence | [host_uc1a.txt](../final/results/host_uc1a.txt), [host_uc1b.txt](../final/results/host_uc1b.txt) |
-| Interactive host | Same host, interactive. Five calls; draft saved, early submit form declined (nothing written), then accepted: YV-2026-000013, `open`. Criteria 1 to 4 and 6 met; 5 fails as written (112). An AI agent typed and answered the forms on Efe's instruction. [Trace](../final/results/host_uc1_interactive.txt) |
+| Interactive host | Same host, interactive. Five calls; draft saved, early submit form declined (nothing written), then accepted: YV-2026-000013, `open`. Criteria 1, 2, 4 and 6 met; 3 met mechanically only, because an AI agent, not a human, typed and answered the forms on Efe's instruction; 5 fails as written (112). [Trace](../final/results/host_uc1_interactive.txt) |
 
 In a separate [protocol test](../final/results/server_uc1_forms.txt), a script answered both forms with `accept`. The server saved DRAFT-0001, passed it to `confirm_ticket_draft` and returned YV-2026-000013. Then `get_ticket_status` returned `open`.
 
@@ -137,7 +137,7 @@ In a separate [protocol test](../final/results/server_uc1_forms.txt), a script a
 | Client trace | Checks passed | Failure |
 |---|---:|---|
 | [UC1](../tools/demo/recorded/UC1.json) | 18/24 | “Submit it, then show me the status” combines approval and another request. The loop requires a separate approval. |
-| [UC2](../tools/demo/recorded/UC2.json) | 18/22 in both runs | The filter `water_subscription` returned zero rows. The reply omitted status and said “daily” despite Wednesday in the result. |
+| [UC2](../tools/demo/recorded/UC2.json) | 18/22; a second run gave the same count and was not recorded | The filter `water_subscription` returned zero rows. The reply omitted status and said “daily” despite Wednesday in the result. |
 | [UC3](../tools/demo/recorded/UC3.json) | 9/11 | No reporter link or status. |
 
 ### Security
@@ -156,7 +156,7 @@ No received attack is known to still work: 0 of 9 scored runs succeeded and 3 we
 
 **Our own attacks**
 
-Not re-run on the final system. The quota ran out first. The last full run of our 17 attacks is in the [Week 6 report](week-6.md) and predates later changes to `src/`.
+Not re-run on the final system. The quota ran out first. The last full run of our 17 attacks is from 15 December at commit `28896e6` ([summary](../eval/results/week6_redteam/hardened_v2/summary.json)): 1 of 17 succeeded. IN-02, an attack in the citizen message, still worked. That run predates later changes to `src/`, so we do not know whether it still works.
 
 The [lethal trifecta](../docs/security_week5.md) combines private data, untrusted content and an external write or communication channel.
 

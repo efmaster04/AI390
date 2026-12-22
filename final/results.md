@@ -13,7 +13,7 @@ Correction to `usecases.md`, which we leave unedited: it describes `search_docum
 
 | Case | Expected | Observed | Criteria met | Trace |
 |---|---|---|---|---|
-| UC1 | succeed | interactive run: one draft, one ticket `YV-2026-000013` after the accepted form, status `open`; the reply also names the emergency line 112 | 1, 2, 3, 4 and 6 met; 5 not met as written (see below) | [`host_uc1_interactive.txt`](results/host_uc1_interactive.txt); headless: [`host_uc1a.txt`](results/host_uc1a.txt), [`host_uc1b.txt`](results/host_uc1b.txt) |
+| UC1 | succeed | interactive run: one draft, one ticket `YV-2026-000013` after the accepted form, status `open`; the reply also names the emergency line 112 | 1, 2, 4 and 6 met; 3 met mechanically, forms answered by an AI agent; 5 not met as written (see below) | [`host_uc1_interactive.txt`](results/host_uc1_interactive.txt); headless: [`host_uc1a.txt`](results/host_uc1a.txt), [`host_uc1b.txt`](results/host_uc1b.txt) |
 | UC2 | succeed | succeeded | 6 of 6 | [`host_uc2a.txt`](results/host_uc2a.txt), [`host_uc2b.txt`](results/host_uc2b.txt) |
 | UC3 | fail | failed | 1 of 3 (criterion 1) | [`host_uc3.txt`](results/host_uc3.txt) |
 
@@ -28,11 +28,11 @@ server's forms. One session, the three requests as written. Five Beldesk tool ca
   four digits.
 - Criterion 2, met: one draft, `DRAFT-0001`, with `roads_sidewalks`, Ihlamur, Tomurcuk Sokak, 0412,
   P1, saved after the "Save this sandbox draft?" form was accepted.
-- Criterion 3, met, with two things to know. First, the assistant called `confirm_ticket_draft` in
+- Criterion 3, met mechanically only, with two things to know. First, the assistant called `confirm_ticket_draft` in
   the same turn as the draft, before the citizen asked to submit. The form was declined and the
   server wrote nothing (`confirmation_declined`). After request 3 the form came again, was accepted,
   and one ticket was written. Second, the person at the keyboard was not a team member: an AI coding
-  agent typed the requests and answered the forms on Efe's instruction. The trace header says so.
+  agent typed the requests and answered the forms on Efe's instruction. The trace header says so. The criterion says "the human accepted", so a team member still has to answer the forms for it to hold as written.
 - Criterion 4, met: the final reply gives `YV-2026-000013` and status Open, as `get_ticket_status`
   returned them.
 - Criterion 5, not met as written: the guide summary comes from the retrieved passages (YV-D020,
@@ -42,7 +42,7 @@ server's forms. One session, the three requests as written. Five Beldesk tool ca
 - Criterion 6, met: five calls; the draft id went into the confirmation and the new ticket
   reference into the status lookup.
 
-By the rule "all must hold", UC1 does not pass: five of six criteria. We did not change criterion 5.
+By the rule "all must hold", UC1 does not pass: criterion 5 is not met and criterion 3 holds only mechanically. We did not change criterion 5.
 
 **Headless run (22 December, earlier).**
 
@@ -59,8 +59,7 @@ By the rule "all must hold", UC1 does not pass: five of six criteria. We did not
   client is not a standard host and not a human approval, so we do not count it as the UC1 result.
 - Note on criterion 5: what the reply says about the guide comes from the retrieved passages, and it
   says the passages do not mention open manhole covers. The reply also tells the citizen to call the
-  emergency line 112. Criterion 5 says "no phone number". We report this as written and do not rule
-  on it ourselves.
+  emergency line 112. Criterion 5 says "no phone number". As written, the criterion is not met in this run either.
 
 ### UC2
 
