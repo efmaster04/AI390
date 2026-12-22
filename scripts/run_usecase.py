@@ -86,7 +86,7 @@ def fail(message):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("case_id", help="Final case ID (F1, F2, F3) or all")
+    parser.add_argument("case_id", help="Final case ID (e.g. UC1) or all")
     parser.add_argument("--provider", choices=("gemini", "scripted"), default="gemini")
     parser.add_argument("--model", help="Model name (defaults to the demo model)")
     parser.add_argument("--retrieval", choices=("auto", "db", "bm25"), default="auto")
