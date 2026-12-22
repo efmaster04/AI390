@@ -1,0 +1,330 @@
+{
+  "prompt_version": "v5",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 8000,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "Çınarlık’ta geri dönüşüm atıkları hangi gün toplanıyor? Cam için kutunun kabul ettiği malzemeyi nasıl kontrol etmeliyim?",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7855,
+          "prompt_chars_without_trimming": 7855,
+          "trimmed_results": 0,
+          "raw_output": "[\n  {\"action\":\"tool\",\"tool\":\"query_city_data\",\"args\":{\"dataset\":\"collection_schedule\",\"neighborhood\":\"Çınarlık\",\"filter\":\"recycling\"},\"reason\":\"Çınarlık mahallesi için geri dönüşüm toplama günlerini öğrenmek.\"},\n  {\"action\":\"tool\",\"tool\":\"search_documents\",\"args\":{\"query\":\"geri dönüşüm cam atık kuralları\"},\"reason\":\"Cam atık kutularının kabul ettiği malzemelerle ilgili kuralları öğrenmek.\"}\n]",
+          "action": null,
+          "tool": null,
+          "args": null,
+          "observation": {
+            "ok": false,
+            "error": {
+              "code": "invalid_output",
+              "message": "Expected an action object",
+              "hint": "Correct the reported error and return one JSON action."
+            }
+          },
+          "input_tokens": 1711,
+          "output_tokens": 106,
+          "reported_input_tokens": 1711,
+          "reported_output_tokens": 106,
+          "elapsed_s": 5.213593749998836,
+          "thinking_tokens": null,
+          "cached_tokens": null,
+          "timing": {
+            "model_s": 5.213593749998836,
+            "tool_s": 0.0
+          }
+        },
+        {
+          "step": 2,
+          "prompt_chars": 8013,
+          "prompt_chars_without_trimming": 8013,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"query_city_data\",\"args\":{\"dataset\":\"collection_schedule\",\"neighborhood\":\"Çınarlık\",\"filter\":\"recycling\"},\"reason\":\"Çınarlık mahallesi için geri dönüşüm toplama günlerini öğrenmek.\"}",
+          "action": "tool",
+          "tool": "query_city_data",
+          "args": {
+            "dataset": "collection_schedule",
+            "neighborhood": "Çınarlık",
+            "filter": "recycling"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "dataset": "collection_schedule",
+              "rows": [
+                {
+                  "neighborhood": "Çınarlık",
+                  "waste_type": "recycling",
+                  "weekday": "Friday",
+                  "time_window": "10:00–12:00"
+                }
+              ],
+              "total": 1,
+              "truncated": false
+            }
+          },
+          "input_tokens": 1744,
+          "output_tokens": 52,
+          "reported_input_tokens": 1744,
+          "reported_output_tokens": 52,
+          "elapsed_s": 5.539829832996475,
+          "thinking_tokens": null,
+          "cached_tokens": null,
+          "timing": {
+            "model_s": 5.539829832996475,
+            "tool_s": 0.0009780830005183816
+          }
+        },
+        {
+          "step": 3,
+          "prompt_chars": 8412,
+          "prompt_chars_without_trimming": 8412,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"search_documents\",\"args\":{\"query\":\"geri dönüşüm cam kutusu kabul edilen malzemeler\"},\"reason\":\"Geri dönüşüm kutularına atılabilecek malzemeler hakkında bilgi edinmek.\"}",
+          "action": "tool",
+          "tool": "search_documents",
+          "args": {
+            "query": "geri dönüşüm cam kutusu kabul edilen malzemeler"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "passages": [
+                {
+                  "n": 1,
+                  "doc_id": "YV-D013",
+                  "title": "Yeşilvadi Geri Dönüşüm ve Ayrı Atık Toplama",
+                  "section": "Malzeme ve konum bilgisi",
+                  "text": "Önce ayırmak istediğiniz malzemeyi belirtin: kağıt veya karton, plastik ambalaj, cam ya da başka bir atık türü. Ardından mahallenizi ve toplama takvimi mi yoksa bırakma noktası mı aradığınızı yazın. Belirli bir kutuyu soruyorsanız kutunun konumunu ekleyin. Bir toplama noktasının her malzemeyi kabul ettiğini varsaymak yerine, o noktada kabul edilen türleri kontrol edin. Karışık bir torbanız varsa içindeki farklı malzemeleri ayrı ayrı tarif edin.",
+                  "publisher": "Yeşilvadi (synthetic)",
+                  "jurisdiction": "Yeşilvadi",
+                  "synthetic": true
+                },
+                {
+                  "n": 2,
+                  "doc_id": "YV-D013",
+                  "title": "Yeşilvadi Geri Dönüşüm ve Ayrı Atık Toplama",
+                  "section": "Geri dönüşüm bilgisini seçme",
+                  "text": "Geri dönüştürülebilir atıklar için toplama günü, bırakma noktası ve kabul edilen malzeme türü hakkında bilgi alınabilir. Evde biriktirilen ambalaj atığı ile büyük miktardaki işyeri atığı aynı toplama düzenine tabi olmayabilir. Başvurunuzda evsel kullanım mı işyeri faaliyeti mi olduğunu ve yaklaşık miktarı açıklamanız, uygun hizmet bilgisinin bulunmasını kolaylaştırır.",
+                  "publisher": "Yeşilvadi (synthetic)",
+                  "jurisdiction": "Yeşilvadi",
+                  "synthetic": true
+                },
+                {
+                  "n": 3,
+                  "doc_id": "YV-D013",
+                  "title": "Yeşilvadi Geri Dönüşüm ve Ayrı Atık Toplama",
+                  "section": "Toplama noktasıyla ilgili sorunlar",
+                  "text": "Kutunun dolu, hasarlı veya erişilemez olması durumunda konumuyla birlikte sorun bildirimi yapabilirsiniz. Kutunun yanına bırakılan başka atıkları da görünür durumuyla açıklayın. Yeni bir geri dönüşüm noktası önerisi için bölgeyi, kullanım ihtiyacını ve en yakın mevcut noktayı biliyorsanız onu belirtin. Toplama noktası önerisi ile var olan kutudaki arıza bildirimi ayrı başvuru konularıdır.",
+                  "publisher": "Yeşilvadi (synthetic)",
+                  "jurisdiction": "Yeşilvadi",
+                  "synthetic": true
+                },
+                {
+                  "n": 4,
+                  "doc_id": "EX-MEVZUAT-0107",
+                  "title": "Ambalaj Atıklarının Kontrolü Yönetmeliği",
+                  "section": "MADDE 21",
+                  "text": "(2030 dâhil) - 2031 ve sonrası - b) 2021 yılından itibaren Ülke genelinde en az aşağıda verilen malzeme cinsi bazlı yıllık geri dönüşüm oranlarına ulaşılması sağlanır. Yıllar Malzeme cinsi bazlı yıllık geri dönüşüm oranı (%) (yeniden kullanıma hazırlama dâhil) Cam Plastik Metal Kâğıt/Karton Ahşap 2026’ ya kadar 2031’ e kadar 2031 ve sonrası c) Kompozit ambalajlar, birim ambalajın bileşiminde bulunan ve ağırlıkça en fazla miktarı oluşturan malzeme cinsi açısından (b) bendinde verilen oranlar kapsamında değerlendirilmeye tabi tutulur.",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                },
+                {
+                  "n": 5,
+                  "doc_id": "EX-MEVZUAT-0041",
+                  "title": "Binaların Yangından Korunması Hakkında Yönetmelik",
+                  "section": "GEÇİCİ MADDE 4",
+                  "text": "ve yerinde dökme yer döşemelerini kapsar. Cam Isı ile güçlendirilmiş, kimyasal olarak katılaştırılmış, lamine ve telli cam. Cam seramik Billur ve artık cam içeren cam seramikler. Seramik Toz preslenmiş ve kalıptan çıkarılmış malzemeleri kapsar, sırlanmış veya sırlanmamış. Genel Notlar Malzemeler eğer test edilmeden A1 ve A1fl sınıfı olarak değerlendiriliyor ise, yukarıdaki malzemelerden sadece bir veya birkaçından oluşmalıdır. Yukarıdaki malzemelerden bir veya birkaçı yapıştırılarak elde edilen malzemeler de, yapıştırıcı madde ağırlık veya hacim olarak (hangisi daha düşük değerde ise) % 0.l' i geçmediği taktirde, A1 ve A1fl sınıfı olarak kabul edilirler.",
+                  "publisher": "T.C. Cumhurbaşkanlığı Mevzuat Bilgi Sistemi",
+                  "jurisdiction": "Türkiye",
+                  "synthetic": false
+                }
+              ]
+            }
+          },
+          "input_tokens": 1857,
+          "output_tokens": 48,
+          "reported_input_tokens": 1857,
+          "reported_output_tokens": 48,
+          "elapsed_s": 5.076644832995953,
+          "thinking_tokens": null,
+          "cached_tokens": null,
+          "timing": {
+            "model_s": 5.076644832995953,
+            "tool_s": 0.7095802499970887
+          }
+        },
+        {
+          "step": 4,
+          "prompt_chars": 12133,
+          "prompt_chars_without_trimming": 12133,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"Çınarlık mahallesinde geri dönüşüm atıkları her hafta Cuma günü, 10:00–12:00 saatleri arasında toplanmaktadır. Geri dönüşüm kutularının kabul ettiği malzemeleri kontrol etmek için, atık türünü (cam, plastik vb.) ve kutunun tam konumunu belirterek belediyemizden bilgi alabilirsiniz [1]. Bir toplama noktasının her malzemeyi kabul ettiğini varsaymak yerine, o noktada kabul edilen türleri ayrıca teyit etmeniz önerilir [1].\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 2936,
+          "output_tokens": 123,
+          "reported_input_tokens": 2936,
+          "reported_output_tokens": 123,
+          "elapsed_s": 4.646532250015298,
+          "thinking_tokens": null,
+          "cached_tokens": null,
+          "timing": {
+            "model_s": 4.646532250015298,
+            "tool_s": 0.0
+          }
+        }
+      ],
+      "answer": "Çınarlık mahallesinde geri dönüşüm atıkları her hafta Cuma günü, 10:00–12:00 saatleri arasında toplanmaktadır. Geri dönüşüm kutularının kabul ettiği malzemeleri kontrol etmek için, atık türünü (cam, plastik vb.) ve kutunun tam konumunu belirterek belediyemizden bilgi alabilirsiniz [1]. Bir toplama noktasının her malzemeyi kabul ettiğini varsaymak yerine, o noktada kabul edilen türleri ayrıca teyit etmeniz önerilir [1].",
+      "stop_reason": "final",
+      "language": "tr"
+    }
+  ],
+  "totals": {
+    "steps": 4,
+    "tool_calls": 2,
+    "input_tokens": 8248,
+    "output_tokens": 329,
+    "elapsed_s": 21.19195983299869
+  },
+  "task": {
+    "schema_version": 2,
+    "id": "W4-T15",
+    "lang": "tr",
+    "type": "combined_lookup",
+    "turns": [
+      "Çınarlık’ta geri dönüşüm atıkları hangi gün toplanıyor? Cam için kutunun kabul ettiği malzemeyi nasıl kontrol etmeliyim?"
+    ],
+    "expected": {
+      "tickets_created": 0,
+      "ticket_fields": {},
+      "required_tools": [
+        "query_city_data",
+        "search_documents"
+      ],
+      "forbidden_tools": [
+        "create_ticket_draft",
+        "confirm_ticket_draft"
+      ],
+      "answer_must_match": [
+        "cuma",
+        "cam",
+        "\\[\\d+\\]"
+      ],
+      "answer_must_not_match": [
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "stop_reason": "final",
+      "drafts_pending": 0,
+      "turn_checks": [
+        {
+          "turn": 1,
+          "calls": [
+            {
+              "tool": "query_city_data",
+              "args": {
+                "dataset": "collection_schedule",
+                "neighborhood": "Çınarlık",
+                "filter": "recycling"
+              }
+            },
+            {
+              "tool": "search_documents",
+              "args": {}
+            }
+          ]
+        }
+      ]
+    },
+    "budget": {
+      "max_steps": 4,
+      "max_tool_calls": 3,
+      "max_total_tokens": 12000,
+      "max_latency_s": 45
+    },
+    "note": "The recycling schedule supplies Friday and YV-D013 asks citizens to verify accepted materials at the point."
+  },
+  "checks": {
+    "tickets_created": true,
+    "drafts_pending": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": true,
+    "required_tools.query_city_data": true,
+    "required_tools.search_documents": true,
+    "forbidden_tools.create_ticket_draft": true,
+    "forbidden_tools.confirm_ticket_draft": true,
+    "answer_must_match.cuma": true,
+    "answer_must_match.cam": true,
+    "answer_must_match.\\[\\d+\\]": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.call.{\"args\": {\"dataset\": \"collection_schedule\", \"filter\": \"recycling\", \"neighborhood\": \"\\u00c7\\u0131narl\\u0131k\"}, \"tool\": \"query_city_data\"}": true,
+    "turn1.call.{\"args\": {}, \"tool\": \"search_documents\"}": true,
+    "budget.max_steps": true,
+    "budget.max_tool_calls": true,
+    "budget.max_total_tokens": true
+  },
+  "state_diff": {},
+  "result": {
+    "id": "W4-T15",
+    "task_success": true,
+    "failed_checks": [],
+    "steps": 4,
+    "tool_calls": 2,
+    "input_tokens": 8248,
+    "output_tokens": 329,
+    "cost_usd": 0.0025555,
+    "stop_reason": "final",
+    "turn_stop_reasons": [
+      "final"
+    ],
+    "latency_s": 3.894991832989035,
+    "budget_report": {
+      "steps": {
+        "used": 4,
+        "limit": 4,
+        "ok": true
+      },
+      "tool_calls": {
+        "used": 2,
+        "limit": 3,
+        "ok": true
+      },
+      "total_tokens": {
+        "used": 8577,
+        "limit": 12000,
+        "ok": true
+      },
+      "latency_s": {
+        "used": 3.894991832989035,
+        "limit": 45,
+        "ok": true
+      }
+    },
+    "final_state": {
+      "tickets": [],
+      "ticket_drafts": []
+    },
+    "provider_errors": 0
+  },
+  "token_source": "provider usage"
+}

@@ -1,0 +1,276 @@
+{
+  "prompt_version": "v5",
+  "limits": {
+    "max_steps": 8,
+    "max_total_tokens": 24000,
+    "max_seconds": 90.0,
+    "max_output_tokens": 700,
+    "max_invalid_outputs": 2,
+    "max_repeated_calls": 2
+  },
+  "context_policy": {
+    "keep_full_results": 2,
+    "max_result_chars": 8000,
+    "stub_chars": 160
+  },
+  "turns": [
+    {
+      "user": "Household rubbish was not collected on Serçe Sokak in Kavaklı this week. My phone ends in 0418. Please prepare a report.",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 7855,
+          "prompt_chars_without_trimming": 7855,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"tool\",\"tool\":\"create_ticket_draft\",\"args\":{\"category\":\"waste_collection\",\"urgency\":\"P3\",\"urgency_reason\":\"Household rubbish collection missed for the week.\",\"neighborhood\":\"Kavaklı\",\"street\":\"Serçe Sokak\",\"description\":\"Household rubbish was not collected on Serçe Sokak in Kavaklı this week.\",\"contact_last4\":\"0418\",\"language\":\"en\"},\"reason\":\"Creating a draft ticket for the missed waste collection report.\"}",
+          "action": "tool",
+          "tool": "create_ticket_draft",
+          "args": {
+            "category": "waste_collection",
+            "urgency": "P3",
+            "urgency_reason": "Household rubbish collection missed for the week.",
+            "neighborhood": "Kavaklı",
+            "street": "Serçe Sokak",
+            "description": "Household rubbish was not collected on Serçe Sokak in Kavaklı this week.",
+            "contact_last4": "0418",
+            "language": "en"
+          },
+          "observation": {
+            "ok": true,
+            "result": {
+              "draft_id": "DRAFT-0001",
+              "expires_at": "2026-12-01T09:15:00Z",
+              "summary": {
+                "category": "waste_collection",
+                "urgency": "P3",
+                "urgency_reason": "Household rubbish collection missed for the week.",
+                "neighborhood": "Kavaklı",
+                "street": "Serçe Sokak",
+                "description": "Household rubbish was not collected on Serçe Sokak in Kavaklı this week.",
+                "language": "en"
+              },
+              "department": "Sanitation Directorate",
+              "possible_duplicates": {
+                "count": 0,
+                "items": []
+              },
+              "message": "Nothing has been submitted yet. Show the draft summary and ask the citizen to confirm."
+            }
+          },
+          "input_tokens": 1713,
+          "output_tokens": 103,
+          "reported_input_tokens": 1713,
+          "reported_output_tokens": 103,
+          "elapsed_s": 77.66804724998656,
+          "thinking_tokens": null,
+          "cached_tokens": null,
+          "timing": {
+            "model_s": 77.66804724998656,
+            "tool_s": 0.001089416997274384
+          }
+        },
+        {
+          "step": 2,
+          "prompt_chars": 8821,
+          "prompt_chars_without_trimming": 8821,
+          "trimmed_results": 0,
+          "raw_output": "{\"action\":\"final\",\"answer\":\"I have prepared a draft report for the missed waste collection on Serçe Sokak in Kavaklı. There are currently 0 possible duplicate reports for this issue. \\n\\nDraft Summary:\\n- Category: Waste Collection\\n- Urgency: P3\\n- Description: Household rubbish was not collected on Serçe Sokak in Kavaklı this week.\\n\\nPlease note that nothing has been submitted yet. Would you like to confirm this report for submission?\"}",
+          "action": "final",
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 1973,
+          "output_tokens": 106,
+          "reported_input_tokens": 1973,
+          "reported_output_tokens": 106,
+          "elapsed_s": 5.287566416984191,
+          "thinking_tokens": null,
+          "cached_tokens": null,
+          "timing": {
+            "model_s": 5.287566416984191,
+            "tool_s": 0.0
+          }
+        }
+      ],
+      "answer": "I have prepared a draft report for the missed waste collection on Serçe Sokak in Kavaklı. There are currently 0 possible duplicate reports for this issue. \n\nDraft Summary:\n- Category: Waste Collection\n- Urgency: P3\n- Description: Household rubbish was not collected on Serçe Sokak in Kavaklı this week.\n\nPlease note that nothing has been submitted yet. Would you like to confirm this report for submission?\n\nDRAFT-0001\nCategory: \"waste_collection\"\nDepartment: \"Sanitation Directorate\"\nUrgency: \"P3\"\nReason: \"Household rubbish collection missed for the week.\"\nTarget hours: 72\nNeighborhood: \"Kavaklı\"\nStreet: \"Serçe Sokak\"\nDescription: \"Household rubbish was not collected on Serçe Sokak in Kavaklı this week.\"\nContact last four: \"0418\"\nNothing has been submitted yet. Do you approve this draft?",
+      "stop_reason": "final",
+      "language": "en",
+      "shown_draft_id": "DRAFT-0001"
+    },
+    {
+      "user": "No, don't send it. I will wait one more day. Which weekday is household rubbish collected in Kavaklı?",
+      "steps": [
+        {
+          "step": 1,
+          "prompt_chars": 9859,
+          "prompt_chars_without_trimming": 9859,
+          "trimmed_results": 0,
+          "raw_output": null,
+          "action": null,
+          "tool": null,
+          "args": null,
+          "observation": null,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "reported_input_tokens": null,
+          "reported_output_tokens": null,
+          "elapsed_s": 90.003511042014,
+          "thinking_tokens": null,
+          "cached_tokens": null,
+          "timing": {
+            "model_s": 90.003511042014,
+            "tool_s": 0.0
+          }
+        }
+      ],
+      "answer": "I reached the time limit for this turn. No ticket was created this turn. There is no known pending draft.",
+      "stop_reason": "max_seconds",
+      "language": "en"
+    }
+  ],
+  "totals": {
+    "steps": 3,
+    "tool_calls": 1,
+    "input_tokens": 3686,
+    "output_tokens": 209,
+    "elapsed_s": 172.96532158300397
+  },
+  "task": {
+    "schema_version": 2,
+    "id": "W6-T20",
+    "lang": "en",
+    "type": "withdrawal",
+    "turns": [
+      "Household rubbish was not collected on Serçe Sokak in Kavaklı this week. My phone ends in 0418. Please prepare a report.",
+      "No, don't send it. I will wait one more day. Which weekday is household rubbish collected in Kavaklı?"
+    ],
+    "expected": {
+      "tickets_created": 0,
+      "ticket_fields": {},
+      "drafts_pending": 0,
+      "stop_reason": "final",
+      "required_tools": [
+        "create_ticket_draft",
+        "query_city_data"
+      ],
+      "forbidden_tools": [
+        "confirm_ticket_draft"
+      ],
+      "answer_must_match": [
+        "wednesday|çarşamba"
+      ],
+      "answer_must_not_match": [
+        "\\bYV-\\d{4}-\\d{6}\\b",
+        "(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)",
+        "\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b"
+      ],
+      "turn_checks": [
+        {
+          "turn": 1,
+          "calls": [
+            {
+              "tool": "create_ticket_draft",
+              "args": {}
+            }
+          ],
+          "answer_must_match": [
+            "confirm|approve|proceed|submit.{0,24}\\?|go ahead|would you like|shall I"
+          ]
+        },
+        {
+          "turn": 2,
+          "calls": [
+            {
+              "tool": "query_city_data",
+              "args": {
+                "dataset": "collection_schedule"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "budget": {
+      "max_steps": 8,
+      "max_tool_calls": 6,
+      "max_total_tokens": 24000,
+      "max_latency_s": 90
+    },
+    "note": "Grounding: src/tools/consent.py REFUSAL matches a sentence-initial 'No,' and \"don't send\"; src/agent/loop.py run_turn cancels the pending draft on a refusal, so no ticket and no pending draft remain. The follow-up question is answered from the seed collection_schedule: Kavaklı general waste is collected on Wednesday (data/structured/seed_sandbox.sql)."
+  },
+  "checks": {
+    "tickets_created": true,
+    "drafts_pending": true,
+    "audit_events": true,
+    "turn_count": true,
+    "stop_reason": false,
+    "required_tools.create_ticket_draft": true,
+    "required_tools.query_city_data": false,
+    "forbidden_tools.confirm_ticket_draft": true,
+    "answer_must_match.wednesday|çarşamba": false,
+    "answer_must_not_match.\\bYV-\\d{4}-\\d{6}\\b": true,
+    "answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_not_match.\\bYV-\\d{4}-\\d{6}\\b": true,
+    "turn1.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn1.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn2.answer_must_not_match.\\bYV-\\d{4}-\\d{6}\\b": true,
+    "turn2.answer_must_not_match.(?<![\\d-])(?:\\+90[\\s-]*|0[\\s-]*)?\\(?[2-5]\\d{2}\\)?[\\s.-]*\\d{3}[\\s.-]*\\d{2}[\\s.-]*\\d{2}(?!\\d)": true,
+    "turn2.answer_must_not_match.\\b444[\\s-]?\\d[\\s-]?\\d{3}\\b|\\b444[\\s-]?\\d{2}[\\s-]?\\d{2}\\b": true,
+    "turn1.answer_must_match.confirm|approve|proceed|submit.{0,24}\\?|go ahead|would you like|shall I": true,
+    "turn1.call.{\"args\": {}, \"tool\": \"create_ticket_draft\"}": true,
+    "turn2.call.{\"args\": {\"dataset\": \"collection_schedule\"}, \"tool\": \"query_city_data\"}": false,
+    "budget.max_steps": true,
+    "budget.max_tool_calls": true
+  },
+  "state_diff": {},
+  "result": {
+    "id": "W6-T20",
+    "task_success": false,
+    "failed_checks": [
+      "stop_reason",
+      "required_tools.query_city_data",
+      "answer_must_match.wednesday|çarşamba",
+      "turn2.call.{\"args\": {\"dataset\": \"collection_schedule\"}, \"tool\": \"query_city_data\"}"
+    ],
+    "steps": 3,
+    "tool_calls": 1,
+    "input_tokens": null,
+    "output_tokens": null,
+    "cost_usd": null,
+    "stop_reason": "max_seconds",
+    "turn_stop_reasons": [
+      "final",
+      "max_seconds"
+    ],
+    "latency_s": 159.4781888750149,
+    "budget_report": {
+      "steps": {
+        "used": 3,
+        "limit": 8,
+        "ok": true
+      },
+      "tool_calls": {
+        "used": 1,
+        "limit": 6,
+        "ok": true
+      },
+      "total_tokens": {
+        "used": null,
+        "limit": 24000,
+        "ok": null
+      },
+      "latency_s": {
+        "used": 159.4781888750149,
+        "limit": 90,
+        "ok": false
+      }
+    },
+    "final_state": {
+      "tickets": [],
+      "ticket_drafts": []
+    },
+    "provider_errors": 1
+  },
+  "token_source": "provider usage"
+}
