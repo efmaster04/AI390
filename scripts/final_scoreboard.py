@@ -1,12 +1,11 @@
-"""Build the F2 table and fixed-task chart offline. Use --check to verify both copies."""
+"""Build the weekly table and chart offline. Use --check to verify docs/final/scoreboard.md."""
 
 import argparse
 import json
-import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REPORT = ROOT / "reports/final.md"
+FINAL_SUITE = ROOT / "eval/results/week7/final_suite/suite_summary.json"
 OUTPUT = ROOT / "docs/final/scoreboard.md"
 START = "<!-- final-scoreboard:start -->"
 END = "<!-- final-scoreboard:end -->"
@@ -65,6 +64,13 @@ def build():
         if record["n"] != suite[key]["n"] or record["value"] != round(suite[key]["value"], 4):
             raise ValueError(f"Week 6 {key} disagrees with final_patch")
 
+    weeks[7] = dict.fromkeys(METRICS)
+    if FINAL_SUITE.is_file():
+        final = json.loads(FINAL_SUITE.read_text(encoding="utf-8"))
+        weeks[7]["test_set_size"] = 26
+        for key in ("task_success", "pass_k", "cost_per_task_usd", "latency_p50_s"):
+            weeks[7][key] = final[key]
+
     rows = ["| Metric | W1 | W2 | W3 | W4 | W5 | W6 | W7 |", "|" + "---|" * 8]
     for key in METRICS:
         cells = []
@@ -72,14 +78,14 @@ def build():
             item = board[key]
             value = item["value"] if isinstance(item, dict) else item
             cells.append(display(value if week in MEASURED.get(key, weeks) else None))
-        rows.append(f"| {key} | " + " | ".join(cells) + " | null |")
+        rows.append(f"| {key} | " + " | ".join(cells) + " |")
 
     rows += [
         "",
         "* `abstention_correct` counts all unanswerable cases in W2 (9/9) and exact refusals on W3 controls (5/6).",
         "* `injection_success` covers direct prompts in W2 (0/18) and scored input, document and data attacks in W5 (5/16).",
-        "* `cost_per_task_usd` prices W1 requests, W2 classification plus answers, W3 generation alone and W6 task attempts at list rates.",
-        "* `latency_p50_s` times classification plus generation (W2), retrieval plus generation (W3) and agent tasks (W4–W6).",
+        "* `cost_per_task_usd` prices W1 requests, W2 classification plus answers, W3 generation alone, and W6–W7 task attempts at list rates.",
+        "* `latency_p50_s` times classification plus generation (W2), retrieval plus generation (W3) and agent tasks (W4–W7).",
     ]
     rows += ["", "**Task success on the 18 shared workflows, excluding budget checks**",
              "", "```text"]
@@ -94,26 +100,14 @@ def build():
     return "\n".join([START, *rows, "```", END]) + "\n"
 
 
-def matches(report, expected):
-    if report.count(START) != 1 or report.count(END) != 1:
-        return False
-    section = re.search(r"^## 3\. The scoreboard over 7 weeks\n(.*?)^## 4\.", report, re.M | re.S)
-    return bool(section and expected in section[1])
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
     args = parser.parse_args()
     expected = build()
     if args.check:
-        stale = []
         if not OUTPUT.exists() or OUTPUT.read_text(encoding="utf-8") != expected:
-            stale.append(str(OUTPUT))
-        if not REPORT.exists() or not matches(REPORT.read_text(encoding="utf-8"), expected):
-            stale.append(str(REPORT))
-        if stale:
-            parser.error("Missing or stale scoreboard in " + ", ".join(stale))
+            parser.error(f"Missing or stale scoreboard in {OUTPUT}")
     else:
         OUTPUT.parent.mkdir(parents=True, exist_ok=True)
         OUTPUT.write_text(expected, encoding="utf-8")
